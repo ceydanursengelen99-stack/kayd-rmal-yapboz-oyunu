@@ -1,0 +1,260 @@
+# Yunanistan: anahtar|başlık|yer|kategoriler|bilgi
+@gr
+gr01:2|Parthenon|Atina|mimari,tarih|Parthenon’un sütunları dümdüz değildir. Ortaya doğru hafifçe şişkin yapıldıkları için uzaktan düzgün görünürler.
+gr02:3|Oia yel değirmeni|Santorini|mimari,sehir|Adadaki evler geleneksel olarak kireçle beyaza boyanır. Beyaz, yaz güneşini yansıtıp içeriyi serin tutar.
+gr27:2|Köylü salatası|Yunanistan|gastronomi,kultur|“Horiatiki” denen köylü salatasında marul olmaz. Domates, salatalık, soğan, zeytin ve kalın bir dilim beyaz peynir yeter.
+gr31:9|Mavi kubbeler|Naksos|mimari,kultur|Naksos, Kiklad Adaları’nın en büyüğüdür.
+gr19:4|Hanya Feneri|Girit|mimari,tarih|Limanın ilk fenerini Venedikliler yaptı. Fener bugünkü biçimini 19. yüzyılda aldı.
+gr03:1|Rousanu Manastırı|Meteora|mimari,tarih|Meteora “havada asılı” demektir. Kayaların tepesindeki altı manastır bugün hâlâ kullanılıyor.
+gr06:6|Küçük Venedik|Mikonos|sehir,mimari|Evlerin balkonları doğrudan denizin üstüne uzanır. Mahalle adını bu görüntüden alır.
+gr11:0|Karyatidler|Atina|sanat,tarih|Erekhtheion’un sundurmasını sütun yerine altı kadın heykeli taşır. Yerindekiler kopyadır, asılları müzelerde korunur.
+gr46:5|Ada kedisi|Yunanistan|kultur|Yunan adalarında liman ve taverna çevresindeki kediler, günlük yaşamın alışılmış bir parçasıdır.
+gr08:3|Beyaz Kule|Selanik|mimari,tarih,sehir|Kule 15. yüzyılda, Osmanlı döneminde surların parçası olarak yapıldı. Bugün Selanik’in simgesi ve bir müzedir.
+gr02:6|Oia’da gün batımı|Santorini|sehir,doga|Oia adanın kuzey ucundadır. Gün batımını izlemek isteyenler her akşam eski kalenin çevresinde toplanır.
+gr24:2|Hephaistos Tapınağı|Atina|mimari,tarih|Antik Agora’daki bu tapınak, Yunanistan’ın en iyi korunmuş antik tapınaklarındandır.
+gr32:3|Balıkçı teknesi|Paros|kultur|Paros’un ışığı içine alan ince taneli mermeri antik çağda çok aranırdı. Milo Venüsü de Paros mermerindendir.
+gr20:0|Elafonisi|Girit|doga|Kumsalın pembeye çalan rengi, kuma karışan kırık kabuk parçacıklarından gelir.
+gr18:1|Poseidon Tapınağı|Sounion|mimari,tarih|Denize bakan tapınağın taşlarından birinde şair Lord Byron’ın kazınmış adı durur.
+gr17:8|Bourtzi Kalesi|Nafplion|mimari,tarih|Limanın ortasındaki kaleyi 15. yüzyılda Venedikliler yaptı. Bir dönem otel olarak da kullanıldı.
+gr04:0|Delfi|Fokida|tarih,mimari|Antik Yunanlar Delfi’yi dünyanın merkezi sayardı. Yuvarlak Tholos’un üç sütunu 20. yüzyılda yeniden ayağa kaldırıldı.
+gr15:2|Epidauros Tiyatrosu|Argolis|mimari,tarih|Tiyatro yaklaşık 14.000 kişiliktir. Akustiğiyle ünlüdür: sahnedeki ses en üst sıralardan duyulur.
+gr16:0|Monemvasia sokakları|Lakonya|sehir,tarih|Kasabanın adı “tek giriş” demektir. Karadan ulaşan yalnızca bir yol vardır.
+gr26:2|Evzonlar|Atina|kultur|Tören nöbeti tutan evzonların ponponlu ayakkabısına “tsaruhi” denir. Tabanı metal çivilerle kaplıdır.
+gr05:4|Knossos Sarayı|Girit|tarih,mimari|Knossos, Minos uygarlığının en büyük sarayıydı. Kırmızı sütunlar 20. yüzyıl başındaki onarımdan kalmadır.
+gr53:3|Phaistos Diski|Girit|tarih,sanat|Kile damgalarla basılmış işaretlerin ne anlattığı hâlâ kesin olarak çözülemedi.
+gr09:0|Rodos surları|Rodos|mimari,tarih|Surları Saint Jean Şövalyeleri güçlendirdi. Orta Çağ kenti 1988’den beri UNESCO Dünya Mirası’dır.
+gr37:3|Hidra|Saronik Adaları|sehir,kultur|Hidra’da özel otomobil yasaktır. Yükleri katırlar ve deniz taksileri taşır.
+gr24:3|Kutsal Havariler Kilisesi|Atina|mimari,tarih|Antik Agora’nın içindeki bu Bizans kilisesi yaklaşık bin yaşındadır.
+gr55:3|Kavala|Doğu Makedonya|sehir,tarih|Mısır’da kendi hanedanını kuran Kavalalı Mehmet Ali Paşa bu kentte doğdu.
+gr14:6|Altın mezar maskesi|Miken|sanat,tarih|Miken’deki kuyu mezarlarda bulunan altın maskeler yaklaşık 3.500 yaşındadır.
+gr10:7|Liston|Korfu|mimari,sehir|Liston’un kemerli yapıları, 19. yüzyıl başında adayı yöneten Fransızlar döneminden kalmadır.
+gr22:0|Vikos Kanyonu|Epir|doga|Vikos, genişliğine göre derinliğiyle dünyanın en derin kanyonlarından sayılır.
+gr36:0|Simi Limanı|Oniki Ada|sehir,mimari|Ada, sünger avcılığı ve gemi yapımıyla zenginleşti. Renkli evlerin çoğu 19. yüzyıldandır.
+gr34:4|Delos aslanı|Delos|tarih,sanat|Aslanları MÖ 7. yüzyılda Naksoslular Apollon’a adadı. Açıkta duranlar kopyadır, asılları müzededir.
+gr59:4|Tzistarakis Camii|Atina|mimari,tarih|Monastiraki Meydanı’ndaki yapı 1759’dan kalma bir Osmanlı camisidir. Sonradan müze olarak kullanıldı.
+gr54:1|Arkadi Manastırı|Girit|mimari,tarih|Manastır kilisesinin ön cephesi 1587’de tamamlandı. Rönesans ve Barok izleri taşır.
+gr48:5|Akropolis Müzesi|Atina|sanat,mimari|2009’da açılan müzenin cam zemininden, altındaki antik mahallenin kalıntıları görülür.
+gr03:4|Meteora kayaları|Tesalya|doga|Manastırlara eskiden ip merdivenlerle ya da vinçle çekilen ağlarla çıkılırdı.
+gr38:8|Skopelos|Sporad Adaları|sehir,doga|“Mamma Mia!” filminin birçok sahnesi Skopelos’ta çekildi.
+gr43:1|Mistra|Lakonya|tarih,mimari|Bizans’ın son imparatoru XI. Konstantinos, 1449’da Mistra’da imparator ilan edildi.
+gr41:2|Likavitos Tepesi|Atina|sehir,doga|Yaklaşık 277 metrelik tepe, Atina’nın merkezindeki en yüksek noktadır. Zirvesine füniküler çıkar.
+gr53:9|Boğa başlı kap|Girit|sanat,tarih|Knossos’ta bulunan bu Minos kabı, törenlerde sıvı sunmak için kullanılırdı. Boğa, Minos sanatında sık görülür.
+gr13:0|Olympia|Elis|tarih|Antik Olimpiyat Oyunları burada yapılırdı. Olimpiyat meşalesi bugün de burada, güneş ışığıyla yakılır.
+gr05:8|Taht Odası|Girit|tarih,sanat|Knossos’taki taş taht, bulunduğu yerde duran Avrupa’nın en eski tahtı kabul edilir.
+gr33:10|Adamas Limanı|Milos|sehir|Louvre’daki ünlü Milo Venüsü heykeli 1820’de bu adada bulundu.
+gr25:5|Plaka merdivenleri|Atina|sehir,kultur|Akropolis’in eteğindeki Plaka, Atina’nın en eski mahallelerindendir. “Tanrıların mahallesi” diye de anılır.
+gr58:3|Liman katırı|Santorini|kultur|Eski limandan Fira’ya 500’den fazla basamakla çıkılır. Teleferikten önce yükleri katırlar taşırdı.
+gr08:7|Galerius Kemeri|Selanik|tarih,sanat|Yaklaşık 1.700 yıllık kemer, Roma imparatoru Galerius’un Perslere karşı zaferini anlatır.
+gr24:9|Attalos Stoası|Atina|mimari,tarih|Bu galeriyi Bergama Kralı II. Attalos Atina’ya armağan etti. Yapı 1950’lerde yeniden kuruldu.
+gr17:0|Nafplion|Argolis|sehir,tarih|Nafplion, modern Yunanistan’ın ilk başkentiydi. 1834’te başkent Atina’ya taşındı.
+gr06:8|Mikonos yel değirmeni|Mikonos|mimari,sehir|Kiklad Adaları’nın hiç dinmeyen rüzgârı, yüzyıllarca buğday öğüten değirmenleri döndürdü.
+gr16:1|Monemvasia çatıları|Lakonya|sehir,tarih|Kasaba, dar bir geçitle anakaraya bağlanan dev bir kayanın denize bakan eteğinde saklanır.
+gr40:4|Kefalonya kilisesi|Kefalonya|sanat,kultur|Ortodoks kiliselerinde ikonların dizildiği bölmeye ikonostasis denir.
+# Maraton: anahtar|ülke kodu|ülke|başlık|şehir|etiketler|bilgi
+@m
+taj:10|in|Hindistan|Tac Mahal|Agra|kutsal,tas|Şah Cihan’ın eşi Mümtaz Mahal için yaptırdığı anıt mezar 17. yüzyılda tamamlandı.
+angkor:6|kh|Kamboçya|Bayon Tapınağı|Siem Reap|tas,kutsal|Bayon’un kulelerinden iki yüzden fazla taş yüz bakar.
+wall:10|cn|Çin|Çin Seddi|Pekin|kale,tas|Set tek bir duvar değildir. Farklı dönemlerde yapılmış pek çok surun bütünüdür.
+tower:10|gb|Birleşik Krallık|Kule Köprüsü|Londra|gece,su,sehir|1894’te açılan köprünün yol bölümü, büyük gemiler geçerken ortadan kalkar.
+bigben:0|gb|Birleşik Krallık|Big Ben|Londra|sehir|Big Ben aslında kulenin değil, içindeki büyük çanın adıdır.
+bigben:2|gb|Birleşik Krallık|Westminster Sarayı|Londra|gece,su,sehir|Birleşik Krallık parlamentosu Thames kıyısındaki bu sarayda toplanır.
+neus:2|de|Almanya|Neuschwanstein Şatosu|Bavyera|kale,doga|Kral II. Ludwig’in 19. yüzyılda yaptırdığı şato, Disney şatolarına esin verdi.
+colos:0|it|İtalya|Kolezyum|Roma|tas,sehir|Roma’nın bu dev amfitiyatrosu 80 yılında açıldı. On binlerce izleyici alırdı.
+sagr:2|es|İspanya|Sagrada Família|Barselona|kutsal,renk|Gaudí’nin tasarladığı bazilikanın yapımına 1882’de başlandı.
+golden:3|us|ABD|Golden Gate Köprüsü|San Francisco|su,sehir|Köprünün rengine “uluslararası turuncu” denir. Siste kolay görülsün diye seçildi.
+nyc:1|us|ABD|Brooklyn Köprüsü|New York|su,sehir|1883’te açıldığında dünyanın en uzun asma köprüsüydü.
+canyon:5|us|ABD|Büyük Kanyon|Arizona|doga,tas,renk|Kanyonu Colorado Irmağı milyonlarca yılda oydu. Derinliği yer yer 1.800 metreyi bulur.
+niagara:9|ca|Kanada|Niagara Şelaleleri|Ontario|su,doga|Şelale Kanada ile ABD sınırındadır. Üç ayrı çağlayandan oluşur.
+sydney:5|au|Avustralya|Sidney Opera Binası|Sidney|deniz,sehir|Çatıyı kaplayan bir milyondan çok seramik karo, yağmurla kendini temizler.
+sydney:4|au|Avustralya|Sidney Limanı|Sidney|deniz,sehir,su|Dünyanın en büyük doğal limanlarından biridir. Kıyıları yüzlerce kilometre kıvrılır.
+uluru:3|au|Avustralya|Uluru|Kuzey Bölgesi|doga,tas|Uluru, bölgenin yerli halkı Anangular için kutsaldır. Tırmanış 2019’da yasaklandı.
+milford:2|nz|Yeni Zelanda|Milford Sound|Fiordland|deniz,doga,su|Dünyanın en çok yağış alan yerlerindendir. Yağmurda kayalardan yüzlerce şelale akar.
+fushimi:9|jp|Japonya|Fushimi Inari|Kyoto|kutsal,renk|Dağa çıkan yolu binlerce kırmızı kapı örter. Her kapı bir bağışçının armağanıdır.
+fushimi:5|jp|Japonya|Yüzen torii|Miyajima|deniz,kutsal|Kapı, sular yükselince denizin üstünde yüzüyormuş gibi görünür.
+chichen:1|mx|Meksika|Kukulkan Piramidi|Chichén Itzá|tas,kutsal|Dört yüzündeki basamaklar ve tepe platformu toplam 365 eder: yılın günleri kadar.
+chichen:4|mx|Meksika|Maya taş oymaları|Chichén Itzá|tas|Mayalar taş cepheleri yağmur tanrısı Chaac’ın uzun burunlu maskeleriyle süslerdi.
+moai:0|cl|Şili|Moai heykelleri|Paskalya Adası|tas|Adada 900’e yakın moai vardır. Çoğu aynı yanardağ kraterinin taşından oyuldu.
+iguazu:5|br|Brezilya|Iguaçu Şelaleleri|Paraná|su,doga|Brezilya ile Arjantin sınırında, yaklaşık 275 ayrı çağlayan yan yana dökülür.
+iguazu:1|ar|Arjantin|Tukan|Iguazú|doga,renk|Tukanın kocaman gagası hafiftir. Kuş onu vücut ısısını dengelemek için de kullanır.
+cristo:6|br|Brezilya|Kurtarıcı İsa Heykeli|Rio de Janeiro|kutsal,sehir|1931’de tamamlanan heykel, kaidesi dışında 30 metre yüksekliğindedir.
+table:10|za|Güney Afrika|Masa Dağı|Cape Town|deniz,doga,sehir|Dağın düz tepesini sık sık bulut kaplar. Halk buna “masa örtüsü” der.
+vicfalls:9|zm|Zambiya|Victoria Şelaleleri|Zambezi|su,doga|Yerel adı Mosi-oa-Tunya, “gürleyen duman” demektir.
+masai:6|za|Güney Afrika|Zürafa|Pilanesberg|doga|Zürafanın boynunda da insandaki gibi yedi omur vardır, ama her biri çok uzundur.
+giza:7|eg|Mısır|Koç başlı sfenksler|Luksor|tas,kutsal|Karnak Tapınağı’nın yolunu iki yandan sıra sıra koç başlı sfenksler bekler.
+stone:3|gb|Birleşik Krallık|Stonehenge|Wiltshire|tas|Taş çember yaklaşık 4.500 yaşındadır. Yaz gün dönümünde güneşin doğuşuyla hizalanır.
+edin:8|gb|Birleşik Krallık|Edinburgh Kalesi|Edinburgh|kale,tas|Kale, sönmüş bir yanardağın sert kayası üstünde durur.
+moher:6|ie|İrlanda|Moher Kayalıkları|Clare|deniz,doga|Atlantik’e dik inen kayalıklar en yüksek yerinde 200 metreyi aşar.
+brugge:1|be|Belçika|Brugge kanalları|Brugge|su,sehir|Orta Çağ’da büyük bir ticaret limanıydı. Eski kent merkezi UNESCO Dünya Mirası’dır.
+nyhavn:6|dk|Danimarka|Nyhavn|Kopenhag|su,renk,sehir|Masal yazarı Andersen bu kanal boyundaki evlerin birkaçında yaşadı.
+sthlm:1|se|İsveç|Buzlu Stockholm|Stockholm|gece,su,sehir|Stockholm on dört adaya yayılır. Adaları elliden fazla köprü birleştirir.
+sthlm:4|se|İsveç|Prästgatan|Stockholm|sehir|“Rahipler Sokağı” anlamına gelen bu yol, eski kent Gamla Stan’ın surları boyunca uzanırdı.
+tallinn:2|ee|Estonya|Eski Tallinn|Tallinn|sehir,renk|Tallinn’in eski kenti, kuzey Avrupa’nın en iyi korunmuş Orta Çağ kentlerindendir.
+basil:2|ru|Rusya|Aziz Vasil Katedrali|Moskova|kutsal,renk|16. yüzyılda yapılan katedralin soğan kubbelerinin hiçbiri diğerine benzemez.
+buda:2|hu|Macaristan|Macar Parlamentosu|Budapeşte|gece,su,sehir|Tuna kıyısındaki yapıda 691 oda ve yaklaşık 20 kilometre merdiven vardır.
+dubro:0|hr|Hırvatistan|Dubrovnik çatıları|Dubrovnik|deniz,kale|Kenti çevreleyen surların üstünde yaklaşık iki kilometre yürünebilir.
+dubro:8|hr|Hırvatistan|Dubrovnik Limanı|Dubrovnik|deniz,kale|“Adriyatik’in incisi” denen kent, Orta Çağ’da bağımsız bir deniz cumhuriyetiydi.
+bled:2|si|Slovenya|Bled Gölü|Bled|su,doga|Göldeki adaya “pletna” denen kürekli teknelerle gidilir.
+hall:0|at|Avusturya|Hallstatt|Yukarı Avusturya|su,doga|Köyün yakınındaki tuz madeni 3.000 yılı aşkın süredir kullanılıyor.
+cinque:8|it|İtalya|Vernazza|Cinque Terre|deniz,renk|Cinque Terre “beş toprak” demektir: yamaca tutunmuş beş balıkçı köyü.
+cinque:5|it|İtalya|Vernazza evleri|Cinque Terre|renk,sehir|Balıkçıların evlerini denizden tanıyabilmek için parlak renklere boyadığı anlatılır.
+firenze:2|it|İtalya|Ponte Vecchio|Floransa|su,tas,sehir|Köprünün üstünde 16. yüzyıldan beri kuyumcular vardır.
+pisa:2|it|İtalya|Pisa Kulesi|Pisa|tas,sehir|Kule daha yapılırken yumuşak zemin yüzünden eğilmeye başladı.
+mont:7|fr|Fransa|Mont-Saint-Michel|Normandiya|kale,deniz,kutsal|Gelgit yükselince manastır tepesi yeniden adaya dönüşür.
+alham:2|es|İspanya|Generalife bahçesi|Granada|kale,renk,su|Endülüs bahçelerinde su, hem serinlik hem de ses için kanallarda dolaştırılırdı.
+alham:1|es|İspanya|Elhamra|Granada|kale,su|Elhamra adı Arapçada “kızıl” demektir. Saray, Nasri sultanlarının sarayıydı.
+lisbon:5|pt|Portekiz|28 numaralı tramvay|Lizbon|sehir,renk|Lizbon’un sarı tramvayları, dik ve dar sokaklarda 1930’lardan beri çalışır.
+sintra:0|pt|Portekiz|Pena Sarayı|Sintra|kale,doga|19. yüzyıldan kalma saray, sisli bir tepenin üstünde masal şatosu gibi durur.
+matter:7|ch|İsviçre|Matterhorn|Zermatt|doga|4.478 metrelik zirveye ilk kez 1865’te çıkıldı.
+geir:2|no|Norveç|Geiranger Fiyordu|Møre og Romsdal|su,doga|Buzulların oyduğu fiyort, dik yamaçları ve şelaleleriyle UNESCO listesindedir.
+skoga:5|is|İzlanda|Gullfoss|İzlanda|su,doga|“Altın şelale” anlamına gelir. Su iki basamakta dar bir yarığa düşer.
+skoga:6|is|İzlanda|Seljalandsfoss|İzlanda|su,doga|60 metrelik şelalenin arkasındaki patikadan yürüyüp suyun arkasına geçilebilir.
+burj:5|ae|Birleşik Arap Emirlikleri|Burç Halife|Dubai|sehir|828 metrelik kule 2010’da açıldığında dünyanın en yüksek yapısı oldu.
+burj:8|ae|Birleşik Arap Emirlikleri|Burj Al Arab|Dubai|deniz,sehir|Yelken biçimli otel, kıyıdan ayrı küçük bir yapay ada üstündedir.
+marina:2|sg|Singapur|Süper ağaçlar|Singapur|renk,sehir,doga|25-50 metrelik dev ağaçlar canlı bitkilerle kaplıdır. Bazıları güneş enerjisi de üretir.
+petronas:8|my|Malezya|Petronas Kuleleri|Kuala Lumpur|gece,sehir|İkiz kuleleri 41. ve 42. katlardaki çift katlı bir köprü birleştirir.
+bagan:6|mm|Myanmar|Bagan tapınakları|Bagan|kutsal,tas|Ovada 2.000’den fazla tapınak ve pagoda ayaktadır.
+nepal:3|np|Nepal|Altın Kapı|Bhaktapur|kutsal,sanat|Altın yaldızlı kapı 18. yüzyıldandır. Ortasında tanrıça Taleju betimlenir.
+potala:5|cn|Çin|Potala Sarayı|Lhasa|kale,kutsal|3.600 metreyi aşan yükseklikteki saray, dünyanın en yüksek saraylarındandır.
+halong:8|vn|Vietnam|Ha Long Körfezi|Quảng Ninh|deniz,doga,su|Adı “inen ejderha” demektir. Körfezde 1.600’den fazla kireç taşı ada vardır.
+halong:4|vn|Vietnam|Yüzen balıkçı köyü|Ha Long|deniz,su|Körfezde evleri, okulu ve bakkalı suyun üstünde yüzen köyler kurulmuştu.
+watarun:8|th|Tayland|Wat Arun|Bangkok|kutsal,tas|“Şafak Tapınağı”nın kulesi, porselen ve deniz kabuğu parçalarıyla kaplıdır.
+watarun:5|th|Tayland|Tapınak bekçisi|Bangkok|kutsal,renk|Büyük Saray’daki altın figürler Tay efsanelerinin yarı insan, yarı hayvan varlıklarıdır.
+amritsar:10|in|Hindistan|Altın Tapınak|Amritsar|kutsal,su|Sihlerin en kutsal tapınağında her gün on binlerce kişiye ücretsiz yemek verilir.
+hk:2|cn|Çin|Victoria Limanı|Hong Kong|gece,deniz,sehir|Hong Kong, dünyada en çok gökdeleni olan kenttir.
+fcity:2|cn|Çin|Yasak Şehir|Pekin|kale|Yaklaşık beş yüz yıl boyunca 24 imparatorun yaşadığı sarayda 980 yapı vardır.
+guilin:10|cn|Çin|Yangshuo|Guilin|su,doga|Irmak boyunca yükselen kireç taşı tepeler, Çin manzara resimlerinin ünlü konusudur.
+havana:3|cu|Küba|Klasik otomobil|Küba|renk,sehir|Küba sokaklarında 1950’lerden kalma Amerikan otomobilleri hâlâ çalışır.
+carta:4|co|Kolombiya|Cartagena|Cartagena|renk,sehir,kale|Karayip kıyısındaki surlu kent, renkli balkonlarıyla UNESCO Dünya Mirası’dır.
+yosem:3|us|ABD|El Capitan|Yosemite|doga,tas|Vadi tabanından 900 metre yükselen granit duvar, tırmanışçıların düşüdür.
+yosem:8|us|ABD|Yosemite Şelalesi|Yosemite|doga,su|Üç basamakta 739 metre dökülür. Yaz sonunda kuruyabilir.
+monval:2|us|ABD|Anıt Vadisi|Utah ve Arizona|doga,tas|Navajo topraklarındaki kızıl kaya kuleleri birçok kovboy filmine sahne oldu.
+yellow:2|us|ABD|Büyük Prizma Kaynağı|Yellowstone|doga,renk|Kaynağın halka halka renkleri, farklı sıcaklıkta yaşayan mikroplardan gelir.
+plitv:9|hr|Hırvatistan|Plitvice Gölleri|Lika|su,doga|On altı göl, doğal traverten setlerden birbirine dökülür.
+plitv:4|hr|Hırvatistan|Plitvice şelaleleri|Lika|su,doga|Sudaki kireç, yosunların üstünde birikip setleri her yıl biraz yükseltir.
+tulip:1|nl|Hollanda|Keukenhof|Lisse|renk,doga|Parka her sonbahar yaklaşık yedi milyon çiçek soğanı dikilir.
+seh6:10|va|Vatikan|Aziz Petrus Meydanı|Vatikan|gece,kutsal|Vatikan, yüzölçümüyle dünyanın en küçük ülkesidir.
+baobab:8|mg|Madagaskar|Baobab ağaçları|Morondava|doga|Baobablar kalın gövdelerinde binlerce litre su saklayabilir.
+cappa:4|gb|Birleşik Krallık|Devler Yolu|Kuzey İrlanda|deniz,tas,doga|Yaklaşık 40.000 bazalt sütun, soğuyan lavın çatlamasıyla oluştu.
+# Turnuva
+@t
+tur1:9|fr|Fransa|Boyalı kemerler|Sainte-Chapelle, Paris||13. yüzyıldan kalma şapelin sütunlarını altın yıldızlar ve parlak boyalar süsler.
+tur18:9|gb|Birleşik Krallık|Kitap kulesi|Britanya Kütüphanesi, Londra||Kütüphanenin ortasındaki cam kulede Kral III. George’un kitapları durur.
+tur7:9|us|ABD|Denizanaları|Monterey||Denizanalarının beyni, kalbi ve kemiği yoktur.
+tur17:3|ch|İsviçre|Dönme dolap|Zürih||İlk büyük dönme dolap 1893’te Chicago’daki dünya fuarı için yapıldı.
+tur3:8|gb|Birleşik Krallık|Kule tavanı|Peterborough Katedrali||Böyle ışın ışın açılan tonozlar, İngiliz Gotik mimarisinin imzasıdır.
+tur5:1|||Makaronlar|||Makaronun üstü badem unu ve çırpılmış yumurta akıyla yapılır.
+tur8:4|||Tavus kuşu|||Tüylerdeki parlak renk boyadan değil, ışığı bölen ince yapılardan gelir.
+tur6:5|||Atlıkarınca|||Atlıkarınca, şövalyelerin at üstünde yaptığı alıştırmalardan doğdu.
+tur4:2|us|ABD|Sarmal merdiven|Yüksek Mahkeme, Washington||Beş katlı mermer merdivenin orta direği yoktur. Basamaklar duvara gömülüdür.
+tur12:1|||Palyaço balıkları|||Vücudunu saran salgı, balığı deniz şakayığının iğnelerinden korur.
+tur15:5|||Boya kalemleri|||Kurşun kalemin içinde kurşun yoktur. Ucu grafit ve kilden yapılır.
+tur14:3|||Kral kelebeği|||Kral kelebekleri kışı geçirmek için binlerce kilometre göç eder.
+tur9:6|us|ABD|Rengârenk şemsiyeler|Las Vegas||Şemsiyenin ilk örnekleri yağmur için değil, gölge için yapıldı.
+tur4:4|||Taş basamaklar|||Yukarıdan bakınca merdivenler altın orana benzeyen bir sarmal çizer.
+tur13:4|us|ABD|Şekerci dükkânı|Pensilvanya||Şekerleme, yüzyıllar boyunca eczanelerde ilaç gibi satıldı.
+tur16:9|us|ABD|Buharlı lokomotif|Green Bay||Lokomotifler tekerlek düzenine göre adlandırılır. Bu dizilim 2-8-0’dır.
+# Etkinlikler
+@ev:kis
+winA0:5|ch|İsviçre|Karlı dağ evi|Château-d’Œx||Kasaba, her kış düzenlenen sıcak hava balonu festivaliyle tanınır.
+winA2:3|ch|İsviçre|Zermatt|Zermatt||Zermatt’ta benzinli otomobil yasaktır. Köyde elektrikli araçlar dolaşır.
+winA2:5|fi|Finlandiya|Köpekli kızak|Laponya||Kızak köpekleri eksi otuz derecede bile koşmaya can atar.
+winB1:8|||Karlı çamlar|||Çamların konik biçimi, karın dallarda birikmeden kaymasına yardım eder.
+winB0:9|||Kar baykuşu|||Birçok baykuşun tersine, kar baykuşu gündüz de avlanır.
+win4:5|fi|Finlandiya|Kış ormanı|Finlandiya||Finlandiya’nın dörtte üçü ormandır.
+@ev:sakura
+jap1:8|jp|Japonya|Gion’da kiraz çiçekleri|Kyoto||Ağaçlar yalnızca bir iki hafta çiçekte kalır. Çiçek izlemeye “hanami” denir.
+jap1:7|jp|Japonya|Gece kirazı|Kyoto||Işıklandırılmış ağaçları gece izlemenin de adı vardır: yozakura.
+jap3:8|jp|Japonya|Fuji Dağı|Honşu||3.776 metrelik Fuji, Japonya’nın en yüksek dağıdır. Önünden hızlı tren geçer.
+jap5:6|jp|Japonya|Altın Köşk|Kyoto||Kinkaku-ji’nin üst iki katı altın yaprakla kaplıdır.
+jap4:5|jp|Japonya|Bambu yolu|Arashiyama||Bambunun kimi türleri bir günde bir metreye yakın uzayabilir.
+jap2:5|jp|Japonya|Osaka Kalesi|Osaka||Kalenin çevresindeki parkta yaklaşık 3.000 kiraz ağacı vardır.
+@ev:akdeniz
+med1:0|it|İtalya|Amalfi Katedrali|Amalfi||Katedrale 62 basamaklı görkemli bir merdivenle çıkılır.
+med2:6|it|İtalya|Portofino|Ligurya||Küçük balıkçı limanı, adını Latince “yunus limanı”ndan alır.
+med3:0|fr|Fransa|Villefranche|Fransız Rivierası||Körfez, Akdeniz’in en derin doğal limanlarındandır.
+med6:5|fr|Fransa|Lavanta tarlaları|Provence||Provence’ta lavanta haziran sonundan ağustosa kadar açar.
+med4:1|mt|Malta|Valletta|Malta||Valletta, Avrupa Birliği’nin en küçük başkentidir.
+med8:8|fr|Fransa|Calanque koyları|Cassis||“Calanque”, kireç taşına oyulmuş dar ve derin koylara verilen addır.
+@ev:sonbahar
+autA0:1|nl|Hollanda|Yaprak yağmuru|Hollanda||Yapraklar kendi sarısını zaten taşır. Yeşil çekilince altındaki renk ortaya çıkar.
+autA0:2|gb|Birleşik Krallık|Kızıl ağaç|Crystal Palace, Londra||Park adını, 1936’da yanan dev cam sergi sarayından alır.
+autA0:9|gb|Birleşik Krallık|Parkta sonbahar|Londra||Londra’nın yaklaşık yarısı yeşil alan ve sudur.
+autB1:8|de|Almanya|Sanssouci Parkı|Potsdam||Prusya Kralı II. Friedrich’in yazlık sarayının adı “tasasız” demektir.
+aut1:4|gb|Birleşik Krallık|Sisli çayır|Kenwood, Londra||Sonbahar sisi, soğuyan toprağın üstündeki nemli havadan doğar.
+autA1:4|fr|Fransa|Chenonceau korusu|Loire Vadisi||Chenonceau Şatosu, Cher Irmağı’nın üstünde bir köprü gibi uzanır.
+@ev:festival
+fes2:0|it|İtalya|Venedik Karnavalı|Venedik||Maskeler eskiden zengin ile yoksulun aynı eğlencede buluşmasını sağlardı.
+fes6:2|gb|Birleşik Krallık|Balon Festivali|Bristol||Bristol’deki şenlikte yüzü aşkın balon aynı anda havalanır.
+fes7:4|||Uçurtma Festivali|||Uçurtmanın geçmişi Çin’de 2.000 yıldan eskiye uzanır.
+fes5:3|mx|Meksika|Ölüler Günü|Meksika||Aileler kasım başında ölen yakınlarını renkler, çiçekler ve şekerle anar.
+fes9:3|jp|Japonya|Gion Matsuri|Kyoto||Temmuz boyunca süren şenliğin geçmişi 9. yüzyıla uzanır.
+fes8:2|in|Hindistan|Diwali|Hindistan||Işık bayramında evlerin önü renkli çiçek ve tozlarla, rangoli desenleriyle süslenir.
+@ev:aurora
+aurX0:3|||Işık girdabı|||Işıklar, güneşten gelen parçacıkların atmosferdeki gazlara çarpmasıyla doğar.
+aurX0:10|is|İzlanda|Höfn’de kuzey ışıkları|Höfn||Yeşil renk, yaklaşık 100 kilometre yukarıdaki oksijenden gelir.
+aurX0:6|||Yıldızların altında|||Kuzey ışıkları yazın da olur, ama gökyüzü kararmadığı için görünmez.
+aurX1:0|no|Norveç|Trysil’de kış gecesi|Trysil||Trysil, Norveç’in en büyük kayak merkezidir.
+aurX2:7|us|ABD|Alaska geceleri|Ester, Alaska||Fairbanks çevresi, kuzey ışıklarını görmek için dünyanın en iyi yerlerindendir.
+aurX1:5|||Kıyıda gece|||Aynı olay güney kutbunda da yaşanır. Oradaki adı aurora australis’tir.
+@ev:yilbasi
+new3:7|ee|Estonya|Tallinn Noel pazarı|Tallinn||Tallinn’in meydanında 1441’de bir Noel ağacı dikildiği anlatılır.
+new1:9|us|ABD|Rockefeller ağacı|New York||Ağaç her yıl on binlerce renkli ışıkla süslenir.
+new2:8|gb|Birleşik Krallık|Işıktan kemerler|Londra||Londra’nın yılbaşı ışıkları geleneği 1954’te Regent Sokağı’nda başladı.
+new4:8|tw|Tayvan|Taipei 101|Taipei||Yeni yılda havai fişekler doğrudan kulenin katlarından atılır.
+new3:9|de|Almanya|Goslar Noel pazarı|Goslar||Orta Çağ kenti Goslar’ın pazarı, içine gerçek bir çam ormanı kurmasıyla ünlüdür.
+new7:8|gb|Birleşik Krallık|Regent Sokağı|Londra||Sokağın zarif kavisi 19. yüzyılda planlandı.
+# Zen
+@z:doga
+doga4:9|ca|Kanada|Zümrüt Göl|Yoho||Gölün rengi, buzullardan gelen çok ince kaya tozundandır.
+doga1:7|us|ABD|Sekoya ormanı|Kaliforniya||Kıyı sekoyaları dünyanın en uzun ağaçlarıdır. 100 metreyi aşabilirler.
+doga2:1|us|ABD|Sera şelalesi|Cincinnati||Suyun ipek gibi görünmesi, uzun pozlamayla çekilmesindendir.
+doga4:4|||Göl yansıması|||Rüzgâr dindiğinde göl, gökyüzünün aynasına dönüşür.
+doga5:1|us|ABD|Pembe kumullar|Utah||Kumulların rengi, rüzgârın aşındırdığı Navajo kum taşından gelir.
+doga6:8|||Samanyolu|||Çıplak gözle gördüğün yıldızların tamamı Samanyolu’ndadır.
+doga7:7|||Kır yolu|||Yabani çiçekler arılara mevsim boyunca yiyecek sağlar.
+doga9:0|mv|Maldivler|Turkuaz sular|Maldivler||Maldivler, ortalama yükseltisi en düşük ülkedir.
+@z:sehir
+seh1:6|jp|Japonya|Tokyo geceleri|Tokyo||Tokyo ve çevresi, dünyanın en kalabalık kentsel bölgelerindendir.
+seh2:5|cn|Çin|Pudong|Şanghay||Pudong 1990’dan önce büyük ölçüde tarlaydı.
+seh3:1|us|ABD|Şikago|Şikago||Dünyanın ilk gökdeleni sayılan yapı 1885’te Şikago’da yükseldi.
+seh4:9|nl|Hollanda|Kanal boyu|Amsterdam||Amsterdam’da bisiklet sayısı, nüfustan fazladır.
+seh5:9|ca|Kanada|Toronto|Toronto||553 metrelik CN Kulesi, uzun yıllar dünyanın en yüksek kulesiydi.
+seh7:6|us|ABD|Boyalı Hanımlar|San Francisco||Renkli ahşap evler 1890’larda, Viktorya üslubunda yapıldı.
+seh9:3|sg|Singapur|Marina Körfezi|Singapur||Singapur hem bir şehir hem bir ada hem de bir ülkedir.
+seh9:6|sg|Singapur|Dükkân evler|Singapur||Alt katı dükkân, üst katı ev olan bu yapılar eski Singapur’un simgesidir.
+@z:mimari
+mim1:1|ie|İrlanda|Trinity Kütüphanesi|Dublin||65 metrelik Uzun Oda’da 200.000’e yakın eski kitap saklanır.
+mim1:0|us|ABD|Kongre Kütüphanesi|Washington||Dünyanın en büyük kütüphanelerindendir.
+mim3:4|us|ABD|Milwaukee Sanat Müzesi|Milwaukee||Calatrava’nın tasarladığı çatının kanatları gün içinde açılıp kapanır.
+mim4:6|fr|Fransa|Notre-Dame|Paris||2019’daki yangından sonra onarılan katedral, Aralık 2024’te yeniden açıldı.
+mim6:9|ae|Birleşik Arap Emirlikleri|Şeyh Zayed Camii|Abu Dabi||Caminin 82 kubbesi ve binden fazla sütunu vardır.
+mim8:6|fr|Fransa|Louvre Piramidi|Paris||Cam piramidi Ieoh Ming Pei tasarladı. 1989’da açıldı.
+mim9:7|nl|Hollanda|Yel değirmenleri|Zaanse Schans||Değirmenler tahıl öğütmenin yanında kereste biçer, boya ve yağ üretirdi.
+mim10:7|fr|Fransa|Colmar|Alsas||Ahşap çatkılı evleriyle bu mahalleye “Küçük Venedik” denir.
+@z:hayvan
+hay1:10|||Kızıl tilki|||Tilki, karın altındaki farenin sesini duyup üstüne atlayabilir.
+hay2:4|||Kar baykuşu|||Baykuşlar gözlerini oynatamaz, bu yüzden başlarını çok geniş açıyla çevirir.
+hay3:6|||Sumatra kaplanı|||Yaşayan kaplanların en küçüğüdür. Doğada birkaç yüz tane kaldı.
+hay7:3|||Afrika filleri|||Filler birbirlerini kilometrelerce uzaktan, bizim duyamadığımız seslerle çağırır.
+hay8:3|||Deniz kaplumbağası|||Dişiler yumurtlamak için doğdukları kıyıya geri döner.
+hay9:4|au|Avustralya|Kral papağanı|Avustralya||Erkeğinin başı kırmızı, dişisinin başı yeşildir.
+hay10:4|||Flamingolar|||Pembe renk, yedikleri küçük kabuklulardan gelir.
+hay11:1|jp|Japonya|Kızıl panda|Yokohama||Kızıl panda, dev pandanın yakın akrabası değildir. Kendi ailesinin tek üyesidir.
+@z:cicek
+cic1:3|||Ayçiçeği|||Genç ayçiçekleri gün boyunca güneşi izler.
+cic2:4|nl|Hollanda|Lale tarlası|Hollanda||Lale Hollanda’ya 16. yüzyılda Osmanlı topraklarından ulaştı.
+cic3:5|||Çiyli gül|||Gülün bilinen en eski fosilleri milyonlarca yıl öncesinden kalmadır.
+cic4:3|||Nilüferler|||Monet ömrünün son otuz yılında yaklaşık 250 nilüfer tablosu yaptı.
+cic5:9|||Dalya|||Dalya, Meksika’nın ulusal çiçeğidir.
+cic7:1|||Mor orkide|||Orkideler, yirmi binden fazla türle en kalabalık çiçekli bitki ailelerindendir.
+cic8:3|||Ortanca|||Kimi ortancaların rengi toprağa göre değişir: asitli toprakta mavi, kireçlide pembe.
+cic10:10|||Şakayık|||Bakımlı bir şakayık aynı yerde elli yıldan uzun yaşayabilir.
+@z:sanat
+san2:2|es|İspanya|Mozaik semender|Park Güell, Barselona||Gaudí, kırık seramik parçalarıyla kaplama tekniğini ünlü yaptı: trencadís.
+san3:7|nl|Hollanda|Laleli natürmort|Balthasar van der Ast, 17. yüzyıl||O dönemde nadir bir lale soğanı bir ev fiyatına satılabiliyordu.
+san5:9|tr|Türkiye|Kilim|Anadolu||Kilimdeki her motifin bir anlamı vardır: koç boynuzu gücü, göz korunmayı anlatır.
+san9:7|ru|Rusya|Matruşkalar|Rusya||İlk matruşka takımı 1890’larda yapıldı ve sekiz bebekten oluşuyordu.
+san9:6|jp|Japonya|Origami|Japonya||Bu küre, birbirine geçen eş parçalardan yapılır. Yapıştırıcı kullanılmaz.
+san10:3|||Kum mandalası|||Rahipler renkli kumla günlerce işledikleri deseni bitince süpürüp dağıtır.
+san6:7|||Boya fırçaları|||Tüp boyanın icadı, ressamların açık havada çalışmasını kolaylaştırdı.
+autB2:7|vn|Vietnam|İpek fenerler|Hoi An||Hoi An’ın fenerleri bambu iskelete gerilen ipekten yapılır.

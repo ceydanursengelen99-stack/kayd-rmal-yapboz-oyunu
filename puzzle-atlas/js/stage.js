@@ -1,0 +1,69 @@
+// Tarifli modların ortak parçaları: sonuç penceresi, öğretici, sıralama tablosu, fotoğraf kaynağı.
+const stageName = d => d.mode === 'daily' ? 'Günlük yarış' : d.mode === 'marathon' ? `Maraton, ${d.no}. etap` : d.mode === 'tour' ? `Turnuva ${d.no}/4` : d.mode === 'event' ? `${EVENTS.find(e => e.id === d.ev).name} ${d.no}/6` : d.mode === 'zen' ? 'Zen modu' : 'Düello';
+const stageBest = d => (d.mode === 'daily' ? store.S.drace[d.day]?.s : d.mode === 'marathon' ? store.S.mar[d.ym]?.st[d.no]?.s : d.mode === 'tour' ? Tour.rec(d.k).st[d.no]?.s : d.mode === 'event' ? store.S.ev[d.k]?.st[d.no]?.s : 0) || 0;
+const Credit = ({ l }) => BY[l.id] ? html`<p class="credit">Fotoğraf: <a href=${'https://www.flickr.com/photos/' + BY[l.id][1]} target="_blank" rel="noopener">${BY[l.id][0]}</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.tr" target="_blank" rel="noopener">CC BY 2.0</a>. Kırpıldı, rengi düzenlendi.</p>` : html`<p class="credit">Yapay zekâ ile üretilmiş temsili görsel.</p>`;
+const stageCard = (d, r) => ({ level: d.level, head: stageName(d), title: d.level.title, big: num(r.s), unit: 'puan', stars: r.stars, facts: [[r.m, 'hamle'], [mmss(r.t), 'süre'], ['%' + r.p, 'tamamlandı']], ask: d.mode === 'daily' ? 'Bugün sen de dene!' : 'Rekorumu geçebilir misin?', text: `Puzzle Atlas, ${stageName(d)}: ${d.level.title} görselini ${r.m} hamlede, ${mmss(r.t)} sürede ${r.p === 100 ? 'tamamladım' : 'yüzde ' + r.p + ' tamamladım'}. ${num(r.s)} puan!` });
+
+function StageSheet({ r, out, up, d, url, go, open, again, back }) {
+  const l = d.level, won = out.won, zen = d.zen, code = d.mode === 'code' && store.S.duels.open[d.duel], next = d.mode === 'marathon' ? d.no < Marathon.open(d.ym) && d.no < 30 && d.ym === Cal.month() && { mode: 'marathon', ym: d.ym, no: d.no + 1 } : d.mode === 'tour' ? d.no < 4 && Cal.weekend() && { mode: 'tour', k: d.k, no: d.no + 1 } : d.mode === 'event' ? d.no < 6 && { mode: 'event', ev: d.ev, no: d.no + 1 } : null;
+  const hide = !won && d.mech.includes('blind'), rec = out.record && out.prev > 0, race = ['daily', 'tour', 'code'].includes(d.mode);
+  const rows = zen ? [] : [['Hamle', r.m], ['Süre', mmss(r.t)], ['Tamamlanan', '%' + r.p], ...(won && race ? [['Kalan hamle', `${r.left} × ${CFG.race.perMove}`], ['Kalan süre', `${r.sec} sn × ${CFG.race.perSecond}`]] : won ? [['Hamle verimi', '%' + r.mv], ['Hız', '%' + r.tm]] : []), ...(out.gold ? [['Altın', '+' + out.gold]] : [])];
+  return html`<div class="veil">${won && !zen && html`<${Confetti}/>`}<div class=${'sheet win' + (won ? '' : ' lost')} id="stageend">
+    ${!hide && html`<figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button>${won && !zen && html`<${Stars} n=${r.stars} big/>`}</figure>`}
+    ${zen ? html`<h2>${l.title}</h2><p class="calm">Acele yok. Bu resmi ${d.n}×${d.n} olarak tamamladın.</p>` : html`
+      ${!won && html`<h2>${up ? 'Süre bitti' : 'Hamleler bitti'}</h2>`}
+      ${rec && html`<p class="newrec"><${Icon} k="trophy"/> ${{ daily: 'Bugünkü rekorun', marathon: 'Yeni etap rekoru', tour: 'Yeni turnuva rekoru', event: 'Yeni etkinlik rekoru' }[d.mode] || 'Yeni rekor'}</p>`}
+      ${(won || race) && html`<p class="huge" id="total"><${Count} v=${r.s} from=${0} ms=${1200}/></p>`}
+      ${!won && !race && html`<p>%${r.p} tamamladın. Bu etabı istediğin kadar deneyebilirsin.</p>`}${!won && race && d.mode !== 'code' && html`<p>Bitiremediğin için tamamlanan yüzde puan oldu.</p>`}`}
+    ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${Icon} k="trophy"/> ${x}</li>`)}</ul>`}
+    ${rows.length > 0 && html`<dl class="sum">${rows.map(([a, b]) => html`<div key=${a}><dt>${a}</dt><dd class=${a === 'Altın' ? 'g' : ''}>${b}</dd></div>`)}</dl>`}
+    <p class="xpl" id="xpl">+${out.xp} deneyim${out.lig ? `, +${num(out.lig)} lig puanı` : ''}${out.season && won ? `. Toplam: ${num(out.season)}` : ''}</p>
+    ${!hide && html`<div class="fact"><h3>${where(l)}</h3><p><b>Biliyor muydun?</b> ${l.fact}</p><${Credit} l=${l}/></div>`}
+    ${d.mode === 'daily' && won && html`<p class="soonmsg" id="dmsg">${out.visa ? `${l.land} vizesi pasaportuna eklendi. ` : ''}${out.streak > 1 ? `${out.streak} gündür üst üste oynuyorsun!` : 'Yarın yeni bir ülke geliyor.'}</p>`}
+    ${code && html`<${CodeResult} e=${code} open=${open}/>`}
+    ${next && (won || d.mode === 'tour') && html`<button class="cta" id="next" onClick=${() => go('game', next)}>Sıradaki <${Icon} k="next"/></button>`}
+    ${zen && html`<button class="cta" id="zmore" onClick=${() => go('zen')}>Başka bir resim seç</button>`}
+    ${d.mode !== 'code' && html`<div class="row"><button class=${won ? 'sec' : 'cta'} id="again" onClick=${again}><${Icon} k="retry"/> ${won ? 'Tekrar oyna' : 'Tekrar dene'}</button>${!hide && html`<button class="sec" id="share" onClick=${() => open({ k: 'share', card: zen ? { ...stageCard(d, r), big: `${d.n}×${d.n}`, unit: 'parça', stars: 0, facts: [[r.m, 'hamle'], [l.land || 'Atlas', 'rota'], [d.n * d.n, 'parça']], ask: 'Bir nefes al.', text: `Puzzle Atlas Zen modunda ${l.title} görselini tamamladım.` } : stageCard(d, r) })}><${Icon} k="share"/> Paylaş</button>`}</div>`}
+    <button class="txt" id=${d.mode === 'daily' ? 'todaily' : 'tohome'} onClick=${back}>${{ daily: 'Günlük yarış sayfası', marathon: 'Maraton sayfası', tour: 'Turnuva sayfası', event: 'Etkinlik sayfası', zen: 'Zen sayfası', code: 'Düello sayfası' }[d.mode]}</button>
+  </div></div>`;
+}
+const duelLine = m => m.p === 100 ? `${num(m.s)} puan, ${m.m} hamle${m.t ? ', ' + mmss(m.t) : ''}` : `%${m.p} tamamladı`;
+const shareText = async (text, open) => { if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text); open({ k: 'toast', text: 'Kopyalandı. Mesaj olarak yapıştırıp gönder.' }); } catch { open({ k: 'text', title: 'Kopyala ve gönder', text }); } };
+function CodeResult({ e, open }) {
+  return html`${e.r && html`<div class="vs"><div class=${e.r === 'w' ? 'w' : ''}><b>Sen</b><span>${num(e.me.s)}</span><small>${duelLine(e.me)}</small></div><div class=${e.r === 'l' ? 'w' : ''}><b>${e.them.n}</b><span>${num(e.them.s)}</span><small>${duelLine(e.them)}</small></div></div><h2 id="dres">${{ w: 'Kazandın!', l: `${e.them.n} kazandı`, t: 'Berabere' }[e.r]}</h2>`}
+    ${(!e.r || e.from !== 'me') && html`<p>${e.r ? `${e.them.n} sonucu görsün diye yanıt kodunu gönder.` : 'Şimdi kodu arkadaşına gönder. O da aynı tahtayı çözsün.'}</p><button class="cta" id="sendduel" onClick=${() => shareText(e.r ? `Puzzle Atlas düellosunu oynadım. Yanıt kodunu Düello sayfasına yapıştır:\n${Duel.pack(e)}` : Duel.text(e), open)}><${Icon} k="share"/> ${e.r ? 'Yanıt kodunu gönder' : 'Meydan okuma kodunu gönder'}</button>`}`;
+}
+
+// Mekaniklerin elle denenen kısa öğreticisi: 2×2'lik gerçek bir tahta
+const LESSON = {
+  rot: () => new Game({ n: 2, cells: [0, 1, 2, 3], free: true, rot: [0, 0, 0, 2] }), miss: () => new Game({ n: 2, cells: [0, 1, 2, 3], free: true, miss: { v: 1, opts: [{ x: .5, y: .5 }, { x: 1, y: 0 }, { x: 0, y: .5 }], ok: 1, bad: [] } }),
+  mem: () => new Game({ n: 2, cells: [1, 0, 3, 2], free: true }), blind: () => new Game({ n: 2, cells: [2, 3, 0, 1], free: true }), lock: () => new Game({ n: 2, cells: [3, 0, 1, 2], free: true, locks: [{ v: 2, need: 1 }] }),
+  time: () => new Game({ n: 2, cells: [3, 0, 1, 2], free: true, time: 40 }), perf: () => new Game({ n: 2, cells: [1, 0, 3, 2], par: 1, budget: 1 }),
+};
+function Lesson({ list, done, solo }) {
+  const [i, setI] = useState(0), [won, setWon] = useState(false), [look, setLook] = useState(false), [, f] = useState(0), host = useRef(), R = useRef({}).current, m = list[i], M = MECH[m], pic = PIC('daily-8');
+  const start = () => {
+    clearTimeout(R.t); const g = R.g = LESSON[m](), v = R.v; setWon(false); v.G = g; v.locked = false; v.el.classList.toggle('mem', m === 'mem'); v.whole(false); v.setup(2, pic.img, g.cells); if (m === 'mem') { v.locked = true; setLook(true); R.t = setTimeout(() => { setLook(false); v.locked = false; }, 2200); } f(x => x + 1);
+  };
+  const after = res => { const v = R.v, g = R.g; v.update(g.cells); if (res.made?.length) { v.celebrate({ ...res, points: 0 }); Sound.play('merge', res.made.length); } if (res.opened?.length) { Sound.play('open'); v.pulse(res.opened); } f(x => x + 1); if (g.won) { v.locked = true; setTimeout(() => { if (R.v === v && R.g === g) { v.whole(true); Sound.play('win'); setWon(true); } }, 420); } else if (g.lost) setTimeout(start, 700); };
+  useEffect(() => { R.v = new BoardView(host.current, (p, dr, dc) => { const r = R.g.move(p, dr, dc); if (!r) return false; after(r); return true; }); R.v.onTurn = p => { const r = R.g.rotate(p); if (!r) return false; Sound.play('turn'); after(r); return true; }; window.PA_LESSON = R; const c = setInterval(() => { if (m === 'time' && R.g?.time && !R.g.won) { R.g.time = Math.max(1, R.g.time - .5); f(x => x + 1); } }, 500); start(); return () => { clearInterval(c); clearTimeout(R.t); R.v.destroy(); R.v = null; }; }, [m]);
+  const next = () => { store.S.tut[m] = 1; store.save(); Sound.play('tap'); if (i + 1 < list.length) setI(i + 1); else done(); };
+  return html`<div class="veil"><div class="sheet small lesson" id="lesson" role="dialog" aria-label=${M.name}><p class="lk1"><${Icon} k=${M.ic}/></p><h2>${M.name}</h2><p>${M.how}</p>
+    <div class="lwrap"><div class="board" ref=${host}/>${look && html`<img class="peek" src=${pic.img} alt=""/>`}</div>
+    ${m === 'miss' && R.g?.miss && html`<div class="tray"><div>${R.g.miss.opts.map((o, k) => html`<button key=${k} id=${'opt-' + k} disabled=${R.g.miss.bad.includes(k)} aria-label=${`${k + 1}. seçenek`} onClick=${() => { const r = R.g.guess(k); if (!r) return; if (r.wrong) { Sound.play('bad'); f(x => x + 1); } else after(r); }} style=${{ backgroundImage: `url("${pic.img}")`, backgroundSize: '200% 200%', backgroundPosition: `${o.x * 100}% ${o.y * 100}%` }}/>`)}</div></div>`}
+    ${m === 'time' && R.g && html`<p class="ltime"><b>${Math.ceil(R.g.time)}</b> saniye</p>`}${m === 'perf' && html`<p class="ltime"><b>${R.g ? Math.max(0, R.g.left) : 1}</b> hamlen var</p>`}
+    ${won ? html`<button class="cta" id="lnext" onClick=${next}><${Icon} k="check"/> ${i + 1 < list.length ? 'Anladım, sıradaki' : solo ? 'Anladım' : 'Anladım, başla'}</button>` : html`<button class="txt" id="lskip" onClick=${next}>Öğreticiyi geç</button>`}</div></div>`;
+}
+
+// Sıralama tablosu. Sunucu yoksa yalnızca oyuncunun kendi satırı ve açık bir not görünür.
+function Board({ bid, mine, go, unit = 'puan', small }) {
+  const [tab, setTab] = useState('all'), [d, setD] = useState(null), [err, setErr] = useState(''), live = Net.on && !!Net.A;
+  const load = async () => { try { const r = await (tab === 'all' ? Net.top(bid) : Net.mates(bid)); setD({ ...r, tab }); setErr(''); } catch (e) { setErr(Net.say(e)); } };
+  useEffect(() => { if (!live) return; setD(null); load(); const id = setInterval(() => { if (!document.hidden) load(); }, 30000); return () => clearInterval(id); }, [bid, tab, live, mine]);
+  const row = (x, i) => html`<li key=${x.id} class=${x.id === (Net.A?.uid || 'me') ? 'me' : ''}><i>${i}</i><${Face} i=${x.av} s=${34}/><span>${x.n}${x.id === (Net.A?.uid || 'me') ? ' (sen)' : ''}</span><b>${num(x.s)}</b></li>`;
+  if (!live) return html`<div class="bd" data-bid=${bid}>${mine > 0 ? html`<ol class="ranks bl">${row({ id: 'me', n: store.S.name, av: store.S.prof.av, s: mine }, '–')}</ol>` : null}
+    <div class="offl" id="offl"><${Icon} k="info"/><p><b>${Net.on ? 'Sıralama için hesap gerekli' : 'Dünya ve arkadaş sıralaması kapalı'}</b>${Net.on ? 'Kayıt olunca puanın dünya ve arkadaş sıralamasına girer.' : 'Oyunun çevrimiçi sunucusu henüz bağlanmadı. Şimdilik yalnızca kendi sonucun görünür; uydurma oyuncu göstermiyoruz.'}</p>${Net.on && html`<button class="cta" onClick=${() => go('auth')}>Kayıt ol</button>`}</div></div>`;
+  const rows = d?.tab === tab ? d.rows : null;
+  return html`<div class="bd" data-bid=${bid}><div class="tabs"><button aria-pressed=${tab === 'all'} onClick=${() => setTab('all')}>Dünya</button><button id="tab-fr" aria-pressed=${tab === 'fr'} onClick=${() => setTab('fr')}>Arkadaşlar</button></div>
+    ${err ? html`<p class="neterr">${err} <button class="txt" onClick=${load}>Yenile</button></p>` : !rows ? html`<p class="lead">Yükleniyor…</p>` : rows.length ? html`<ol class="ranks bl" id="blist">${rows.slice(0, small || 50).map((x, i) => row(x, i + 1))}${tab === 'all' && d.me && !rows.slice(0, small || 50).some(x => x.id === Net.A.uid) ? row(d.me, d.rank) : ''}</ol>${tab === 'all' && html`<p class="lead">${num(d.all)} oyuncu${d.rank ? `, sıran ${d.rank}` : ', henüz puanın yok'}</p>`}` : html`<p class="lead">Henüz kimse oynamadı. İlk sen ol!</p>`}${tab === 'fr' && d?.none && html`<button class="sec" onClick=${() => go('friends')}><${Icon} k="users"/> Arkadaş ekle</button>`}</div>`;
+}

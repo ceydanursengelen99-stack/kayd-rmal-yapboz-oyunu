@@ -1,0 +1,107 @@
+// Kalıcı oyuncu verisi (localStorage) ve ilerleme kuralları.
+const store = {
+  KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
+  fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: Object.fromEntries(Object.entries(CFG.jokers).map(([k, j]) => [k, j.start])),
+    levels: {}, endless: { best: 0, assisted: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
+    claims: {}, world: {}, dlog: {}, set: { music: true, sfx: true, vib: true, anim: true, timed: false } }),
+  today: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+  load(raw) {
+    const F = store.fresh(); let o = raw;
+    try { o ??= JSON.parse(localStorage.getItem(store.KEY)); } catch { store.persistent = false; }
+    store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, jok: { ...F.jok, ...o.jok }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
+    // Süresi geçmiş yarım oyunlar
+    const R = store.S.runs, live = { marathon: Cal.month(), tour: Cal.saturday(), event: Season.current() && Season.key(Season.current()) }; for (const k in R) { const [m, id] = k.split(':'); if (m in live && id !== live[m]) delete R[k]; }
+    League.roll();
+  },
+  save() {
+    try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); store.persistent = true; } catch { store.persistent = false; }
+    store.subs.forEach(f => f());
+  },
+  quiet() { try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); } catch {} },   // ekranı yeniden çizdirmeden kaydet
+  reset() { store.S = store.fresh(); store.save(); },
+
+  // --- ilerleme ---
+  done: id => !!store.S.levels[id],
+  cleared: code => Object.keys(store.S.levels).filter(k => k.startsWith(code + '-')).length,
+  countryDone: c => store.cleared(c.code) >= c.total,
+  countryOpen(c) { const i = COUNTRIES.indexOf(c); return i === 0 || store.countryDone(COUNTRIES[i - 1]); },
+  level: (code, no) => LEVELS.find(l => l.country === code && l.no === no),
+  // 'soon' = henüz hazırlanmadı, 'done', 'open' = sıradaki, 'locked'
+  status(code, no) {
+    const l = store.level(code, no); if (!l) return 'soon';
+    if (store.done(l.id)) return 'done';
+    return no === 1 || store.done(`${code}-${no - 1}`) ? 'open' : 'locked';
+  },
+  current: () => LEVELS.find(l => store.status(l.country, l.no) === 'open') || null,
+  best: (id, clean) => { const r = store.S.levels[id]; return !r ? 0 : clean === undefined ? Math.max(r.best, r.assisted) : clean ? r.best : r.assisted; },
+  totalScore: () => LEVELS.reduce((s, l) => s + store.best(l.id), 0),
+  totalStars: c => Object.entries(store.S.levels).reduce((s, [k, r]) => s + (!c || k.startsWith(c + '-') ? r.stars : 0), 0),
+  record: () => Math.max(0, ...LEVELS.map(l => store.best(l.id, true))),   // genel rekor: yardımsız
+
+  winLevel(l, r) {
+    const news = store.personal(l, r), S = store.S, G = CFG.gold, old = S.levels[l.id], first = !old, key = r.assisted ? 'assisted' : 'best';
+    const rec = old || { best: 0, assisted: 0, stars: 0, date: store.today(), plays: 0 };
+    const isRecord = r.total > rec[key], overall = !r.assisted && r.total > store.record();
+    let gold = G.base + G.perStar * r.stars; gold = first ? gold + G.firstClear : Math.round(gold * G.replay);
+    if (isRecord && !first) gold += G.record;
+    S.levels[l.id] = { ...rec, ...news.rec, [key]: Math.max(rec[key], r.total), stars: Math.max(rec.stars, r.stars), plays: rec.plays + 1 };
+    S.gold += gold; S.runs.level = null; const c = COUNTRIES.find(c => c.code === l.country), full = first && store.countryDone(c); if (full) Meta.cheer({ k: 'stamp', code: c.code });
+    const m = Meta.done({ mode: 'level', id: l.id, title: l.title, score: r.total, stars: r.stars, spent: r.spent, used: r.used, assisted: r.assisted, combo: r.maxCombo, record: isRecord && rec[key] > 0, recText: overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru' });
+    return { ...m, gold, first, full, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
+  },
+  // Yardımsız oyunlarda bölümün kişisel rekorları: mv en az hamle, tm en kısa süre, cb en uzun kombo
+  personal(l, r) {
+    const o = store.S.levels[l.id] || {}, rec = {}, list = []; if (r.assisted) return { rec, list };
+    if (!o.mv || r.used < o.mv) { rec.mv = r.used; if (o.mv) list.push(`En az hamle: ${r.used}`); }
+    if (r.spent > 0 && (!o.tm || r.spent < o.tm)) { rec.tm = r.spent; if (o.tm) list.push(`En hızlı: ${mmss(r.spent)}`); }
+    if (r.maxCombo > (o.cb || 0)) { rec.cb = r.maxCombo; if (o.cb) list.push(`En uzun kombo: ${r.maxCombo}`); }
+    return { rec, list };
+  },
+  // --- ödüller: her biri yalnızca bir kez alınır ---
+  stopDone: s => LEVELS.filter(l => l.country === s.c && l.no >= s.from && l.no <= s.to && store.done(l.id)).length,
+  stopReady: s => store.stopDone(s) === s.to - s.from + 1 && !store.S.claims[s.id],
+  claimStop(s) { if (!store.stopReady(s)) return false; const S = store.S; S.claims[s.id] = store.today(); S.gold += s.gold; S.jok[s.jok]++; store.save(); return true; },
+  countryReady: c => store.countryDone(c) && !store.S.claims[c.code],
+  claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold; for (const k in S.jok) S.jok[k] += CFG.countryJokers; store.save(); return true; },
+  rewards: () => STOPS.filter(store.stopReady).length + COUNTRIES.filter(store.countryReady).length,
+  endEndless(g, stage) {
+    const E = store.S.endless, key = g.assisted ? 'assisted' : 'best', isRecord = g.score > E[key], prev = E[key];
+    E[key] = Math.max(E[key], g.score);
+    E.runs = [...E.runs, { score: g.score, stage, date: store.today(), assisted: g.assisted }].sort((a, b) => b.score - a.score).slice(0, 10);
+    store.S.runs.endless = null; const m = Meta.done({ mode: 'endless', title: `${stage - 1} görsel`, score: g.score, spent: g.spent, used: g.used, assisted: g.assisted, combo: g.maxCombo, count: stage - 1, lost: stage < 2, record: isRecord && prev > 0, recText: 'Sonsuz mod rekoru' }); return { ...m, isRecord, prev };
+  },
+  winDaily(r, l, k = store.today()) {
+    const S = store.S, D = S.daily, prev = D[k] || 0, o = S.dlog[k], top = store.dailyStats(), first = !prev, visa = !S.world[l.id];
+    D[k] = Math.max(prev, r.total); S.world[l.id] = Math.max(S.world[l.id] || 0, r.total);
+    S.dlog[k] = { f: o?.f ?? r.total, m: Math.min(o?.m ?? 999, r.used), t: Math.min(o?.t ?? 9999, r.spent), n: (o?.n || 0) + 1 };
+    const streak = store.streak(), gold = first ? CFG.daily.gold + CFG.daily.streakGold * Math.min(CFG.daily.streakMax, streak - 1) : 0, news = [];
+    if (top.days) { if (top.time && r.spent < top.time) news.push(`En hızlı: ${mmss(r.spent)}`); if (top.moves && r.used < top.moves) news.push(`En az hamle: ${r.used}`); }
+    S.gold += gold; S.runs.daily = null; store.save(); return { isRecord: r.total > prev, prev, gold, news, streak, visa };
+  },
+  day(back) { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back); },
+  streak() { const D = store.S.daily; let i = D[store.today()] ? 0 : 1, n = 0; while (D[store.today(store.day(i))]) { i++; n++; } return n; },
+  dailyStats() {
+    const D = store.S.daily, K = Object.keys(D).filter(k => D[k]).sort(), L = Object.values(store.S.dlog); let run = 0, long = 0, last = 0;
+    for (const k of K) { const [y, m, g] = k.split('-').map(Number), n = Math.round(Date.UTC(y, m - 1, g) / 864e5); run = n === last + 1 ? run + 1 : 1; last = n; long = Math.max(long, run); }
+    return { days: K.length, best: Modes.dailyBest() || Math.max(0, ...K.map(k => D[k])), long, time: L.length ? Math.min(...L.map(x => x.t)) : 0, moves: L.length ? Math.min(...L.map(x => x.m)) : 0 };
+  },
+  // Bu günlük görsel kaç gün sonra gelecek? (0 = bugün)
+  dailyIn(l) { const i = DAILY.indexOf(store.daily().level); return (DAILY.indexOf(l) - i + DAILY.length) % DAILY.length; },
+  daily() {
+    const k = store.today(), h = Engine.hash('puzzle-atlas ' + k);
+    const [y, m, g] = k.split('-').map(Number), no = Math.round(Date.UTC(y, m - 1, g) / 864e5);
+    return { key: k, level: DAILY[no % DAILY.length], seed: h, n: CFG.daily.size };
+  },
+  week() { // bu haftanın (Pzt-Paz) günlük puanları
+    const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
+    return [...Array(7)].map((_, i) => { const x = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i); return { key: store.today(x), day: x.toLocaleDateString('tr-TR', { weekday: 'long' }), score: store.S.daily[store.today(x)] || 0 }; });
+  },
+  // --- giriş ödülü ---
+  loginState() {
+    const { last, day } = store.S.login, now = new Date(), y = store.today(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+    if (last === store.today()) return { ready: false, day };
+    return { ready: true, day: last === y ? day % 7 + 1 : 1 };
+  },
+  claimLogin() { const s = store.loginState(); if (!s.ready) return 0; const g = CFG.login[s.day - 1]; store.S.login = { last: store.today(), day: s.day }; store.S.gold += g; store.save(); return g; },
+  buy(k) { const p = CFG.jokers[k].price; if (store.S.gold < p) return false; store.S.gold -= p; store.S.jok[k]++; store.save(); return true; },
+};

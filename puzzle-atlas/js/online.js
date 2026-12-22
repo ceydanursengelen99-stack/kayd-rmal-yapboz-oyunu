@@ -1,0 +1,3 @@
+// Çevrimiçi hesap ayarı. null: oyun kayıtsız ve tek kişilik çalışır.
+// Firebase projesi açılınca: { key: 'AIza…', project: 'proje-kimligi' }  (bu iki değer gizli değildir; veriyi server/firestore.rules korur)
+const ONLINE = null;

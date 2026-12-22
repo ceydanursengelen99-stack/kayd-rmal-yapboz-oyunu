@@ -1,0 +1,17 @@
+# Puzzle Atlas
+Çalıştırma: `python3 -m http.server 8123` ve http://localhost:8123
+- `js/config.js` puan, hamle, altın, joker ve sonsuz mod sayıları
+- `js/levels.js` ülkeler ve bölümler (yeni içerik yalnızca buraya eklenir)
+- `js/engine.js` saf oyun kuralları, `js/board.js` tahta ve sürükleme, `js/game-screen.js` oyun ekranı, `js/app.js` diğer ekranlar
+- `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
+- `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
+- `js/stage.js` sonuç penceresi, öğretici, sıralama tablosu; `js/screens.js` ana menü, alt gezinme ve yeni sayfalar
+- Yeni maraton teması, etkinlik tarihi ya da mekanik: `js/modes.js` başındaki listeler. Yeni görsel: `js/content.js`
+- `js/ads.js` reklam sağlayıcı arayüzü (şu an demo), `js/i18n.js` sayı biçimi, `js/store.js` kayıt
+- `js/daily.js` günlük yarış sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
+- Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `9` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Harita: `tools/world.js`.
+
+## Çevrimiçi kısım
+Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.
+Test: Firebase yerel sürümü (auth 9099, firestore 8085, proje `demo-atlas`) açıkken `node tools/test-net.js` ve ardından `node tools/test-boards.js`. Ses: `node tools/test-audio.js`.

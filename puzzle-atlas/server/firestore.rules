@@ -1,0 +1,104 @@
+rules_version = '2';
+// Puzzle Atlas: kayıt, arkadaşlık ve yarış kuralları. Firebase konsolunda Firestore > Rules bölümüne yapıştırılır.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function mail(k) { return request.auth.token.email == k + '@oyuncu.example.com'; }
+
+    // kullanıcı adı -> kimlik. Liste alınamaz, yalnızca tam ad sorulabilir.
+    match /names/{k} {
+      allow get: if request.auth != null;
+      allow create: if mail(k) && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == me();
+      allow delete: if resource.data.uid == me();
+    }
+    match /users/{uid} {
+      allow get: if request.auth != null;
+      allow create, update: if me() == uid && okUser(request.resource.data);
+      allow delete: if me() == uid;
+    }
+    function okUser(d) {
+      return d.keys().hasOnly(['name', 'key', 'av', 'total', 'stars', 'lv', 'code', 'xp', 'lig', 'ti', 'fr']) && mail(d.key)
+        && d.name is string && d.name.size() >= 3 && d.name.size() <= 16
+        && d.av is int && d.av >= 0 && d.av < 16
+        && d.total is int && d.total >= 0 && d.total < 10000000
+        && d.stars is int && d.stars >= 0 && d.stars <= 1200 && d.lv is int && d.lv >= 0 && d.lv <= 400
+        && (!('code' in d) || d.code is string && d.code.size() == 6) && (!('xp' in d) || d.xp is int && d.xp >= 0 && d.xp < 10000000)
+        && (!('lig' in d) || d.lig is int && d.lig >= 0 && d.lig <= 4) && (!('ti' in d) || d.ti is string && d.ti.size() < 20) && (!('fr' in d) || d.fr is string && d.fr.size() < 20);
+    }
+    // PA-XXXXXX oyuncu kodu -> kullanıcı. Bir kodu yalnızca ilk alan değiştirebilir.
+    match /codes/{c} {
+      allow get: if request.auth != null;
+      allow create: if okCode(c);
+      allow update: if resource.data.uid == me() && okCode(c);
+      allow delete: if resource == null || resource.data.uid == me();
+    }
+    function okCode(c) { let d = request.resource.data; return c.matches('[A-Z2-9]{6}') && d.keys().hasOnly(['uid', 'key']) && d.uid == me() && mail(d.key); }
+
+    // Sıralamalar. Puan yalnızca yükselebilir ve tablo yalnızca kendi döneminde yazılabilir.
+    match /boards/{b}/e/{uid} {
+      allow read: if request.auth != null;
+      allow create: if me() == uid && okRow(b, request.resource.data);
+      allow update: if me() == uid && okRow(b, request.resource.data) && request.resource.data.s >= resource.data.s;
+      allow delete: if me() == uid;
+    }
+    function day(b) { return timestamp.date(int(b[2:6]), int(b[7:9]), b.size() > 9 ? int(b[10:12]) : 1); }
+    function during(b, days) { return request.time > day(b) - duration.value(1, 'd') && request.time < day(b) + duration.value(days, 'd'); }
+    function okBoard(b, s) {
+      return (b.matches('d_[0-9]{4}-[0-9]{2}-[0-9]{2}') && s <= 20000 && during(b, 2)) || (b.matches('t_[0-9]{4}-[0-9]{2}-[0-9]{2}') && s <= 60000 && during(b, 3))
+        || (b.matches('w_[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-4]') && s <= 40000 && during(b, 8)) || (b.matches('m_[0-9]{4}-[0-9]{2}') && s <= 200000 && during(b, 33));
+    }
+    function okRow(b, d) {
+      return d.keys().hasOnly(['n', 'av', 's', 't', 'm']) && d.n is string && d.n.size() >= 3 && d.n.size() <= 16 && d.av is int && d.av >= 0 && d.av < 16
+        && d.s is int && d.s >= 0 && d.t is int && d.t >= 0 && d.m is int && d.m >= 0 && okBoard(b, d.s);
+    }
+    match /saves/{uid} {
+      allow get, delete: if me() == uid;
+      allow create, update: if me() == uid && request.resource.data.keys().hasOnly(['j']) && request.resource.data.j is string && request.resource.data.j.size() < 400000;
+    }
+
+    // Bir arkadaşlık = bir belge. Aradaki son yarış ve galibiyet sayıları da burada durur.
+    match /pairs/{id} {
+      allow read: if me() in resource.data.u;
+      allow delete: if me() in resource.data.u;
+      allow create: if newPair(id, request.resource.data);
+      allow update: if me() in resource.data.u && (accept(resource.data, request.resource.data)
+        || start(resource.data, request.resource.data) || drop(resource.data, request.resource.data) || play(resource.data, request.resource.data));
+    }
+    function newPair(id, d) {
+      return d.keys().hasOnly(['u', 'from', 'ok', 'wa', 'wb']) && d.u.size() == 2 && d.u[0] < d.u[1] && id == d.u[0] + '_' + d.u[1]
+        && me() in d.u && d.from == me() && d.ok == false && d.wa == 0 && d.wb == 0
+        && exists(/databases/$(db)/documents/users/$(d.u[0])) && exists(/databases/$(db)/documents/users/$(d.u[1]));
+    }
+    function touched(a, b) { return b.diff(a).affectedKeys(); }
+    function accept(a, b) { return touched(a, b).hasOnly(['ok']) && b.ok == true && a.from != me(); }
+
+    function other(a) { return a.u[0] == me() ? a.u[1] : a.u[0]; }
+    function ended(r, uid) { return uid in r.p && r.p[uid].s != 'play'; }
+    // Önceki yarış bitmişse ya da 48 saattir bekliyorsa yenisi açılabilir.
+    function idle(a) {
+      return !('race' in a) || a.race == null || (ended(a.race, a.u[0]) && ended(a.race, a.u[1])) || a.race.at < request.time - duration.value(48, 'h');
+    }
+    function start(a, b) {
+      return a.ok && touched(a, b).hasOnly(['race']) && idle(a)
+        && b.race.keys().hasOnly(['id', 'from', 'lv', 'n', 'seed', 'at', 'p']) && b.race.from == me() && b.race.at == request.time && b.race.p.size() == 0
+        && b.race.id is string && b.race.id.size() < 20 && b.race.lv is string && b.race.lv.size() < 30 && b.race.n in [4, 5, 6] && b.race.seed is int;
+    }
+    // Henüz başlamamış oyuncu yarışı iptal edebilir ya da reddedebilir.
+    function drop(a, b) { return touched(a, b).hasOnly(['race']) && b.race == null && a.race != null && !(me() in a.race.p); }
+
+    function pts(r, uid) { return uid in r.p && r.p[uid].s != 'play' ? r.p[uid].t : -1; }
+    function win(r, x, y) { return pts(r, x) > pts(r, y) && pts(r, y) >= 0 ? 1 : 0; }
+    // Oyuncu yalnızca kendi durumunu yazar, bitmiş sonucunu değiştiremez. Galibiyeti kurallar hesaplar.
+    function play(a, b) {
+      return touched(a, b).hasOnly(['race', 'wa', 'wb']) && a.race != null && b.race != null
+        && touched(a.race, b.race).hasOnly(['p']) && touched(a.race.p, b.race.p).hasOnly([me()])
+        && !ended(a.race, me()) && okPlay(b.race.p[me()], b.race.n)
+        && b.wa == a.wa + (b.race.p[me()].s == 'play' ? 0 : win(b.race, a.u[0], a.u[1]))
+        && b.wb == a.wb + (b.race.p[me()].s == 'play' ? 0 : win(b.race, a.u[1], a.u[0]));
+    }
+    function okPlay(m, n) {
+      return m.keys().hasOnly(['s', 'k', 't', 'm']) && m.k is int && m.k >= 0 && m.k <= 2 * n * (n - 1) && m.t is int && m.t >= 0 && m.t < 200000 && m.m is int && m.m >= 0 && m.m < 500
+        && (m.s == 'play' || (m.s == 'done' && m.t >= 1000 && m.k == 2 * n * (n - 1)) || (m.s == 'lost' && m.t == m.k));
+    }
+  }
+}
