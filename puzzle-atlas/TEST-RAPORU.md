@@ -166,3 +166,27 @@ Bütün denemeler masaüstü Chromium'da, telefon/tablet boyutu taklit edilerek 
 - Çevrimiçi kod kapalı duruyor; yerel Firebase kopyasında 59 denetimin hepsi geçti. Gerçek sunucuda denenmedi.
 - Sonsuz mod: hamlelerinin %15'i boşa giden oyuncu ortanca 14, %30'u boşa giden 9 görsel tamamlıyor. Renk eşikleri kusursuz oyunda 1., 2., 8., 20. ve 34. görselde; %40 boşa hamlede 1., 3., 12., 35. ve 64. görselde geçiliyor.
 - Ana menü ilk açılışta yaklaşık 2,6 MB (sıkıştırmasız) indiriyor. İşlemci 4 kat yavaşken yerel sunucudan 2 saniyede açıldı; gerçek ağ hızı ölçülmedi.
+
+## GLOBIX V4.0: yeni kimlik ve ülke haritası (23 Aralık 2026)
+Denemeler masaüstü Chromium'da, telefon ve bilgisayar boyutlarıyla yapıldı. Tekrarlamak için: `node tools/test-harita.js`.
+
+| # | Zorunlu test | Sonuç |
+|---|---|---|
+| 1 | Bölümler aşağıdan yukarıya | Geçti |
+| 2 | 50 bölüm ve zorlukları korunuyor | Geçti (Türkiye 50, Yunanistan 50) |
+| 3 | Eski ilerleme korunuyor | Geçti |
+| 4 | Açılışta etkin bölüme odaklanma, bitince kameranın yukarı çıkması | Geçti |
+| 5 | Bitmiş bölüm yeniden oynanıyor | Geçti |
+| 6 | Kilitli bölüm açılmıyor | Geçti |
+| 7 | Yol bütün durakların ortasından geçiyor | Geçti (8 ekran boyutu, en büyük sapma 1 piksel) |
+| 8 | Bölge kartı doğru | Geçti |
+| 9 | Yıldızlar kayıtla aynı | Geçti |
+| 10 | Bölge ödülü bir kez | Geçti |
+| 11 | 50. bölümden sonra yeni ülke | Geçti |
+| 12 | Telefonda ve bilgisayarda hizalama | Geçti |
+| 13 | Paneller durakları kapatmıyor | Geçti (320–1440 piksel ve yatay telefon) |
+| 14 | Canlandırmalar kaydırmayı bozmuyor | Bilgisayarda geçti. Gerçek telefonda test edilemedi |
+| 15 | Konsol hatası yok | Geçti |
+
+### Eksik görseller
+Manzaralar ücretli üretim kullanılmadan, Blender'da yazılan kendi 3B sahnelerimizle çizildi. Referanstaki el boyaması gerçekliğe ulaşmıyorlar. Daha iyi çizim gerektirenler: Kapadokya, Galata sokakları, Karadeniz yaylası ve çay bahçeleri, Mardin taş evleri, antik kentler, Pamukkale'nin su dokusu, Yunan adaları. Dosyalar `img/ulke/` içinde; aynı ölçüde yeni resim konursa kod değişmeden çalışır.

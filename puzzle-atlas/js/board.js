@@ -116,11 +116,11 @@ class BoardView {
     const T = CFG.tier(res.combo), up = tierUp(res.combo), fx = FXON() ? store.S.set.fx : 0, side = y < 90 ? S - 24 : 24;
     if (res.points) this.spawn('pts' + (res.points >= 1000 ? ' hi' : ''), x, y, '+' + num(res.points), 950);
     // Yazı hep kenarda durur, fotoğrafı kapatmaz. Büyük olanı yalnızca yeni kademede çıkar.
-    if (up) this.spawn('combo big ck' + T.k, S / 2, side, `${T.t} ${res.combo} kombo`, 1300); else this.spawn('combo ck' + T.k, S / 2, side, res.combo > 1 ? `${res.combo} kombo` : T.t, 900);
+    if (up) this.spawn('combo big ck' + T.k, S / 2, side, '', 1500).innerHTML = `<b>${T.t}</b><i>×${res.combo}</i>`; else this.spawn('combo ck' + T.k, S / 2, side, res.combo > 1 ? `${res.combo} kombo` : T.t, 900);
     if (!fx) return;
     const k = (up ? 5 + T.k * 3 : 3) * (fx > 1 ? 1.6 : 1) | 0;
     for (let i = 0; i < k; i++) { const p = this.spawn('spark ck' + T.k + (i % 3 ? '' : ' st'), x, y, '', 800), a = i / k * 6.3 + Math.random() * .5, r = c * (.5 + Math.random() * (up ? 1.1 : .5)); p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); }
-    if (up) this.spawn('ringfx ck' + T.k, S / 2, S / 2, '', 900);
+    if (up) for (let i = 0; i < Math.min(3, T.k - 1); i++) setTimeout(() => this.fx.isConnected && this.spawn((i ? 'swirl' : 'ringfx') + ' ck' + T.k + (i > 1 ? ' rev' : ''), S / 2, S / 2, '', 1100), i * 160);
     if (res.points && T.k > 1) this.flow(x, y, T.k);
   }
   // Puan, birleşme yerinden puan sayacına akar

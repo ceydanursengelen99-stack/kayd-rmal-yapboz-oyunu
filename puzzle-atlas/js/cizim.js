@@ -30,8 +30,8 @@ const Face = ({ i = 0, s = 44 }) => { const k = AV[i] ? i : 0; return html`<s cl
 // Avatarı bilinmeyen rakip: uydurma yüz yerine adının ilk harfi
 const Initial = ({ n, s = 64 }) => html`<span class="initial" style=${{ width: s + 'px', height: s + 'px', fontSize: s * .5 + 'px' }} aria-hidden="true">${(n || '?').trim()[0]?.toLocaleUpperCase('tr-TR')}</span>`;
 
-// Logo: 3B yazı img/ui/logo.webp (tools/3b/logo.py), altında oyunun alt başlığı
-const Logo = () => html`<div class="logo"><h1 class="vh">GLOBIX — World Puzzle</h1><img src="img/ui/logo.webp" width="840" height="184" alt=""/><p aria-hidden="true"><i/>World Puzzle<i/></p></div>`;
+// Logo: 3B yazı img/ui/logo.webp (tools/3b/logo.py), alt başlığı da resmin içinde; bütün ekranlarda aynı dosya kullanılır
+const Logo = () => html`<div class="logo"><h1 class="vh">GLOBIX — World Puzzle</h1><img src="img/ui/logo.webp" width="960" height="396" alt=""/></div>`;
 
 // Ödül kazanılınca yukarı uçan altınlar
 function coinBurst(n = 12) {

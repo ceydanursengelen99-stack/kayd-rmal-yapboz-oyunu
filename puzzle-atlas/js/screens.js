@@ -24,18 +24,19 @@ const Crest = ({ t, s = 96, dim }) => { const L = LEAGUES[t], id = 'cr' + t; ret
 // Rekor kapsülü: önce Sonsuz Mod'un yardımsız rekoru, yoksa bölüm rekoru. Rekor yoksa örnek sayı gösterilmez.
 function RecordPill({ go }) {
   const e = store.S.endless.best, v = e || store.record(), old = useRef(Menu.seen), fresh = old.current !== undefined && v > old.current; Menu.seen = v;
-  return html`<button class=${'recp ' + CFG.tint(v) + (fresh ? ' fresh' : '')} id="recp" onClick=${() => go('ranks')} aria-label=${v ? `Kişisel rekorun ${num(v)}, ${e ? 'Sonsuz Mod' : 'bölüm'}` : 'Henüz rekorun yok'}><i/><span>Rekor</span>${v ? html`<b id="record"><${Count} v=${v} from=${fresh ? old.current : v}/></b>` : html`<b id="record" class="none">İlkini kır!</b>`}</button>`;
+  return html`<button class=${'recp ' + CFG.tint(v) + (fresh ? ' fresh' : '')} id="recp" onClick=${() => go('ranks')} aria-label=${v ? `Kişisel rekorun ${num(v)}, ${e ? 'Sonsuz Mod' : 'bölüm'}` : 'Henüz rekorun yok'}><${I3} k="trophy" s=${46}/><span>Rekor</span>${v ? html`<b id="record"><${Count} v=${v} from=${fresh ? old.current : v}/></b>` : html`<b id="record" class="none">İlkini kır!</b>`}</button>`;
 }
 function Menu({ go, open }) {
   const S = store.S, run = S.runs.level && LEVELS.find(l => l.id === S.runs.level.level), cur = store.current(), l = run && S.runs.level.game.used > 0 ? run : cur, C = COUNTRIES.find(c => c.code === (l || LEVELS.at(-1)).country);
-  const x = S.xp, lv = Meta.level(), a = Meta.need(lv), b = Meta.need(lv + 1), er = S.runs.endless, big = (id, k, t, sub, f) => html`<button class=${'gb gb-' + id} id=${id} onClick=${f}><${I3} k=${k} s=${id === 'endless' ? 58 : 50}/><span><b>${t}</b><small>${sub}</small></span></button>`;
-  return html`<section class="gmenu"><div class="gsky" aria-hidden="true"><i class="gc a"/><i class="gc b"/><i class="gsea"/><svg class="gull" viewBox="0 0 60 30"><path d="M2 12Q14 1 29 15 40 2 58 5 44 9 33 21q-3 3-6 0Q17 10 2 12Z" fill="#fff"/><path d="M29 15q3 3 4 6-3 3-6 0Z" fill="#c9d9ea"/></svg><img class="palm p1" src="img/ui/dal.webp" alt=""/><img class="palm p2" src="img/ui/dal.webp" alt=""/></div>
-    <header class="hbar"><button class="who" id="m-profile" onClick=${() => go('profile')} aria-label=${`Profil: ${S.name}, ${lv}. seviye, sonraki seviyeye ${num(b - x)} deneyim`}><${Avatar} av=${S.prof.av} frame=${S.prof.frame} s=${54}/><span class="wn"><b>Sv. ${lv}</b><span class="xp" id="xpbar"><i style=${{ width: (x - a) / (b - a) * 100 + '%' }}/></span></span></button><${Gold} open=${open}/>
+  const x = S.xp, lv = Meta.level(), a = Meta.need(lv), b = Meta.need(lv + 1), er = S.runs.endless, big = (id, k, t, sub, f) => html`<button class=${'gb gb-' + id} id=${id} onClick=${f}><${Mk} k=${k} s=${60}/><span><b>${t}</b><small>${sub}</small></span></button>`;
+  return html`<section class="gmenu"><div class="gsky" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => html`<i key=${i} class=${'sq q' + i}/>`)}</div>
+    <div class="glogo"><${Logo}/></div>
+    <header class="hbar"><button class="who" id="m-profile" onClick=${() => go('profile')} aria-label=${`Profil: ${S.name}, ${lv}. seviye, sonraki seviyeye ${num(b - x)} deneyim`}><${Avatar} av=${S.prof.av} frame=${S.prof.frame} s=${54}/><span class="wn"><b>Sv. ${lv}</b><span class="xp" id="xpbar"><i style=${{ width: (x - a) / (b - a) * 100 + '%' }}/><small>${num(x - a)} / ${num(b - a)}</small></span></span></button><${Gold} open=${open}/>
       <button class="round" id="settings" onClick=${() => open({ k: 'settings' })} aria-label="Ayarlar"><${I3} k="gear" s=${36}/></button></header>
-    <div class="ghead"><${Logo}/><${RecordPill} go=${go}/></div>
+    <div class="ghead"><${RecordPill} go=${go}/></div>
     <div class="gwrap"><${Globe} go=${go}/></div>
-    <div class="gbtns"><div class="gmain">${big('play', 'pin', 'Dünyayı Keşfet', l ? `${C.name}, bölüm ${l.no}` : 'Rekorlarını geliştir', () => l ? go('game', { mode: 'level', levelId: l.id }) : go('country', { code: C.code }))}${big('endless', 'inf', 'Sonsuz Mod', er?.stage > 1 || er?.game.used ? `Devam et, ${er.stage}. fotoğraf` : 'Rekorunu kır', () => go('game', { mode: 'endless' }))}</div>
-      <div class="gsub">${[['daily', 'cal', 'Günlük Yarış'], ['marathon', 'run', 'Aylık Maraton'], ['zen', 'stones', 'Zen Modu']].map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => go(id)}><${I3} k=${k} s=${34}/><b>${t}</b></button>`)}</div>
+    <div class="gbtns"><div class="gmain">${big('play', 'plane', 'Dünyayı Keşfet', l ? `${C.name}, bölüm ${l.no}` : 'Rekorlarını geliştir', () => l ? go('game', { mode: 'level', levelId: l.id }) : go('country', { code: C.code }))}${big('endless', 'inf', 'Sonsuz Mod', er?.stage > 1 || er?.game.used ? `Devam et, ${er.stage}. fotoğraf` : 'Rekorunu kır', () => go('game', { mode: 'endless' }))}</div>
+      <div class="gsub">${[['daily', 'cal', 'Günlük Yarış'], ['marathon', 'trophy', 'Aylık Maraton'], ['zen', 'lotus', 'Zen Modu']].map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => go(id)}><${Mk} k=${k} s=${38}/><b>${t}</b></button>`)}</div>
       <${More} go=${go} pre="m-"/></div>
   </section>`;
 }

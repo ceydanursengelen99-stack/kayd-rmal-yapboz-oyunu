@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, on yedi grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-17>
+# Bütün testler, on sekiz grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-18>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
@@ -7,7 +7,7 @@ case "$2" in
 1) r engine node tools/test-engine.js; r hints node tools/test-hints.js; ui time time; ui world world; ui rules rules;;
 2) ui modes modes; ui l1 levels 1 17; ui l2 levels 18 31; ui l3 levels 32 41; ui l4 levels 42 50;;
 3) ui touch touch; ui extras extras; ui b1 buttons menu daily settings gift gold photo credits;;
-5) ui b2 buttons world album; ui b3 buttons passport country dunya ranks; ui b4 buttons game joker lost endless; ui b5 buttons win share stage;;
+5) ui b2 buttons world album; ui b3 buttons passport country; ui b11 buttons dunya ranks; ui b4 buttons game joker lost endless; ui b5 buttons win share stage;;
 4) for k in 0 1 2 3 4; do ui cut$k cut "$L" $k 5; done; wait; python3 tools/check-cut.py "$L" > "$L/kesim";;
 6) for k in 0 1 2 3 karma mantik; do r mod$k node tools/test-modes.js $k; done;;
 7) for k in mekanik zen gunluk duello; do r y-$k node tools/test-new.js $k; done;;
@@ -20,6 +20,7 @@ case "$2" in
 14) for k in cozum1 cozum2 cozum3 cozum4; do r q-$k node tools/test-kalite.js $k; done;;
 15) for k in yol en1 en2 sigma; do r q-$k node tools/test-kalite.js $k; done;;
 17) for k in ad menu kombo sure odul; do r g-$k node tools/test-globix.js $k; done;;
+18) for k in a b c; do r h-$k node tools/test-harita.js $k; done;;
 11) for k in sekme kayit pano liste mod; do r k-$k node tools/test-kararli.js $k; done;;
 esac
 wait; grep -E 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/[a-z]*[!gn]; echo "geçen: $(cat "$L"/*[!gn] | grep -c GEÇTİ)"

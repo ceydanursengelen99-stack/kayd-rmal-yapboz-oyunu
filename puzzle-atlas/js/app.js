@@ -84,34 +84,6 @@ function World({ go, open }) {
       <button class=${'sgo' + (on && has ? '' : ' off')} id=${'go-' + c.code} onClick=${() => enter(c)}>${on && has ? html`Bölümler <${Icon} k="next"/>` : html`<${Icon} k="lock"/> ${on ? 'Yakında' : 'Kilitli'}`}</button></div>`; })}</div></section>`;
 }
 
-// Seyahat sandığı: bir kez açılır; açılınca kapağı kalkar, altınlar saçılır
-function Chest({ got, ready, take, s = 78 }) {
-  const [pop, set] = useState(false), pic = html`<span class=${'chest' + (got ? ' op' : ready ? ' rdy' : '') + (pop ? ' pop' : '')}><${I3} k=${got ? 'chesto' : 'chest'} s=${s}/>${pop && [...Array(8)].map((_, i) => html`<i key=${i} style=${{ '--a': i * 45 - 90 + 'deg' }}/>`)}</span>`;
-  return ready ? html`<button class="chb" aria-label="Sandığı aç" onClick=${() => { if (take()) { Sound.play('chest'); Sound.buzz(20); set(true); } }}>${pic}<em>Aç</em></button>` : pic;
-}
-function Country({ go, open, code }) {
-  code ||= store.current()?.country || LEVELS.at(-1).country; const own = LEVELS.filter(l => l.country === code), curL = own.find(l => store.status(code, l.no) === 'open');
-  // Yol: her on bölümün başında bir durak kartı vardır.
-  const c = COUNTRIES.find(c => c.code === code), n = store.cleared(c.code), cur = useRef(), G = 150, X = i => 50 + 29 * Math.sin(i * .95), Y = i => 70 + (i - 1) * 104 + (Math.floor((i - 1) / 10) + 1) * G - 40, H = Y(c.total) + 80;
-  useEffect(() => { cur.current?.scrollIntoView({ block: 'center' }); }, []);
-  const pts = [...Array(c.total)].map((_, i) => [X(i + 1), Y(i + 1)]), path = a => a.map(([x, y], i) => i ? `C${a[i - 1][0]} ${(a[i - 1][1] + y) / 2} ${x} ${(a[i - 1][1] + y) / 2} ${x} ${y}` : `M${x} ${y}`).join('');
-  const Z = YOL.zones(code), hero = PIC(HEROES[code]);
-  return html`<section class="page ctry"><${Top} title=${c.name} go=${go} to="world"><span class="chip"><${Icon} k="star"/> ${store.totalStars(code)}/${own.length * 3}</span></${Top}>
-    <div class="chead"><${Photo} l=${hero}/><${I3} k=${code} s=${92}/><div><b><${Flag} c=${code}/> ${n}/${c.total}</b><span>bölüm tamamlandı</span><div class="bar"><i style=${{ width: n / c.total * 100 + '%' }}/></div></div></div>
-    ${store.countryReady(c) && html`<div class="cwrap"><${CountryClaim} c=${c} open=${open}/></div>`}
-    <div class="trail" style=${{ height: H + 'px' }}>
-      ${[0, 1, 2, 3, 4].map(i => { const t = i ? Y(i * 10 + 1) - G - 30 : -20, h = (i < 4 ? Y(i * 10 + 11) - G - 30 : H + 60) - t; return html`<div key=${i} class=${'land l' + i} aria-hidden="true" style=${{ top: t + 'px', height: h + 'px' }}><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 20V12Q14 2 30 10T62 8T100 11V20Z"/><path d="M0 20V16Q20 8 44 15T100 14V20Z"/></svg>${[...Array(10)].map((_, k) => i * 10 + k + 1).filter(no => no % 10 !== 1 && Math.abs(X(no) - 50) > 14).map((no, j) => html`<div key=${no} class=${'dec' + (X(no) > 50 ? ' r' : '')} style=${{ top: Y(no) - t - 66 + 'px' }}><${Mini} k=${Z[i][1][j % Z[i][1].length]} s=${[124, 112, 120, 108][j % 4]}/></div>`)}
-        ${[...Array(8)].map((_, j) => html`<div key=${'w' + j} class="scn" style=${{ top: 150 + j * (h - 300) / 8 + 'px', [j % 2 ? 'left' : 'right']: `calc(50% + ${290 + j * 53 % 130}px)` }}><${Mini} k=${Z[i][1][(j + 1) % Z[i][1].length]} s=${[190, 150, 210, 170][j % 4]}/></div>`)}</div>`; })}
-      <div class="tin"><svg viewBox=${`0 0 100 ${H}`} preserveAspectRatio="none" aria-hidden="true"><path d=${path(pts)}/><path class="walk" d=${path(pts.slice(0, Math.min(own.length, n + 1)))}/></svg>
-      ${STOPS.filter(s => s.c === code).map((s, i) => { const k = store.stopDone(s), all = s.to - s.from + 1, got = store.S.claims[s.id]; return html`<div key=${s.id} id=${s.id} class=${'tstop' + (got ? ' got' : k ? ' in' : '')} style=${{ top: Y(s.from) - G - 8 + 'px' }}><img src=${BLANK} style=${mini(own[s.to - 1])} alt=""/><span><small>${i + 1}. bölge: ${Z[i][0]}</small><b>${s.name}</b><small class="prize">${got ? 'Ödül alındı' : html`<${I3} k="coin" s=${20}/>${s.gold} + 1 ${JADET[s.jok]} <i>${k}/${all}</i>`}</small></span>${html`<${Chest} got=${got} ready=${store.stopReady(s)} s=${64} take=${() => { if (!store.claimStop(s)) return false; open({ k: 'toast', text: `${s.gold} altın ve 1 ${JADET[s.jok]} jokeri eklendi.` }); return true; }}/>`}</div>`; })}
-      ${pts.map(([x, y], i) => { const no = i + 1, s = store.status(c.code, no), l = store.level(c.code, no), st = { left: x + '%', top: y + 'px' };
-        const side = x > 50 ? ' lft' : '';
-        return html`<button key=${no} id=${'lv-' + no} ref=${s === 'open' || !curL && no === own.length ? cur : null} class=${'node ' + s + (s === 'done' && store.S.levels[l.id].stars === 3 ? ' s3' : '') + side} style=${st} onClick=${() => s === 'locked' ? open({ k: 'toast', text: `Önce ${no - 1}. bölümü tamamla.` }) : s === 'done' ? open({ k: 'photo', level: l }) : go('game', { mode: 'level', levelId: l.id })}>
-          <i style=${s === 'done' ? mini(l) : null}>${s === 'locked' ? html`<b>${no}</b><${Icon} k="lock"/>` : s === 'open' ? html`<b>${no}</b>` : html`<em>${no}</em>`}</i>
-          <span><b>${s === 'done' || s === 'open' ? l.title : 'Bölüm ' + no}</b>${s === 'done' ? html`<${Stars} n=${store.S.levels[l.id].stars}/>` : html`<small>${l.n}×${l.n}${s === 'open' ? ', sıradaki' : ''}</small>`}</span></button>`; })}</div>
-    </div></section>`;
-}
-
 const setName = s => s === 'm' ? 'Maraton' : s === 't' ? 'Turnuva' : s[0] === 'z' ? 'Zen: ' + ZEN[s.slice(2)] : EVENTS.find(e => e.id === s.slice(3)).name;
 function Album({ go, open }) {
   const [f, setF] = useState('all'), W = f === 'world', Q = f === 'ozel', got = l => W ? store.S.world[l.id] : Q ? store.S.pics[l.id] : store.done(l.id), list = W ? DAILY : Q ? PICS : LEVELS.filter(l => f === 'all' ? l.country === 'tr' : l.country === f || l.cats.includes(f)), have = list.filter(got).length;
@@ -192,13 +164,13 @@ function App({ init }) {
   useEffect(() => { let au = store.S.gold; const s = () => { f(x => x + 1); if (!Meta.hold) { if (store.S.gold > au && App.screen.props?.mode !== 'zen') coinBurst(Math.min(16, 6 + (store.S.gold - au) / 15 | 0)); au = store.S.gold; } if (Net.said) { const text = Net.said; Net.said = ''; open({ k: 'toast', text }); } }; store.subs.add(s); const nid = setInterval(() => { if (!document.hidden && App.screen.name !== 'game') Net.refresh(); }, 45000); let day = store.today(); const roll = () => { Sound.sleep(document.hidden); if (document.hidden) return; const d = store.today(); if (d === day) return; day = d; store.sync(); League.roll(); if (App.screen.name !== 'game') f(x => x + 1); }, rid = setInterval(roll, 20000); document.addEventListener('visibilitychange', roll); const w = () => Sound.wake(); addEventListener('pointerdown', w); addEventListener('keydown', w); return () => { clearInterval(nid); clearInterval(rid); store.subs.delete(s); removeEventListener('pointerdown', w); removeEventListener('keydown', w); }; }, []);
   const go = useCallback((name, props = {}) => { setModal(null); store.sync(); if (name === 'game' && props.mode === 'code' && (store.S.duels.open[props.duel]?.me || !Duel.def(props.duel))) name = 'duel'; League.roll(); Sound.theme(Sound.themeFor(name, props)); Sound.play('tap'); setSc({ name, props, key: Math.random() }); App.screen = { name, props }; }, []);
   const open = useCallback(m => { if (m.k === 'toast') { setToast(m.text); clearTimeout(tt.current); tt.current = setTimeout(() => setToast(null), 2600); } else setModal(m); }, []);
-  App.go = go; const C = SCREENS[sc.name]; App.paused = !!modal; const nav = NAV.some(n => n[0] === sc.name); document.documentElement.classList.toggle('noanim', !store.S.set.anim);
-  return html`<div class=${'app' + (nav ? ' hasnav' : '')} key=${sc.key} data-s=${sc.name}><${Guard}><${C} ...${sc.props} go=${go} open=${open}/></${Guard}>${nav && html`<${Nav} at=${sc.name} go=${go}/>`}</div>
+  App.go = go; const C = SCREENS[sc.name]; App.paused = !!modal; const nav = sc.name === 'country' || NAV.some(n => n[0] === sc.name); document.documentElement.classList.toggle('noanim', !store.S.set.anim);
+  return html`<div class=${'app' + (nav ? ' hasnav' : '')} key=${sc.key} data-s=${sc.name}><${Guard}><${C} ...${sc.props} go=${go} open=${open}/></${Guard}>${nav && html`<${Nav} at=${sc.name === 'country' ? 'world' : sc.name} go=${go}/>`}</div>
     ${modal && html`<${Guard} key=${modal.k}><${Modal} m=${modal} close=${() => setModal(null)} open=${open} go=${go}/></${Guard}>`}<${Cheers}/><div class=${'toast' + (toast ? ' on' : '')} role="status">${toast}</div>`;
 }
 {
   const hot = window.claude?.hot, start = d => {
-    store.load(d?.S); store.listen(); Net.init(); Cal.sync(); const s = d?.screen, okay = s && SCREENS[s.name] && !['duel', 'code'].includes(s.props?.mode);
+    store.load(d?.S); store.listen(); Net.init(); Cal.sync(); for (const c of COUNTRIES) Country.seen[c.code] = store.cleared(c.code); const s = d?.screen, okay = s && SCREENS[s.name] && !['duel', 'code'].includes(s.props?.mode);
     App.screen = okay ? s : { name: Net.on && !Net.A && (!store.S.guest || Net.invite) ? 'auth' : 'menu', props: {} };
     if (Net.A && Net.invite) Net.useInvite().then(() => { Net.refresh(); });
     ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} init=${{ ...App.screen, key: 0 }}/>`);
