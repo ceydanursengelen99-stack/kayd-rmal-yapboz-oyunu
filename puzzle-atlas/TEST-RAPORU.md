@@ -190,3 +190,13 @@ Denemeler masaüstü Chromium'da, telefon ve bilgisayar boyutlarıyla yapıldı.
 
 ### Eksik görseller
 Manzaralar ücretli üretim kullanılmadan, Blender'da yazılan kendi 3B sahnelerimizle çizildi. Referanstaki el boyaması gerçekliğe ulaşmıyorlar. Daha iyi çizim gerektirenler: Kapadokya, Galata sokakları, Karadeniz yaylası ve çay bahçeleri, Mardin taş evleri, antik kentler, Pamukkale'nin su dokusu, Yunan adaları. Dosyalar `img/ulke/` içinde; aynı ölçüde yeni resim konursa kod değişmeden çalışır.
+
+## GLOBIX V4.1: minyatür şehirler ve yeni dünya haritası (23 Aralık 2026)
+Kredi harcanmadı; bütün şehirler Blender'da yazılan kendi 3B sahnelerimiz.
+
+- Ülke haritasında Türkiye ve Yunanistan için 15'er adlı minyatür şehir var. Tabelaların durak, bölüm adı ve sandıkla çakışmadığı iki ülkede, 8 ekran boyutunda ölçüldü (`node tools/test-harita.js 16`).
+- Dünya haritasında 8 ülkenin minyatürü var. Avrupa'daki 7 ülke açılışta ekranda (`node tools/test-harita.js 17`). Japonya için "bütün rota" düğmesi gerekiyor.
+- Testin bulduğu ve düzeltilen kusurlar: dört şehir tabelası telefonda sandığın üstüne biniyordu; yatay telefonda dünya haritası okunmayacak kadar dardı; 320 genişlikte ad etiketi düğmenin altında kalıyordu.
+- Şehirler gerçek yerlerinde değil, bölüm yolunun boşluklarında duruyor. Yapılar sadeleştirilmiş minyatürlerdir, birebir ölçekli değildir.
+- Gerçek telefonda, Safari ve Firefox'ta denenmedi.
+- Bütün test grupları (1-18) ve altı oyuncu denemesi çalıştırıldı. Günlük yarışta süre testi, başka testlerle aynı anda koşarken 0,92 saniye saptı; tek başına koşunca geçti. Kesim ölçümü yine birkaç Yunanistan görselinde 3-4 piksel kayma yazdı (bilinen durum, bu güncelleme o görsellere dokunmadı).

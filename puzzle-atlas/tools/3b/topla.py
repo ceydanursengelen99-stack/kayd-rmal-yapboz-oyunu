@@ -19,6 +19,7 @@ elif k=='ulke':
     for r in range(5):
         a=np.array(Image.open(f'{sys.argv[3]}/{sys.argv[2]}{r}.png').convert('RGBA')).astype(float); q=a.shape[1]/200
         if r: n=int(16*q); a[-n:,:,3]*=np.linspace(1,0,n)[:,None]
+        n=int(3*q); u=np.ones(a.shape[1]); u[:n]=np.linspace(0,1,n); u[-n:]=u[:n][::-1]; a[...,3]*=u*u*(3-2*u)   # sola ve sağa dayanan şehir keskin bitmesin
         # kenarına turkuaz ışık
         al=a[...,3]/255; g=np.clip(gaussian_filter(al,1.4*q)*1.5,0,1)*.62*(1 if r==0 else np.minimum(1,np.arange(a.shape[0],0,-1)/(16*q))[:,None]); o=al+g*(1-al); c=np.array([0,214,245.])
         a[...,:3]=(a[...,:3]*al[...,None]+c*(g*(1-al))[...,None])/np.maximum(o,1e-6)[...,None]; a[...,3]=o*255

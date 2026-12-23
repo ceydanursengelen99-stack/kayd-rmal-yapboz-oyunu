@@ -61,6 +61,8 @@ for v in rivv:
 E=lambda sg:(lambda a:np.clip(a,sg*RX+27,95))(83+34*fbm(np.full_like(V,sg*31.),Y,.02,3,2)+10*fbm(X*0+sg*9,Y,.07,3,4))
 edge=np.maximum(X-E(1),-X-E(-1)); 
 edge=np.maximum(edge,np.maximum((16-V)+10*nz,V-(HT-46)+12*nz+.004*X*X))
+CDV={3:4,6:8,9:12,12:16}                                        # şehirlerin altı hep kara: kıyı ve kenar şehri yutmasın
+for k_ in range(15): a_,b_=pocket(k_); edge=np.minimum(edge,np.hypot(X-52*a_,Y-float(v2y(b_+CDV.get(k_,0))))-49)
 seaE=edge+0
 Zt-=S(-2.4,.5,edge)*(15*(1-sea)+2.5*sea)
 def setpads():
@@ -203,7 +205,7 @@ def temple(x,v,sc=1,rz=-14,ruin=1,nx_=6,ny_=5,r=17):
             for q in(-1,1): col(g,q*W/2,-D/2+j*D/(ny_-1),4 if ruin and q>0 and j%2 else 11,z=1.6)
         k=.78 if ruin else 1; B(g,(-W*(1-k)/2,-D/2,14.1),(W*k+2,2.4,1.8),MRB); B(g,(-W*(1-k)/2,D/2,14.1),(W*(k-.1)+2,2.4,1.8),MRB); B(g,(-W/2,0,14.1),(2.4,D,1.8),MRB)
         if ruin: o=mesh([(-W/2-1,-D/2-1,15),(W*.12,-D/2-1,15),(-W*.06,-D/2-1,19),(-W/2-1,-D/2+1,15),(W*.12,-D/2+1,15),(-W*.06,-D/2+1,19)],[(0,1,2),(3,5,4),(0,2,5,3),(1,4,5,2),(0,3,4,1)],MRB,False); o.parent=g.o
-        else: o=gable(g,(0,0,15),D,W,5.4,MRB,1.2); o.rotation_euler=(0,0,math.pi/2)
+        else: gable(g,(0,0,15),W,D,5,MRB,1.2)
         for i in range(7): a=R.uniform(-.5,3.6); cyl((W*.62*math.cos(a)+2,-D*.95-abs(math.sin(a))*3,.4),.9,R.uniform(1.4,3.6),MRB,g.o,(90,0,R.uniform(0,180)),bevel=.1)
     HER.append(f)
 def theatre(x,v,sc=1,rz=0):
@@ -394,19 +396,28 @@ for _n,_k in SCL.items():
             return f(*a,**kw)
         return g
     globals()[_n]=_w(globals()[_n],_k)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sehir.py')).read(),'sehir.py','exec'))
+# Her cebe bir şehir: sıra js/yol.js içindeki CITIES ile aynı olmalı
+SEH={'tr':'nevsehir denizli izmir bursa mardin trabzon istanbul antalya mugla ankara amasya rize sanliurfa konya canakkale','gr':'santorini hanya mikonos atina selanik delfi rodos kandiye korfu yanya kavala olimpia kalambaka nafplio kefalonya'}[C].split()
+for k_,n_ in enumerate(SEH): at(k_,lambda x,v:city(x,v,n_,1.55),52,CDV.get(k_,0))
+grn=lambda c1,c2:leafmat(c1,c2,sc=.25)
 if C=='tr':
-    at(0,cappadocia,48,2,9,1.12,30); near(20) and (cappadocia(74,34,4,.8,14),); at(0,cappadocia,72,52,4,.75,16)
-    at(1,galata,52,-4,1.0); at(2,temple,54,20,1.0); at(2,theatre,54,-28,.86,10)
-    at(3,travertine,52,-2,1.15); at(4,peak,52,40,34,56,.5,2); at(4,fall,50,2); at(5,peak,52,40,36,72,.42,4); at(5,peak,34,26,18,26,.7,7); at(5,wood,58,-22,.7,3)
-    at(6,white,58,24,.8,3,10); at(6,boat,72,-22,1.1,20); at(6,boat,40,-44,.8,-30); at(7,umbrellas,54,0,9); at(7,boat,74,30,1,-20); at(7,boat,80,-34,.9,30); at(8,theatre,54,22,.95,-6); at(8,boat,66,-30,1.2,10)
-    at(9,wood,52,8,1.0,5); at(9,tea,56,-52,1); at(10,peak,56,44,32,46,0,3,leafmat('#2f8a2c','#8fd84a',sc=.25)); at(10,wood,58,-34,.85,3); at(11,tea,54,-44,1.05); at(11,peak,54,40,34,60,.62,8); at(11,castle,50,0,.8,0)
-    at(12,stonecity,52,0,1.05); at(13,mosque,52,0,1.12); at(14,heads,58,-20,1); at(14,temple,56,26,.72,10); near(HT-40) and castle(6,HT-66,1.0)
+    at(0,cappadocia,70,66,5,.8,18); near(20) and cappadocia(76,14,4,.62,14); at(1,cappadocia,72,-62,4,.7,14); at(1,temple,70,64,.62,10); at(2,theatre,64,-62,.62,8); at(2,umbrellas,70,60,5)
+    at(3,peak,56,74,32,50,.5,2); at(4,peak,60,-72,24,30,0,5,grn('#2f8a2c','#8fd84a')); at(4,peak,54,76,34,60,.45,4); at(5,wood,70,-60,.5,3); at(5,peak,54,80,32,54,.5,7)
+    at(6,boat,76,-46,1,20); at(6,boat,40,-50,.8,-30); at(6,boat,78,64,.9,10); at(7,boat,78,56,1,-20); at(7,umbrellas,66,-54,8); at(7,boat,84,-40,.8,30); at(8,boat,70,-54,1.1,10); at(8,boat,80,58,.9,-15); at(8,umbrellas,48,56,6)
+    at(9,peak,56,80,32,52,.5,3); at(10,peak,58,78,32,46,0,3,grn('#2f8a2c','#8fd84a')); at(10,wood,72,-60,.5,3); at(11,tea,54,-76,.62); at(11,peak,54,82,34,60,.55,8)
+    at(12,stonecity,72,66,.5); at(13,heads,70,-60,.7); at(13,temple,68,66,.6,10); at(14,theatre,68,-62,.6,6); near(HT-40) and ayasofya(6,HT-64,.86)
 else:
-    at(0,white,50,4,1.0,1,14); at(0,boat,76,56,1,20); near(20) and boat(76,40,1,-20); at(1,windmill,42,-22,1); at(1,windmill,62,2,1.1); at(1,windmill,40,26,1); at(1,windmill,72,36,.9); at(1,boat,80,-40,.9,10); at(2,white,54,-10,.9,5,12); at(2,boat,76,42,1,10)
-    at(3,temple,54,4,1.2,-12,0,7,6,24); at(4,theatre,54,-44,1.0,0); at(5,temple,52,16,.95,14); at(5,temple,56,-32,.6,-20)
-    at(6,white,60,22,.7,8,9); at(6,boat,70,-24,1.1,20); at(6,boat,42,-46,.8,-30); at(7,umbrellas,54,0,9); at(7,boat,74,30,1,-20); at(7,boat,80,-34,.9,30); at(8,lighthouse,62,16,1.2); at(8,boat,58,-30,1.2,10)
-    at(9,tea,54,-36,1.1,('#5f8f2c','#b0d84a'),14,17); at(10,wood,56,-24,.85,4); at(10,tea,54,20,1,('#5f8f2c','#b0d84a'),7,17); at(11,temple,54,-14,.9,-10); at(11,peak,56,44,32,46,0,3,leafmat('#4f8a3c','#a8d06a',sc=.25))
-    at(12,pillar,52,0,1.05,1); at(13,pillar,54,-4,1.1,4); at(14,peak,50,34,38,80,.4,5); near(HT-40) and temple(4,HT-64,1.1,0,0,6,5,24)
+    at(0,boat,76,60,1,20); near(20) and boat(80,12,.9,-20); at(1,windmill,72,64,.8); at(1,windmill,52,72,.7); at(1,boat,80,-52,.9,10); at(1,boat,56,-62,.8,-20); at(2,boat,76,58,1,10); at(2,boat,72,-58,.9,-15); at(2,white,44,74,.36,5,8)
+    at(3,temple,70,-60,.55,-12); at(3,peak,56,78,28,34,0,3,grn('#6f9a3c','#b8dc62')); at(4,theatre,68,-62,.62,0); at(4,temple,70,66,.6,14); at(5,peak,56,78,32,50,.6,6); at(5,temple,70,-60,.55,-20)
+    at(6,boat,76,-46,1,20); at(6,boat,40,-50,.8,-30); at(6,boat,78,64,.9,10); at(7,boat,78,56,1,-20); at(7,umbrellas,66,-54,8); at(7,boat,84,-40,.8,30); at(8,lighthouse,76,58,.8); at(8,boat,64,-56,1.1,10)
+    at(9,peak,56,80,30,44,.5,3); at(10,tea,54,-76,.62,('#5f8f2c','#b0d84a'),8,17); at(10,wood,70,64,.5,4); at(11,temple,70,-60,.55,-10); at(11,peak,58,80,30,42,0,3,grn('#4f8a3c','#a8d06a'))
+    at(12,pillar,70,68,.6,1); at(13,pillar,74,-62,.5,4); at(13,peak,56,80,30,50,.5,5); near(HT-40) and temple(4,HT-64,.85,-48,0,6,5,24)
+for k_ in SEA:                                             # açık denizde rastgele yelkenliler
+    if k_==REG:
+        for _ in range(26):
+            a_,b_=R.choice((-1,1))*R.uniform(34,88),R.uniform(V0+20,V1-30)
+            if all(math.hypot(a_-c_,(b_-d_)*.9)>r_+16 for c_,d_,r_ in CTS) and all(math.hypot(a_-c_[0],b_-c_[1])>34 for c_ in CH): boat(a_,b_,R.uniform(.55,.8),R.uniform(-40,40))
 for v in rivv:
     if near(v): bridge(v)
 setpads()
@@ -415,16 +426,16 @@ hpad=np.zeros_like(V)
 gy,gx=np.gradient(Zt,RES); slope=np.hypot(gx,gy)
 wl=sealevel(V); under=(Zt<wl+.2)&(sea>.5)
 cr=lambda *c:np.array([lin(x)[:3] for x in c])
-GRS=cr('#cfc468','#4cb836','#c9cc6c','#3fb236','#b8c258') if C=='tr' else cr('#c4c870','#78bc44','#d0cc80','#6cb840','#84bc4c')
-GR2=cr('#74c244','#8fe050','#8fd04a','#86e04e','#9cc84c') if C=='tr' else cr('#9cc850','#b4dc62','#a4d458','#a8dc5a','#bcdc70')
-RCK=cr('#d99a5e','#b09c86','#d8ba8c','#9a917c','#d2a466') if C=='tr' else cr('#c9a477','#b8a488','#d6bd92','#a89a80','#a59c94')
+GRS=cr('#a9cc4e','#4cc036','#c9d468','#3fba36','#b4cf50') if C=='tr' else cr('#c4d468','#74c83e','#d0d878','#66c43c','#80cc46')
+GR2=cr('#86d848','#94ea50','#98e04c','#8aea4e','#a6e04c') if C=='tr' else cr('#a4dc50','#b2ea5c','#acea58','#a6ea54','#bcea66')
+RCK=cr('#f0b674','#cbb698','#ecd09c','#b9ae92','#ecc07c') if C=='tr' else cr('#e6c08c','#d8c4a0','#ecd4a4','#c8ba9a','#c4baaf')
 wt=[S(CUT[i]-34,CUT[i]+34,V+26*nz) if i else np.ones_like(V) for i in range(5)]
 def blend(T):
     c=np.zeros(V.shape+(3,))+T[0]
     for i in range(1,5): c=c*(1-wt[i][...,None])+T[i]*wt[i][...,None]
     return c
 g1,g2,rk=blend(GRS),blend(GR2),blend(RCK); k=S(-.22,.3,fbm(X,Y,.05,5,7)+.25*n3)[...,None]; col3=g1*(1-k)+g2*k; col3*=(1+.22*n3+.16*n2)[...,None]
-rs=S(.62,1.15,slope+.25*n3)[...,None]; strat=(1+.12*np.sin(Zt*.55+4*nz+3*n2)+.34*n3+.2*n2)[...,None]; col3=col3*(1-rs)+rk*strat*rs
+rs=S(.78,1.35,slope+.25*n3)[...,None]; strat=(1+.12*np.sin(Zt*.55+4*nz+3*n2)+.34*n3+.2*n2)[...,None]; col3=col3*(1-rs)+rk*strat*rs
 sd=(sea*(1-S(1.5,5.5,Zt-wl+n2)))[...,None]; col3=col3*(1-sd)+cr('#ffe9b8')[0]*sd
 rb=(1-S(5.0,6.4,rv+n3))[...,None]*0
 ROADW=5.6; rd=((1-S(ROADW,ROADW+1.4,d+.7*n3))*S(BOT-34,BOT-26,V+3*n2))[...,None]; eg=(S(ROADW-1.5,ROADW-.2,d+.4*n3)*(1-S(ROADW+.6,ROADW+1.8,d))*S(BOT-34,BOT-26,V+3*n2))[...,None]

@@ -7,7 +7,8 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
 - `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
 - `css/style.css` yerleşim, `css/tema.css` renk ve 3D görünüm, `js/cizim.js` logo, gezgin avatarları ve 3D simgeler (`img/ui/ikon.webp`)
-- `css/ana.css` menü, ülke yolu, pasaport ve lig görünümü; `js/yol.js` ülke yolundaki bölge çizimleri; simgeleri üretme `tools/ikon.js`
+- `css/globix.css` GLOBIX görünümü (başında menü, pasaport ve lig kuralları); `js/yol.js` ülke yolundaki bölge çizimleri; simgeleri üretme `tools/ikon.js`
+- Minyatür şehirler: `tools/3b/sehir.py` (30 şehir ve 6 ülke sahnesi), haritaya `ulke.py` içindeki `SEH` sırasıyla yerleşir; tabelaları `js/yol.js` `cities` çizer, ikisinin sırası aynı olmalı. Dünya haritasındaki 8 ülke minyatürü `tools/3b/ulkemini.py` → `img/ui/ulkeler.webp`, zemin `tools/3b/dunya.py`
 - `css/globix.css` GLOBIX görünümü; sonundaki V4 bölümü elektrik mavisi kimliği, ortak düğme ve sekme biçimini, ülke haritasını tutar. Yayın yeri en çok 512 dosya alır, şu an tam 512; `js/kure.js` ana menüdeki fotoğraf küresi (WebGL, olmazsa `img/ui/kure-sabit.webp`)
 - `js/yol.js` ülke haritası: yol, duraklar, beş bölge, sandıklar, canlı süsler; manzaralar `img/ulke/<ülke><0–4>.webp` (`tools/3b/ulke.py` ile çizilir, `topla.py ulke` ile hazırlanır). Yolun ölçüleri iki dosyada aynı olmalı
 - `tools/3b/` logo, simge, avatar, minyatür, küre ve kabartma harita çizimlerini üreten Blender betikleri; çıktıları `img/ui/`

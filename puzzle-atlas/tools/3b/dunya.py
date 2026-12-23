@@ -60,12 +60,12 @@ def draw(bx,by,bw,bh,S,TS,TQ):
         k=i*S*.16; e=nd.shift(Hs,(k*.75,k*.66),order=1,mode='nearest'); sh=np.maximum(sh,ss(0,S*.12,e-Hs-k*.62))
     sh=nd.gaussian_filter(sh,S*.06)
     # renkler
-    al=np.abs(LA); green=mix(np.broadcast_to(hx('#8ed14f'),X.shape+(3,)),hx('#5db845'),ss(.42,.64,n1)); green=mix(green,hx('#3faa45'),ss(18,8,al)*.8); green=mix(green,hx('#a5d95e'),ss(.6,.75,n2)*.5); green=mix(green,hx('#6fb56a'),ss(52,64,al)*.8)
-    c=mix(green,hx('#dccb6d'),dry*1.15); sand=mix(np.broadcast_to(hx('#f6d383'),X.shape+(3,)),hx('#eab765'),ss(.3,.7,n2)); c=mix(c,sand,des); rock=mix(np.broadcast_to(hx('#a08a78'),X.shape+(3,)),hx('#8590a8'),ss(20,48,al)); c=mix(c,rock,ss(.62,1.5,H)*.6); 
+    al=np.abs(LA); green=mix(np.broadcast_to(hx('#a2e84c'),X.shape+(3,)),hx('#5fcf40'),ss(.42,.64,n1)); green=mix(green,hx('#35b84a'),ss(18,8,al)*.8); green=mix(green,hx('#c0f060'),ss(.6,.75,n2)*.5); green=mix(green,hx('#7fd06c'),ss(52,64,al)*.8)
+    c=mix(green,hx('#ecd866'),dry*1.15); sand=mix(np.broadcast_to(hx('#ffdc84'),X.shape+(3,)),hx('#f7bf5c'),ss(.3,.7,n2)); c=mix(c,sand,des); rock=mix(np.broadcast_to(hx('#b89a80'),X.shape+(3,)),hx('#8590a8'),ss(20,48,al)); c=mix(c,rock,ss(.62,1.5,H)*.6); 
     ice=ss(63,73,LA+7*(n1-.5)+3*(n2-.5)); grl=((LO>-58)&(LO<-16)&(LA>62)).astype('f')*ss(.6,2.4,ins); ice=np.maximum(np.maximum(ice,grl),ss(-50,-54,LA)*.6); c=mix(c,hx('#f4faff'),ice); c=mix(c,np.array([255,255,255],'f'),ss(2.6,3.2,H+.35*(n3-.5)+.012*np.clip(al-35,0,30)))
     c=mix(c,hx('#ffe9ae'),ss(.42,.1,ins)*(1-ice)*.95)
     lt=.62+.62*np.clip(lam,0,1.2); c=c*lt[...,None]*(1-.42*sh)[...,None]+np.array([0,8,26],'f')*(sh*.5)[...,None]
-    sea=mix(np.broadcast_to(hx('#62ecdf'),X.shape+(3,)),hx('#25bfe6'),ss(.2,2.2,out+1.2*(n1-.5))); sea=mix(sea,hx('#1392de'),ss(1.6,9,out+4*(n1-.5))); sea=mix(sea,hx('#0b6fc4'),ss(9,46,out+16*(n1-.5))); wv=np.sin(Y*7+n2*16+X*.8); sea=sea+(ss(.93,1,wv)*ss(.5,.66,n1)*26)[...,None]; sea=mix(sea,hx('#eafffb'),ss(.34,.1,out)*.85); sea=sea+((ss(.12,.0,np.abs(out-.62-.12*(n2-.5)))*46))[...,None]
+    sea=mix(np.broadcast_to(hx('#5ff5e6'),X.shape+(3,)),hx('#16c8f2'),ss(.2,2.2,out+1.2*(n1-.5))); sea=mix(sea,hx('#148cf2'),ss(1.6,9,out+4*(n1-.5))); sea=mix(sea,hx('#1762ea'),ss(9,46,out+16*(n1-.5))); wv=np.sin(Y*7+n2*16+X*.8); sea=sea+(ss(.93,1,wv)*ss(.5,.66,n1)*26)[...,None]; sea=mix(sea,hx('#eafffb'),ss(.34,.1,out)*.85); sea=sea+((ss(.12,.0,np.abs(out-.62-.12*(n2-.5)))*46))[...,None]
     nav=nd.shift(land,(S*.42,S*.34),order=1); sea=sea*(1-.34*nd.gaussian_filter(nav,S*.12))[...,None]
     A=mix(sea,c,land); img=Image.fromarray(np.clip(A,0,255).astype('uint8')).convert('RGBA')
     # ağaçlar: yalnızca yeşil alanlarda, eğik bakışla
