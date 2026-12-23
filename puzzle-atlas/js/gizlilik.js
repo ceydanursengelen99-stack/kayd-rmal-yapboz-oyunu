@@ -23,7 +23,7 @@ if (typeof ONLINE !== 'undefined' && ONLINE) {
   B.splice(1, 0,
     ['Hesap açarsan sunucuda saklananlar', 'Kullanıcı adın, seçtiğin görünüm, seviyen, ligin, puanların, oyuncu kodun, oyun ilerlemenin bir kopyası, arkadaşlıkların ve arkadaş yarışlarının sonuçları. Bunlar Google’ın Firebase hizmetinde tutulur; Google, bağlantı sırasında IP adresini de işler. Şifreni Firebase saklar, biz göremeyiz. Kullanıcı adı olarak gerçek adını yazmamanı öneririz.'],
     ['Başkalarının gördükleri', 'Kullanıcı adın, görünümün, seviyen, ligin ve sıralamalardaki puanların hesabı olan öteki oyunculara görünebilir. İlerleme kopyanı oyun içinde yalnızca sen açabilirsin. Arkadaş yarışını yalnızca iki oyuncu görür. Sunucuyu yöneten kişi teknik olarak kayıtlara erişebilir.'],
-    ['Hesabını silmek', 'Ayarlar bölümündeki “Hesabını sil” adın, ilerleme kopyan, arkadaşlıkların ve hesabınla birlikte sıralamalardaki son kayıtlarını siler. Şifreni unutursan geri alma yolu yoktur, çünkü e-posta istemiyoruz.']);
+    ['Hesabını silmek', 'Ayarlar bölümündeki “Hesabımı sil” düğmesi hesabını, adını, ilerleme kopyanı, arkadaşlıklarını ve sıralamalardaki son kayıtlarını siler. Şifreni unutursan geri alma yolu yoktur, çünkü e-posta istemiyoruz.']);
   put('Çocuklar', 'Oyun çocuklardan gerçek ad, e-posta ya da telefon istemez. Çocukların hesap açarken bir büyüğüne danışması gerekir. Oyun içinde sohbet, gerçek parayla satın alma ve reklam yoktur.');
   put('Değişiklikler', 'Veri kullanımı değişirse bu metin önce güncellenir ve tarihi değişir.');
 }
