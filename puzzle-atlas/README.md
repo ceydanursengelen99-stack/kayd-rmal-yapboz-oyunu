@@ -7,7 +7,7 @@
 - `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
 - `js/stage.js` sonuç penceresi, öğretici, sıralama tablosu; `js/screens.js` ana menü, alt gezinme ve yeni sayfalar
 - Yeni maraton teması, etkinlik tarihi ya da mekanik: `js/modes.js` başındaki listeler. Yeni görsel: `js/content.js`
-- `js/ads.js` reklam sağlayıcı arayüzü (şu an demo), `js/i18n.js` sayı biçimi, `js/store.js` kayıt
+- `js/i18n.js` sayı biçimi, `js/store.js` kayıt
 - `js/daily.js` günlük yarış sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir

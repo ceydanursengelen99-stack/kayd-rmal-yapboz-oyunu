@@ -149,13 +149,13 @@ function Modal({ m, close, open, go }) {
   if (m.k === 'etap') { const d = Marathon.def(m.ym, m.no), r = S.mar[m.ym]?.st[m.no]; return W(`${m.no}. etap`, html`<p>${d.n}×${d.n}, ${d.n * d.n} parça${d.limit ? `, ${mmss(d.limit)} süre` : ''}</p><ul class="mech">${d.mech.map(k => html`<li key=${k}><${Icon} k=${MECH[k].ic}/><span><b>${MECH[k].name}</b><small>${MECH[k].how}</small></span></li>`)}</ul>${r && html`<p>Rekorun <b>${num(r.s)}</b>. En az ${r.m} hamle, en hızlı ${mmss(r.t)}.</p>`}<button class="cta" id="etapgo" onClick=${() => go('game', { mode: 'marathon', ym: m.ym, no: m.no })}><${Icon} k="play"/> ${r ? 'Tekrar oyna' : 'Başla'}</button>`); }
   if (N) return html`<${N} m=${m} close=${close} go=${go} open=${open} W=${W}/>`;
   if (m.k === 'full') return html`<div class="veil full" onClick=${close}><button class="round x" id="close" onClick=${close} aria-label="Kapat"><${Icon} k="x"/></button><img src=${m.level.img} alt=${m.level.title}/><p>${where(m.level)}</p></div>`;
-  if (m.k === 'joker') { const k = m.joker, p = CFG.jokers[k].price; return W(JNAME[k], html`<p>Bu jokerden kalmadı. Altınla ya da reklam izleyerek 1 tane alabilirsin.</p>
+  if (m.k === 'joker') { const k = m.joker, p = CFG.jokers[k].price; return W(JNAME[k], html`<p>Bu jokerden kalmadı. Altınla 1 tane alabilirsin.</p>
     <button class="cta" id="buy" disabled=${S.gold < p} onClick=${() => { if (store.buy(k)) { Sound.play('coin'); close(); } }}><${Icon} k="coin"/> ${p} altınla al</button>${S.gold < p && html`<p class="muted">${S.gold} altının var.</p>`}
-    <button class="sec" id="adj" onClick=${() => Ads.rewarded(k, () => { store.S.jok[k]++; store.save(); Sound.play('coin'); close(); })}><${Icon} k="ad"/> Reklam izle, 1 tane al</button>`); }
-  if (m.k === 'gold') return W('Altınların', html`<p class="huge">${num(S.gold)}</p><p>Altınla joker alınır. Bölüm tamamladıkça ve her gün giriş yaptıkça kazanırsın.</p><button class="cta" id="adg" onClick=${() => Ads.rewarded('gold', () => { store.S.gold += CFG.gold.ad; store.save(); Sound.play('coin'); })}><${Icon} k="ad"/> Reklam izle, ${CFG.gold.ad} altın al</button>`);
+`); }
+  if (m.k === 'gold') return W('Altınların', html`<p class="huge">${num(S.gold)}</p><p>Altınla joker alınır. Bölüm tamamladıkça ve her gün giriş yaptıkça kazanırsın.</p>${store.loginState().ready ? html`<button class="cta" id="gogift" onClick=${() => open({ k: 'login' })}><${Icon} k="gift"/> Bugünkü hediyeni al</button>` : html`<button class="cta" id="goquest" onClick=${() => go('quests')}><${Icon} k="check"/> Görevlerle altın kazan</button>`}`);
   if (m.k === 'login') { const s = store.loginState(); return W('Günlük giriş ödülü', html`<div class="days">${CFG.login.map((g, i) => html`<div key=${i} class=${i + 1 < s.day || i + 1 === s.day && !s.ready ? 'got' : i + 1 === s.day ? 'now' : ''}><span>${i + 1}. gün</span><b>${i + 1 < s.day || i + 1 === s.day && !s.ready ? html`<${Icon} k="check"/>` : g}</b></div>`)}</div>
     ${s.ready ? html`<button class="cta" id="claim" onClick=${() => { store.claimLogin(); Sound.play('coin'); }}><${Icon} k="gift"/> ${CFG.login[s.day - 1]} altını al</button>`
-      : !S.login.doubled || S.login.doubled !== store.today() ? html`<button class="cta" id="dbl" onClick=${() => Ads.rewarded('double', () => { S.gold += CFG.login[s.day - 1]; S.login.doubled = store.today(); store.save(); Sound.play('coin'); })}><${Icon} k="ad"/> Reklam izle, ödülü ikiye katla</button>` : html`<p>Bugünkü ödülünü aldın. Yarın yine gel.</p>`}`); }
+      : html`<p>Bugünkü ödülünü aldın. Yarın yine gel.</p>`}`); }
   if (m.k === 'settings') { const tog = (k, n, i) => html`<button class="set" id=${'s-' + k} role="switch" aria-checked=${S.set[k]} onClick=${() => { S.set[k] = !S.set[k]; store.save(); if (k === 'music') S.set[k] ? Sound.music() : Sound.stopMusic(); Sound.play('tap'); if (k === 'vib') Sound.buzz(20); }}><${Icon} k=${i}/><span>${n}</span><i/></button>`;
     return W('Ayarlar', html`${tog('music', 'Müzik', 'music')}${tog('sfx', 'Ses efektleri', 'sound')}${tog('vib', 'Titreşim', 'vib')}${tog('anim', 'Animasyonlar', 'star')}${tog('timed', `İlk ${CFG.easyLevels} bölümde süre`, 'daily')}
       <button class="set" id="credits" onClick=${() => open({ k: 'credits' })}><${Icon} k="info"/><span>Görseller hakkında</span><${Icon} k="next"/></button>
@@ -170,14 +170,6 @@ function Modal({ m, close, open, go }) {
   if (m.k === 'text') return W(m.title, html`<textarea id="sharetext" readonly rows="5" value=${m.text} onFocus=${e => e.target.select()}/>`);
   return null;
 }
-function DemoAd({ ad }) {
-  const [s, set] = useState(DemoAds.seconds);
-  useEffect(() => { const id = setInterval(() => set(x => x - 1), 1000); return () => clearInterval(id); }, []);
-  useEffect(() => { if (s <= 0) ad.done(true); }, [s]);
-  return html`<div class="ad" role="dialog" aria-label="Demo reklam"><span class="tag">Demo reklam, gerçek değildir</span><button class="round x" id="adclose" onClick=${() => ad.done(false)} aria-label="Kapat, ödül verilmez"><${Icon} k="x"/></button>
-    <${Icon} k="plane" c="fly"/><h2>Burada ödüllü reklam oynayacak</h2><p>Sonuna kadar izlersen ödül verilir. Erken kapatırsan verilmez.</p><b class="sec5">${Math.max(0, s)}</b><div class="bar"><i style=${{ animationDuration: DemoAds.seconds + 's' }}/></div></div>`;
-}
-
 const SCREENS = { league: LeaguePage, quests: QuestsPage, profile: ProfilePage, marathon: MarathonPage, zen: ZenPage, tour: TourPage, events: EventsPage, duel: DuelPage, menu: Menu, world: World, country: Country, album: Album, passport: Passport, ranks: Ranks, game: GameScreen, daily: Daily, auth: Auth, friends: Friends };
 // Beklenmedik bir hatada boş sayfa yerine çıkış yolu gösterir
 class Guard extends React.Component {
@@ -186,13 +178,13 @@ class Guard extends React.Component {
   render() { return this.state.bad ? html`<section class="page"><div class="empty" id="oops" role="alert"><${Icon} k="retry"/><h2>Bir şey ters gitti</h2><p>İlerlemen kayıtlı. Ana sayfaya dönüp devam edebilirsin.</p><button class="cta" onClick=${() => location.reload()}>Ana sayfaya dön</button></div></section>` : this.props.children; }
 }
 function App({ init }) {
-  const [sc, setSc] = useState(init), [modal, setModal] = useState(null), [toast, setToast] = useState(null), [ad, setAd] = useState(null), [, f] = useState(0), tt = useRef();
-  useEffect(() => { const s = () => { f(x => x + 1); if (Net.said) { const text = Net.said; Net.said = ''; open({ k: 'toast', text }); } }; store.subs.add(s); const nid = setInterval(() => { if (!document.hidden && App.screen.name !== 'game') Net.refresh(); }, 45000); DemoAds.ui = setAd; let day = store.today(); const roll = () => { if (document.hidden) return; const d = store.today(); if (d === day) return; day = d; League.roll(); if (App.screen.name !== 'game') f(x => x + 1); }, rid = setInterval(roll, 20000); document.addEventListener('visibilitychange', roll); const w = () => Sound.wake(); addEventListener('pointerdown', w); addEventListener('keydown', w); return () => { clearInterval(nid); clearInterval(rid); store.subs.delete(s); removeEventListener('pointerdown', w); removeEventListener('keydown', w); }; }, []);
+  const [sc, setSc] = useState(init), [modal, setModal] = useState(null), [toast, setToast] = useState(null), [, f] = useState(0), tt = useRef();
+  useEffect(() => { const s = () => { f(x => x + 1); if (Net.said) { const text = Net.said; Net.said = ''; open({ k: 'toast', text }); } }; store.subs.add(s); const nid = setInterval(() => { if (!document.hidden && App.screen.name !== 'game') Net.refresh(); }, 45000); let day = store.today(); const roll = () => { if (document.hidden) return; const d = store.today(); if (d === day) return; day = d; League.roll(); if (App.screen.name !== 'game') f(x => x + 1); }, rid = setInterval(roll, 20000); document.addEventListener('visibilitychange', roll); const w = () => Sound.wake(); addEventListener('pointerdown', w); addEventListener('keydown', w); return () => { clearInterval(nid); clearInterval(rid); store.subs.delete(s); removeEventListener('pointerdown', w); removeEventListener('keydown', w); }; }, []);
   const go = useCallback((name, props = {}) => { setModal(null); League.roll(); Sound.theme(Sound.themeFor(name, props)); Sound.play('tap'); setSc({ name, props, key: Math.random() }); App.screen = { name, props }; }, []);
   const open = useCallback(m => { if (m.k === 'toast') { setToast(m.text); clearTimeout(tt.current); tt.current = setTimeout(() => setToast(null), 2600); } else setModal(m); }, []);
-  App.go = go; const C = SCREENS[sc.name]; App.paused = !!modal || !!ad; const nav = NAV.some(n => n[0] === sc.name); document.documentElement.classList.toggle('noanim', !store.S.set.anim);
+  App.go = go; const C = SCREENS[sc.name]; App.paused = !!modal; const nav = NAV.some(n => n[0] === sc.name); document.documentElement.classList.toggle('noanim', !store.S.set.anim);
   return html`<div class=${'app' + (nav ? ' hasnav' : '')} key=${sc.key}><${Guard}><${C} ...${sc.props} go=${go} open=${open}/></${Guard}>${nav && html`<${Nav} at=${sc.name} go=${go}/>`}</div>
-    ${modal && html`<${Guard} key=${modal.k}><${Modal} m=${modal} close=${() => setModal(null)} open=${open} go=${go}/></${Guard}>`}${ad && html`<${DemoAd} ad=${ad}/>`}<${Cheers}/><div class=${'toast' + (toast ? ' on' : '')} role="status">${toast}</div>`;
+    ${modal && html`<${Guard} key=${modal.k}><${Modal} m=${modal} close=${() => setModal(null)} open=${open} go=${go}/></${Guard}>`}<${Cheers}/><div class=${'toast' + (toast ? ' on' : '')} role="status">${toast}</div>`;
 }
 {
   const hot = window.claude?.hot, start = d => {

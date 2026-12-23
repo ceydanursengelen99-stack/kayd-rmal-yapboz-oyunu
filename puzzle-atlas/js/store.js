@@ -18,7 +18,7 @@ const store = {
   },
   load(raw) {
     const F = store.fresh(); let o = raw;
-    try { o ??= JSON.parse(localStorage.getItem(store.KEY)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
+    try { o ??= JSON.parse((localStorage.getItem(store.KEY) || 'null').replace(/"(x-[\w]+-\d+)(?=["|:])/g, (m, id) => SWAP[id] ? '"' + SWAP[id] : m)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
     if (o && o.v === 1) o = store.clean(o);
     store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, jok: { ...F.jok, ...o.jok }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
     // Süresi geçmiş yarım oyunlar

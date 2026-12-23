@@ -53,7 +53,7 @@ function MarathonPage({ go, open, ym = Cal.month() }) {
 function ZenPage({ go, open }) {
   const Z = store.S.zen, [cat, setCat] = useState(Z.cat || 'doga'), [n, setN] = useState(Z.size || 4), saved = Zen.saved(), pick = (id, k) => { Z.cat = cat; Z.size = k; store.quiet(); go('game', { mode: 'zen', id, n: k }); };
   return html`<section class="page zenp"><${Top} title="Zen Modu" go=${go}><button class="chip" id="zsong" onClick=${() => { Z.song = ((Z.song || 0) + 1) % SONGS.length; store.save(); Sound.theme(SONGS[Z.song][1]); }}><${Icon} k="music"/> ${SONGS[Z.song || 0][0]}</button></${Top}>
-    <p class="lead zl">Süre yok, hamle sınırı yok, kaybetmek yok, reklam yok. İstediğin an bırak, sonra kaldığın yerden sürdür.</p>
+    <p class="lead zl">Süre yok, hamle sınırı yok, kaybetmek yok. İstediğin an bırak, sonra kaldığın yerden sürdür.</p>
     ${saved.length > 0 && html`<h2 class="sech">Yarım kalanlar</h2><div class="cont" id="zsaved">${saved.slice(0, 12).map(([k, r]) => { const [, id, s] = k.split(':'), l = PIC(id), p = Modes.pct(new Game(r.game)); return html`<div key=${k}><button onClick=${() => pick(id, +s)}><img src=${BLANK} style=${mini(l)} alt=""/><span><b>${l.title}</b><small>${s}×${s}, %${p}</small></span></button><button class="more" aria-label=${l.title + ' kaydını sil'} onClick=${() => { delete store.S.runs[k]; store.save(); }}><${Icon} k="x"/></button></div>`; })}</div>`}
     <h2 class="sech">Kaç parça?</h2><div class="seg" role="group" aria-label="Boyut">${Zen.SIZES.map(k => html`<button key=${k} id=${'z' + k} aria-pressed=${n === k} onClick=${() => setN(k)}><b>${k}×${k}</b><small>${k * k} parça</small></button>`)}</div>
     <h2 class="sech">Resmini seç</h2><div class="chips" role="group" aria-label="Kategori">${Object.entries(ZEN).map(([k, t]) => html`<button key=${k} id=${'zc-' + k} aria-pressed=${cat === k} onClick=${() => setCat(k)}>${t}</button>`)}</div>
@@ -72,7 +72,7 @@ function TourPage({ go }) {
     <h2 class="sech">Ödüller</h2><ul class="prz">${[[1, '2 bulmaca bitir', 'Bronz kupa, turnuva damgası, 60 altın'], [2, '4 bulmaca bitir', 'Gümüş kupa, Turnuva Tacı çerçevesi, 120 altın'], [3, `4 bulmacada ${num(Tour.GOLD)} puan topla`, 'Altın kupa, Şampiyon unvanı, özel pasaport kapağı, 250 altın']].map(([i, a, b]) => html`<li key=${i} class=${c >= i ? 'got' : ''}><${Cup} c=${i} s=${40}/><span>${a}<small>${b}</small></span>${c >= i && html`<${Icon} k="check"/>`}</li>`)}</ul>
     <h2 class="sech">Turnuva sıralaması</h2><${Board} bid=${'t_' + k} mine=${tot} go=${go}/>
     ${past.length > 0 && html`<h2 class="sech">Önceki turnuvalar</h2><ol class="ranks">${past.slice(0, 8).map(x => html`<li key=${x}><${Cup} c=${Tour.cup(x)} s=${34}/><span>${gun(x)}</span><b>${num(Tour.total(x))}</b></li>`)}</ol>`}
-    <p class="foot">Puan: bitirme 5.000, kalan her hamle ${CFG.race.perMove}, kalan her saniye ${CFG.race.perSecond}. Joker, reklam ve satın alma yok. En iyi denemen sayılır.</p></section>`;
+    <p class="foot">Puan: bitirme 5.000, kalan her hamle ${CFG.race.perMove}, kalan her saniye ${CFG.race.perSecond}. Joker yok. En iyi denemen sayılır.</p></section>`;
 }
 
 // ---------- Mevsimsel etkinlikler ----------

@@ -120,7 +120,7 @@ const Engine = {
 class Game {
   constructor(o) {
     Object.assign(this, { n: 3, cells: null, par: 0, budget: 0, used: 0, extra: 0, gift: 0, score: 0, combo: 0, maxCombo: 0,
-      scored: [], assisted: false, hist: [], seen: [], endless: false, adUsed: false,
+      scored: [], assisted: false, hist: [], seen: [], endless: false,
       time: null, extraTime: 0, spent: 0, perSecond: CFG.score.perSecond,
       free: false,            // hamle sınırı yok (Zen, zaman yarışı)
       rot: null,              // rot[parça] = 0-3 çeyrek dönüş; 0 = düz

@@ -108,8 +108,8 @@ matter:7|ch|İsviçre|Matterhorn|Zermatt|doga|4.478 metrelik zirveye ilk kez 186
 geir:2|no|Norveç|Geiranger Fiyordu|Møre og Romsdal|su,doga|Buzulların oyduğu fiyort, dik yamaçları ve şelaleleriyle UNESCO listesindedir.
 skoga:5|is|İzlanda|Gullfoss|İzlanda|su,doga|“Altın şelale” anlamına gelir. Su iki basamakta dar bir yarığa düşer.
 skoga:6|is|İzlanda|Seljalandsfoss|İzlanda|su,doga|60 metrelik şelalenin arkasındaki patikadan yürüyüp suyun arkasına geçilebilir.
-burj:5|ae|Birleşik Arap Emirlikleri|Burç Halife|Dubai|sehir|828 metrelik kule 2010’da açıldığında dünyanın en yüksek yapısı oldu.
-burj:8|ae|Birleşik Arap Emirlikleri|Burj Al Arab|Dubai|deniz,sehir|Yelken biçimli otel, kıyıdan ayrı küçük bir yapay ada üstündedir.
+lofot:1|no|Norveç|Lofoten|Nordland|su,doga|Adalar Kuzey Kutup Dairesi’nin üstündedir. Yazın haftalarca güneş batmaz.
+isle:11|gb|Birleşik Krallık|Eilean Donan Kalesi|İskoçya|kale,su|1719’da yıkılan kale, 20. yüzyılın başında yeniden yapıldı.
 marina:2|sg|Singapur|Süper ağaçlar|Singapur|renk,sehir,doga|25-50 metrelik dev ağaçlar canlı bitkilerle kaplıdır. Bazıları güneş enerjisi de üretir.
 petronas:8|my|Malezya|Petronas Kuleleri|Kuala Lumpur|gece,sehir|İkiz kuleleri 41. ve 42. katlardaki çift katlı bir köprü birleştirir.
 bagan:6|mm|Myanmar|Bagan tapınakları|Bagan|kutsal,tas|Ovada 2.000’den fazla tapınak ve pagoda ayaktadır.
@@ -135,7 +135,7 @@ tulip:1|nl|Hollanda|Keukenhof|Lisse|renk,doga|Parka her sonbahar yaklaşık yedi
 seh6:10|va|Vatikan|Aziz Petrus Meydanı|Vatikan|gece,kutsal|Vatikan, yüzölçümüyle dünyanın en küçük ülkesidir.
 baobab:8|mg|Madagaskar|Baobab ağaçları|Morondava|doga|Baobablar kalın gövdelerinde binlerce litre su saklayabilir.
 cappa:4|gb|Birleşik Krallık|Devler Yolu|Kuzey İrlanda|deniz,tas,doga|Yaklaşık 40.000 bazalt sütun, soğuyan lavın çatlamasıyla oluştu.
-eiffel:7|fr|Fransa|Eyfel Kulesi|Paris|gece,sehir|Demir ısınınca genleştiği için kule yazın birkaç santim uzar.
+eiffel:2|fr|Fransa|Eyfel Kulesi|Paris|sehir|Demir ısınınca genleştiği için kule yazın birkaç santim uzar.
 notred:9|fr|Fransa|Notre-Dame|Paris|kutsal,su,sehir|2019’daki yangında çatısı ve kulesi yıkılan katedral, onarımdan sonra 2024 sonunda yeniden açıldı.
 sacre:0|fr|Fransa|Sacré-Cœur|Paris|kutsal,sehir|Bazilikanın taşı yağmurla temasta beyaz bir tabaka salar. Bu yüzden yıllar geçse de bembeyaz kalır.
 arcde:0|fr|Fransa|Zafer Takı|Paris|gece,sehir|Takın çevresindeki meydanda tam on iki cadde birleşir.
@@ -167,7 +167,7 @@ algarve:6|pt|Portekiz|Ponta da Piedade|Lagos|deniz,doga|Altın renkli kayalarda 
 kinder:5|nl|Hollanda|Kinderdijk|Güney Hollanda|su,doga|19 yel değirmeni yüzyıllarca suyu pompalayarak denizden alçak toprakları kuru tuttu.
 rotter:0|nl|Hollanda|Küp Evler|Rotterdam|renk,sehir|Her ev köşesinin üstünde duran, yana yatırılmış bir küptür. İçinde yaşayanlar var.
 grandpl:2|be|Belçika|Çiçek Halısı|Brüksel|renk,sehir|Büyük Meydan iki yılda bir ağustosta yüz binlerce begonyayla kaplanır.
-grandpl:10|be|Belçika|Atomium|Brüksel|sehir|Yapı, bir demir kristalinin 165 milyar kez büyütülmüş hâlidir.
+etretat:3|fr|Fransa|Étretat|Normandiya|deniz,doga|Claude Monet bu kumsalı ve beyaz kayalıkları defalarca resmetti.
 prag:1|cz|Çekya|Prag Kalesi|Prag|kale,su,sehir|Dünyanın en geniş alana yayılan eski kale yapılarından biridir.
 krumlov:5|cz|Çekya|Český Krumlov|Güney Bohemya|kale,sehir|Vltava Irmağı eski kentin çevresinde neredeyse tam bir halka çizer.
 luzern:4|ch|İsviçre|Şapel Köprüsü|Luzern|su,sehir|14. yüzyıldan kalan köprü, Avrupa’nın en eski üstü kapalı ahşap köprüsüdür.
@@ -190,12 +190,12 @@ jokul:5|is|İzlanda|Strokkur|Haukadalur|doga,su|Gayzer birkaç dakikada bir 15�
 oxford:3|gb|Birleşik Krallık|Radcliffe Camera|Oxford|tas,sehir|“Camera” Latince “oda” demektir. Yuvarlak yapı bugün bir kütüphane okuma salonudur.
 durdle:3|gb|Birleşik Krallık|Durdle Door|Dorset|deniz,doga,tas|Bu kıyıda kayalar 185 milyon yıllık Dünya tarihini anlatır.
 petra:2|jo|Ürdün|Ad-Deir|Petra|tas,kutsal|“Manastır” denen bu dev cepheye, kayaya oyulmuş yaklaşık 800 basamakla çıkılır.
-sheikhz:5|ae|Birleşik Arap Emirlikleri|Şeyh Zayid Camii|Abu Dabi|kutsal|Caminin 82 kubbesi ve dünyanın en büyük el dokuması halılarından biri vardır.
-doha:2|qa|Katar|Doha’nın sarmal minaresi|Doha|gece,kutsal|Minarenin biçimi, Irak’taki bin yıllık Samarra Camii’nin sarmal minaresini anımsatır.
+heidel:3|de|Almanya|Heidelberg Kalesi|Heidelberg|kale,tas|Mahzenindeki dev fıçı yaklaşık 220.000 litre şarap alır.
+bath:11|gb|Birleşik Krallık|Roma Hamamı|Bath|su,tas|Kaynaktan her gün bir milyon litreden fazla sıcak su çıkar.
 samark:2|uz|Özbekistan|Kalta Minor|Hive|renk,kutsal|Minare 1855’te yarım kaldı. Bitseydi çevrenin en yükseği olacaktı.
 samark:4|uz|Özbekistan|Mavi çinili kubbe|Buhara|renk,kutsal|Buhara, İpek Yolu üzerinde iki bin yılı aşkın süredir yaşanan bir kenttir.
 fesm:4|ma|Fas|Aït Benhaddou|Varzazat|kale,tas|Kerpiç köy, “Gladyatör” başta olmak üzere pek çok filme sahne oldu.
-fesm:3|ma|Fas|II. Hasan Camii|Kazablanka|kutsal,deniz|Caminin bir bölümü denizin üstüne uzanır. Minaresi yaklaşık 200 metredir.
+cordob:1|ma|Fas|Kutubiyye Camii|Marakeş|kutsal|12. yüzyıldan kalan minare, Sevilla’daki Giralda’ya örnek oldu.
 sahara:10|ma|Fas|Çöl kervanı|Sahra|doga|Sahra dünyanın en büyük sıcak çölüdür. Yüzölçümü neredeyse Çin kadardır.
 tunis:1|tn|Tunus|Sidi Bu Said|Tunus|deniz,renk|Köyde duvarlar beyaz, kapı ve pencereler mavidir. Bu düzen 1915’ten beri korunur.
 sphinx:4|eg|Mısır|Kefren Piramidi|Gize|tas|Tepesindeki pürüzsüz bölüm, bir zamanlar bütün piramidi kaplayan kireç taşından kalmıştır.
@@ -222,7 +222,7 @@ osaka:3|jp|Japonya|Himeji Kalesi|Himeji|kale|Beyaz duvarları yüzünden “Ak B
 osaka:10|jp|Japonya|Matsumoto Kalesi|Nagano|kale|Siyah duvarlarıyla “Karga Kalesi” diye bilinir. Kulesi 16. yüzyıl sonundan kalmadır.
 nara:6|jp|Japonya|Nara geyikleri|Nara|kutsal,doga|Kentte binden fazla geyik serbestçe dolaşır. Bazıları kraker istemek için başını eğer.
 tokyo:3|jp|Japonya|Tokyo Skytree|Tokyo|gece,sehir,su|634 metrelik kule, dünyanın en yüksek kulesidir.
-chicago:6|us|ABD|Bulut Kapısı|Chicago|sehir|Halk ona “Fasulye” der. 168 çelik levhanın birleşim yerleri görünmesin diye parlatıldı.
+sevil:5|es|İspanya|Sevilla Alcázar’ı|Sevilla|sehir,doga|Hâlâ kullanılan en eski Avrupa kraliyet saraylarından biridir.
 vegas:9|us|ABD|Las Vegas tabelası|Nevada|renk,sehir|1959’da yapılan tabelanın tasarımcısı onu hediye saydı ve telif hakkı almadı.
 antelo:6|us|ABD|At Nalı Kıvrımı|Arizona|doga,su,tas|Colorado Irmağı burada kayayı oyarak neredeyse tam bir tur atar.
 liberty:4|us|ABD|Özgürlük Heykeli|New York|deniz,sehir|Dışı bakırdır. İlk yıllarda kahverengiydi, zamanla paslanarak yeşile döndü.
@@ -248,7 +248,7 @@ ushuai:9|ar|Arjantin|Les Éclaireurs Feneri|Beagle Kanalı|deniz|Dünyanın gün
 ushuai:10|aq|Antarktika|Buz dağları|Antarktika|deniz,doga|Bir buz dağının yaklaşık onda dokuzu suyun altındadır.
 angelf:3|ve|Venezuela|Roraima Dağı|Gran Sabana|doga|Düz tepeli dağ, Venezuela, Brezilya ve Guyana’nın sınırlarının buluştuğu yerdedir.
 bluemt:6|au|Avustralya|Üç Kız Kardeş|Mavi Dağlar|doga,tas|Okaliptüs yapraklarından yayılan yağ damlacıkları dağlara mavi bir pus verir.
-hobbit:6|nz|Yeni Zelanda|Hobbiton|Matamata|doga|“Yüzüklerin Efendisi” için kurulan köy, bir koyun çiftliğinin içindedir.
+isle:4|gb|Birleşik Krallık|Glenfinnan Viyadüğü|İskoçya|doga,tas|21 kemerli viyadük betondan yapıldı ve 380 metre uzunluğundadır.
 canary:4|es|İspanya|Teide|Tenerife|doga|3.715 metrelik yanardağ, İspanya’nın en yüksek noktasıdır.
 capri:0|it|İtalya|Corricella|Procida|deniz,renk|Balıkçılar evlerini denizden seçebilmek için farklı renklere boyarmış.
 faroe:5|fo|Faroe Adaları|Suðuroy|Faroe Adaları|deniz,doga|Faroe Adaları’nda koyun sayısı insan sayısından fazladır.
@@ -266,7 +266,7 @@ tur4:2|us|ABD|Sarmal merdiven|Yüksek Mahkeme, Washington||Beş katlı mermer me
 tur12:1|||Palyaço balıkları|||Vücudunu saran salgı, balığı deniz şakayığının iğnelerinden korur.
 tur15:5|||Boya kalemleri|||Kurşun kalemin içinde kurşun yoktur. Ucu grafit ve kilden yapılır.
 tur14:3|||Kral kelebeği|||Kral kelebekleri kışı geçirmek için binlerce kilometre göç eder.
-tur9:6|us|ABD|Rengârenk şemsiyeler|Las Vegas||Şemsiyenin ilk örnekleri yağmur için değil, gölge için yapıldı.
+lofot:0|||Deniz şakayığı|||Çiçeğe benzer ama hayvandır. Dokunaçlarıyla av yakalar.
 tur4:4|||Taş basamaklar|||Yukarıdan bakınca merdivenler altın orana benzeyen bir sarmal çizer.
 tur13:4|us|ABD|Şekerci dükkânı|Pensilvanya||Şekerleme, yüzyıllar boyunca eczanelerde ilaç gibi satıldı.
 tur16:9|us|ABD|Buharlı lokomotif|Green Bay||Lokomotifler tekerlek düzenine göre adlandırılır. Bu dizilim 2-8-0’dır.
@@ -344,8 +344,8 @@ mim1:1|ie|İrlanda|Trinity Kütüphanesi|Dublin||65 metrelik Uzun Oda’da 200.0
 mim1:0|us|ABD|Kongre Kütüphanesi|Washington||Dünyanın en büyük kütüphanelerindendir.
 mim3:4|us|ABD|Milwaukee Sanat Müzesi|Milwaukee||Calatrava’nın tasarladığı çatının kanatları gün içinde açılıp kapanır.
 mim4:6|fr|Fransa|Notre-Dame|Paris||2019’daki yangından sonra onarılan katedral, Aralık 2024’te yeniden açıldı.
-mim6:9|ae|Birleşik Arap Emirlikleri|Şeyh Zayed Camii|Abu Dabi||Caminin 82 kubbesi ve binden fazla sütunu vardır.
-mim8:6|fr|Fransa|Louvre Piramidi|Paris||Cam piramidi Ieoh Ming Pei tasarladı. 1989’da açıldı.
+pantheon:6|it|İtalya|Pantheon|Roma||Kubbesi, dünyanın en büyük donatısız beton kubbesidir.
+bath:0|gb|Birleşik Krallık|Bath Manastır Kilisesi|Bath||Ön cephesinde merdivenle göğe tırmanan melek heykelleri vardır.
 mim9:7|nl|Hollanda|Yel değirmenleri|Zaanse Schans||Değirmenler tahıl öğütmenin yanında kereste biçer, boya ve yağ üretirdi.
 mim10:7|fr|Fransa|Colmar|Alsas||Ahşap çatkılı evleriyle bu mahalleye “Küçük Venedik” denir.
 @z:hayvan

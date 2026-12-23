@@ -11,7 +11,7 @@ const MECH = {
 // Ayların teması. tag: o ay öne çıkan görseller
 const THEMES = [['Buz ve Işık', 'gece', ['#cfe9f5', '#1c4a63']], ['Köprüler ve Kanallar', 'su', ['#f1d9a8', '#5a3b2a']], ['Kadim Taşlar', 'tas', ['#f0d9ad', '#6b4a22']], ['Renk Mevsimi', 'renk', ['#ffe1ec', '#7c2f55']], ['Kaleler ve Saraylar', 'kale', ['#eadfc4', '#4a3a6b']], ['Büyük Doğa', 'doga', ['#dcefc9', '#2c5a2e']],
   ['Deniz Kıyıları', 'deniz', ['#d9f3f2', '#0f5f73']], ['Uzak Ufuklar', 'doga', ['#ffe3bd', '#8a4218']], ['Şehir Işıkları', 'sehir', ['#ffe08f', '#23305c']], ['Kadim Yollar', 'tas', ['#f3cf9b', '#7a3d14']], ['Kutsal Yapılar', 'kutsal', ['#f3e2b0', '#5b2333']], ['Işıklı Geceler', 'gece', ['#ffd98a', '#1b2a52']]].map(([name, tag, col]) => ({ name, tag, col }));
-const POOL = k => PICS.filter(p => p.set === k), PIC = id => PICS.find(p => p.id === id) || LEVELS.find(p => p.id === id) || DAILY.find(p => p.id === id);
+const POOL = k => PICS.filter(p => p.set === k), PIC = x => { const id = SWAP[x] || x, f = p => p.id === id; return PICS.find(f) || LEVELS.find(f) || DAILY.find(f); };
 const mixBy = (a, seed) => { a = a.slice(); const r = Engine.rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const Marathon = {

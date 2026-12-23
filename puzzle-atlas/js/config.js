@@ -13,14 +13,14 @@ const CFG = {
   time: no => no <= 5 ? 90 : no <= 14 ? 180 : no <= 20 ? 300 : no <= 35 ? 270 : 420,
   easyLevels: 5,                      // bu bölümlerde süre isteğe bağlıdır (Ayarlar ya da saate dokunma)
   timeLow: 15,                        // son bu kadar saniyede uyarı
-  extraTime: 30, extraTimePrice: 60,
+  extraTime: 30, extraTimePrice: 60,   // aynı altınla, hamle bitince extraMoves kadar hamle
   star3: par => Math.ceil(par * 1.25) + 1,      // bu kadar hamle veya altı: 3 yıldız
   star2: (par, budget) => Math.ceil((CFG.star3(par) + budget) / 2),
   extraMoves: 5,
   previewMs: 3000,
   peekMs: 5000,
   tutorialLevels: 3,
-  gold: { start: 250, base: 15, perStar: 15, firstClear: 25, replay: 0.4, record: 10, ad: 50 },
+  gold: { start: 250, base: 15, perStar: 15, firstClear: 25, replay: 0.4, record: 10 },
   jokers: {
     hint:   { start: 3, price: 40 },
     peek:   { start: 3, price: 20 },
