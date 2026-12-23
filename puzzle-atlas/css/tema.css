@@ -195,12 +195,12 @@ div.land{position:absolute;left:0;right:0;background:linear-gradient(var(--g1),v
 .avs.wide{grid-template-columns:repeat(4,1fr);padding:0 16px;justify-items:center}@media(min-width:620px){.avs.wide{grid-template-columns:repeat(8,1fr)}}
 .dhero .flag{margin-bottom:9px;box-shadow:0 2px 5px #0005}.gname b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.gm-daily .gname b,.gm-tour .gname b{font-size:17px}
 .lig .ltop{padding-bottom:16px}.cta .ic{stroke-width:2.6}
-@media(min-height:740px) and (max-width:799px){.jokers.six{grid-template-columns:repeat(3,1fr);gap:9px 8px}.jokers.six button{grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:10px;min-height:54px;font-size:14px;letter-spacing:0;padding:4px 6px}.jokers.six em{right:-10px;top:-5px}}
-@media(max-height:739px) and (max-width:799px){.jokers.six button{font-size:11.5px;align-content:start}}
+@media(min-height:740px) and (max-width:599px) and (max-aspect-ratio:11/20){.jokers.six{grid-template-columns:repeat(3,1fr);gap:9px 8px}.jokers.six button{grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:10px;min-height:54px;font-size:14px;letter-spacing:0;padding:4px 6px}.jokers.six em{right:-10px;top:-5px}}
+@media(max-width:799px) and (min-aspect-ratio:11/20){.jokers.six button{font-size:11.5px;align-content:start}}
 .combo{background:none!important;box-shadow:none!important}
 .mtop{position:relative}
 .c-day>.i3,.c-mar>.i3{width:64px!important;height:64px!important;right:6px;top:6px}
-@media(min-height:740px) and (max-width:799px){.jokers.six button{column-gap:15px}}
+@media(min-height:740px) and (max-width:599px) and (max-aspect-ratio:11/20){.jokers.six button{column-gap:15px}}
 .who{max-width:270px}.mtop .gold{margin-left:auto}
 .menu .hero{max-width:none;width:100%}
 @media(max-width:379px){.mtop{gap:4px;padding:10px 8px 6px}.mtop .round{width:44px;height:44px}.who .face{width:46px!important;height:46px!important}.who>span:last-child{padding-left:22px;margin-left:-22px;font-size:14px}.who small{white-space:nowrap}.mtop .gold{padding:0 5px 0 3px;gap:3px;font-size:14.5px}.mtop .gold .i3{width:22px!important;height:22px!important}.gplus{width:22px;height:22px}}
@@ -212,3 +212,5 @@ div.land{position:absolute;left:0;right:0;background:linear-gradient(var(--g1),v
 .nav em{background:#d8234a!important}.pins .on .pb em{background:#b85400}.done em{background:#1f7a2c}.done.s3 em{background:#ffc21f}
 .mecard small,.duelp .mecard .muted{color:#fff!important}
 .tiles small{color:#0f6a92}
+/* kısa ve geniş dik ekranlar: süs payı kısılır, yer tahtaya kalır */
+@media(orientation:portrait) and (min-aspect-ratio:1/2){.game{padding:6px 8px 7px;gap:5px}.hwrap{padding:3px 10px 4px;gap:3px;border-radius:14px}.prog{height:14px}.prog b{line-height:15px;font-size:12px}.hud.st~.prog{height:6px}.hud b{line-height:1.1}.hud .mechs span{padding-block:2px}.game .jokers button{min-height:62px;padding:3px 0 4px}.game .jokers .i3{width:27px!important;height:27px!important}.game .lookb{min-height:48px;margin-bottom:4px}.jokers{padding-bottom:3px}}

@@ -56,3 +56,5 @@ Tekrar çalıştırma: `node tools/test-kararli.js sekme` (ayrıca `kayit`, `pan
 - Görsel kesim testi eskiydi (Yunanistan eklenmeden önceki akış). Yenilendi: 130 görsel doğru bölümde. 3.588 parçadan 3'ünde sütun dokusu yüzünden 3-4 piksellik ölçüm oynaması var.
 - Düello testi bilgisayar çok yüklüyken bir kez kaldı, tek başına üç kez geçti.
 - Denenmeyen: gerçek telefon, Safari, Firefox, çevrimiçi sunucu testleri.
+- Yeni görünüm kısa ekranlarda ve dik tablette tahtayı küçültmüştü (768×1024'te 744 → 656 piksel). Düzeltildi; 16 ekran boyutunda eskisinden küçük değil. `test-tema.js` bunu ve titreşim/animasyon ayarlarını denetliyor.
+- İşlemci 4 kat yavaşlatılmışken yedi ekranda saniyede 60 kare ölçüldü (masaüstü Chromium).
