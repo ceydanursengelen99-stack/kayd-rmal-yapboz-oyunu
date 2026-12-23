@@ -32,7 +32,7 @@ const store = {
   // Oyun iki sekmede açıksa: öteki sekmenin kaydını al, üstüne eski hâli yazma
   listen: () => addEventListener('storage', e => { if (e.key !== store.KEY || !e.newValue) return; store.load(); store.subs.forEach(f => f()); }),
   quiet() { try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); } catch {} },   // ekranı yeniden çizdirmeden kaydet
-  reset() { store.S = store.fresh(); store.save(); },
+  reset() { try { localStorage.removeItem(store.KEY + '-yedek'); } catch {} store.S = store.fresh(); store.save(); },
 
   // --- ilerleme ---
   done: id => !!store.S.levels[id],

@@ -255,3 +255,4 @@ textarea{width:100%;border:2px solid var(--sage);border-radius:14px;padding:10px
 @media(max-height:480px){.menu .hero{height:104px}.menu .globe{height:150px}.menu .htxt{padding:14px 0 6px}}
 @media(max-width:379px){.mtop{gap:4px;padding-left:12px;padding-right:12px}.mtop .gold{padding:0 9px}.mtop .gold .ic:last-child{display:none}}
 @media(max-width:349px){.mtop .who b{font-size:13px}}
+.priv{text-align:left}.priv h3{margin:18px 0 4px;font-size:18px}.priv p{margin:0}.priv .muted{margin-top:18px}
