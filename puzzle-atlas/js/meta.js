@@ -21,10 +21,10 @@ const Cal = {
 };
 
 // Kazanılabilen her şey. rare: nadir
-const TITLES = { gezgin: ['Gezgin', 'Başlangıç unvanı'], kasif: ['Kaşif', '10 bölüm tamamla'], dunya: ['Dünya Gezgini', '15 farklı ülkeyi keşfet'], usta: ['Atlas Ustası', 'Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş'],
+const TITLES = { gezgin: ['Gezgin', 'Başlangıç unvanı'], kasif: ['Kaşif', '10 bölüm tamamla'], dunya: ['Dünya Gezgini', '15 farklı ülkeyi keşfet'], usta: ['Globix Ustası', 'Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş'],
   maraton: ['Maratoncu', 'Bir maratonda 20 etap tamamla'], sampiyon: ['Hafta Sonu Şampiyonu', 'Bir turnuvada altın kupa kazan'], mevsim: ['Mevsim Yolcusu', 'Bir mevsim etkinliğini bitir'], duellocu: ['Düellocu', '5 düello kazan'], elmas: ['Elmas Yıldız', 'Elmas Lig’e çık'] };
 const FRAMES = { yok: ['Sade', 'Başlangıç'], yaprak: ['Defne', '5. seviyeye ulaş'], gumus: ['Gümüş Halka', 'Gümüş Lig’e çık'], altin: ['Altın Halka', 'Altın Lig’e çık'], platin: ['Platin Halka', 'Platin Lig’e çık'], elmas: ['Elmas Halka', 'Elmas Lig’e çık'], maraton: ['Maraton Kordonu', 'Bir maratonda 15 etap tamamla'], turnuva: ['Turnuva Tacı', 'Turnuvada dört bulmacayı da bitir'], mevsim: ['Mevsim Çelengi', 'Bir mevsim etkinliğinde 4 bulmaca bitir'] };
-const COVERS = { klasik: ['Okyanus', 'Başlangıç kapağı', '#1f62d6', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34e', 'trophy'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#20365e', '#7ff0e6', 'rare'] };
+const COVERS = { klasik: ['Lacivert Deri', 'Başlangıç kapağı', '#12365e', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34e', 'trophy'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#20365e', '#7ff0e6', 'rare'] };
 // Görevlerin üçünü de bitirince gelen nadir mühürler
 const SEALS = [['Pusula Gülü', 'compass'], ['Kervan', 'map'], ['Fener', 'flame'], ['Göçmen Kuş', 'plane'], ['Kutup Yıldızı', 'star'], ['Eski Harita', 'passport'], ['Defne', 'trophy'], ['Sonsuzluk', 'endless'], ['Mıknatıs Taşı', 'magnet'], ['Göz', 'eye'], ['Şafak', 'daily'], ['Hazine', 'gift']];
 const LEAGUES = [ // up: çevrimdışı yükselme puanı, keep: ligde kalma puanı

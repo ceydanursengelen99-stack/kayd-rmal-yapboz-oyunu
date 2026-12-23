@@ -46,7 +46,10 @@ const Sound = {
       // Yerine oturan parça: tok bir tıkırtı ve üstüne yükselen tını
       merge: () => { n(160, 0, .09, .16, 'sine', 90); for (let i = 0; i < Math.min(4, x); i++) { n(P[i + 1], .03 + i * .06, .34, .12); n(P[i + 1] * 2, .03 + i * .06, .18, .045); n(P[i + 1] * 1.5, .05 + i * .06, .3, .03, 'triangle'); } },
       soft: () => { for (let i = 0; i < Math.min(3, x); i++) n(P[i] / 2, i * .12, .9, .07); },
-      combo: () => [0, 2, 4].forEach((s, i) => n(P[Math.min(7, x + s - 1)], .12 + i * .055, .3, .1, 'triangle')),
+      // Kombo sesi her adımda bir nota yükselir, sekizincide bir üst oktava geçip orada kalır
+      combo: () => { const i = Math.min(11, x - 1), f = P[i % 8] * (i > 7 ? 2 : 1); n(f, .1, .28, .09, 'triangle'); n(f * 1.26, .16, .26, .06, 'triangle'); },
+      // Yeni kademe: kademe büyüdükçe uzayan kısa fanfar; 6. kademe (20 kombo) kendi bitişiyle ayrılır
+      tier: () => { const L = [392, 523, 659, 784, 1047, 1319, 1568].slice(0, 2 + x); L.forEach((f, i) => { n(f, .1 + i * .07, .34, .085, 'triangle'); n(f / 2, .1 + i * .07, .3, .04); }); if (x > 5) [1047, 1319, 1568, 2093].forEach(f => n(f, .1 + L.length * .07, .9, .05)); },
       win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => { n(f, i * .1, .6, .11); n(f / 2, i * .1, .6, .06, 'triangle'); }),
       record: () => [784, 1047, 1319, 1568, 1319, 1568].forEach((f, i) => n(f, i * .09, .4, .1, 'triangle')),
       league: () => [392, 523, 659, 784].forEach((f, i) => { n(f, i * .16, .7, .1, 'triangle'); n(f * 1.5, i * .16, .7, .05); }),
@@ -54,6 +57,7 @@ const Sound = {
       fail: () => [392, 349, 330].forEach((f, i) => n(f, i * .16, .4, .07)),
       coin: () => { n(988, 0, .08, .07, 'triangle'); n(1319, .07, .25, .07, 'triangle'); },
       tick: () => n(880, 0, .05, .06, 'triangle'),
+      chest: () => { n(150, 0, .1, .16, 'sine', 80); n(320, .1, .22, .06, 'sawtooth', 520); [784, 988, 1175, 1568].forEach((f, i) => n(f, .34 + i * .08, .45, .08, 'triangle')); },
       tap: () => n(520, 0, .05, .05, 'triangle'),
     })[k](); } catch {}
   },

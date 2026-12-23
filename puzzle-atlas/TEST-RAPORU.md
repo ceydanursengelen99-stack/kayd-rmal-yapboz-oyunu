@@ -113,3 +113,56 @@ Sonsuz mod benzetimi: hamlelerinin %30'u boşa giden oyuncu ortanca 9 görsel, %
 - Ana menü ve bölüm sonu penceresi 9 ekran boyutunda (320×568 – 1366×650) kaydırmadan sığıyor: `node tools/test-kalite.js sigma`. Bölüm yolu, albüm gibi uzun listeler kayar, kaydırma çubuğu görünmez.
 - ×4 ve ×5 komboda telefon titrer, ekran sarsılır. Titreşim ve animasyon ayarlarına uyar. iPhone tarayıcısı titreşimi desteklemediği için orada yalnızca ekran sarsılır. Gerçek telefonda denenmedi.
 - İlk bölümde 6 adımlı öğretici; atlanabilir, Ayarlar'dan yeniden oynanır.
+
+## GLOBIX V3.0 (23 Aralık 2026)
+Bütün denemeler masaüstü Chromium'da, telefon/tablet boyutu taklit edilerek yapıldı. Gerçek telefon, Safari ve Firefox test edilemedi.
+
+| # | Test | Sonuç |
+|---|---|---|
+| 1 | Eski kayıtlar | Geçti |
+| 2 | Yeni ad eski kaydı bozmuyor (anahtar aynı) | Geçti |
+| 3 | GLOBIX bütün ekranlarda | Geçti (16 ekran) |
+| 4 | 50 Türkiye bölümü | Geçti, hepsi sürükleyerek bitirildi |
+| 5 | Öğretici | Geçti |
+| 6 | Ana menü referansa uygun | Geçti (gözle karşılaştırma) |
+| 7 | Küre ana görsel | Geçti (390×844'te ekranın %40'ı) |
+| 8 | Fotoğraf kalitesi | Geçti (gözle) |
+| 9 | Simgeler aynı tarzda | Geçti (gözle); ok, çarpı, kilit gibi küçük işaretler çizgi simge |
+| 10 | Düğme karşıtlığı | Düz zeminli yazılar geçti; renk geçişli düğmeler yalnızca gözle bakıldı |
+| 11 | Mobil taşma | Geçti |
+| 12 | Masaüstü boşluğu | Geçti (1024, 1366, 1440, 1920) |
+| 13 | Menü düğmeleri | Geçti |
+| 14 | Küre haritayı açıyor | Geçti |
+| 15 | Harita yakınlaştırma ve sürükleme | Geçti |
+| 16 | Yol, durakların ortasından geçiyor | Geçti |
+| 17 | Ülke kilitleri | Geçti |
+| 18 | Her 50 bölümde yeni ülke | Geçti (Türkiye → Yunanistan → İtalya kilidi). İtalya ve sonrasının bölümleri henüz yok |
+| 19 | Kombo her yerde aynı | Geçti (oyun, kayıt, sonuç penceresi, kart) |
+| 20 | Kombo kademeleri | Geçti |
+| 21 | Bağı bozup yeniden kurarak puan | Geçti, puan gelmiyor |
+| 22 | Sonsuz toplam korunuyor | Geçti |
+| 23 | Saat görseli bekliyor | Geçti |
+| 24 | Rekor kaydı | Geçti |
+| 25 | Jokerli/jokersiz ayrımı | Geçti |
+| 26 | Paylaşım kartı doğru | Geçti |
+| 27 | 50 maraton etabı çözülebilir | Geçti |
+| 28 | Günlük yarış herkeste aynı | Geçti |
+| 29 | Zen baskısız | Geçti |
+| 30 | İki oturumla düello | Geçti |
+| 31 | Sunucu isteyenler gizli | Geçti |
+| 32 | Ses ayarları | Geçti; sesin kendisi kulakla dinlenemedi |
+| 33 | Azaltılmış hareket | Geçti |
+| 34 | Ödüller bir kez | Geçti |
+| 35 | Yenilemede kayıp yok | Geçti |
+| 36 | Yüklenmeyen görsel | Geçti |
+| 37 | Hızlı hamleler | Geçti |
+| 38 | Konsol hatası | Geçti |
+| 39 | Animasyon oyunu yavaşlatmıyor | Geçti (masaüstü); gerçek telefonda test edilemedi |
+| 40 | İlerleme ekranlar arasında tutarlı | Geçti |
+
+- Bilinen kalan: kesim ölçümü 3.588 parçanın 2'sinde "kaldı" yazıyor (Akropolis Müzesi, Knossos Sarayı). Kayma 3-6/720 piksel; tekrar eden dokuda ölçümün şaşırması olarak değerlendirildi, tek tek kanıtlanmadı.
+- İki test kuyruğu birden çalışınca bölüm testleri 170 saniyelik sınırı aştı; tek başına çalıştırılınca hepsi geçti.
+- Test sırasında bulunup düzeltilenler: arkadaştan yarış gelince alt menüde uyarı noktası yoktu (çevrimiçi kısım); 360 ve 1024 genişlikte mod düğmesi yazısı taşıyordu; sonsuz sonuç penceresinde kutular boşluk bırakıyordu; 320 genişlikte pasaport başlığı kesiliyordu.
+- Çevrimiçi kod kapalı duruyor; yerel Firebase kopyasında 59 denetimin hepsi geçti. Gerçek sunucuda denenmedi.
+- Sonsuz mod: hamlelerinin %15'i boşa giden oyuncu ortanca 14, %30'u boşa giden 9 görsel tamamlıyor. Renk eşikleri kusursuz oyunda 1., 2., 8., 20. ve 34. görselde; %40 boşa hamlede 1., 3., 12., 35. ve 64. görselde geçiliyor.
+- Ana menü ilk açılışta yaklaşık 2,6 MB (sıkıştırmasız) indiriyor. İşlemci 4 kat yavaşken yerel sunucudan 2 saniyede açıldı; gerçek ağ hızı ölçülmedi.

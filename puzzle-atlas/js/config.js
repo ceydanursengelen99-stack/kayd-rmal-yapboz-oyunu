@@ -22,7 +22,20 @@ const CFG = {
   previewMs: 3000,
   peekMs: 5000,
   tutorialLevels: 3,
-  quakeFrom: 4,                       // bu çarpandan başlayarak telefon ve ekran sarsılır
+  // Kombo kademeleri. Puan çarpanından bağımsızdır: çarpan comboMax'ta durur, kombo ve kademe büyümeye devam eder.
+  // big: kademeye ilk girişte büyük kutlama; vib: titreşim deseni
+  combos: [
+    { from: 1, k: 1, t: 'Güzel!' },
+    { from: 4, k: 2, t: 'Harika!', big: 1, vib: [30, 30, 40] },
+    { from: 6, k: 3, t: 'Muhteşem!', big: 1, vib: [40, 40, 60] },
+    { from: 9, k: 4, t: 'Efsanevi!', big: 1, vib: [50, 40, 50, 40, 90] },
+    { from: 13, k: 5, t: 'Globix Ustası!', big: 1, vib: [60, 40, 60, 40, 110] },
+    { from: 20, k: 6, t: 'Efsanevi Seri!', big: 1, vib: [70, 40, 70, 40, 130] },
+  ],
+  tier: n => { let t = null; for (const c of CFG.combos) if (n >= c.from) t = c; return t; },
+  // Puan rengi: [alt sınır, renk sınıfı]. Yalnızca görünüştür, lig ya da ödül anlamı taşımaz.
+  tints: [[1000000, 5], [500000, 4], [100000, 3], [10000, 2], [1000, 1], [0, 0]],
+  tint: n => 'tn' + CFG.tints.find(t => (n || 0) >= t[0])[1],
   gold: { start: 250, base: 15, perStar: 15, firstClear: 25, replay: 0.4, record: 10 },
   jokers: {
     hint:   { start: 3, price: 40 },
@@ -33,13 +46,15 @@ const CFG = {
   },
   login: [25, 35, 50, 60, 75, 100, 200],        // 7 günlük giriş ödülü (altın)
   endless: {
-    size: stage => stage <= 2 ? 3 : stage <= 6 ? 4 : 5,
+    size: s => s <= 3 ? 3 : s <= 7 ? 4 : s <= 12 ? 5 : s <= 20 ? 6 : s % 3 ? 6 : 5,   // 21'den sonra her üçüncüsü soluklanma tahtası
+    moveBonus: 40, secBonus: 5,                 // biten her görselde kalan hamle ve saniye başına puan (satın alınanlar sayılmaz)
     startFactor: 2.2,
     gain: stage => Math.max(1, 1.5 - stage * 0.05), // yeni görselin çözümü × bu = kazanılan hamle
     carry: par => Math.ceil(par * .5) + 3,             // önceki görselden en çok bu kadar hamle devreder
-    startTime: 100, timeGain: { 3: 40, 4: 75, 5: 130 },
+    startTime: 100, timeGain: { 3: 40, 4: 75, 5: 130, 6: 215 },
     timeCarry: 60,                              // devreden en çok süre (sn)
     giftCap: 1,                                 // görsel başına en çok kombo hediyesi
+    gold: n => Math.min(120, n * 6),            // biten görsel başına altın, oyun başına en çok 120
     comboGift: 1,                               // 5'li komboda ek hamle
     previewMs: 1800,
   },

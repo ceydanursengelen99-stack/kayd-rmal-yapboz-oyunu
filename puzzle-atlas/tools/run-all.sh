@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, on altı grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-16>
+# Bütün testler, on yedi grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-17>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
@@ -19,6 +19,7 @@ case "$2" in
 13) for k in puan saat foto ulke duello hiz; do r q-$k node tools/test-kalite.js $k; done;;
 14) for k in cozum1 cozum2 cozum3 cozum4; do r q-$k node tools/test-kalite.js $k; done;;
 15) for k in yol en1 en2 sigma; do r q-$k node tools/test-kalite.js $k; done;;
+17) for k in ad menu kombo sure odul; do r g-$k node tools/test-globix.js $k; done;;
 11) for k in sekme kayit pano liste mod; do r k-$k node tools/test-kararli.js $k; done;;
 esac
 wait; grep -E 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/[a-z]*[!gn]; echo "geçen: $(cat "$L"/*[!gn] | grep -c GEÇTİ)"

@@ -1,4 +1,4 @@
-/* Puzzle Atlas görsel katmanı. Yerleşim style.css'te; burada renk, ışık, 3D düğme ve hareket var.
+/* GLOBIX görsel katmanı. Yerleşim style.css'te; burada renk, ışık, 3D düğme ve hareket var.
    Her mod kendi rengini --a (ana), --b (eş renk), --d (koyu, üstüne beyaz yazılır) ve --t (sayfa zemini) ile alır. */
 :root{--a:#35b8f4;--b:#26dcc4;--d:#1f5fd0;--d2:#1787b8;--t:#e6f3ff;--t2:#f7fbff;--turk:#26dcc4;--mor:#9674f5;--mercan:#ff6b71;--sari:#ffd34e;--yesil:#79cd65;--mavi:#35b8f4;
   --but:inset 0 2px 1px #ffffffb0,inset 0 -3px 2px #0000001f;--card:0 2px 0 #fff inset,0 8px 20px #20365e1f}

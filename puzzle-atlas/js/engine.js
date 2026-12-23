@@ -199,7 +199,14 @@ class Game {
     const clean = this.assisted || this.endless ? 0 : S.clean, stars = this.used <= CFG.star3(this.par) ? 3 : this.used <= CFG.star2(this.par, this.budget) ? 2 : 1;
     return { links, complete: S.complete, clean, bonusMoves, bonus, seconds, timeBonus, total: links + S.complete + clean + bonus + timeBonus, stars, used: this.used, maxCombo: this.maxCombo, assisted: this.assisted, spent: Math.round(this.spent), timed: this.time !== null };
   }
-  toJSON() { return { ...this }; }
+  // Biten oyunun tek ve değişmez sonucu. Başarı ekranı, paylaşım kartı, profil ve rekorlar yalnızca bunu okur.
+  //   maxCombo: ulaşılan en uzun kombo (sınırsız), maxMult: kullanılan en büyük puan çarpanı
+  result(more = {}) {
+    return this.sealed ||= Object.freeze({ ...this.finish(), maxMult: Math.max(1, Math.min(this.maxCombo, CFG.score.comboMax)), ...more });
+  }
+  // Sonsuz modda biten görselin puanı. Sonradan alınan hamle ve süre bonusa girmez.
+  stageBonus() { const E = CFG.endless, m = Math.max(0, this.left - this.extra), s = this.time === null ? 0 : Math.max(0, Math.floor(this.time) - this.extraTime); return { m, s, done: CFG.score.complete, moves: m * E.moveBonus, secs: s * E.secBonus, sum: CFG.score.complete + m * E.moveBonus + s * E.secBonus }; }
+  toJSON() { const { sealed, ...g } = this; return g; }
   // Otomatik çözücü: bölümün çözülebildiğini kanıtlar ve hamle hakkını hesaplar. Yalnızca oyuncunun yapabildiği işlemleri kullanır.
   step(seen) {
     if (this.miss) return this.guess(this.miss.ok);

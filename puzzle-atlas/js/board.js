@@ -113,9 +113,21 @@ class BoardView {
     lit.forEach(v => { const f = this.tiles[v]; f.classList.remove('lit'); f.offsetWidth; f.classList.add('lit'); setTimeout(() => f.classList.remove('lit'), 600); });
     if (res.calm || !res.fresh.length) return;
     const m = res.made.length, S = c * n, x = Math.max(60, Math.min(S - 60, sx / m)), y = Math.max(40, Math.min(S - 20, sy / m));
+    const T = CFG.tier(res.combo), up = tierUp(res.combo), fx = FXON() ? store.S.set.fx : 0, side = y < 90 ? S - 24 : 24;
     if (res.points) this.spawn('pts' + (res.points >= 1000 ? ' hi' : ''), x, y, '+' + num(res.points), 950);
-    if (res.mult > 1) this.spawn('combo c' + res.mult, S / 2, y < 90 ? S - 24 : 24, `Kombo ×${res.mult}`, 900);   // kenarda durur, resmi kapatmaz
-    if (res.mult > 1) for (let i = 0; i < 2 + res.mult * 2; i++) { const p = this.spawn('spark', x, y, '', 750), a = Math.random() * 6.3, r = c * (.5 + Math.random()); p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); }
+    // Yazı hep kenarda durur, fotoğrafı kapatmaz. Büyük olanı yalnızca yeni kademede çıkar.
+    if (up) this.spawn('combo big ck' + T.k, S / 2, side, `${T.t} ${res.combo} kombo`, 1300); else this.spawn('combo ck' + T.k, S / 2, side, res.combo > 1 ? `${res.combo} kombo` : T.t, 900);
+    if (!fx) return;
+    const k = (up ? 5 + T.k * 3 : 3) * (fx > 1 ? 1.6 : 1) | 0;
+    for (let i = 0; i < k; i++) { const p = this.spawn('spark ck' + T.k + (i % 3 ? '' : ' st'), x, y, '', 800), a = i / k * 6.3 + Math.random() * .5, r = c * (.5 + Math.random() * (up ? 1.1 : .5)); p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); }
+    if (up) this.spawn('ringfx ck' + T.k, S / 2, S / 2, '', 900);
+    if (res.points && T.k > 1) this.flow(x, y, T.k);
+  }
+  // Puan, birleşme yerinden puan sayacına akar
+  flow(x, y, k) {
+    const to = document.getElementById('score')?.getBoundingClientRect(), b = this.el.getBoundingClientRect(); if (!to) return;
+    for (let i = 0; i < 4; i++) { const d = document.createElement('i'); d.className = 'flow ck' + k; document.body.append(d); const ax = b.left + x + (i - 1.5) * 10, ay = b.top + y, bx = to.left + to.width / 2, by = to.top + to.height / 2;
+      d.animate([{ transform: `translate(${ax}px,${ay}px) scale(1)`, opacity: 1 }, { transform: `translate(${(ax + bx) / 2 + (i - 1.5) * 26}px,${(ay + by) / 2}px) scale(1.15)`, opacity: 1, offset: .5 }, { transform: `translate(${bx}px,${by}px) scale(.4)`, opacity: .3 }], { duration: 620, delay: 120 + i * 60, easing: 'cubic-bezier(.4,0,.4,1)', fill: 'both' }).onfinish = () => d.remove(); }
   }
 }
 

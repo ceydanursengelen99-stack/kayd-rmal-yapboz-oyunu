@@ -1,4 +1,4 @@
-Puzzle Atlas içinde kullanılan yazılım, simge ve yazı tiplerinin lisansları.
+GLOBIX içinde kullanılan yazılım, simge ve yazı tiplerinin lisansları.
 Fotoğrafların sahipleri ve CC BY 2.0 lisansı oyunda: Ayarlar > Görseller hakkında.
 Harita verisi: Natural Earth (kamu malı).
 

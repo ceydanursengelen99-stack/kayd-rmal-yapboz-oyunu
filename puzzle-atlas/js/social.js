@@ -34,7 +34,7 @@ function Friends({ go, open }) {
   if (!Net.A) return html`<section class="page"><${Top} title="Arkadaşlar" go=${go}/><${AuthForm} done=${() => go('friends')}/></section>`;
   const act = async f => { if (busy) return; setBusy(true); try { await f(); } catch (e) { open({ k: 'toast', text: Net.say(e) }); await Net.refresh(); } setBusy(false); };
   const share = async () => {
-    const text = `Puzzle Atlas’ta benimle yarış! Kullanıcı adım: ${Net.A.name}`, url = Net.link();
+    const text = `GLOBIX’te benimle yarış! Kullanıcı adım: ${Net.A.name}`, url = Net.link();
     open({ k: 'text', title: 'Davet bağlantın', text: text + '\n' + url });
   };
   const P = Net.pairs || [], inn = P.filter(p => !p.ok && p.from !== Net.A.uid), out = P.filter(p => !p.ok && p.from === Net.A.uid), fr = P.filter(p => p.ok).sort((a, b) => (b.race && !b.mine) - (a.race && !a.mine) || (b.race?.at || 0) - (a.race?.at || 0));

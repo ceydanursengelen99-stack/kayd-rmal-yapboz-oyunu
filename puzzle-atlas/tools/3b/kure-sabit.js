@@ -1,0 +1,3 @@
+// WebGL yoksa gösterilecek hazır küre: oyundaki tuvali saydam zeminle resme çevirir. Sunucu: 8123. node tools/3b/kure-sabit.js <çıktı.png>
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:900,height:1400}});await p.goto('http://localhost:8123/');await p.waitForSelector('#globe.in');
+const d=await p.evaluate(()=>{const G=PA_GLOBE;G.on=false;cancelAnimationFrame(G.raf);G.still=true;G.cv.width=G.cv.height=900;G.gl.viewport(0,0,900,900);G.draw(performance.now());return G.cv.toDataURL('image/png')});require('fs').writeFileSync(process.argv[2],Buffer.from(d.split(',')[1],'base64'));await b.close()})();

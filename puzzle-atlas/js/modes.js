@@ -99,6 +99,7 @@ const Modes = {
   // Sonucu kaydeder, ödülleri verir
   finish(d, g) {
     const S = store.S, won = g.won, out = { won, news: [], gold: 0, prev: 0 }; let r, league = 0;
+    const R0 = g.result(), cb = R0.maxCombo;
     if (d.mode === 'code') { const e = S.duels.open[d.duel], m = e ? e.me : Modes.race(g); if (m) { delete S.runs[d.key]; store.save(); return { r: { ...m, left: 0, sec: 0, stars: 0 }, out: { ...out, won: m.p === 100, old: true, xp: 0 } }; } }   // düello yalnızca bir kez sonuçlanır
     if (d.mode === 'marathon' || d.mode === 'event') {
       r = won ? Modes.stage(d, g) : { p: Modes.pct(g), s: 0, t: Math.round(g.spent), m: g.used, stars: 0 };
@@ -114,15 +115,15 @@ const Modes = {
       if (c > (R.cup || 0)) { R.cup = c; S.own.trophy['tur:' + d.k] = c; Meta.cheer({ k: 'item', kind: 'trophy', id: 'tur:' + d.k, name: ['', 'Bronz', 'Gümüş', 'Altın'][c] + ' turnuva kupası' }); Meta.give('stamp', 'tur:' + d.k); if (c >= 2) Meta.give('frame', 'turnuva'); if (c === 3) { Meta.give('title', 'sampiyon'); Meta.give('cover', 'turnuva'); } out.gold += [0, 60, 120, 250][c]; }
       if (out.record) Net.post('t_' + d.k, { s: Tour.total(d.k), t: 0, m: Tour.count(d.k) });
     } else if (d.mode === 'daily') {
-      r = Modes.race(g); const k = d.day, o = S.drace[k], top = Modes.dailyBest(); out.prev = o?.s || 0; out.record = r.s > out.prev; if (out.record) S.drace[k] = { s: r.s, p: r.p, m: r.m, t: r.t, n: (o?.n || 0) + 1, f: o ? o.f ?? o.s : r.s };   // f: ilk deneme else if (o) o.n = (o.n || 0) + 1;
+      r = Modes.race(g); const k = d.day, o = S.drace[k], top = Modes.dailyBest(); out.prev = o?.s || 0; out.record = r.s > out.prev; if (out.record) S.drace[k] = { s: r.s, p: r.p, m: r.m, t: r.t, cb, n: (o?.n || 0) + 1, f: o ? o.f ?? o.s : r.s };   // f: ilk deneme else if (o) o.n = (o.n || 0) + 1;
       league = Math.max(0, r.s - out.prev) / 10; if (won) Object.assign(out, store.winDaily({ total: r.s, used: r.m, spent: r.t }, d.level, k), { prev: o?.s || 0, record: r.s > (o?.s || 0) }); if (top && r.s > top) (out.news ||= []).unshift('Tüm günlerin en yüksek puanı'); if (out.record) Net.post('d_' + k, { s: r.s, t: r.t, m: r.m });
     } else if (d.mode === 'zen') {
       r = { p: 100, s: 0, t: Math.round(g.spent), m: g.used, stars: 0 }; const Z = S.zen.done[d.level.id] ||= {}; out.first = !Z[d.n]; Z[d.n] = (Z[d.n] || 0) + 1; out.gold = out.first ? 10 + d.n * 2 : 3;
     } else { r = Modes.race(g); Duel.mine(d, r); if (won) out.gold = 20; }
     if (won && d.level.set) S.pics[d.level.id] ||= store.today();
     S.gold += out.gold - (d.mode === 'daily' && won ? out.gold : 0);      // günlük ödül winDaily içinde eklendi
-    delete S.runs[d.key]; const m = Meta.done({ mode: d.mode, id: d.level.id, title: d.level.title, score: r.s, stars: r.stars, spent: r.t, used: r.m, lost: !won, combo: g.maxCombo, league, record: won && out.record && out.prev > 0 && d.mode !== 'zen', recText: { marathon: 'Etap rekoru', daily: 'Günün yeni rekoru', tour: 'Turnuva rekoru', event: 'Etkinlik rekoru' }[d.mode] });
-    return { r, out: { ...out, ...m } };
+    delete S.runs[d.key]; const m = Meta.done({ mode: d.mode, id: d.level.id, title: d.level.title, score: r.s, stars: r.stars, spent: r.t, used: r.m, lost: !won, combo: cb, league, record: won && out.record && out.prev > 0 && d.mode !== 'zen', recText: { marathon: 'Etap rekoru', daily: 'Günün yeni rekoru', tour: 'Turnuva rekoru', event: 'Etkinlik rekoru' }[d.mode] });
+    return { r: { ...r, cb }, out: { ...out, ...m } };
   },
   dailyBest: () => Math.max(0, ...Object.values(store.S.drace).map(r => r.s)),
   // Ekrandan gelen bilgiyi tarife çevirir

@@ -2,8 +2,8 @@
 const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
   fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: Object.fromEntries(Object.entries(CFG.jokers).map(([k, j]) => [k, j.start])),
-    levels: {}, endless: { best: 0, assisted: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
-    claims: {}, world: {}, dlog: {}, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, timed: false } }),
+    levels: {}, endless: { best: 0, assisted: 0, cb: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
+    claims: {}, world: {}, dlog: {}, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false } }),
   today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
   // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
   mend(f, o) {
@@ -77,6 +77,7 @@ const store = {
   best: (id, clean) => { const r = store.S.levels[id]; return !r ? 0 : clean === undefined ? Math.max(r.best, r.assisted) : clean ? r.best : r.assisted; },
   totalScore: () => LEVELS.reduce((s, l) => s + store.best(l.id), 0),
   totalStars: c => Object.entries(store.S.levels).reduce((s, [k, r]) => s + (!c || k.startsWith(c + '-') ? r.stars : 0), 0),
+  maxCombo: () => Math.max(store.S.endless.cb || 0, ...Object.values(store.S.levels).map(r => r.cb || 0), 0),   // yardımsız oyunlardaki en uzun kombo
   record: () => Math.max(0, ...LEVELS.map(l => store.best(l.id, true))),   // genel rekor: yardımsız
 
   winLevel(l, r) {
@@ -105,11 +106,14 @@ const store = {
   countryReady: c => store.countryDone(c) && !store.S.claims[c.code],
   claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold; for (const k in S.jok) S.jok[k] += CFG.countryJokers; store.save(); return true; },
   rewards: () => STOPS.filter(store.stopReady).length + COUNTRIES.filter(store.countryReady).length,
-  endEndless(g, stage) {
-    const E = store.S.endless, key = g.assisted ? 'assisted' : 'best', isRecord = g.score > E[key], prev = E[key];
+  // r: Game.result({ score, stage }) — bitmiş oyunun değişmez sonucu
+  endEndless(r) {
+    const { score, stage } = r, g = r, E = store.S.endless, key = g.assisted ? 'assisted' : 'best', isRecord = g.score > E[key], prev = E[key];
     E[key] = Math.max(E[key], g.score);
-    E.runs = [...E.runs, { score: g.score, stage, date: store.today(), assisted: g.assisted }].sort((a, b) => b.score - a.score).slice(0, 10);
-    store.S.runs.endless = null; const m = Meta.done({ mode: 'endless', title: `${stage - 1} görsel`, score: g.score, spent: g.spent, used: g.used, assisted: g.assisted, combo: g.maxCombo, count: stage - 1, lost: stage < 2, record: isRecord && prev > 0, recText: 'Sonsuz mod rekoru' }); return { ...m, isRecord, prev };
+    if (!g.assisted) E.cb = Math.max(E.cb || 0, g.maxCombo);
+    E.runs = [...E.runs, { score: g.score, stage, date: store.today(), assisted: g.assisted, cb: g.maxCombo }].sort((a, b) => b.score - a.score).slice(0, 10);
+    const gold = CFG.endless.gold(stage - 1); store.S.gold += gold;
+    store.S.runs.endless = null; const m = Meta.done({ mode: 'endless', title: `${stage - 1} görsel`, score: g.score, spent: g.spent, used: g.used, assisted: g.assisted, combo: g.maxCombo, count: stage - 1, lost: stage < 2, record: isRecord && prev > 0, recText: 'Sonsuz mod rekoru' }); return { ...m, isRecord, prev, gold };
   },
   winDaily(r, l, k = store.today()) {
     const S = store.S, D = S.daily, prev = D[k] || 0, o = S.dlog[k], top = store.dailyStats(), first = !prev, visa = !S.world[l.id];
