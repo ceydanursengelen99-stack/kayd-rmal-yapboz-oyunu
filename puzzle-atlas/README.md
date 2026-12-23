@@ -11,6 +11,7 @@
 - `js/daily.js` günlük yarış sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
+Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
 Test: `bash tools/run-all.sh /tmp/pa-log 1` … `9` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım

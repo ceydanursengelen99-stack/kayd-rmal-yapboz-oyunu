@@ -5,9 +5,21 @@ const store = {
     levels: {}, endless: { best: 0, assisted: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
     claims: {}, world: {}, dlog: {}, set: { music: true, sfx: true, vib: true, anim: true, timed: false } }),
   today: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+  // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
+  mend(f, o) {
+    if (o === undefined || f === null) return o; const T = x => x === null ? 'null' : Array.isArray(x) ? 'array' : typeof x;
+    if (T(f) !== T(o) || T(f) === 'number' && !Number.isFinite(o)) return f; if (T(f) !== 'object') return o;
+    const r = { ...o }; for (const k in f) if (k in o) r[k] = store.mend(f[k], o[k]); return r;
+  },
+  clean(o) {
+    const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
+    r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
+    if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
+  },
   load(raw) {
     const F = store.fresh(); let o = raw;
-    try { o ??= JSON.parse(localStorage.getItem(store.KEY)); } catch { store.persistent = false; }
+    try { o ??= JSON.parse(localStorage.getItem(store.KEY)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
+    if (o && o.v === 1) o = store.clean(o);
     store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, jok: { ...F.jok, ...o.jok }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
     // Süresi geçmiş yarım oyunlar
     const R = store.S.runs, live = { marathon: Cal.month(), tour: Cal.saturday(), event: Season.current() && Season.key(Season.current()) }; for (const k in R) { const [m, id] = k.split(':'); if (m in live && id !== live[m]) delete R[k]; }
@@ -17,6 +29,8 @@ const store = {
     try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); store.persistent = true; } catch { store.persistent = false; }
     store.subs.forEach(f => f());
   },
+  // Oyun iki sekmede açıksa: öteki sekmenin kaydını al, üstüne eski hâli yazma
+  listen: () => addEventListener('storage', e => { if (e.key !== store.KEY || !e.newValue) return; store.load(); store.subs.forEach(f => f()); }),
   quiet() { try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); } catch {} },   // ekranı yeniden çizdirmeden kaydet
   reset() { store.S = store.fresh(); store.save(); },
 

@@ -166,7 +166,7 @@ function Modal({ m, close, open, go }) {
     <div class="fact"><h3>${where(l)}</h3><p>${l.fact}</p><${Credit} l=${l}/></div>
     ${!X2 && html`<dl class="sum" id="prec">${(W2 ? [['Günlük yarış rekoru', num(S.world[l.id])]] : [['Rekor', r.best ? num(r.best) : '–'], ['Yardımlı rekor', r.assisted ? num(r.assisted) : '–'], ['Bölüm', l.no], ['En az hamle', r.mv || '–'], ['En hızlı', r.tm ? mmss(r.tm) : '–'], ['En uzun kombo', r.cb || '–']]).map(([a, b]) => html`<div key=${a}><dt>${a}</dt><dd>${b}</dd></div>`)}</dl>`}
     ${!W2 && html`<button class="cta" id="replay" onClick=${() => { close(); go('game', { mode: 'level', levelId: l.id }); }}><${Icon} k="retry"/> Tekrar oyna</button>`}</div></div>`; }
-  if (m.k === 'credits') return W('Görseller hakkında', html`<p>Türkiye’nin ${LEVELS.filter(l => l.country === 'tr').length} bölümündeki ve günlük yarıştaki ${DAILY.length} görsel yapay zekâ ile üretildi. Yerleri temsil ederler; gerçek seyahat fotoğrafı değildirler.</p><p>Yunanistan, maraton, turnuva, etkinlik ve Zen görselleri gerçek fotoğraflardır. Creative Commons BY 2.0 lisansıyla kullanılır; kırpıldı ve renkleri düzenlendi.</p><ul class="cred" id="credlist">${[...LEVELS, ...PICS].filter(l => BY[l.id]).map(l => html`<li key=${l.id}><b>${l.title}</b><span><a href=${'https://www.flickr.com/photos/' + BY[l.id][1]} target="_blank" rel="noopener">${BY[l.id][0]}</a></span></li>`)}</ul><p class="muted"><a href="https://creativecommons.org/licenses/by/2.0/deed.tr" target="_blank" rel="noopener">Lisans: CC BY 2.0</a></p><p class="muted">Harita: Natural Earth (kamu malı). İkonlar: Lucide (ISC). Bayraklar: country-flag-icons (MIT).</p>`);
+  if (m.k === 'credits') return W('Görseller hakkında', html`<p>Türkiye’nin ${LEVELS.filter(l => l.country === 'tr').length} bölümündeki ve günlük yarıştaki ${DAILY.length} görsel yapay zekâ ile üretildi. Yerleri temsil ederler; gerçek seyahat fotoğrafı değildirler.</p><p>Yunanistan, maraton, turnuva, etkinlik ve Zen görselleri gerçek fotoğraflardır. Creative Commons BY 2.0 lisansıyla kullanılır; kırpıldı ve renkleri düzenlendi.</p><ul class="cred" id="credlist">${[...LEVELS, ...PICS].filter(l => BY[l.id]).map(l => html`<li key=${l.id}><b>${l.title}</b><span><a href=${'https://www.flickr.com/photos/' + BY[l.id][1]} target="_blank" rel="noopener">${BY[l.id][0]}</a></span></li>`)}</ul><p class="muted"><a href="https://creativecommons.org/licenses/by/2.0/deed.tr" target="_blank" rel="noopener">Lisans: CC BY 2.0</a></p><p class="muted">Harita: Natural Earth (kamu malı). İkonlar: Lucide (ISC). Bayraklar: country-flag-icons (MIT). Yazı tipleri: Marcellus ve Figtree (SIL OFL 1.1). Yazılım: React (MIT), htm (Apache 2.0). <a href="LISANSLAR.txt" target="_blank" rel="noopener">Lisans metinleri</a></p>`);
   if (m.k === 'text') return W(m.title, html`<textarea id="sharetext" readonly rows="5" value=${m.text} onFocus=${e => e.target.select()}/>`);
   return null;
 }
@@ -179,18 +179,24 @@ function DemoAd({ ad }) {
 }
 
 const SCREENS = { league: LeaguePage, quests: QuestsPage, profile: ProfilePage, marathon: MarathonPage, zen: ZenPage, tour: TourPage, events: EventsPage, duel: DuelPage, menu: Menu, world: World, country: Country, album: Album, passport: Passport, ranks: Ranks, game: GameScreen, daily: Daily, auth: Auth, friends: Friends };
+// Beklenmedik bir hatada boş sayfa yerine çıkış yolu gösterir
+class Guard extends React.Component {
+  constructor(p) { super(p); this.state = { bad: false }; }
+  static getDerivedStateFromError() { return { bad: true }; }
+  render() { return this.state.bad ? html`<section class="page"><div class="empty" id="oops" role="alert"><${Icon} k="retry"/><h2>Bir şey ters gitti</h2><p>İlerlemen kayıtlı. Ana sayfaya dönüp devam edebilirsin.</p><button class="cta" onClick=${() => location.reload()}>Ana sayfaya dön</button></div></section>` : this.props.children; }
+}
 function App({ init }) {
   const [sc, setSc] = useState(init), [modal, setModal] = useState(null), [toast, setToast] = useState(null), [ad, setAd] = useState(null), [, f] = useState(0), tt = useRef();
   useEffect(() => { const s = () => { f(x => x + 1); if (Net.said) { const text = Net.said; Net.said = ''; open({ k: 'toast', text }); } }; store.subs.add(s); const nid = setInterval(() => { if (!document.hidden && App.screen.name !== 'game') Net.refresh(); }, 45000); DemoAds.ui = setAd; let day = store.today(); const roll = () => { if (document.hidden) return; const d = store.today(); if (d === day) return; day = d; League.roll(); if (App.screen.name !== 'game') f(x => x + 1); }, rid = setInterval(roll, 20000); document.addEventListener('visibilitychange', roll); const w = () => Sound.wake(); addEventListener('pointerdown', w); addEventListener('keydown', w); return () => { clearInterval(nid); clearInterval(rid); store.subs.delete(s); removeEventListener('pointerdown', w); removeEventListener('keydown', w); }; }, []);
   const go = useCallback((name, props = {}) => { setModal(null); League.roll(); Sound.theme(Sound.themeFor(name, props)); Sound.play('tap'); setSc({ name, props, key: Math.random() }); App.screen = { name, props }; }, []);
   const open = useCallback(m => { if (m.k === 'toast') { setToast(m.text); clearTimeout(tt.current); tt.current = setTimeout(() => setToast(null), 2600); } else setModal(m); }, []);
   App.go = go; const C = SCREENS[sc.name]; App.paused = !!modal || !!ad; const nav = NAV.some(n => n[0] === sc.name); document.documentElement.classList.toggle('noanim', !store.S.set.anim);
-  return html`<div class=${'app' + (nav ? ' hasnav' : '')} key=${sc.key}><${C} ...${sc.props} go=${go} open=${open}/>${nav && html`<${Nav} at=${sc.name} go=${go}/>`}</div>
-    ${modal && html`<${Modal} key=${modal.k} m=${modal} close=${() => setModal(null)} open=${open} go=${go}/>`}${ad && html`<${DemoAd} ad=${ad}/>`}<${Cheers}/><div class=${'toast' + (toast ? ' on' : '')} role="status">${toast}</div>`;
+  return html`<div class=${'app' + (nav ? ' hasnav' : '')} key=${sc.key}><${Guard}><${C} ...${sc.props} go=${go} open=${open}/></${Guard}>${nav && html`<${Nav} at=${sc.name} go=${go}/>`}</div>
+    ${modal && html`<${Guard} key=${modal.k}><${Modal} m=${modal} close=${() => setModal(null)} open=${open} go=${go}/></${Guard}>`}${ad && html`<${DemoAd} ad=${ad}/>`}<${Cheers}/><div class=${'toast' + (toast ? ' on' : '')} role="status">${toast}</div>`;
 }
 {
   const hot = window.claude?.hot, start = d => {
-    store.load(d?.S); Net.init(); const s = d?.screen, okay = s && SCREENS[s.name] && !['duel', 'code'].includes(s.props?.mode);
+    store.load(d?.S); store.listen(); Net.init(); const s = d?.screen, okay = s && SCREENS[s.name] && !['duel', 'code'].includes(s.props?.mode);
     App.screen = okay ? s : { name: Net.on && !Net.A && (!store.S.guest || Net.invite) ? 'auth' : 'menu', props: {} };
     if (Net.A && Net.invite) Net.useInvite().then(() => { Net.refresh(); });
     ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} init=${{ ...App.screen, key: 0 }}/>`);
