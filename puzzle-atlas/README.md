@@ -8,8 +8,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
 - `css/style.css` yerleşim, `css/tema.css` renk ve 3D görünüm, `js/cizim.js` logo, gezgin avatarları ve 3D simgeler (`img/ui/ikon.webp`)
 - `css/ana.css` menü, ülke yolu, pasaport ve lig görünümü; `js/yol.js` ülke yolundaki bölge çizimleri; simgeleri üretme `tools/ikon.js`
-- `css/globix.css` GLOBIX görünümü (menü, puan renkleri, kombo kademeleri, harita, sandık); `js/kure.js` ana menüdeki fotoğraf küresi (WebGL, olmazsa `img/ui/kure-sabit.webp`)
-- `css/v4.css` V4 kimliği: elektrik mavisi, mor, mercan, turkuaz; ortak düğme, panel ve sekme biçimi; ülke haritası
+- `css/globix.css` GLOBIX görünümü; sonundaki V4 bölümü elektrik mavisi kimliği, ortak düğme ve sekme biçimini, ülke haritasını tutar. Yayın yeri en çok 512 dosya alır, şu an tam 512; `js/kure.js` ana menüdeki fotoğraf küresi (WebGL, olmazsa `img/ui/kure-sabit.webp`)
 - `js/yol.js` ülke haritası: yol, duraklar, beş bölge, sandıklar, canlı süsler; manzaralar `img/ulke/<ülke><0–4>.webp` (`tools/3b/ulke.py` ile çizilir, `topla.py ulke` ile hazırlanır). Yolun ölçüleri iki dosyada aynı olmalı
 - `tools/3b/` logo, simge, avatar, minyatür, küre ve kabartma harita çizimlerini üreten Blender betikleri; çıktıları `img/ui/`
 - `js/stage.js` sonuç penceresi, öğretici, sıralama tablosu; `js/screens.js` ana menü, alt gezinme ve yeni sayfalar
