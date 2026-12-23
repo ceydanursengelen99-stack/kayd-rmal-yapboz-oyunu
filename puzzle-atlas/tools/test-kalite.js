@@ -1,5 +1,5 @@
 // node tools/test-kalite.js <parça> — kalite güncellemesinin denetimleri. Sunucu: python3 -m http.server 8123
-// parçalar: cozum1..4 puan saat foto ulke yol en1 en2 duello hiz
+// parçalar: cozum1..4 puan saat foto ulke yol en1 en2 duello hiz sigma
 const {chromium}=require('playwright'),part=process.argv[2];let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{
 const b=await chromium.launch(),U='http://127.0.0.1:8123/';
@@ -97,6 +97,15 @@ if(part==='duello'){
   ok(await V(A,c=>{const t=Duel.take(c);return t.ok?.r==='w'&&store.S.duels.w===1},back[0]),'birinci oyuncuda galibiyet');ok(await V(A,c=>/sonuçlandı/.test(Duel.take(c).err)&&store.S.duels.w===1,back[0]),'kullanılmış kod yeniden sayılmaz');ok(await V(B,c=>/sonuçlandı/.test(Duel.take(c).err),code),'biten davet yeniden açılmaz');
   ok(await V(C,c=>/başka bir oyuncunun|kayıtlı değil/.test(Duel.take(c).err),back[0]),'üçüncü kişi yanıt kodunu kullanamaz');
   ok(await V(A,()=>{const e=Duel.create(4);const n=Object.keys(store.S.duels.open).length;Duel.drop(e.id);return Object.keys(store.S.duels.open).length===n-1&&store.S.duels.log.length===1}),'iptal edilen davet iz bırakmıyor');await A.reload();await A.waitForSelector('#play');ok(await V(A,()=>store.S.duels.w===1&&store.S.duels.log.length===1),'sonuç yeniden açılınca duruyor');
+}
+if(part==='sigma'){ // ana menü ve sonuç pencereleri kaydırmadan sığar; ilk bölüm öğreticisi; yüksek kombo sarsıntısı
+  const play=async p=>{await start(p);for(let i=0;i<60&&!await V(p,()=>PA_GAME.g.won);i++){const m=await V(p,()=>{const m=PA_GAME.g.hint();return{f:m.from,r:m.dr,c:m.dc,n:PA_GAME.g.n}}),x=await p.locator('.board').boundingBox(),c=x.width/m.n,X=x.x+(m.f%m.n+.5)*c,Y=x.y+((m.f/m.n|0)+.5)*c;await p.mouse.move(X,Y);await p.mouse.down();await p.mouse.move(X+m.c*c,Y+m.r*c,{steps:3});await p.mouse.up()}};
+  await Promise.all([[320,568],[360,640],[375,667],[390,664],[390,844],[412,915],[768,1024],[1280,720],[1366,650]].map(async([w,h],i)=>{const p=await mk({viewport:{width:w,height:h},save:{levels:done(9),gold:900}});await wait(p,700);const m=await V(p,()=>{const e=document.querySelector('.menu');return e.scrollHeight-e.clientHeight});await V(p,()=>App.go('game',{mode:'level',levelId:'tr-10'}));await play(p);await p.waitForSelector('.win',{timeout:15000});await wait(p,1600);
+    const r=await V(p,()=>{const s=document.querySelector('.sheet.win'),b=document.querySelector('#next').getBoundingClientRect(),f=document.querySelector('.win figure').getBoundingClientRect();return[s.scrollHeight-s.clientHeight,b.bottom<=innerHeight,f.height|0]});ok(m<=1&&r[0]<=1&&r[1]&&r[2]>=68,`${w}×${h}: menü taşma ${m}, ödüllü sonuç penceresi taşma ${r[0]}, fotoğraf ${r[2]} px`)}));
+  const p=await mk();await V(p,()=>{window.BZ=[];Object.defineProperty(navigator,'vibrate',{value:x=>{BZ.push([].concat(x).length);return true}});const f=Element.prototype.animate;window.QK=0;Element.prototype.animate=function(...a){if(this.classList.contains('game'))QK++;return f.apply(this,a)}});
+  await p.click('#play');await start(p);await p.waitForSelector('.hand');ok(/Parıldayan/.test(await p.textContent('#teach')),'ilk bölümde öğretici açıldı');await play(p);await wait(p,500);ok(await V(p,()=>PA_GAME.g.maxCombo<4||QK>0&&BZ.includes(5)),'yüksek komboda telefon titredi, ekran sarsıldı '+await V(p,()=>[PA_GAME.g.maxCombo,QK,BZ]));
+  const q=await mk();await q.click('#play');await start(q);await q.click('#tskip');ok(/Sıra sende/.test(await q.textContent('#teach'))&&await q.locator('.hand').count()===0,'öğretici atlanabiliyor');await V(q,()=>{store.S.set.vib=false;store.S.set.anim=false;window.B=0;Object.defineProperty(navigator,'vibrate',{value:()=>{B++}});quake(document.querySelector('.game'),5)});ok(await V(q,()=>B===0&&!document.querySelector('.game').getAnimations().length),'ayarlar kapalıyken titreşim ve sarsıntı yok');
+  const s=await mk({save:{levels:done(9)}});await s.click('#settings');await s.click('#teachme');await start(s);ok(await s.locator('#teach').count()===1,'öğretici ayarlardan yeniden açılıyor');
 }
 if(part==='hiz'){
   const p=await mk({save:{levels:done(13)}}),c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:4});await c.send('Performance.enable');

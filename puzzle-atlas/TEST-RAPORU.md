@@ -108,3 +108,8 @@ Sonsuz mod benzetimi: hamlelerinin %30'u boşa giden oyuncu ortanca 9 görsel, %
 
 ### Sunucu isteyenler
 Çevrimiçi sıralama ve lig, cihazlar arası kayıt, canlı düello, hileye karşı sunucu denetimi. Bugünkü kayıt ve düello kodu cihazda üretildiği için kararlı biri değiştirebilir.
+
+## Ekrana sığma, sarsıntı ve öğretici (23 Aralık 2026)
+- Ana menü ve bölüm sonu penceresi 9 ekran boyutunda (320×568 – 1366×650) kaydırmadan sığıyor: `node tools/test-kalite.js sigma`. Bölüm yolu, albüm gibi uzun listeler kayar, kaydırma çubuğu görünmez.
+- ×4 ve ×5 komboda telefon titrer, ekran sarsılır. Titreşim ve animasyon ayarlarına uyar. iPhone tarayıcısı titreşimi desteklemediği için orada yalnızca ekran sarsılır. Gerçek telefonda denenmedi.
+- İlk bölümde 6 adımlı öğretici; atlanabilir, Ayarlar'dan yeniden oynanır.

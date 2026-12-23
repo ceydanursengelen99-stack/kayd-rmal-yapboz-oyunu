@@ -22,6 +22,7 @@ const CFG = {
   previewMs: 3000,
   peekMs: 5000,
   tutorialLevels: 3,
+  quakeFrom: 4,                       // bu çarpandan başlayarak telefon ve ekran sarsılır
   gold: { start: 250, base: 15, perStar: 15, firstClear: 25, replay: 0.4, record: 10 },
   jokers: {
     hint:   { start: 3, price: 40 },

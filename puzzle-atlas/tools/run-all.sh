@@ -18,7 +18,7 @@ case "$2" in
 12) r tema node tools/test-tema.js; r ses node tools/test-audio.js; r tahta node tools/test-tahta.js;;
 13) for k in puan saat foto ulke duello hiz; do r q-$k node tools/test-kalite.js $k; done;;
 14) for k in cozum1 cozum2 cozum3 cozum4; do r q-$k node tools/test-kalite.js $k; done;;
-15) for k in yol en1 en2; do r q-$k node tools/test-kalite.js $k; done;;
+15) for k in yol en1 en2 sigma; do r q-$k node tools/test-kalite.js $k; done;;
 11) for k in sekme kayit pano liste mod; do r k-$k node tools/test-kararli.js $k; done;;
 esac
 wait; grep -E 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/[a-z]*[!gn]; echo "geçen: $(cat "$L"/*[!gn] | grep -c GEÇTİ)"
