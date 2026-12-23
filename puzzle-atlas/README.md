@@ -5,6 +5,7 @@
 - `js/engine.js` saf oyun kuralları, `js/board.js` tahta ve sürükleme, `js/game-screen.js` oyun ekranı, `js/app.js` diğer ekranlar
 - `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
 - `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
+- `css/style.css` yerleşim, `css/tema.css` renk ve 3D görünüm, `js/cizim.js` logo, gezgin avatarları ve 3D simgeler (`img/ui/ikon.webp`)
 - `js/stage.js` sonuç penceresi, öğretici, sıralama tablosu; `js/screens.js` ana menü, alt gezinme ve yeni sayfalar
 - Yeni maraton teması, etkinlik tarihi ya da mekanik: `js/modes.js` başındaki listeler. Yeni görsel: `js/content.js`
 - `js/gizlilik.js` gizlilik metni ve iletişim adresi; değişince `node tools/gizlilik.js` ile `gizlilik.html` yenilenir

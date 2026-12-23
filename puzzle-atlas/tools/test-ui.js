@@ -115,7 +115,7 @@ if(part==='cut'){ // cut <klasör> <sıra> <toplam>: 80 görselin karışık tah
   const ids=await p.evaluate(()=>[...LEVELS,...DAILY].map(l=>l.id));
   for(const id of ids.filter((_,i)=>i%N==k)){
     await p.goto('http://localhost:8123/');await p.waitForSelector('#play');
-    if(id[0]==='t'){await p.click('#play');await p.locator('#lv-'+id.slice(3)+' i').click();await p.click('#replay')}
+    if(id[1]==='r'){await p.evaluate(i=>App.go('game',{mode:'level',levelId:i}),id);await p.waitForFunction(i=>window.PA_GAME?.level?.id===i,id)}
     else{await p.evaluate(i=>{const o=store.today;let d=0;while(store.daily().level.id!==i&&++d<40)store.today=(x=new Date())=>{const y=new Date(x);y.setDate(y.getDate()+d);return o(y)}},id);await p.click('#daily');await p.click('#dplay')}
     await ready(p);await p.waitForFunction(()=>!document.getAnimations().some(a=>a.effect?.target?.closest?.('.tile')&&a.playState==='running'));await p.waitForTimeout(900);const x=await p.evaluate(()=>({id:PA_GAME.level.id,title:PA_GAME.level.title,n:PA_GAME.g.n,cells:PA_GAME.g.cells}));if(x.id!==id)ok(false,id+' yerine '+x.id+' açıldı');
     await p.locator('.board').screenshot({path:`${dir}/${id}.png`});await p.evaluate(()=>{document.querySelector('.board')});out.push(x)}

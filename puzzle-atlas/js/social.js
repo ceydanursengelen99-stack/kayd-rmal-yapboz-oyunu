@@ -1,7 +1,4 @@
 // Kayıt/giriş, arkadaşlar ve arkadaşla yarış ekranları.
-const AV = [['compass', '#2f6a63', '#f5eedd'], ['plane', '#b98a2c', '#fffbf2'], ['star', '#7c4a3a', '#f3d9a4'], ['flame', '#c4553a', '#fff1dc'], ['map', '#5d7a62', '#fffbf2'], ['trophy', '#ead9b0', '#1a4134'], ['album', '#3d5a80', '#eaf2f8'], ['hand', '#6b4a73', '#f4e6f6'], ['passport', '#8c2f22', '#f3d9a4'], ['rare', '#10181d', '#e8c877'], ['magnet', '#d9a945', '#2a1e05'], ['endless', '#1d4f86', '#eaf2f8'], ['music', '#a9bda2', '#0f2a21'], ['daily', '#e2725b', '#fff5ec'], ['eye', '#4a6fc4', '#eef3ff'], ['gift', '#7c2f55', '#ffe1ec']];
-const AVN = ['Pusula', 'Uçak', 'Yıldız', 'Ateş', 'Harita', 'Kupa', 'Albüm', 'El', 'Pasaport', 'Mücevher', 'Mıknatıs', 'Sonsuz', 'Nota', 'Takvim', 'Göz', 'Armağan'];
-const Face = ({ i = 0, s = 44 }) => { const [k, b, c] = AV[i] || AV[0]; return html`<span class="face" style=${{ background: b, color: c, width: s + 'px', height: s + 'px' }}><${Icon} k=${k}/></span>`; };
 
 function AuthForm({ done }) {
   const [tab, setTab] = useState('up'), [name, setName] = useState(''), [pass, setPass] = useState(''), [show, setShow] = useState(false), [av, setAv] = useState(0), [err, setErr] = useState(''), [busy, setBusy] = useState(false), up = tab === 'up';
@@ -17,7 +14,7 @@ function AuthForm({ done }) {
     ${Net.invite && html`<p class="inv"><b>${Net.invite}</b> seni yarışmaya davet etti. ${up ? 'Kayıt olunca' : 'Giriş yapınca'} isteğin otomatik gönderilir.</p>`}
     <label for="nick">Kullanıcı adı</label><input id="nick" name="username" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" value=${name} onChange=${e => setName(e.target.value)}/>
     <label for="pass">Şifre</label><div class="pw"><input id="pass" name="password" type=${show ? 'text' : 'password'} autocomplete=${up ? 'new-password' : 'current-password'} value=${pass} onChange=${e => setPass(e.target.value)}/><button type="button" aria-pressed=${show} aria-label="Şifreyi göster" onClick=${() => setShow(!show)}><${Icon} k="eye"/></button></div>
-    ${up && html`<fieldset><legend>Simgen</legend><div class="avs">${AV.slice(0, 8).map((_, i) => html`<button type="button" key=${i} aria-label=${AVN[i]} aria-pressed=${av === i} onClick=${() => setAv(i)}><${Face} i=${i} s=${46}/></button>`)}</div></fieldset>
+    ${up && html`<fieldset><legend>Gezginin</legend><div class="avs">${AV.slice(0, 8).map((_, i) => html`<button type="button" key=${i} aria-label=${AVN[i]} aria-pressed=${av === i} onClick=${() => setAv(i)}><${Face} i=${i} s=${46}/></button>`)}</div></fieldset>
       <p class="muted">Gerçek adını yazman gerekmez. E-posta istemiyoruz, bu yüzden unutulan şifre geri alınamaz: bir yere not et.</p>`}
     <p class="err" role="alert">${err}</p>
     <button class="cta" id="authgo" disabled=${busy}>${busy ? 'Bekle…' : up ? 'Kayıt ol ve başla' : 'Giriş yap'}</button></form>`;

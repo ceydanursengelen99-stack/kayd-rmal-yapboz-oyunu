@@ -8,17 +8,17 @@ function StageSheet({ r, out, up, d, url, go, open, again, back }) {
   const l = d.level, won = out.won, zen = d.zen, code = d.mode === 'code' && store.S.duels.open[d.duel], next = d.mode === 'marathon' ? d.no < Marathon.STAGES && d.ym === Cal.month() && { mode: 'marathon', ym: d.ym, no: d.no + 1 } : d.mode === 'tour' ? d.no < 4 && Cal.weekend() && { mode: 'tour', k: d.k, no: d.no + 1 } : d.mode === 'event' ? d.no < 6 && { mode: 'event', ev: d.ev, no: d.no + 1 } : null;
   const hide = !won && d.mech.includes('blind'), rec = out.record && out.prev > 0, race = ['daily', 'tour', 'code'].includes(d.mode);
   const rows = zen || code?.r ? [] : [['Hamle', r.m], ['Süre', mmss(r.t)], ['Tamamlanan', '%' + r.p], ...(won && race ? [['Kalan hamle', `${r.left} × ${CFG.race.perMove}`], ['Kalan süre', `${r.sec} sn × ${CFG.race.perSecond}`]] : won ? [['Hamle verimi', '%' + r.mv], ['Hız', '%' + r.tm]] : []), ...(out.gold ? [['Altın', '+' + out.gold]] : [])];
-  return html`<div class="veil">${won && !zen && html`<${Confetti}/>`}<div class=${'sheet win' + (won ? '' : ' lost')} id="stageend">
+  return html`<div class="veil">${won && !zen && html`<${Confetti}/>`}<div class=${'sheet win sm-' + d.mode + (won ? '' : ' lost') + (rec ? ' nrec' : '')} id="stageend">
     ${!hide && html`<figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button>${won && !zen && html`<${Stars} n=${r.stars} big/>`}</figure>`}
     ${zen ? html`<h2>${l.title}</h2><p class="calm">Acele yok. Bu resmi ${d.n}×${d.n} olarak tamamladın.</p>` : html`
       ${!won && html`<h2>${up ? 'Süre bitti' : 'Hamleler bitti'}</h2>`}
-      ${rec && html`<p class="newrec"><${Icon} k="trophy"/> ${{ daily: 'Bugünkü rekorun', marathon: 'Yeni etap rekoru', tour: 'Yeni turnuva rekoru', event: 'Yeni etkinlik rekoru' }[d.mode] || 'Yeni rekor'}</p>`}
+      ${rec && html`<p class="newrec"><${I3} k="trophy" s=${30}/> ${{ daily: 'Bugünkü rekorun', marathon: 'Yeni etap rekoru', tour: 'Yeni turnuva rekoru', event: 'Yeni etkinlik rekoru' }[d.mode] || 'Yeni rekor'}</p>`}
       ${(won || race) && html`<p class="huge" id="total"><${Count} v=${r.s} from=${0} ms=${1200}/></p>`}
       ${!won && !race && html`<p>%${r.p} tamamladın. Bu etabı istediğin kadar deneyebilirsin.</p>`}${!won && race && d.mode !== 'code' && html`<p>Bitiremediğin için tamamlanan yüzde puan oldu.</p>`}`}
-    ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${Icon} k="trophy"/> ${x}</li>`)}</ul>`}
-    ${rows.length > 0 && html`<dl class="sum">${rows.map(([a, b]) => html`<div key=${a}><dt>${a}</dt><dd class=${a === 'Altın' ? 'g' : ''}>${b}</dd></div>`)}</dl>`}
-    ${!out.old && html`<p class="xpl" id="xpl">+${out.xp} deneyim${out.lig ? `, +${num(out.lig)} lig puanı` : ''}${out.season && won ? `. Toplam: ${num(out.season)}` : ''}</p>`}
-    ${!hide && html`<div class="fact"><h3>${where(l)}</h3><p><b>Biliyor muydun?</b> ${l.fact}</p><${Credit} l=${l}/></div>`}
+    ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${I3} k="gift" s=${22}/> ${x}</li>`)}</ul>`}
+    ${rows.length > 0 && html`<dl class="sum">${rows.map(([a, b]) => html`<div key=${a}><dt>${a}</dt><dd class=${a === 'Altın' ? 'g' : ''}>${a === 'Altın' && html`<${I3} k="coin" s=${20}/>`}${b}</dd></div>`)}</dl>`}
+    ${!out.old && html`<p class="xpl" id="xpl"><${I3} k="bolt" s=${22}/>+${out.xp} deneyim${out.lig ? `, +${num(out.lig)} lig puanı` : ''}${out.season && won ? `. Toplam: ${num(out.season)}` : ''}</p>`}
+    ${!hide && html`<div class="fact"><h3>${FLAGS[l.country] || l.country === 'tr' ? html`<${Flag} c=${l.country}/> ` : ''}${where(l)}</h3><p><b>Biliyor muydun?</b> ${l.fact}</p><${Credit} l=${l}/></div>`}
     ${d.mode === 'daily' && won && html`<p class="soonmsg" id="dmsg">${out.visa ? `${l.land} vizesi pasaportuna eklendi. ` : ''}${out.streak > 1 ? `${out.streak} gündür üst üste oynuyorsun!` : 'Yarın yeni bir ülke geliyor.'}</p>`}
     ${out.old && html`<p class="soonmsg" id="olddone">Bu düello daha önce sonuçlandı. Geçerli olan ilk sonucun gösteriliyor.</p>`}${code && html`<${CodeResult} e=${code} open=${open} go=${go}/>`}
     ${next && (won || d.mode === 'tour') && html`<button class="cta" id="next" onClick=${() => go('game', next)}>Sıradaki <${Icon} k="next"/></button>`}
@@ -50,7 +50,7 @@ function CopyBox({ text }) {
 function Versus({ x }) {
   const a = x.me, b = x.them, line = (n, v, w) => html`<tr key=${n}><th scope="row">${n}</th>${[a, b].map((m, i) => html`<td key=${i} class=${w && w(m, i ? a : b) ? 'w' : ''}>${v(m)}</td>`)}</tr>`;
   const why = x.r === 't' ? 'Puanlarınız ve süreleriniz eşit.' : a.s === b.s ? 'Puanlar eşit, daha hızlı bitiren kazandı.' : `Puan farkı ${num(Math.abs(a.s - b.s))}.`;
-  return html`<h2 id="dres">${{ w: 'Kazandın!', l: `${x.n} kazandı`, t: 'Berabere' }[x.r]}</h2><p>${why}</p><table class="cmp" id="cmp"><thead><tr><td/><th scope="col" class=${x.r === 'w' ? 'w' : ''}>Sen</th><th scope="col" class=${x.r === 'l' ? 'w' : ''}>${x.n}</th></tr></thead><tbody>
+  return html`${x.r === 'w' && html`<${Confetti}/>`}<div class="face2"><span class=${x.r === 'w' ? 'w' : ''}>${x.r === 'w' && html`<${I3} k="crown" s=${44}/>`}<${Face} i=${store.S.prof.av} s=${76}/><b>Sen</b></span><${I3} k=${x.r === 't' ? 'handshake' : 'swords'} s=${52}/><span class=${x.r === 'l' ? 'w' : ''}>${x.r === 'l' && html`<${I3} k="crown" s=${44}/>`}<${Initial} n=${x.n} s=${76}/><b>${x.n}</b></span></div><h2 id="dres">${{ w: 'Kazandın!', l: `${x.n} kazandı`, t: 'Berabere' }[x.r]}</h2><p>${why}</p><table class="cmp" id="cmp"><thead><tr><td/><th scope="col" class=${x.r === 'w' ? 'w' : ''}>Sen</th><th scope="col" class=${x.r === 'l' ? 'w' : ''}>${x.n}</th></tr></thead><tbody>
     ${line('Puan', m => num(m.s), (m, o) => m.s > o.s)}${line('Süre', m => mmss(m.t))}${line('Hamle', m => m.m)}${line('Tamamlanan', m => '%' + m.p)}</tbody></table>`;
 }
 function CodeResult({ e, open, go }) {
@@ -75,7 +75,7 @@ function Lesson({ list, done, solo }) {
   const after = res => { const v = R.v, g = R.g; v.update(g.cells); if (res.made?.length) { v.celebrate({ ...res, points: 0 }); Sound.play('merge', res.made.length); } if (res.opened?.length) { Sound.play('open'); v.pulse(res.opened); } f(x => x + 1); if (g.won) { v.locked = true; setTimeout(() => { if (R.v === v && R.g === g) { v.whole(true); Sound.play('win'); setWon(true); } }, 420); } else if (g.lost) setTimeout(start, 700); };
   useEffect(() => { R.v = new BoardView(host.current, (p, dr, dc) => { const r = R.g.move(p, dr, dc); if (!r) return false; after(r); return true; }); R.v.onTurn = p => { const r = R.g.rotate(p); if (!r) return false; Sound.play('turn'); after(r); return true; }; window.PA_LESSON = R; const c = setInterval(() => { if (m === 'time' && R.g?.time && !R.g.won) { R.g.time = Math.max(1, R.g.time - .5); f(x => x + 1); } }, 500); start(); return () => { clearInterval(c); clearTimeout(R.t); R.v.destroy(); R.v = null; }; }, [m]);
   const next = () => { store.S.tut[m] = 1; store.save(); Sound.play('tap'); if (i + 1 < list.length) setI(i + 1); else done(); };
-  return html`<div class="veil"><div class="sheet small lesson" id="lesson" role="dialog" aria-label=${M.name}><p class="lk1"><${Icon} k=${M.ic}/></p><h2>${M.name}</h2><p>${M.how}</p>
+  return html`<div class="veil"><div class="sheet small lesson" id="lesson" role="dialog" aria-label=${M.name}><p class="lk1"><${I3} k=${M3[m]} s=${64}/></p><h2>${M.name}</h2><p>${M.how}</p>
     <div class="lwrap"><div class="board" ref=${host}/>${look && html`<img class="peek" src=${pic.img} alt=""/>`}</div>
     ${m === 'miss' && R.g?.miss && html`<div class="tray"><div>${R.g.miss.opts.map((o, k) => html`<button key=${k} id=${'opt-' + k} disabled=${R.g.miss.bad.includes(k)} aria-label=${`${k + 1}. seçenek`} onClick=${() => { const r = R.g.guess(k); if (!r) return; if (r.wrong) { Sound.play('bad'); f(x => x + 1); } else after(r); }} style=${{ backgroundImage: `url("${pic.img}")`, backgroundSize: '200% 200%', backgroundPosition: `${o.x * 100}% ${o.y * 100}%` }}/>`)}</div></div>`}
     ${m === 'time' && R.g && html`<p class="ltime"><b>${Math.ceil(R.g.time)}</b> saniye</p>`}${m === 'perf' && html`<p class="ltime"><b>${R.g ? Math.max(0, R.g.left) : 1}</b> hamlen var</p>`}

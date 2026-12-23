@@ -1,8 +1,8 @@
-"""test-ui.js cut çıktısını denetler: her parça kaynaktaki kendi yerine en çok benzemeli, kayması olmamalı. check-cut.py <çekimler> <açılmış zip>"""
+"""test-ui.js cut çıktısını denetler: her parça kaynaktaki kendi yerine en çok benzemeli, kayması olmamalı. check-cut.py <çekimler>; kaynak: img/ klasörü"""
 import json,sys,glob
 import numpy as np
 from PIL import Image
-d,z=sys.argv[1:];M={x['id']:x for x in json.load(open(z+'/gorsel_eslestirme.json'))}
+d,z=sys.argv[1],'img';M={x['id']:{'file':x['id']+'.jpg','title':x['title']} for f in glob.glob(d+'/b*.json') for x in json.load(open(f))}
 A=lambda p:np.asarray(Image.open(p).convert('L').resize((720,720),Image.LANCZOS),float)
 src={k:A(f"{z}/{v['file']}") for k,v in M.items()};co=lambda a,b:((a-a.mean())*(b-b.mean())).mean()/(a.std()*b.std()+1e-6)
 small={k:np.asarray(Image.fromarray(v.astype('uint8')).resize((48,48),Image.BOX),float) for k,v in src.items()}
@@ -18,4 +18,4 @@ for f in glob.glob(d+'/b*.json'):
             if t.std()>6 and (max(map(abs,k))>2 or R[k]<.75): bad+=1;print('KALDI',x['id'],x['title'],'parça',v,k,round(R[k],2))
         o=np.asarray(Image.fromarray(out.astype('uint8')).resize((48,48),Image.BOX),float);w=max(small,key=lambda k:co(o,small[k]))
         if w!=x['id'] or not M[w]['title'].endswith(x['title']): bad+=1;print('KALDI yanlış görsel',x['id'],w)
-print('GEÇTİ' if n==80 and not bad else 'KALDI',f'{n} görsel doğru bölümde, {T} parça doğru kesilmiş; en büyük kayma {shift}/720, en düşük benzerlik {low:.2f}')
+print('GEÇTİ' if n==130 and not bad else 'KALDI',f'{n} görsel doğru bölümde, {T} parça doğru kesilmiş; en büyük kayma {shift}/720, en düşük benzerlik {low:.2f}')

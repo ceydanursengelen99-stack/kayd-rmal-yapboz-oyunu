@@ -49,3 +49,10 @@ Denemeler masaüstü Chromium’da, telefon ekranı boyutunda ve gerçek fare/do
 - Ses ve titreşim, gerçek çevrimiçi sunucu.
 
 Tekrar çalıştırma: `node tools/test-kararli.js sekme` (ayrıca `kayit`, `pano`, `liste`, `mod`) ve `node tools/test-modes.js karma`.
+
+## Yeni görünüm (23 Aralık 2026)
+- `tools/run-all.sh` grupları yeni görünümle yeniden çalıştırıldı. `test-tema.js` eklendi: ek süre düğmesi, yazı karşıtlığı, yana taşma.
+- Bulunup düzeltilen: sonuç ekranındaki büyük düğme sürekli büyüyüp küçülüyordu, artık yalnızca parlıyor.
+- Görsel kesim testi eskiydi (Yunanistan eklenmeden önceki akış). Yenilendi: 130 görsel doğru bölümde. 3.588 parçadan 3'ünde sütun dokusu yüzünden 3-4 piksellik ölçüm oynaması var.
+- Düello testi bilgisayar çok yüklüyken bir kez kaldı, tek başına üç kez geçti.
+- Denenmeyen: gerçek telefon, Safari, Firefox, çevrimiçi sunucu testleri.

@@ -2,18 +2,19 @@
 const JADET = { hint: 'ipucu', peek: 'resim', undo: 'geri alma', magnet: 'mıknatıs', extra: 'ek hamle' };
 function StopClaim({ s }) {
   const [got, set] = useState(false);
-  return html`<div class="claim" id=${'claim-' + s.id}><${Icon} k="gift"/><span><b>${s.name} tamam!</b><small>${got ? 'Ödülün eklendi' : `${s.gold} altın ve 1 ${JADET[s.jok]} jokeri`}</small></span>${got ? html`<${Icon} k="check"/>` : html`<button class="cta" onClick=${() => { if (store.claimStop(s)) { set(true); Sound.play('coin'); } }}>Al</button>`}</div>`;
+  return html`<div class="claim" id=${'claim-' + s.id}><${I3} k="gift" s=${44}/><span><b>${s.name} tamam!</b><small>${got ? 'Ödülün eklendi' : `${s.gold} altın ve 1 ${JADET[s.jok]} jokeri`}</small></span>${got ? html`<${Icon} k="check"/>` : html`<button class="cta" onClick=${() => { if (store.claimStop(s)) { set(true); Sound.play('coin'); } }}>Al</button>`}</div>`;
 }
 function CountryClaim({ c, open }) {
-  return html`<div class="claim big" id=${'claim-' + c.code}><${Icon} k="trophy"/><span><b>${c.name} tamamlandı!</b><small>${num(CFG.countryGold)} altın ve her jokerden ${CFG.countryJokers} tane</small></span><button class="cta" onClick=${() => { if (store.claimCountry(c)) { Sound.play('record'); open({ k: 'share', card: countryCard(c) }); } }}>Al</button></div>`;
+  return html`<div class="claim big" id=${'claim-' + c.code}><${I3} k="trophy" s=${48}/><span><b>${c.name} tamamlandı!</b><small>${num(CFG.countryGold)} altın ve her jokerden ${CFG.countryJokers} tane</small></span><button class="cta" onClick=${() => { if (store.claimCountry(c)) { Sound.play('record'); open({ k: 'share', card: countryCard(c) }); } }}>Al</button></div>`;
 }
 const until = () => { const d = new Date(), s = (new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 1000; return `${s / 3600 | 0} sa ${String(s / 60 % 60 | 0).padStart(2, '0')} dk`; };
 function Daily({ go, open }) {
   const [, f] = useState(0); useEffect(() => { const id = setInterval(() => f(x => x + 1), 15000); return () => clearInterval(id); }, []);
   const S = store.S, d = store.daily(), l = d.level, mine = S.drace[d.key], best = mine?.s || 0, done = S.daily[d.key], log = S.dlog[d.key], A = store.dailyStats(), run = S.runs.daily, going = run && run.day === d.key && run.level === l.id && run.game.spent > 0, streak = store.streak();
   const days = [...Array(28)].map((_, i) => { const x = store.day(27 - i), k = store.today(x); return { k, n: x.getDate(), on: S.daily[k], now: i === 27, x }; });
-  return html`<section class="page dailyp"><${Top} title="Günlük Yarış" go=${go}><span class="chip" id="streak"><${Icon} k="flame"/> ${streak} gün</span></${Top}>
-    <div class=${'dhero' + (done ? ' seen' : '')} style=${{ backgroundImage: `url("${l.img}")` }}><div><${Flag} c=${l.country}/><b>${l.land}</b><span>${l.title}</span></div></div>
+  return html`<section class="page dailyp"><${Top} title="Günlük Yarış" go=${go}><span class="chip" id="streak"><${I3} k="fire" s=${22}/> ${streak} gün</span></${Top}>
+    <div class=${'dhero' + (done ? ' seen' : '')} style=${{ backgroundImage: `url("${l.img}")` }}><${I3} k="trophy" s=${104}/><div><${Flag} c=${l.country}/><b>${l.land}</b><span>${l.title}</span></div></div>
+    <div class="count"><${I3} k="watch" s=${40}/><span>Yarışın bitmesine</span><b>${until()}</b></div>
     <div class="dbox"><p>${best ? html`Bugünkü rekorun <b id="dbest">${num(best)}</b>. %${mine.p} tamamlandı, ${mine.m} hamle, ${mmss(mine.t)}. ${mine.n} deneme.` : '36 parça, az hamle, 4 dakika. Joker yok, dizilim herkeste aynı.'}</p>
       <button class="cta" id="dplay" onClick=${() => go('game', { mode: 'daily' })}><${Icon} k="play"/> ${going ? 'Devam et' : done ? 'Rekorunu geliştir' : 'Yarışa başla'}</button>${best > 0 && html`<button class="sec" id="dshare" onClick=${() => open({ k: 'share', card: stageCard({ mode: 'daily', level: l }, { ...mine, stars: 0 }) })}><${Icon} k="share"/> Skor kartını paylaş</button>`}
       <p class="muted">Yarış ${until()} sonra yenileniyor. ${done ? '' : `İlk bitirişte ${CFG.daily.gold + CFG.daily.streakGold * Math.min(CFG.daily.streakMax, streak)} altın.`}</p></div>

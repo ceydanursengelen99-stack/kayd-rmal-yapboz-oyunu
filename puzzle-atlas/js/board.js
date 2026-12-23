@@ -25,7 +25,7 @@ class BoardView {
   update(cells) { this.cells = cells.slice(); this.draw(); }
   // Bağlı kenarda boşluk ve köşe yuvarlaması yok: çizgi kaybolur.
   draw() {
-    const { n, cells } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = 1.5, R = Math.max(5, this.cell * .07);
+    const { n, cells } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = 1.5, R = Math.max(6, this.cell * .1);
     cells.forEach((v, p) => {
       const d = this.tiles[v], [x, y] = this.xy(p), c = v % n;
       const r = !L || L.has(v * 2) && c < n - 1, l = !L || c > 0 && L.has((v - 1) * 2), b = !L || L.has(v * 2 + 1), u = !L || v >= n && L.has((v - n) * 2 + 1);
@@ -123,7 +123,7 @@ function loadPhoto(level) {
 // Yalnızca küçük resimler için yedek çizim
 function fallbackPhoto(level) {
   const c = document.createElement('canvas'), x = c.getContext('2d'), n = level.n, s = 800 / n; c.width = c.height = 800;
-  const g = x.createLinearGradient(0, 0, 800, 800); ['#17352b', '#6f8a6d', '#ead9b0', '#c79a3b'].forEach((k, i) => g.addColorStop(i / 3, k)); x.fillStyle = g; x.fillRect(0, 0, 800, 800);
+  const g = x.createLinearGradient(0, 0, 800, 800); ['#3889f2', '#26c9d3', '#ffd34d', '#ff737d'].forEach((k, i) => g.addColorStop(i / 3, k)); x.fillStyle = g; x.fillRect(0, 0, 800, 800);
   x.strokeStyle = '#fff6'; x.lineWidth = 5; for (let i = 1; i < 9; i++) { x.beginPath(); x.arc(400, 400, i * 65, 0, 7); x.stroke(); }
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${s * .34}px sans-serif`;
   for (let i = 0; i < n * n; i++) x.fillText(i + 1, (i % n + .5) * s, ((i / n | 0) + .5) * s);
