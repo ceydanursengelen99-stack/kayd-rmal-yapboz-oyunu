@@ -214,3 +214,29 @@ div.land{position:absolute;left:0;right:0;background:linear-gradient(var(--g1),v
 .tiles small{color:#0f6a92}
 /* kısa ve geniş dik ekranlar: süs payı kısılır, yer tahtaya kalır */
 @media(orientation:portrait) and (min-aspect-ratio:1/2){.game{padding:6px 8px 7px;gap:5px}.hwrap{padding:3px 10px 4px;gap:3px;border-radius:14px}.prog{height:14px}.prog b{line-height:15px;font-size:12px}.hud.st~.prog{height:6px}.hud b{line-height:1.1}.hud .mechs span{padding-block:2px}.game .jokers button{min-height:62px;padding:3px 0 4px}.game .jokers .i3{width:27px!important;height:27px!important}.game .lookb{min-height:48px;margin-bottom:4px}.jokers{padding-bottom:3px}}
+/* ---- ince işçilik: menü ---- */
+.hpic{top:-10px;height:340px}
+.pstamp{padding:9px 11px 5px;box-shadow:none;--p:linear-gradient(#000 0 0) center/calc(100% - 9px) calc(100% - 9px) no-repeat,radial-gradient(circle at 50% 50%,#0000 2.6px,#000 3px) 0 0/9px 9px round;-webkit-mask:var(--p);mask:var(--p);right:18px;top:20px;filter:none}.pstamp .i3,.pstamp .i3s{background-color:#bfe6ff;border-radius:3px}.pstamp small{margin-top:2px}
+.pcd::after{background:linear-gradient(#1b226242,#1b226230 22%,#1b2262a8 55%,#1b2262f2)}
+.mc.big .tagm{background:#1b2262b8;padding:4px 10px;margin-left:-3px}
+.c-day .mt,.c-mar .mt{position:static}.c-day .tagm,.c-mar .tagm{top:12px;bottom:auto;left:10px;font-size:12px;padding:3px 7px;z-index:1}.c-day>.i3,.c-mar>.i3{top:30px;right:8px}.mc.c-mar h2,.mc.c-day h2{position:relative;z-index:1}
+@media(min-width:760px){.c-zen .mt{position:static}.c-zen .tagm{top:12px;bottom:auto}.c-zen>.i3{top:36px}}
+/* harita */
+.i3s{display:inline-block;flex:none;filter:drop-shadow(0 3px 3px #1b22623d)}.pb .i3s,.sx .i3s{filter:none}.pins button:not(.on) .pb .i3s{opacity:.8}
+.mapart{pointer-events:none}.a-rock{fill:#a9876b;stroke:#fff;stroke-opacity:.35;stroke-width:.3}.a-shade{fill:#7d5f49}.a-snow{fill:#fff}.a-pine{fill:#2f8a4a}.a-tree{fill:#2a9a48}.a-dune,.a-wave{fill:none;stroke-linecap:round}.a-dune{stroke:#d77a35;stroke-width:.7;stroke-opacity:.75}.a-wave{stroke:#fff;stroke-width:.6;stroke-opacity:.5}
+.land .k-f{fill:#ffb066}.wbox .leg{stroke-width:2.8}
+.pins{z-index:2}.plane,.ship{z-index:1}.zoom,.vchip{z-index:3}
+.visas i{filter:saturate(.6);opacity:.82;border:2px solid #fff;box-shadow:0 2px 5px #1b226259}.visas .got i{border-color:#ffc21f}
+.cloud{position:absolute;z-index:1;pointer-events:none;width:120px;height:34px;border-radius:20px;background:#fff;opacity:.62;animation:drift 46s linear infinite}.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:#fff;bottom:6px}.cloud::before{left:20px;width:46px;height:46px}.cloud::after{left:54px;width:36px;height:36px}.c1{top:9%}.c2{top:74%;scale:.7;animation-duration:64s;animation-delay:-30s}@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(110vw)}}
+.noanim .cloud{display:none}@media(prefers-reduced-motion:reduce){.cloud{display:none}}
+/* bulmaca */
+.hud{align-items:start}.hud>div>span:first-child{line-height:16px}.hud .r b,.hud>div>b{line-height:28px;font-size:23px}.hud .cmb b{font-size:22px;line-height:23px}.hud .mechs{align-self:center}
+.jokers button{position:relative}.jokers span{position:static}.jokers em,.jokers.six em{right:-3px;top:-6px;min-width:23px;height:23px;border-radius:12px;line-height:23px;border:0}.jokers.six button{column-gap:8px!important}
+.game{position:relative;isolation:isolate}.game::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:38%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none' fill='%23fff'%3E%3Cpath opacity='.07' d='M0 96Q28 40 54 44T92 80Q122 20 146 24T206 88Q232 46 252 52T300 92Q330 50 352 56T400 92V200H0z'/%3E%3Cpath opacity='.07' d='M0 128Q70 84 150 118T300 108T400 122V200H0z'/%3E%3Cpath opacity='.08' d='M0 160Q90 126 200 152T400 144V200H0z'/%3E%3C/svg%3E") center/100% 100%}
+.game::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 24%,#ffffff24 0 3px,#0000 4px),radial-gradient(circle at 86% 20%,#ffffff2b 0 4px,#0000 5px),radial-gradient(circle at 24% 74%,#ffffff24 0 4px,#0000 5px),radial-gradient(circle at 74% 78%,#ffffff24 0 3px,#0000 4px)}
+.gm-zen::after{opacity:3}
+.tcards .tph{background:radial-gradient(circle at 50% 42%,#ffffff8c,#fff0 55%),linear-gradient(150deg,var(--a),var(--b))!important}
+.ahead .logo{margin-bottom:14px}.ahead p{margin-top:0}
+.ic-play{fill:currentColor}
+@media(orientation:portrait) and (min-aspect-ratio:1/2){.hud.st>div>span:first-child{line-height:13px}.hud.st .r b,.hud.st>div>b{line-height:23px}}
+@media(max-height:700px){.zoom{flex-direction:row!important;display:flex!important;gap:6px}}

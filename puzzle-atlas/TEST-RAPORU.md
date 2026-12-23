@@ -58,3 +58,4 @@ Tekrar çalıştırma: `node tools/test-kararli.js sekme` (ayrıca `kayit`, `pan
 - Denenmeyen: gerçek telefon, Safari, Firefox, çevrimiçi sunucu testleri.
 - Yeni görünüm kısa ekranlarda ve dik tablette tahtayı küçültmüştü (768×1024'te 744 → 656 piksel). Düzeltildi; 16 ekran boyutunda eskisinden küçük değil. `test-tema.js` bunu ve titreşim/animasyon ayarlarını denetliyor.
 - İşlemci 4 kat yavaşlatılmışken yedi ekranda saniyede 60 kare ölçüldü (masaüstü Chromium).
+- Ana menü, harita ve bulmaca ekranı ikinci kez elden geçti: pul, kart etiketleri, dağ/orman/çöl çizimli harita, bulutlar, Eyfel simgesi, bilgi paneli hizası. Harita yakınlaştırılıp sürüklenirken, işlemci 4 kat yavaşken saniyede 44 kare.

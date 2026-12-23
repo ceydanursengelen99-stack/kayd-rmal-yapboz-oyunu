@@ -1,6 +1,6 @@
 const { useState, useEffect, useRef, useCallback } = React;
 const html = htm.bind(React.createElement);
-const Icon = ({ k, c = '' }) => html`<svg class=${'ic ' + c} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: ICONS[k] }} />`;
+const Icon = ({ k, c = '' }) => html`<svg class=${'ic ic-' + k + ' ' + c} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: ICONS[k] }} />`;
 // Türkiye bayrağı burada, diğerleri js/flags.js içinde
 const Flag = ({ c }) => FLAGS[c] ? html`<svg class="flag" viewBox=${FLAGS[c][0]} preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: FLAGS[c][1] }}/>` : html`<svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="10" cy="10" r="5" fill="#fff"/><circle cx="11.25" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="M13.7 10l4.5-1.46-2.8 3.83V7.63l2.8 3.83z"/></svg>`;
 const Stars = ({ n, big }) => html`<span class=${'stars' + (big ? ' big' : '')} role="img" aria-label=${n + ' yıldız'}>${[1, 2, 3].map(i => html`<svg key=${i} viewBox="0 0 24 24" class=${i <= n ? 'on' : ''} style=${{ animationDelay: i * .18 + 's' }} dangerouslySetInnerHTML=${{ __html: ICONS.star }} />`)}</span>`;

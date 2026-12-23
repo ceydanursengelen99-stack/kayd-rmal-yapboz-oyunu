@@ -1,7 +1,9 @@
 // Görsel katman: 3D simgeler, gezgin avatarları, logo, altın efekti ve ülke sahneleri. Oyun kuralı içermez.
 // 3D simgeler tek görselde durur (img/ui/ikon.webp, 8 sütun × 9 satır). Microsoft Fluent Emoji, MIT lisansı.
 const I3K = 'coin gift gear trophy cal lotus globe map compass bag plane ship bulb pic magnet watch plus star glow medal crown gem lock key fire swords home book quest camera inf puzzle brain orb hour target spin check music clover fly mount spark bolt podium ribbon handshake m1 m2 m3 tr gr it fr es pt de jp flower snow sun leaf island tent shell bell tick flag bus rocket party heart'.split(' ');
-const I3 = ({ k, s = 32, c = '' }) => { const i = Math.max(0, I3K.indexOf(k)); return html`<s class=${'i3 ' + c} aria-hidden="true" style=${{ width: s + 'px', height: s + 'px', backgroundPosition: `${i % 8 / 7 * 100}% ${(i / 8 | 0) / 8 * 100}%` }}/>`; };
+// Fransa'nın simgesi: sette olmadığı için oyun için çizildi
+const Kule = ({ s, c }) => html`<svg class=${'i3s ' + c} width=${s} height=${s} viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="kl" x2="1"><stop stop-color="#ffc46b"/><stop offset=".5" stop-color="#e8903a"/><stop offset="1" stop-color="#b0561c"/></linearGradient></defs><ellipse cx="32" cy="58" rx="23" ry="4" fill="#1b22622e"/><path d="M30.500 5h3l1.700 15.500 2.300 12.500 5 13 7.500 12h-10c-1-6-4-9.500-8-9.500s-7 3.500-8 9.500h-10l7.500-12 5-13 2.300-12.500z" fill="url(#kl)"/><path d="M27 19.500h10v3.500H27zM23.500 32.500h17v4h-17zM17.500 45h29v4.200h-29z" fill="#8a3f12"/><path d="M28.500 26l7 5.500M35.500 26l-7 5.500M26 38.500l12 5.500M38 38.500l-12 5.500" stroke="#7a3510" stroke-width="1.500"/><path d="M31 7l-1.300 14-2 11-4 12" stroke="#ffe3ad" stroke-width="1.600" fill="none" stroke-linecap="round"/><circle cx="32" cy="4.800" r="2.400" fill="#ffd34d"/></svg>`;
+const I3 = ({ k, s = 32, c = '' }) => { if (k === 'fr') return Kule({ s, c }); const i = Math.max(0, I3K.indexOf(k)); return html`<s class=${'i3 ' + c} aria-hidden="true" style=${{ width: s + 'px', height: s + 'px', backgroundPosition: `${i % 8 / 7 * 100}% ${(i / 8 | 0) / 8 * 100}%` }}/>`; };
 // Çizgi simge adı → 3D simge
 const TO3 = { trophy: 'trophy', gift: 'gift', coin: 'coin', flame: 'fire', star: 'star', compass: 'compass', map: 'map', passport: 'book', rare: 'gem', endless: 'inf', magnet: 'magnet', daily: 'cal', plane: 'plane', eye: 'orb', lock: 'lock', users: 'swords', album: 'camera', music: 'music', undo: 'spin', hint: 'bulb' };
 const Pic3 = ({ k, s }) => TO3[k] ? html`<${I3} k=${TO3[k]} s=${s}/>` : html`<${Icon} k=${k}/>`;
@@ -69,3 +71,15 @@ function coinBurst(n = 12) {
   b.innerHTML = [...Array(n)].map((_, i) => `<i class="i3" style="--x:${(Math.random() * 220 - 110) | 0}px;--y:${(-Math.random() * 90 - 30) | 0}px;animation-delay:${i * 45}ms"></i>`).join('');
   document.body.append(b); setTimeout(() => b.remove(), 1900);
 }
+
+// Haritanın süsleri: gerçek dağ sıraları, ormanlar, çöller ve deniz dalgaları (boylam, enlem). Tek seferde birkaç yol olarak çizilir.
+const MAPART = (() => {
+  const xy = ([a, b]) => [500 + a * 1000 / 360, 358.3 - 159.15 * Math.log(Math.tan(Math.PI / 4 + b * Math.PI / 360))], f = v => +v.toFixed(1), q = t => t.split(' ').map(p => xy(p.split(',').map(Number)));
+  const M = q('9.5,46.6 8,61 13,64.5 18,67.5 24,46.5 60,57 60,62 44,42.6 -5,32 3,34.5 51,32 80,31 86,29 92,29 78,42 90,49 -110,45 -115,52 -107,39 -127,58 -70,-33 -69,-20 -76,-10 -75,4 -71,-43 38,10 29,-29 148,-34 37,-3'), T = q('29,62 40,60 26,64 50,54 90,60 108,62 125,60 -100,56 -76,50 -88,51 31,53 36,56'), J = q('20,0 25,-4 13,2 -60,-5 -65,-8 -55,-3 -52,-12 102,15 113,1 -90,34'), D = q('5,24 15,26 25,22 45,22 -5,20 11,30 28,28 130,-25 122,-27'), W = q('-20,42 -32,48 -14,53 -2,63 -22,60 5,38.8 -40,30 -50,14 -22,-15 -10,-30 70,-10 85,-25 62,8 -140,20 -160,0 172,10 160,26 -110,-20 152,44 -35,56 3,66 -28,35 -130,40 -125,-40');
+  const p = (L, g) => L.map(([x, y]) => g(x, y)).join('');
+  return {
+    rock: p(M, (x, y) => `M${f(x - 5)} ${f(y + 2.5)}l3.600-6 2 3.200 1.800-2.600 3.400 5.400z`), shade: p(M, (x, y) => `M${f(x - 1.4)} ${f(y - 3.5)}l1.200 3.400-.6 2.600h1.400l1.400-2.400z`), snow: p(M, (x, y) => `M${f(x - 1.4)} ${f(y - 3.5)}l1.100 1.800-.8-.2-.6.600-.7-.6z`),
+    pine: p(T, (x, y) => [[-2.4, .4], [0, -.6], [2.4, .5]].map(([a, b]) => `M${f(x + a - 1.3)} ${f(y + b + 1.6)}l1.300-3.600 1.300 3.600z`).join('')), tree: p(J, (x, y) => [[-2.2, .4], [0, -.7], [2.2, .5]].map(([a, b]) => `M${f(x + a - 1.5)} ${f(y + b)}a1.500 1.500 0 1 1 3 0a1.500 1.200 0 1 1-3 0z`).join('')),
+    dune: p(D, (x, y) => `M${f(x - 4)} ${f(y)}q2-2.400 4 0t4 0M${f(x - 1.5)} ${f(y + 2)}q1.500-1.800 3 0t3 0`), wave: p(W, (x, y) => `M${f(x - 3)} ${f(y)}q1-1.300 2 0t2 0 2 0M${f(x)} ${f(y + 1.8)}q1-1.300 2 0t2 0`)
+  };
+})();
