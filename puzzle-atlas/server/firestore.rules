@@ -45,7 +45,7 @@ service cloud.firestore {
     function during(b, days) { return request.time > day(b) - duration.value(1, 'd') && request.time < day(b) + duration.value(days, 'd'); }
     function okBoard(b, s) {
       return (b.matches('d_[0-9]{4}-[0-9]{2}-[0-9]{2}') && s <= 20000 && during(b, 2)) || (b.matches('t_[0-9]{4}-[0-9]{2}-[0-9]{2}') && s <= 60000 && during(b, 3))
-        || (b.matches('w_[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-4]') && s <= 40000 && during(b, 8)) || (b.matches('m_[0-9]{4}-[0-9]{2}') && s <= 200000 && during(b, 33));
+        || (b.matches('w_[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-4]') && s <= 40000 && during(b, 8)) || (b.matches('m_[0-9]{4}-[0-9]{2}') && s <= 600000 && during(b, 33));
     }
     function okRow(b, d) {
       return d.keys().hasOnly(['n', 'av', 's', 't', 'm']) && d.n is string && d.n.size() >= 3 && d.n.size() <= 16 && d.av is int && d.av >= 0 && d.av < 16

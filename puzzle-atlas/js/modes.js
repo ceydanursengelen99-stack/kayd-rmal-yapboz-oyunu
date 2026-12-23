@@ -15,30 +15,28 @@ const POOL = k => PICS.filter(p => p.set === k), PIC = id => PICS.find(p => p.id
 const mixBy = (a, seed) => { a = a.slice(); const r = Engine.rng(seed); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const Marathon = {
-  STAGES: 30,
-  // İlk yedi etap mekanikleri tek tek tanıtır; sonrakiler her ay kendi içinde karışır, son üçü sabittir.
+  STAGES: 50,
+  // İlk yedi etap mekanikleri tek tek tanıtır. Sonrakiler gittikçe zorlaşır, her ay kendi basamağı içinde karışır; son üçü sabittir.
   plan(ym) {
-    const s = Engine.hash('maraton ' + ym), A = [[4, 'rot'], [4, 'miss'], [4, 'time'], [4, 'mem'], [4, 'lock'], [4, 'blind'], [4, 'perf']], B = [[5, 'rot'], [5, 'miss'], [5, 'lock'], [5, 'blind'], [5, 'time'], [5, 'mem'], [5, 'perf']], C = [[4, 'rot', 'time'], [4, 'blind', 'lock'], [4, 'miss', 'mem'], [5, 'rot', 'lock'], [5, 'blind', 'time'], [5, 'miss', 'perf']];
-    return [[3, 'rot'], [3, 'miss'], [3, 'time'], [3, 'mem'], [3, 'lock'], [3, 'blind'], [3, 'perf'], ...mixBy(A, s + 1), ...mixBy(B, s + 2), ...mixBy(C, s + 3), [5, 'mem', 'lock'], [5, 'rot', 'blind', 'perf'], [6, 'rot', 'lock', 'time']];
+    const s = Engine.hash('maraton ' + ym), A = [[4, 'rot'], [4, 'miss'], [4, 'time'], [4, 'mem'], [4, 'lock'], [4, 'blind'], [4, 'perf']], B = [[5, 'rot'], [5, 'miss'], [5, 'lock'], [5, 'blind'], [5, 'time'], [5, 'mem'], [5, 'perf']], C = [[4, 'rot', 'time'], [4, 'blind', 'lock'], [4, 'miss', 'mem'], [5, 'rot', 'lock'], [5, 'blind', 'time'], [5, 'miss', 'perf']],
+      D = [[5, 'miss', 'time'], [5, 'rot', 'mem'], [5, 'lock', 'perf'], [5, 'miss', 'blind'], [5, 'rot', 'time'], [5, 'mem', 'perf'], [5, 'lock', 'time'], [5, 'rot', 'blind']], E = [[6, 'rot'], [6, 'miss'], [6, 'lock'], [6, 'time'], [6, 'mem'], [6, 'blind'], [5, 'rot', 'lock', 'perf'], [5, 'miss', 'mem', 'time'], [5, 'blind', 'lock', 'time']];
+    return [[3, 'rot'], [3, 'miss'], [3, 'time'], [3, 'mem'], [3, 'lock'], [3, 'blind'], [3, 'perf'], ...mixBy(A, s + 1), ...mixBy(B, s + 2), ...mixBy(C, s + 3), [5, 'mem', 'lock'], [5, 'rot', 'blind', 'perf'], [6, 'rot', 'lock', 'time'],
+      ...mixBy(D, s + 4), ...mixBy(E, s + 5), [6, 'miss', 'perf'], [6, 'mem', 'lock'], [6, 'rot', 'blind', 'time']];
   },
   theme: ym => THEMES[+ym.split('-')[1] - 1],
-  // Havuz iki aylık dönemlerde ikiye bölünür: art arda iki ayın görselleri çakışmaz
-  pics(ym) {
-    const [y, m] = ym.split('-').map(Number), i = y * 12 + m - 1, all = mixBy(POOL('m'), Engine.hash('havuz ' + (i >> 1))), h = all.length >> 1, half = i & 1 ? all.slice(h) : all.slice(0, h), t = Marathon.theme(ym).tag;
-    return mixBy([...half.filter(p => p.tags.includes(t)), ...half.filter(p => !p.tags.includes(t))].slice(0, 30), Engine.hash('sira ' + ym));
-  },
+  // Her ay sıradaki takım (TEAMS) gelir. Aralık 2026 maraton 30 etaplıyken başladı; ilk 30 etabı değişmesin diye o ay takım kendi sırasıyla kullanılır.
+  pics(ym) { const [y, m] = ym.split('-').map(Number), t = TEAMS[(y * 12 + m - 1) % TEAMS.length]; return (ym === '2026-12' ? t : mixBy(t, Engine.hash('sira ' + ym))).map(PIC); },
   face: ym => { const P = Marathon.pics(ym), t = Marathon.theme(ym).tag; return P.find(p => p.tags.includes(t)) || P[0]; },   // sezonun kapak görseli
-  // Takvim ilerledikçe etaplar açılır; açılan etap ay sonuna kadar oynanır
-  open(ym = Cal.month()) { const d = Cal.now().getDate(), D = Cal.days(ym); return Math.min(30, Math.max(3, Math.ceil(d * 30 / D))); },
-  def(ym, no) { const [n, ...mech] = Marathon.plan(ym)[no - 1]; return Modes.make({ mode: 'marathon', key: `marathon:${ym}:${no}`, ym, no, level: Marathon.pics(ym)[no - 1], n, mech, seed: Engine.hash(`etap ${ym} ${no}`), factor: no <= 7 ? 2.2 : no <= 14 ? 2 : no <= 21 ? 1.8 : 1.7, tight: 1 - no * .008 }); },
+  of: ym => ym < '2026-12' ? 30 : Marathon.STAGES,
+  def(ym, no) { const [n, ...mech] = Marathon.plan(ym)[no - 1]; return Modes.make({ mode: 'marathon', key: `marathon:${ym}:${no}`, ym, no, level: Marathon.pics(ym)[no - 1], n, mech, seed: Engine.hash(`etap ${ym} ${no}`), factor: no <= 7 ? 2.2 : no <= 14 ? 2 : no <= 21 ? 1.8 : 1.7, tight: 1 - Math.min(no, 30) * .008 }); },
   rec: ym => store.S.mar[ym] ||= { st: {}, got: [] },
   total: ym => Object.values(store.S.mar[ym]?.st || {}).reduce((s, r) => s + r.s, 0),
   count: ym => Object.keys(store.S.mar[ym]?.st || {}).length,
   best: () => Math.max(0, ...Object.keys(store.S.mar).map(Marathon.total)),
-  PRIZES: [[5, '150 altın ve maraton damgası'], [10, '250 altın ve 2 ipucu'], [15, 'Maraton Kordonu çerçevesi'], [20, 'Maratoncu unvanı'], [30, 'Ayın pasaport kapağı ve kupası']],
+  PRIZES: [[5, '150 altın ve maraton damgası'], [10, '250 altın ve 2 ipucu'], [15, 'Maraton Kordonu çerçevesi'], [20, 'Maratoncu unvanı'], [30, 'Ayın pasaport kapağı'], [40, '400 altın ve 3 ipucu'], [50, '800 altın ve ayın kupası']],
   claim(ym, k) {
     const R = Marathon.rec(ym), S = store.S; if (R.got.includes(k) || Marathon.count(ym) < k) return false; R.got.push(k);
-    if (k === 5) { S.gold += 150; Meta.give('stamp', 'mar:' + ym); } if (k === 10) { S.gold += 250; S.jok.hint += 2; } if (k === 15) { Meta.give('frame', 'maraton'); S.gold += 100; } if (k === 20) { Meta.give('title', 'maraton'); S.gold += 100; } if (k === 30) { Meta.give('cover', 'mar:' + ym); Meta.give('trophy', 'mar:' + ym); S.gold += 500; }
+    if (k === 5) { S.gold += 150; Meta.give('stamp', 'mar:' + ym); } if (k === 10) { S.gold += 250; S.jok.hint += 2; } if (k === 15) { Meta.give('frame', 'maraton'); S.gold += 100; } if (k === 20) { Meta.give('title', 'maraton'); S.gold += 100; } if (k === 30) { Meta.give('cover', 'mar:' + ym); S.gold += 300; } if (k === 40) { S.gold += 400; S.jok.hint += 3; } if (k === 50) { Meta.give('trophy', 'mar:' + ym); S.gold += 800; }
     store.save(); return true;
   },
 };

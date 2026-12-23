@@ -47,7 +47,7 @@ function Friends({ go, open }) {
   const race = p => {
     const r = p.race, w = Net.who(p.o); if (w.gone) return null;
     if (!r || Net.stale(p)) return html`<button class="cta race" disabled=${busy} onClick=${() => open({ k: 'race', pair: p })}><${Icon} k="flame"/> Yarışa çağır</button>`;
-    const l = raceLevel(r), info = html`<div class="rinfo"><img src=${l.thumb} alt=""/><span><b>${SIZES[r.n][0]}, ${r.n}×${r.n}</b><small>${l.title}</small></span></div>`;
+    const l = raceLevel(r), info = html`<div class="rinfo"><img src=${BLANK} style=${mini(l)} alt=""/><span><b>${SIZES[r.n][0]}, ${r.n}×${r.n}</b><small>${l.title}</small></span></div>`;
     if (Net.over(p)) { const v = verdict(p); return html`<div class=${'res ' + v}><b>${v === 'win' ? 'Kazandın' : v === 'lose' ? 'Kaybettin' : 'Berabere'}</b><small>Sen ${pts(p.mine)}. ${w.name} ${pts(p.theirs)}.</small></div><button class="cta race" disabled=${busy} onClick=${() => open({ k: 'race', pair: p })}><${Icon} k="retry"/> Rövanş iste</button>`; }
     if (p.mine && p.mine.s !== 'play') return html`${info}<p class="wait">Sen bitirdin: ${pts(p.mine)}. ${p.theirs ? `${w.name} şu an oynuyor.` : `${w.name} henüz başlamadı.`}</p>`;
     return html`${info}<p class="wait">${p.theirs ? p.theirs.s === 'play' ? `${w.name} şu an oynuyor.` : `${w.name} bitirdi. Sıra sende!` : r.from === Net.A.uid ? 'Çağrın gönderildi. Beklemeden başlayabilirsin.' : `${w.name} seni yarışa çağırdı!`}</p>

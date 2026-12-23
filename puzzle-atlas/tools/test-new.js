@@ -18,17 +18,17 @@ const doit=async(p,m,touch)=>{if(m.opt!==undefined)return p.locator('.tray #opt-
 const solve=async p=>{let k=0,m;await V(p,()=>{window.SEEN=null});while(k++<220&&(m=await act(p)))await doit(p,m);return V(p,()=>PA_GAME.g.won)};
 const end=async p=>{await p.waitForSelector('#stageend',{timeout:9000})};
 const shot=(p,n)=>p.screenshot({path:SH+n+'.png'});
-const go=(p,n,q={})=>V(p,([n,q])=>App.go(n,q),[n,q]);
+const go=(p,n,q={})=>V(p,([n,q])=>{if(n==='game')window.PA_GAME=null;App.go(n,q)},[n,q]); // önceki oyunun durumu yenisiyle karışmasın
 
-if(part==='maraton1'||part==='maraton2'||part==='maraton3'){ // 30 etabın hepsi arayüzden oynanır
-  const k=+part.at(-1),p=await mk({day:'2026-12-31T12:00:00'}),lo=k===1?1:k===2?15:24,hi=k===1?14:k===2?23:30;const res=[];
-  await p.click('#marathon');ok(await p.locator('.stages .on').count()===30,'ayın son günü 30 etap açık');
+if(/^maraton\d$/.test(part)){ // 50 etabın hepsi arayüzden oynanır
+  const k=+part.at(-1),p=await mk({day:k%2?'2027-01-01T00:10:00':'2026-12-31T12:00:00'}),[lo,hi]=[[1,14],[15,23],[24,30],[31,36],[37,41],[42,46],[47,50]][k-1];const res=[];
+  await p.click('#marathon');ok(await p.locator('.stages .on').count()===50,'50 etabın hepsi açık');
   for(let no=lo;no<=hi;no++){await go(p,'marathon');await p.click('#st-'+no);await p.click('#etapgo');await start(p);const m=await V(p,()=>PA_GAME.d?.mech||[]);
     if(m.includes('blind'))ok(await p.locator('.peek:visible').count()===0&&(await p.textContent('.gname')).includes('Gizli')&&await p.locator('#look').count()===0,no+' kör keşifte görsel gizli');
-    if(no<8||no===30){await p.waitForTimeout(250);await shot(p,'e'+no)}
+    if(no<8||no===50){await p.waitForTimeout(250);await shot(p,'e'+no)}
     const w=await solve(p);if(!w){ok(false,no+'. etap çözülemedi '+m);await shot(p,'x'+no);continue}await end(p);res.push(no+':'+m.join('+'));if(no===lo){await p.waitForTimeout(1400);await shot(p,'son')}}
   console.log(res.join(' '));await go(p,'marathon');ok(await V(p,()=>Marathon.count(Cal.month()))===hi-lo+1,'biten etaplar kaydedildi');
-  if(k===1){await p.click('#pz-5');ok(await V(p,()=>store.S.mar[Cal.month()].got.includes(5)&&!!store.S.own.stamp['mar:2026-12']),'5 etap ödülü ve damga');await shot(p,'mar')}
+  if(k===1){await p.click('#pz-5');ok(await V(p,()=>store.S.mar[Cal.month()].got.includes(5)&&!!store.S.own.stamp['mar:2027-01']),'5 etap ödülü ve damga');await shot(p,'mar')}
 }
 if(part==='mekanik'){
   let p=await mk({day:'2026-12-31T12:00:00',tut:false});

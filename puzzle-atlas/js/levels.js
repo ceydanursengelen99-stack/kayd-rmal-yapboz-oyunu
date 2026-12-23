@@ -12,8 +12,7 @@ const COUNTRIES = [
 ];
 const CATS = { sehir: 'Şehirler', mimari: 'Mimari', tarih: 'Tarihî yerler', doga: 'Doğal güzellikler', gastronomi: 'Gastronomi', sanat: 'Sanat', kultur: 'Kültür ve gelenekler' };
 // Görsel dosyası kimlikle aynı addadır: img/tr-1.jpg. Kimlikler kayıtlarda kullanılır, değiştirme.
-// Özel görsellerin (x-) küçük kopyası yok: yayın en fazla 512 dosya tutar, listede de asıl görsel kullanılır
-const pic = id => ({ id, img: `img/${id}.jpg`, thumb: `img/${id[0] === "x" ? "" : "t/"}${id}.jpg` });
+const pic = id => ({ id, img: `img/${id}.jpg` });
 const L = (no, n, title, place, cats, fact) => ({ ...pic('tr-' + no), country: 'tr', no, n, title, place, cats, fact });
 const LEVELS = [
   L(1, 3, 'Kapadokya', 'Nevşehir', ['doga'], 'Kapadokya’nın peri bacaları, volkanik kayaçların uzun yıllar boyunca aşınmasıyla oluşmuştur.'),
