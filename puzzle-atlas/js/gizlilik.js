@@ -1,6 +1,6 @@
 // Gizlilik metni: Ayarlar > Gizlilik ve gizlilik.html buradan gelir (değişince: node tools/gizlilik.js).
 // ILETISIM: mağazaya koymadan önce e-posta adresini yaz. Boşken metinde iletişim bölümü görünmez.
-// Çevrimiçi hesap (js/online.js) ya da reklam/ölçüm eklenirse bu metin önce güncellenmeli.
+// Çevrimiçi hesap açılınca (js/online.js) alttaki HESAP bölümü kendiliğinden devreye girer. Reklam/ölçüm eklenirse metin önce güncellenmeli.
 const ILETISIM = '';
 const GIZLILIK = {
   tarih: '23 Aralık 2026',
@@ -15,3 +15,15 @@ const GIZLILIK = {
     ['Değişiklikler', 'Oyuna hesap, sıralama ya da reklam gibi veri kullanan bir özellik eklenirse bu metin önce güncellenir ve tarihi değişir.'],
   ].concat(ILETISIM ? [['İletişim', 'Soruların için: ' + ILETISIM]] : []),
 };
+// Hesaplı sürüm: metindeki "bize gönderilmez" gibi cümleler artık doğru olmadığından değiştirilir.
+if (typeof ONLINE !== 'undefined' && ONLINE) {
+  GIZLILIK.ozet = 'Hesap açmadan oynarsan ilerlemen yalnızca kendi cihazında durur. Hesap açarsan oyun adın, puanların ve ilerlemen sunucuda saklanır. E-posta, telefon ya da gerçek ad istenmez. Reklam ve kullanım takibi yoktur.';
+  const B = GIZLILIK.bolum, put = (k, t) => { B.find(b => b[0] === k)[1] = t; };
+  put('Cihazında saklananlar', B[0][1].replace('kayıt alanında tutulur, bize gönderilmez.', 'kayıt alanında tutulur. Hesap açmadıysan sunucuya gönderilmez.'));
+  B.splice(1, 0,
+    ['Hesap açarsan sunucuda saklananlar', 'Kullanıcı adın, seçtiğin görünüm, seviyen, ligin, puanların, oyuncu kodun, oyun ilerlemenin bir kopyası, arkadaşlıkların ve arkadaş yarışlarının sonuçları. Bunlar Google’ın Firebase hizmetinde tutulur; Google, bağlantı sırasında IP adresini de işler. Şifreni Firebase saklar, biz göremeyiz. Kullanıcı adı olarak gerçek adını yazmamanı öneririz.'],
+    ['Başkalarının gördükleri', 'Kullanıcı adın, görünümün, seviyen, ligin ve sıralamalardaki puanların hesabı olan öteki oyunculara görünebilir. İlerleme kopyanı oyun içinde yalnızca sen açabilirsin. Arkadaş yarışını yalnızca iki oyuncu görür. Sunucuyu yöneten kişi teknik olarak kayıtlara erişebilir.'],
+    ['Hesabını silmek', 'Ayarlar bölümündeki “Hesabını sil” adın, ilerleme kopyan, arkadaşlıkların ve hesabınla birlikte sıralamalardaki son kayıtlarını siler. Şifreni unutursan geri alma yolu yoktur, çünkü e-posta istemiyoruz.']);
+  put('Çocuklar', 'Oyun çocuklardan gerçek ad, e-posta ya da telefon istemez. Çocukların hesap açarken bir büyüğüne danışması gerekir. Oyun içinde sohbet, gerçek parayla satın alma ve reklam yoktur.');
+  put('Değişiklikler', 'Veri kullanımı değişirse bu metin önce güncellenir ve tarihi değişir.');
+}

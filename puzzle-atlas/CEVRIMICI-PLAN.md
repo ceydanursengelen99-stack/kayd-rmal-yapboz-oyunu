@@ -24,3 +24,13 @@
 ## Karar gerektirenler
 - 3. aşamadaki sunucu işlevi Firebase’in ücretli planını gerektirebilir. Güncel fiyat, başlamadan önce Firebase’in sitesinden kontrol edilmeli.
 - Hesap açılınca KVKK ve mağaza kuralları için gizlilik metni ile bir iletişim adresi zorunlu hâle gelir.
+
+## Sunucu kurulumu (hesap sahibinin yapacağı adımlar)
+1. https://console.firebase.google.com > proje oluştur (Google Analytics kapalı).
+2. Authentication > Get started > Email/Password > Enable.
+3. Firestore Database > Create database > konum: Avrupa (sonradan değişmez) > production mode.
+4. Firestore > Rules: `server/firestore.rules` içeriğini yapıştır > Publish.
+5. Project settings > General: Project ID ve Web API Key. Bu ikisi gizli değildir. Hizmet hesabı anahtarı (JSON) hiçbir yere yazılmaz.
+6. GitHub deposu > Settings > Pages > Deploy from a branch > main, / (root).
+
+Sonra `js/online.js` içindeki `SUNUCU` doldurulur ve `node tools/gizlilik.js` çalıştırılır. Claude sayfasında oyun çevrimdışı kalır: sayfa dış sunucuya bağlanamaz, sayfanın kendi veritabanına da bağlantıyla gelen misafirler yazamaz.

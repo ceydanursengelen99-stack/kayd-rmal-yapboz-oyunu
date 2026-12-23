@@ -1,4 +1,6 @@
-// Açmadan önce js/gizlilik.js metnini güncelle: hesap bilgileri sunucuda tutulacak.
-// Çevrimiçi hesap ayarı. null: oyun kayıtsız ve tek kişilik çalışır.
+// Çevrimiçi hesap ayarı. SUNUCU null iken oyun kayıtsız ve tek kişilik çalışır.
 // Firebase projesi açılınca: { key: 'AIza…', project: 'proje-kimligi' }  (bu iki değer gizli değildir; veriyi server/firestore.rules korur)
-const ONLINE = null;
+// Doldurduktan sonra: node tools/gizlilik.js (gizlilik metni hesaplı sürüme geçer)
+const SUNUCU = null;
+// Claude sayfası dış sunucuya bağlanamaz; oyun orada çevrimdışı kalır, GitHub Pages adresinde çevrimiçi olur.
+const ONLINE = SUNUCU && !/claude/.test(globalThis.location?.hostname || '') ? SUNUCU : null;

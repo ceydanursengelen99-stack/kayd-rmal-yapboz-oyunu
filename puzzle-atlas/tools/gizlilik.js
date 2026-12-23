@@ -1,5 +1,5 @@
 // node tools/gizlilik.js -> gizlilik.html (mağazalara verilecek ayrı sayfa; betiksiz çalışır)
-const fs = require('fs'), D = __dirname + '/../', G = new Function(fs.readFileSync(D + 'js/gizlilik.js', 'utf8') + ';return GIZLILIK')();
+const fs = require('fs'), D = __dirname + '/../', G = new Function(fs.readFileSync(D + 'js/online.js', 'utf8') + fs.readFileSync(D + 'js/gizlilik.js', 'utf8') + ';return GIZLILIK')();
 fs.writeFileSync(D + 'gizlilik.html', `<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Puzzle Atlas gizlilik metni</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2f6fe4"><link rel="icon" href="simge.svg" type="image/svg+xml">
