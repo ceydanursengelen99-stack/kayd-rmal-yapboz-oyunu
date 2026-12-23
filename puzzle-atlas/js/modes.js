@@ -114,7 +114,7 @@ const Modes = {
       if (c > (R.cup || 0)) { R.cup = c; S.own.trophy['tur:' + d.k] = c; Meta.cheer({ k: 'item', kind: 'trophy', id: 'tur:' + d.k, name: ['', 'Bronz', 'Gümüş', 'Altın'][c] + ' turnuva kupası' }); Meta.give('stamp', 'tur:' + d.k); if (c >= 2) Meta.give('frame', 'turnuva'); if (c === 3) { Meta.give('title', 'sampiyon'); Meta.give('cover', 'turnuva'); } out.gold += [0, 60, 120, 250][c]; }
       if (out.record) Net.post('t_' + d.k, { s: Tour.total(d.k), t: 0, m: Tour.count(d.k) });
     } else if (d.mode === 'daily') {
-      r = Modes.race(g); const k = d.day, o = S.drace[k], top = Modes.dailyBest(); out.prev = o?.s || 0; out.record = r.s > out.prev; if (out.record) S.drace[k] = { s: r.s, p: r.p, m: r.m, t: r.t, n: (o?.n || 0) + 1 }; else if (o) o.n = (o.n || 0) + 1;
+      r = Modes.race(g); const k = d.day, o = S.drace[k], top = Modes.dailyBest(); out.prev = o?.s || 0; out.record = r.s > out.prev; if (out.record) S.drace[k] = { s: r.s, p: r.p, m: r.m, t: r.t, n: (o?.n || 0) + 1, f: o ? o.f ?? o.s : r.s };   // f: ilk deneme else if (o) o.n = (o.n || 0) + 1;
       league = Math.max(0, r.s - out.prev) / 10; if (won) Object.assign(out, store.winDaily({ total: r.s, used: r.m, spent: r.t }, d.level, k), { prev: o?.s || 0, record: r.s > (o?.s || 0) }); if (top && r.s > top) (out.news ||= []).unshift('Tüm günlerin en yüksek puanı'); if (out.record) Net.post('d_' + k, { s: r.s, t: r.t, m: r.m });
     } else if (d.mode === 'zen') {
       r = { p: 100, s: 0, t: Math.round(g.spent), m: g.used, stars: 0 }; const Z = S.zen.done[d.level.id] ||= {}; out.first = !Z[d.n]; Z[d.n] = (Z[d.n] || 0) + 1; out.gold = out.first ? 10 + d.n * 2 : 3;

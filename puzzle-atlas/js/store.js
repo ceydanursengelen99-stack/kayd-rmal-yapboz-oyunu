@@ -3,8 +3,8 @@ const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
   fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: Object.fromEntries(Object.entries(CFG.jokers).map(([k, j]) => [k, j.start])),
     levels: {}, endless: { best: 0, assisted: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
-    claims: {}, world: {}, dlog: {}, set: { music: true, sfx: true, vib: true, anim: true, timed: false } }),
-  today: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+    claims: {}, world: {}, dlog: {}, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, timed: false } }),
+  today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
   // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
   mend(f, o) {
     if (o === undefined || f === null) return o; const T = x => x === null ? 'null' : Array.isArray(x) ? 'array' : typeof x;
@@ -119,7 +119,7 @@ const store = {
     if (top.days) { if (top.time && r.spent < top.time) news.push(`En hızlı: ${mmss(r.spent)}`); if (top.moves && r.used < top.moves) news.push(`En az hamle: ${r.used}`); }
     S.gold += gold; S.runs.daily = null; store.save(); return { isRecord: r.total > prev, prev, gold, news, streak, visa };
   },
-  day(back) { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back); },
+  day(back) { const d = Cal.now(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back); },
   streak() { const D = store.S.daily; let i = D[store.today()] ? 0 : 1, n = 0; while (D[store.today(store.day(i))]) { i++; n++; } return n; },
   dailyStats() {
     const D = store.S.daily, K = Object.keys(D).filter(k => D[k]).sort(), L = Object.values(store.S.dlog); let run = 0, long = 0, last = 0;
@@ -134,15 +134,17 @@ const store = {
     return { key: k, level: DAILY[no % DAILY.length], seed: h, n: CFG.daily.size };
   },
   week() { // bu haftanın (Pzt-Paz) günlük puanları
-    const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
+    const d = Cal.now(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
     return [...Array(7)].map((_, i) => { const x = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i); return { key: store.today(x), day: x.toLocaleDateString('tr-TR', { weekday: 'long' }), score: store.S.daily[store.today(x)] || 0 }; });
   },
   // --- giriş ödülü ---
   loginState() {
-    const { last, day } = store.S.login, now = new Date(), y = store.today(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
-    if (last === store.today()) return { ready: false, day };
+    const { last, day } = store.S.login, now = Cal.now(), y = store.today(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+    if (last >= store.today()) return { ready: false, day };
     return { ready: true, day: last === y ? day % 7 + 1 : 1 };
   },
+  // Saati ileri kalmış bir cihazın yazdığı tarihleri, sunucu saati bilinince bugüne çeker
+  unskew() { const S = store.S, k = store.today(); let c = 0; if (S.login.last > k) { S.login.last = k; c = 1; } if (S.quest.day > k) { S.quest.day = k; c = 1; } if (S.lig.week > Cal.monday()) { S.lig.week = Cal.monday(); c = 1; } if (c) store.save(); },
   claimLogin() { const s = store.loginState(); if (!s.ready) return 0; const g = CFG.login[s.day - 1]; store.S.login = { last: store.today(), day: s.day }; store.S.gold += g; store.save(); return g; },
   buy(k) { const p = CFG.jokers[k].price; if (store.S.gold < p) return false; store.S.gold -= p; store.S.jok[k]++; store.save(); return true; },
 };

@@ -21,7 +21,11 @@ const Sound = {
       Sound.music();
     } catch {}
   },
-  build() { const a = Sound.ac; Sound.bus = a.createGain(); Sound.bus.connect(a.destination); Sound.mus = a.createGain(); Sound.mus.connect(a.destination); },
+  // İki ayrı kanal: bus efektler, mm müzik. Sıkıştırıcı üst üste binen seslerin çatlamasını önler.
+  build() { const a = Sound.ac, c = a.createDynamicsCompressor(); c.connect(a.destination); Sound.bus = a.createGain(); Sound.bus.connect(c); Sound.mm = a.createGain(); Sound.mm.connect(c); Sound.levels(); Sound.mus = a.createGain(); Sound.mus.connect(Sound.mm); },
+  levels() { const S = store.S.set; if (Sound.mm) { Sound.mm.gain.value = (S.vm ?? .8) / .8; Sound.bus.gain.value = (S.vs ?? .8) / .8; } },
+  // Uygulama arka plana geçince bütün sesler durur
+  sleep(on) { const a = Sound.ac; if (a) (on ? a.suspend() : a.resume()).catch(() => {}); },
   note(f, at, d, v, type = 'sine', slide = 0) {
     const a = Sound.ac; if (!a) return;
     const s = a.currentTime + at, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, s);
@@ -41,6 +45,7 @@ const Sound = {
       open: () => { n(180, 0, .05, .1, 'square'); n(660, .07, .12, .06, 'triangle'); n(990, .13, .22, .06, 'triangle'); },
       // Yerine oturan parça: tok bir tıkırtı ve üstüne yükselen tını
       merge: () => { n(160, 0, .09, .16, 'sine', 90); for (let i = 0; i < Math.min(4, x); i++) { n(P[i + 1], .03 + i * .06, .34, .12); n(P[i + 1] * 2, .03 + i * .06, .18, .045); n(P[i + 1] * 1.5, .05 + i * .06, .3, .03, 'triangle'); } },
+      soft: () => { for (let i = 0; i < Math.min(3, x); i++) n(P[i] / 2, i * .12, .9, .07); },
       combo: () => [0, 2, 4].forEach((s, i) => n(P[Math.min(7, x + s - 1)], .12 + i * .055, .3, .1, 'triangle')),
       win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => { n(f, i * .1, .6, .11); n(f / 2, i * .1, .6, .06, 'triangle'); }),
       record: () => [784, 1047, 1319, 1568, 1319, 1568].forEach((f, i) => n(f, i * .09, .4, .1, 'triangle')),
@@ -60,7 +65,7 @@ const Sound = {
   theme(name) { if (Sound.name === name) return; Sound.name = name; if (Sound.timer) { Sound.stopMusic(); Sound.music(); } },
   music() {
     if (Sound.timer || !store.S.set.music || !Sound.ac) return; const T = THEME[Sound.name] || THEME.menu, a = Sound.ac; Sound.playing = Sound.name; let i = 0;
-    Sound.mus = a.createGain(); Sound.mus.gain.setValueAtTime(0, a.currentTime); Sound.mus.gain.linearRampToValueAtTime(1, a.currentTime + 1.5); Sound.mus.connect(a.destination); if (T.amb) Sound.ambient(T.amb);
+    Sound.mus = a.createGain(); Sound.mus.gain.setValueAtTime(0, a.currentTime); Sound.mus.gain.linearRampToValueAtTime(1, a.currentTime + 1.5); Sound.mus.connect(Sound.mm); if (T.amb) Sound.ambient(T.amb);
     const bar = () => { if (document.hidden || a.state !== 'running') return; Sound.bar(T, i++, 0); }; const first = setTimeout(bar, 150); Sound.timer = setInterval(bar, T.bar * 1000); Sound.first = first;
   },
   hz: (T, k, up = 0) => { const s = SCALE[T.sc], o = Math.floor(k / s.length); return 440 * 2 ** ((T.root + s[k - o * s.length] + 12 * (o + up) - 69) / 12); },

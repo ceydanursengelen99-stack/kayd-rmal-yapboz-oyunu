@@ -4,13 +4,15 @@ const CFG = {
     links: [0, 100, 250, 450, 700],   // tek hamlede 1, 2, 3, 4+ yeni bağlantı
     comboMax: 5,                      // en büyük çarpan
     complete: 1000,
+    clean: 500,                       // joker kullanmadan bitirme
     perMoveLeft: 100,
     perSecond: 5,                     // kalan her saniye
   },
   // Hamle hakkı = çözücünün bulduğu çözüm uzunluğu × katsayı
-  moveFactor: no => no <= 5 ? 2.4 : no <= 10 ? 2.1 : no <= 14 ? 1.9 : no <= 19 ? 1.7 : no <= 35 ? 1.6 : 1.5,
+  moveFactor: no => no <= 2 ? 3 : no <= 5 ? 2.6 : no <= 10 ? 2.1 : no <= 14 ? 1.9 : no <= 19 ? 1.7 : no <= 35 ? 1.6 : 1.5,
   // Süre (saniye). Yalnızca oynarken akar: pencere açıkken, resim gösterilirken ve sekme arkadayken durur.
-  time: no => no <= 5 ? 90 : no <= 14 ? 180 : no <= 20 ? 300 : no <= 35 ? 270 : 420,
+  // Her yeni tahta boyunda süre önce bollaşır, sonra yavaşça kısalır.
+  time: no => no <= 5 ? 180 : no <= 10 ? 240 : no <= 14 ? 210 : no <= 17 ? 360 : no <= 20 ? 330 : no <= 27 ? 310 : no <= 35 ? 290 : no <= 40 ? 480 : no <= 45 ? 450 : 420,
   easyLevels: 5,                      // bu bölümlerde süre isteğe bağlıdır (Ayarlar ya da saate dokunma)
   timeLow: 15,                        // son bu kadar saniyede uyarı
   extraTime: 30, extraTimePrice: 60,   // aynı altınla, hamle bitince extraMoves kadar hamle

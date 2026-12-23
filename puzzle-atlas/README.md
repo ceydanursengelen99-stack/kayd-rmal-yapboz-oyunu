@@ -6,6 +6,7 @@
 - `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
 - `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
 - `css/style.css` yerleşim, `css/tema.css` renk ve 3D görünüm, `js/cizim.js` logo, gezgin avatarları ve 3D simgeler (`img/ui/ikon.webp`)
+- `css/ana.css` menü, ülke yolu, pasaport ve lig görünümü; `js/yol.js` ülke yolundaki bölge çizimleri; simgeleri üretme `tools/ikon.js`
 - `js/stage.js` sonuç penceresi, öğretici, sıralama tablosu; `js/screens.js` ana menü, alt gezinme ve yeni sayfalar
 - Yeni maraton teması, etkinlik tarihi ya da mekanik: `js/modes.js` başındaki listeler. Yeni görsel: `js/content.js`
 - `js/gizlilik.js` gizlilik metni ve iletişim adresi; değişince `node tools/gizlilik.js` ile `gizlilik.html` yenilenir
@@ -15,7 +16,7 @@
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `9` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Harita: `tools/world.js`.
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `16` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.

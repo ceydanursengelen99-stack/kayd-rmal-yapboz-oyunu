@@ -16,7 +16,7 @@ class BoardView {
   layout() {
     if (!this.n) return;
     const b = this.el.parentElement, w = Math.min(b.clientWidth, b.clientHeight); if (w < 60) return;
-    const c = this.cell = Math.floor(w / this.n), s = c * this.n;
+    const c = Math.floor(w / this.n), s = c * this.n; if (c !== this.cell) this.cancel(); this.cell = c;
     this.el.style.width = this.el.style.height = s + 'px';
     this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; });
     this.el.classList.add('still'); this.draw(); this.el.offsetWidth; this.el.classList.remove('still');
@@ -68,7 +68,7 @@ class BoardView {
   moveTo(e) {
     const D = this.drag; if (!D || e.pointerId !== D.id) return;
     const mx = e.clientX - D.x, my = e.clientY - D.y;
-    if (!D.live) { if (Math.hypot(mx, my) < 7) return; D.live = true; this.select(null); this.mark('hint'); this.mark('up', D.grp); this.el.classList.add('dragging'); }
+    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.select(null); this.mark('hint'); this.mark('up', D.grp); this.el.classList.add('dragging'); }
     const [a, b, c, d] = D.lim; D.dx = Math.max(a, Math.min(b, mx)); D.dy = Math.max(c, Math.min(d, my));  // tahtadan çıkamaz
     D.raf ||= requestAnimationFrame(() => {
       D.raf = 0; if (this.drag !== D) return;
@@ -77,7 +77,8 @@ class BoardView {
       if (off !== D.off) { D.off = off; const P = new Set(D.grp); this.markIds('brk', dr || dc ? Engine.breaks(this.cells, this.n, D.grp, dr, dc, this.G?.off) : null); this.mark('to', dr || dc ? D.grp.map(q => q + dr * this.n + dc).filter(q => !P.has(q)) : null); Sound.play('drag'); }
     });
   }
-  end() { const D = this.drag; this.drag = null; if (D?.raf) cancelAnimationFrame(D.raf); this.mark('to'); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
+  end() { const D = this.drag; this.drag = null; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 210); }   // yerine otururken de üstte kalır
+    if (D?.raf) cancelAnimationFrame(D.raf); this.mark('to'); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
   cancel() { if (this.drag) { this.end(); this.draw(); } }
   up(e) {
     if (!this.drag || e.pointerId !== this.drag.id) return;
@@ -90,6 +91,12 @@ class BoardView {
     const dr = (b / n | 0) - (a / n | 0), dc = b % n - a % n; this.select(null);
     // önce seçili grup hedefe; sığmıyorsa hedefteki grup seçilinin yerine
     if (!this.onMove(a, dr, dc) && !this.onMove(b, -dr, -dc)) { Sound.play('bad'); this.shake([a, b]); }
+  }
+  // Öğretici: parmak izi, tutulacak parçadan hedefe doğru kayar
+  guide(m) {
+    this.hand?.remove(); this.hand = null; if (!m) return;
+    const [x, y] = this.xy(m.from), c = this.cell, h = this.hand = document.createElement('div'); h.className = 'hand'; h.style.left = x + c / 2 + 'px'; h.style.top = y + c / 2 + 'px'; h.style.setProperty('--x', m.dc * c + 'px'); h.style.setProperty('--y', m.dr * c + 'px');
+    h.innerHTML = '<svg viewBox="0 0 48 56"><path d="M17 30V9a5 5 0 0 1 10 0v15l11 3a7 7 0 0 1 5 8l-2 11a9 9 0 0 1-9 7H22a10 10 0 0 1-8-4L4 37a4.600 4.600 0 0 1 7-6Z" fill="#fff" stroke="#20365e" stroke-width="3.500" stroke-linejoin="round"/></svg>'; this.el.append(h);
   }
   pulse(ids) { ids.forEach(v => { const d = this.tiles[v]; if (!d) return; d.classList.remove('lit'); d.offsetWidth; d.classList.add('lit'); setTimeout(() => d.classList.remove('lit'), 600); }); }
   shake(ps) { ps.forEach(p => { const f = this.tiles[this.cells[p]].firstChild; f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake'); }); }
@@ -104,21 +111,33 @@ class BoardView {
       const s = this.spawn('seam' + (v ? ' h' : ''), cx, cy, '', 700); s.style.setProperty('--c', c + 'px'); sx += cx; sy += cy; lit.add(a); lit.add(b);
     }
     lit.forEach(v => { const f = this.tiles[v]; f.classList.remove('lit'); f.offsetWidth; f.classList.add('lit'); setTimeout(() => f.classList.remove('lit'), 600); });
-    if (!res.points) return;
+    if (res.calm || !res.fresh.length) return;
     const m = res.made.length, S = c * n, x = Math.max(60, Math.min(S - 60, sx / m)), y = Math.max(40, Math.min(S - 20, sy / m));
-    this.spawn('pts', x, y, '+' + num(res.points), 1100);
-    if (res.mult > 1) this.spawn('combo c' + res.mult, S / 2, Math.abs(y - S / 2) < 75 ? (y > S / 2 ? S * .24 : S * .76) : S / 2, `Kombo ×${res.mult}`, 1000);
-    if (res.mult >= 3) for (let i = 0; i < res.mult * 4; i++) { const p = this.spawn('spark', x, y, '', 800), a = Math.random() * 6.3, r = c * (.5 + Math.random()); p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); }
+    if (res.points) this.spawn('pts' + (res.points >= 1000 ? ' hi' : ''), x, y, '+' + num(res.points), 950);
+    if (res.mult > 1) this.spawn('combo c' + res.mult, S / 2, y < 90 ? S - 24 : 24, `Kombo ×${res.mult}`, 900);   // kenarda durur, resmi kapatmaz
+    if (res.mult > 1) for (let i = 0; i < 2 + res.mult * 2; i++) { const p = this.spawn('spark', x, y, '', 750), a = Math.random() * 6.3, r = c * (.5 + Math.random()); p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); }
   }
 }
 
 // Bölüm görselini yükler. Yüklenemezse null döner: oyun ekranı "Tekrar dene" gösterir, süre başlamaz.
 const photoCache = {};
+// Kendiliğinden iki kez daha dener.
+const tryPhoto = src => new Promise(res => {
+  const im = new Image(), end = ok => { clearTimeout(to); im.onload = im.onerror = null; res(ok); }, to = setTimeout(() => end(false), 12000);
+  im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => end(true)); im.onerror = () => end(false); im.src = src;
+});
 function loadPhoto(level) {
-  return photoCache[level.id] ||= new Promise(res => {
-    const im = new Image(), fail = () => { delete photoCache[level.id]; res(null); }, to = setTimeout(fail, 12000);
-    im.onload = () => { clearTimeout(to); res(level.img); }; im.onerror = () => { clearTimeout(to); fail(); }; im.src = level.img;
-  });
+  return photoCache[level.id] ||= (async () => {
+    for (let i = 0; i < 3; i++) { if (await tryPhoto(level.img + (i ? '?d=' + i : ''))) return level.img + (i ? '?d=' + i : ''); if (i < 2) await new Promise(r => setTimeout(r, 500 * (i + 1))); }
+    delete photoCache[level.id]; return null;
+  })();
+}
+// Kartlardaki fotoğraf: önce küçük önizleme görünür, büyük görsel hazır olunca üstüne gelir. Gelmezse bunu yazar ve yeniden dener.
+function Photo({ l, c = '', alt = '', children }) {
+  const [u, set] = useState(''), [bad, setBad] = useState(false), [k, again] = useState(0);
+  useEffect(() => { let on = true; set(''); setBad(false); loadPhoto(l).then(x => { if (on) x ? set(x) : setBad(true); }); return () => { on = false; }; }, [l.id, k]);
+  useEffect(() => { if (!bad) return; const f = () => again(x => x + 1), id = setTimeout(f, 15000); addEventListener('online', f); return () => { clearTimeout(id); removeEventListener('online', f); }; }, [bad]);
+  return html`<span class=${'photo ' + c + (u ? ' in' : '')} role=${alt ? 'img' : null} aria-label=${alt || null}><i style=${mini(l)}/>${u && html`<img src=${u} alt=""/>`}${bad && html`<small>Büyük görsel yüklenemedi, önizleme gösteriliyor</small>`}${children}</span>`;
 }
 // Yalnızca küçük resimler için yedek çizim
 function fallbackPhoto(level) {

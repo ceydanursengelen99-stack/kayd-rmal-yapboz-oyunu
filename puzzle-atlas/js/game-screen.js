@@ -36,7 +36,7 @@ function GameScreen(P) {
   const { mode, levelId, pairId, go, open } = P, X = STAGED.includes(mode);
   const host = useRef(), view = useRef(), R = useRef({}).current;   // R.g = Game, R.level, R.stage
   if (X && !R.d) R.d = Modes.def(mode, P);
-  const D = R.d, has = k => !!D?.mech.includes(k), LIVE = mode === 'duel' || mode === 'code';
+  const D = R.d, has = k => !!D?.mech.includes(k), LIVE = ['duel', 'code', 'daily', 'tour'].includes(mode);   // yarışta süre durmaz: kapatıp açmak süre kazandırmaz
   const RK = mode === 'duel' ? 'duel:' + pairId : D ? D.key : mode;             // kayıtlı oyunun anahtarı
   const [, tick] = useState(0), draw = () => tick(x => x + 1);
   const [cine, setCine] = useState(false), needLesson = X && D.mech.some(m => !store.S.tut[m]), [lesson, setLesson] = useState(null);
@@ -46,11 +46,12 @@ function GameScreen(P) {
   const tell = () => { const now = Date.now(); if (now - (R.told || 0) < 4000) return; R.told = now; Net.report(pairId, R.rid, { s: 'play', k: Engine.links(R.g.cells, R.g.n).size, t: R.g.score, m: R.g.used }); };
 
   const own = () => { if (R.away) return false; if (Tabs.mine(RK)) return true; R.away = true; view.current?.cancel(); view.current?.select(null); set('away'); timers.forEach(clearTimeout); Meta.hold = false; setPeek(false); setCine(false); setNote({ k: 'away' }); return false; };   // oyun başka sekmede açıldıysa burada durur
-  const persist = () => { if (R.away) return; store.S.runs[RK] = { rid: R.rid, endAt: R.endAt, game: R.g.toJSON(), level: R.level.id, stage: R.stage, day: D?.day || store.today(), at: Date.now() }; store.save(); };
+  const persist = () => { if (R.away) return; store.S.runs[RK] = { rid: R.rid, endAt: R.endAt, game: R.g.toJSON(), level: R.level.id, stage: R.stage, seen: R.seen, day: D?.day || store.today(), at: Date.now() }; store.save(); };
 
   const deal = async (resume) => {           // R.g hazır; görseli göster, parçala, karıştır
     const token = R.token = {}; set('load'); setTip(''); setPeek(false);
-    const u = await loadPhoto(R.level); if (R.token !== token || !view.current) return;
+    const t0 = performance.now(), u = await loadPhoto(R.level); if (R.token !== token || !view.current) return;
+    if (R.endAt && u && mode !== 'duel') { R.endAt += Math.min(2e4, performance.now() - t0); R.ld = 1; }      // görsel beklenirken geçen süre oyuncudan gitmez
     if (!u) { R.retry = () => deal(resume); return set('error'); }
     setUrl(u); const v = view.current, n = R.g.n; v.G = R.g; if (X) v.onTurn = onTurn;
     if (has('blind') && !resume) { v.solvedLook = false; v.setup(n, u, R.g.cells); Sound.play('drop'); set('play'); return; }     // kör keşifte resim hiç gösterilmez
@@ -65,11 +66,12 @@ function GameScreen(P) {
     R.pt = later(R.split, D ? D.preview : mode === 'endless' ? CFG.endless.previewMs : CFG.previewMs);
   };
   const seed = () => Math.random() * 2 ** 32 >>> 0;
-  const pick = () => { const o = LEVELS.filter(l => l !== R.level); return o[Math.random() * o.length | 0]; }; // aynı görsel arka arkaya gelmez
+  // Sonsuz mod: tahta boyuna uygun görseller, hepsi bitmeden hiçbiri tekrar gelmez
+  const pick = n => { R.seen ||= []; const fit = LEVELS.filter(l => n < 5 ? l.n === n : l.n >= 5), left = fit.filter(l => !R.seen.includes(l.id)), o = left.length ? left : fit.filter(l => l !== R.level), l = o[Math.random() * o.length | 0]; R.seen.push(l.id); return l; };
   const make = () => {
     if (D) { R.level = D.level; R.g = Modes.game(D); R.endAt = 0; }
     else if (mode === 'duel') { const r = R.race, c = CFG.duel[r.n]; R.level = raceLevel(r); R.g = Game.create({ n: r.n, seed: r.seed, factor: c.factor, time: c.time, perSecond: CFG.duelPerSecond }); }
-    else if (mode === 'endless') { R.stage = 1; R.level = pick(); R.g = Game.create({ n: CFG.endless.size(1), seed: seed(), factor: CFG.endless.startFactor, endless: true, time: CFG.endless.startTime }); }
+    else if (mode === 'endless') { R.stage = 1; R.seen = []; R.level = pick(CFG.endless.size(1)); R.g = Game.create({ n: CFG.endless.size(1), seed: seed(), factor: CFG.endless.startFactor, endless: true, time: CFG.endless.startTime }); }
     else { R.level = LEVELS.find(l => l.id === levelId); R.g = Game.create({ n: R.level.n, seed: seed(), factor: CFG.moveFactor(R.level.no), time: easy() ? null : CFG.time(R.level.no) }); }
     R.full = R.g.time; R.best = undefined;
   };
@@ -86,14 +88,14 @@ function GameScreen(P) {
     Tabs.take(RK);
     if (mode === 'duel') { R.race = Net.pairs.find(p => p.id === pairId).race; R.rid = R.race.id; }
     const s = store.S.runs[RK], l = s && (mode !== 'duel' || s.rid === R.rid) && (!D || s.game.n === D.n) && (mode === 'duel' ? [raceLevel(R.race)] : D ? [D.level] : LEVELS).find(x => x.id === s.level);
-    if (l && (mode !== 'level' || s.level === levelId) && (mode !== 'daily' || s.day === D.day)) { R.level = l; R.stage = s.stage; R.g = new Game(s.game); R.endAt = s.endAt; R.full = mode === 'duel' ? CFG.duel[R.g.n].time : D ? D.limit : mode === 'endless' ? CFG.endless.startTime : CFG.time(l.no); if (s.game.time === undefined) R.g.time = R.full; if (s.game.spent === undefined) R.g.spent = Math.max(0, (R.full || 0) - (R.g.time || 0)); R.resume = R.g.used > 0 || R.stage > 1 || !!R.endAt; }
+    if (l && (mode !== 'level' || s.level === levelId) && (mode !== 'daily' || s.day === D.day)) { R.level = l; R.stage = s.stage; R.g = new Game(s.game); R.endAt = s.endAt; R.seen = s.seen; R.full = mode === 'duel' ? CFG.duel[R.g.n].time : D ? D.limit : mode === 'endless' ? CFG.endless.startTime : CFG.time(l.no); if (s.game.time === undefined) R.g.time = R.full; if (s.game.spent === undefined) R.g.spent = Math.max(0, (R.full || 0) - (R.g.time || 0)); R.resume = R.g.used > 0 || R.stage > 1 || !!R.endAt; }
     else make();
   }
 
   // İlk üç bölümün kısa yönlendirmeleri
   const coach = () => {
-    if (mode !== 'level' || R.level.no > CFG.tutorialLevels || store.done(R.level.id)) return;
-    if (R.level.no === 1) { setTip('Parıldayan iki parçayı yan yana getir: birini tut, sürükle, bırak.'); showHint(); }
+    R.teach = false; if (mode !== 'level' || R.level.no > CFG.tutorialLevels || store.done(R.level.id)) return; R.teach = true;
+    if (R.level.no === 1) { setTip('Parıldayan iki parçayı yan yana getir: birini tut, sürükle, bırak.'); view.current.guide(showHint()); }
     if (R.level.no === 2) setTip('Üst üste birleştir, kombo çarpanın büyüsün. Boşa giden hamle komboyu sıfırlar.');
     if (R.level.no === 3) setTip('Takılırsan alttaki jokerleri kullan. Jokerli rekorlar ayrı tutulur.');
   };
@@ -104,10 +106,10 @@ function GameScreen(P) {
   const pick1 = i => { if (R.phase !== 'play' || !own()) return; const res = R.g.guess(i); if (!res) return; if (res.wrong) { Sound.play('bad'); Sound.buzz(60); setTip(R.g.free ? 'Bu değil. 5 saniye gitti.' : 'Bu değil. Bir hamle gitti.'); persist(); draw(); return check(); } setTip(''); react(res); later(() => view.current?.pulse([res.found]), 60); };
 
   const react = (res, still) => {            // geçerli bir hamlenin sesi ve görüntüsü
-    if (D) res = { ...res, points: 0 };
-    const v = view.current; v.markIds('hint', null); v.update(R.g.cells);
+    if (D) res = { ...res, points: 0, calm: !!D.zen };
+    const v = view.current; v.guide(null); v.markIds('hint', null); v.update(R.g.cells);
     if (res.made.length) {
-      later(() => { v.celebrate(res); Sound.play('merge', res.made.length); if (res.points && res.mult > 1) Sound.play('combo', res.mult); Sound.buzz(res.mult > 2 ? [14, 30, 20] : 14); }, 130);
+      later(() => { v.celebrate(res); Sound.play(D?.zen ? 'soft' : 'merge', res.made.length); if (!D?.zen && res.fresh.length && res.mult > 1) Sound.play('combo', res.mult); Sound.buzz(res.mult > 2 ? [14, 30, 20] : 14); }, 130);
       if (mode === 'level' && R.level.no === 1 && !store.done(R.level.id)) setTip(R.g.won ? '' : 'Güzel! Birleşen parçalar artık tek parça gibi hareket eder.'); else setTip('');
     } else if (!still) Sound.play('drop');
     if (res.opened?.length) later(() => { Sound.play('open'); Sound.buzz(25); view.current?.pulse(res.opened); }, 260);
@@ -143,8 +145,8 @@ function GameScreen(P) {
     later(() => { v.el.classList.remove('glow'); Meta.hold = false; setNote({ k: 'duel', m: { ...m, rid: R.rid } }); }, g.won ? 1900 : 1250);
   };
   const nextStage = () => {
-    const g = R.g; g.score += CFG.score.complete; const st = ++R.stage, prevLevel = R.level; R.level = pick();
-    const n = CFG.endless.size(st), cells = Engine.shuffle(n, Engine.rng(seed())), par = Engine.solve(cells, n), gain = Math.ceil(par * CFG.endless.gain(st));
+    const g = R.g; g.score += CFG.score.complete; const st = ++R.stage, prevLevel = R.level, n = CFG.endless.size(st); R.level = pick(n);
+    const cells = Engine.shuffle(n, Engine.rng(seed())), par = Engine.solve(cells, n), gain = Math.ceil(par * CFG.endless.gain(st));
     const time = Math.min(g.time, CFG.endless.timeCarry) + CFG.endless.timeGain[n], keep = Math.min(g.left, CFG.endless.carry(par)); R.full = Math.max(R.full, time);
     R.g = new Game({ time, n, cells, par, budget: keep + gain, spent: g.spent, score: g.score, combo: g.combo, maxCombo: g.maxCombo, assisted: g.assisted, endless: true });
     persist();
@@ -161,10 +163,10 @@ function GameScreen(P) {
     const snap = () => { const r = store.S.runs[RK]; if (r) { r.game = R.g.toJSON(); r.at = Date.now(); store.quiet(); } };   // süre dahil son hâli sakla
     let last = performance.now(), saved = last;
     const clock = setInterval(() => {        // süre yalnızca gerçekten oynanırken akar
-      if (R.away || !['won', 'lost'].includes(R.phase) && !own()) return; const now = performance.now(), dt = Math.min(1, (now - last) / 1000), g = R.g; last = now;
+      if (R.away || !['won', 'lost'].includes(R.phase) && !own()) return; const now = performance.now(), raw = (now - last) / 1000, dt = Math.min(1, raw), g = R.g; last = now;
       if (LIVE) { if (R.phase !== 'play') return; }        // yarışta süre hiç durmaz
-      else if (R.phase !== 'play' || R.peek || App.paused || document.hidden) return;
-      const a = Math.ceil(g.time); if (LIVE) { const left = Math.max(0, (R.endAt - Date.now()) / 1000); g.spent += Math.max(0, g.time - left); g.time = left; } else g.tick(dt); const b = Math.ceil(g.time);
+      else if (R.phase !== 'play' || R.peek || App.paused || document.hidden || R.teach && !g.scored.length) return;      // öğretici bölümde süre ilk birleşmeyle başlar
+      const a = Math.ceil(g.time); if (LIVE) { const left = Math.max(0, Math.min(g.time - raw, (R.endAt - Date.now()) / 1000)); g.spent += Math.max(0, g.time - left); g.time = left; } else g.tick(dt); const b = Math.ceil(g.time);
       if (g.time !== null && b < a && b <= 10 && b > 0) Sound.play('tick');
       if (g.timeUp) { persist(); draw(); check(); } else if (now - saved > 4000) { saved = now; snap(); }
     }, 100);
@@ -196,7 +198,7 @@ function GameScreen(P) {
   return html`<section class=${'game gm-' + mode}>
     <header class="gtop">
       <button class="round" id="back" onClick=${back} aria-label="Geri dön"><${Icon} k="back"/></button>
-      <div class="gname"><b>${!secret && l.country && html`<${Flag} c=${l.country}/> `}${mode === 'level' ? `Bölüm ${l.no}` : D ? D.mode === 'marathon' ? `${D.no}. etap` : stageName(D) : mode === 'duel' ? 'Yarış' : `Sonsuz mod, ${R.stage}. görsel`}</b><span>${secret ? 'Gizli görsel' : l.title}</span></div>
+      <div class="gname"><b>${!secret && l.country && html`<${Flag} c=${l.country}/> `}${mode === 'level' ? `Bölüm ${l.no}` : D ? D.mode === 'marathon' ? `${D.no}. etap` : stageName(D) : mode === 'duel' ? 'Yarış' : `Sonsuz, ${R.stage}. görsel`}</b><span>${secret ? 'Gizli görsel' : l.title}</span></div>
       <${Clock} R=${R} toggle=${mode === 'level' && l.no <= CFG.easyLevels ? toggleTime : null}/>
       ${g.free ? html`<div class="left" role="status"><b>${g.used}</b><span>hamle</span></div>` : html`<div class=${'left' + (g.left <= 3 ? ' low' : '')} role="status"><b>${Math.max(0, g.left)}</b><span>hamle</span></div>`}
     </header>
@@ -214,22 +216,23 @@ function GameScreen(P) {
       ${phase === 'preview' && html`<p class="look">${has('mem') ? 'Aklında tut! Sonra sise gömülecek.' : 'Resme iyi bak. Başlamak için dokun.'}</p>`}
       ${note?.k === 'stage' && html`<div class="stage"><b>${note.title} tamam!</b><span>+${num(CFG.score.complete)} puan. Sıradaki: ${note.moves} hamle, ${mmss(note.sec)}</span></div>`}
     </div>
-    <p class=${'tip' + (tip ? ' on' : '')} role="status">${tip}</p>
+    <div class="mid"><${Goals} g=${g} mode=${mode} D=${D}/><p class=${'tip' + (tip ? ' on' : '')} role="status">${tip}</p></div>
     ${mode === 'duel' ? html`<${Rival} pid=${pairId} n=${g.n}/>` : D ? html`<div class="under2">
       ${g.miss && html`<div class="tray" id="tray"><p>Boşluğa hangisi uyuyor?</p><div>${g.miss.opts.map((o, i) => html`<button key=${i} id=${'opt-' + i} disabled=${phase !== 'play' || g.miss.bad.includes(i)} aria-label=${`${i + 1}. seçenek`} onClick=${() => pick1(i)} style=${url && phase !== 'load' ? { backgroundImage: `url("${url}")`, backgroundSize: `${g.n * 100}% ${g.n * 100}%`, backgroundPosition: `${o.x / (g.n - 1) * 100}% ${o.y / (g.n - 1) * 100}%` } : null}/>`)}</div></div>`}
       ${D.zen ? html`<nav class="jokers z"><button id="z-look" aria-pressed=${peek} onClick=${look}><span><${I3} k="pic" s=${34}/></span>${peek ? 'Kapat' : 'Resme bak'}</button><button id="z-hint" onClick=${zen.hint}><span><${I3} k="bulb" s=${34}/></span>İpucu</button><button id="z-undo" onClick=${zen.undo}><span><${I3} k="spin" s=${34}/></span>Geri al</button><button id="z-song" onClick=${() => { const Z = store.S.zen; Z.song = ((Z.song || 0) + 1) % SONGS.length; store.save(); Sound.theme(SONGS[Z.song][1]); open({ k: 'toast', text: store.S.set.music ? 'Müzik: ' + SONGS[Z.song][0] : 'Müzik kapalı. Ayarlardan açabilirsin.' }); }}><span><${I3} k="music" s=${34}/></span>${SONGS[store.S.zen.song || 0][0]}</button></nav>`
       : ['marathon', 'event'].includes(mode) && !secret && !has('mem') ? html`<button class="lookb" id="look" aria-pressed=${peek} disabled=${phase !== 'play'} onClick=${look}><${I3} k="pic" s=${30}/> ${peek ? 'Resmi kapat' : 'Resme bak'}<small>süre akar</small></button>`
-      : html`<p class="nojok">${mode === 'daily' ? 'Herkes aynı görsel ve aynı dizilimle başlar. Joker yok.' : mode === 'code' ? 'Süre hiç durmaz. Arkadaşın da aynı tahtayı çözer.' : mode === 'tour' ? 'Turnuvada joker yok.' : secret ? 'Resim, bulmaca bitince ortaya çıkar.' : 'Doğru birleşen parçaların sisi kalkar.'}</p>`}</div>` : html`<nav class=${'jokers' + (g.time !== null ? ' six' : '')}>${JOKERS.map(([k]) => html`<button key=${k} id=${'j-' + k} disabled=${phase !== 'play' || peek} onClick=${() => useJoker(k)}><span><${I3} k=${J3[k][0]} s=${34}/><em class=${store.S.jok[k] ? '' : 'zero'}>${store.S.jok[k] || '+'}</em></span>${J3[k][1]}</button>`)}${g.time !== null && html`<button id="j-time" disabled=${phase !== 'play' || peek} onClick=${() => open({ k: 'time', buy: buyTime })}><span><${I3} k="watch" s=${34}/><em class="zero">+</em></span>Ek süre</button>`}</nav>`}
+      : html`<p class="nojok">${mode === 'daily' ? 'Herkeste aynı dizilim. Joker yok, süre hiç durmaz.' : mode === 'code' ? 'Süre hiç durmaz. Arkadaşın da aynı tahtayı çözer.' : mode === 'tour' ? 'Turnuvada joker yok, süre hiç durmaz.' : secret ? 'Resim, bulmaca bitince ortaya çıkar.' : 'Doğru birleşen parçaların sisi kalkar.'}</p>`}</div>` : html`<nav class=${'jokers' + (g.time !== null ? ' six' : '')}>${JOKERS.map(([k]) => html`<button key=${k} id=${'j-' + k} disabled=${phase !== 'play' || peek} onClick=${() => useJoker(k)}><span><${I3} k=${J3[k][0]} s=${34}/><em class=${store.S.jok[k] ? '' : 'zero'}>${store.S.jok[k] || '+'}</em></span>${J3[k][1]}</button>`)}${g.time !== null && html`<button id="j-time" disabled=${phase !== 'play' || peek} onClick=${() => open({ k: 'time', buy: buyTime })}><span><${I3} k="watch" s=${34}/><em class="zero">+</em></span>Ek süre</button>`}</nav>`}
     ${cine && html`<div class="cine" id="cine" onClick=${() => R.skip()}><i style=${{ backgroundImage: `url("${url}")` }}/><img src=${url} alt=${l.title}/><p><b>${l.title}</b>${l.place && l.place !== l.title ? html`<span>${l.place}</span>` : ''}</p></div>`}
     ${lesson && html`<${Lesson} list=${lesson} done=${() => R.deal()}/>`}
     ${note?.k === 'stage2' && html`<${StageSheet} ...${note} d=${D} url=${url} go=${go} open=${open} again=${fresh} back=${back}/>`}
     ${note?.k === 'win' && html`<${WinSheet} ...${note} mode=${mode} level=${l} url=${url} go=${go} open=${open} again=${fresh}/>`}
     ${note?.k === 'duel' && html`<${DuelSheet} m=${note.m} pid=${pairId} level=${l} url=${url} go=${go} open=${open}/>`}
-    ${note?.k === 'lost' && html`<div class="veil"><div class="sheet small"><${I3} k=${g.timeUp ? 'hour' : 'puzzle'} s=${84} c="mid"/>
-      <h2>${g.timeUp ? 'Süre bitti' : 'Hamleler bitti'}</h2><p>${Engine.links(g.cells, g.n).size} bağlantı kurdun, tamamlamak için ${2 * g.n * (g.n - 1) - Engine.links(g.cells, g.n).size} bağlantı kaldı.</p>
+    ${note?.k === 'lost' && html`<div class="veil"><div class="sheet small lose"><div class="ring" style=${{ '--p': pct }}><b>%${pct}</b></div>
+      <h2>${g.timeUp ? 'Süre bitti' : 'Hamleler bitti'}</h2><p>${pct >= 75 ? 'Çok yaklaşmıştın! ' : ''}${pct ? `Resmin yüzde ${pct} kadarını birleştirdin.` : 'Henüz birleşen parça yoktu.'} ${g.timeUp ? 'Komşu renkleri önce gözünle eşleştirmek zaman kazandırır.' : 'Büyük bir grubu taşımak da tek hamle sayılır.'}</p>
+      ${mode === 'endless' ? html`<button class="cta" id="finish" onClick=${giveUp}>Oyunu bitir, puanı kaydet</button>` : html`<button class="cta" id="again" onClick=${fresh}><${Icon} k="retry"/> Yeniden dene</button>`}
       ${store.S.gold >= CFG.extraTimePrice && (g.timeUp || !store.S.jok.extra) && html`<button class="sec" id="buytime" onClick=${() => { store.sync(); if (!own() || store.S.gold < CFG.extraTimePrice) return; store.S.gold -= CFG.extraTimePrice; Sound.play('coin'); gainMoves(CFG.extraMoves); }}><${Icon} k="coin"/> ${CFG.extraTimePrice} altınla ${g.timeUp ? CFG.extraTime + ' saniye' : CFG.extraMoves + ' hamle'} al</button>`}
-      ${!g.timeUp && store.S.jok.extra > 0 && html`<button class="sec" onClick=${() => { store.sync(); if (!own() || store.S.jok.extra < 1) return; store.S.jok.extra--; gainMoves(CFG.extraMoves); }}><${Icon} k="extra"/> Ek hamle jokeri kullan (${store.S.jok.extra})</button>`}
-      ${mode === 'endless' ? html`<button class="sec" id="finish" onClick=${giveUp}>Oyunu bitir</button>` : html`<button class="sec" id="again" onClick=${fresh}><${Icon} k="retry"/> Yeniden başla</button><button class="txt" onClick=${back}>Bölüm haritası</button>`}
+      ${!g.timeUp && store.S.jok.extra > 0 && html`<button class="sec" id="useextra" onClick=${() => { store.sync(); if (!own() || store.S.jok.extra < 1) return; store.S.jok.extra--; gainMoves(CFG.extraMoves); }}><${Icon} k="extra"/> Ek hamle jokeri kullan (${store.S.jok.extra})</button>`}
+      ${mode !== 'endless' && html`<button class="txt" onClick=${back}>Bölüm haritası</button>`}
     </div></div>`}
     ${note?.k === 'away' && html`<div class="veil"><div class="sheet small" id="away"><h2>Oyun başka sekmede açık</h2><p>${mode === 'code' ? 'Bu düello' : 'Bu oyun'} başka bir sekmede sürüyor. Sonuçlar karışmasın diye burada durduruldu; ilerlemen kayıtlı.</p><button class="cta" id="takeover" onClick=${() => go('game', App.screen.props)}><${Icon} k="play"/> Burada devam et</button><button class="txt" onClick=${() => go('menu')}>Ana sayfa</button></div></div>`}
     ${note?.k === 'over' && html`<div class="veil"><div class="sheet small">
@@ -249,7 +252,7 @@ function WinSheet({ r, out, mode, level: l, url, go, open, again }) {
     <p class="huge" id="total"><${Count} v=${r.total} from=${0} ms=${1300}/></p>
     ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${I3} k="gift" s=${22}/> ${x}</li>`)}</ul>`}
     <dl class="sum">
-      <div><dt>Bağlantılar</dt><dd>${num(r.links)}</dd></div><div><dt>Tamamlama</dt><dd>${num(r.complete)}</dd></div><div><dt>Kalan ${r.bonusMoves} hamle</dt><dd>${num(r.bonus)}</dd></div>
+      <div><dt>Bağlantılar</dt><dd>${num(r.links)}</dd></div><div><dt>Tamamlama</dt><dd>${num(r.complete)}</dd></div><div><dt>${r.assisted ? 'Yardımlı çözüm' : 'Yardımsız çözüm'}</dt><dd>${r.clean ? num(r.clean) : '–'}</dd></div><div><dt>Kalan ${r.bonusMoves} hamle</dt><dd>${num(r.bonus)}</dd></div>
       <div><dt>${r.timed ? `Kalan ${mmss(r.seconds)} süre` : 'Süresiz oyun'}</dt><dd>${r.timed ? num(r.timeBonus) : '–'}</dd></div><div><dt>En yüksek kombo</dt><dd>${r.maxCombo}</dd></div><div><dt>Altın</dt><dd class="g"><${I3} k="coin" s=${20}/>+<${Count} v=${out.gold} from=${0} ms=${1400}/></dd></div>
     </dl>
     <div class="fact"><h3><${Flag} c=${l.country}/> ${where(l)}</h3><p><b>Biliyor muydun?</b> ${l.fact}</p><${Credit} l=${l}/></div>
@@ -260,4 +263,12 @@ function WinSheet({ r, out, mode, level: l, url, go, open, again }) {
     ${mode === 'level' && html`<button class="txt" id="tomap" onClick=${() => go('country', { code: l.country })}>Bölüm haritası</button>`}
   </div></div>`;
 }
-const Confetti = () => { const p = useRef([...Array(34)].map((_, i) => ({ left: Math.random() * 100 + '%', background: ['#ffd34d', '#ff737d', '#26c9d3', '#8062e8', '#72c85b', '#3889f2'][i % 6], animationDelay: Math.random() * .8 + 's', animationDuration: 2 + Math.random() * 1.4 + 's' }))).current; return html`<div class="confetti" aria-hidden="true">${p.map((s, i) => html`<i key=${i} style=${s}/>`)}</div>`; };
+const Confetti = () => { const p = useRef([...Array(34)].map((_, i) => ({ left: Math.random() * 100 + '%', background: ['#ffd34e', '#ff6b71', '#26dcc4', '#9674f5', '#79cd65', '#35b8f4'][i % 6], animationDelay: Math.random() * .8 + 's', animationDuration: 2 + Math.random() * 1.4 + 's' }))).current; return html`<div class="confetti" aria-hidden="true">${p.map((s, i) => html`<i key=${i} style=${s}/>`)}</div>`; };
+
+// Geniş ekranda sağ panel: bölümde canlı yıldız hedefleri, öteki kiplerde puanın nasıl oluştuğu
+const Goals = ({ g, mode, D }) => {
+  const S = CFG.score, R = CFG.race, lim = [CFG.star3(g.par), CFG.star2(g.par, g.budget), g.budget], now = lim.findIndex(x => g.used <= x);
+  const rows = mode === 'level' ? null : D?.zen ? [['Süre ve hamle', 'sınırsız'], ['Yardımlar', 'serbest']] : mode === 'daily' || mode === 'code' || mode === 'tour' ? [['Tamamlama', num(R.done)], ['Kalan her hamle', '+' + R.perMove], ['Kalan her saniye', '+' + R.perSecond]]
+    : mode === 'endless' ? [['Her görsel', '+' + num(S.complete)], ['Yeni bağlantı', '+' + S.links[1]], ['Kombo', `en çok ×${S.comboMax}`]] : mode === 'level' || mode === 'duel' ? [['Yeni bağlantı', '+' + S.links[1]], ['Kombo', `en çok ×${S.comboMax}`]] : [['Kalan hamle ve süre', 'yıldızı belirler']];
+  return html`<aside class="goals">${rows ? html`<h3>${D?.zen ? 'Zen' : 'Puanlama'}</h3>${rows.map(([a, b]) => html`<p key=${a}><span>${a}</span><b>${b}</b></p>`)}` : html`<h3>Yıldız hedefi</h3>${[3, 2, 1].map((k, i) => html`<p key=${k} class=${i === now ? 'on' : i < now ? 'off' : ''}><span class="stars">${[1, 2, 3].map(j => html`<${I3} key=${j} k="star" s=${22} c=${j > k ? 'dim' : ''}/>`)}</span><b>${lim[i]} hamle</b></p>`)}<h3>Bonuslar</h3><p><span>Kalan her hamle</span><b>+${S.perMoveLeft}</b></p>${g.time !== null && html`<p><span>Kalan her saniye</span><b>+${S.perSecond}</b></p>`}<p class=${g.assisted ? 'off' : ''}><span>Yardımsız çözüm</span><b>+${S.clean}</b></p>`}</aside>`;
+};

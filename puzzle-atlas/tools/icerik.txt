@@ -15,7 +15,7 @@ gr24:2|Hephaistos Tapınağı|Atina|mimari,tarih|Antik Agora’daki bu tapınak,
 gr32:3|Balıkçı teknesi|Paros|kultur|Paros’un ışığı içine alan ince taneli mermeri antik çağda çok aranırdı. Milo Venüsü de Paros mermerindendir.
 gr20:0|Elafonisi|Girit|doga|Kumsalın pembeye çalan rengi, kuma karışan kırık kabuk parçacıklarından gelir.
 gr18:1|Poseidon Tapınağı|Sounion|mimari,tarih|Denize bakan tapınağın taşlarından birinde şair Lord Byron’ın kazınmış adı durur.
-gr17:8|Bourtzi Kalesi|Nafplion|mimari,tarih|Limanın ortasındaki kaleyi 15. yüzyılda Venedikliler yaptı. Bir dönem otel olarak da kullanıldı.
+gr-16|Kefalonya koyu|Kefalonya|doga|Kefalonya, İyon Denizi’ndeki adaların en büyüğüdür. Çam kaplı yamaçları duru koylara iner.
 gr04:0|Delfi|Fokida|tarih,mimari|Antik Yunanlar Delfi’yi dünyanın merkezi sayardı. Yuvarlak Tholos’un üç sütunu 20. yüzyılda yeniden ayağa kaldırıldı.
 gr15:2|Epidauros Tiyatrosu|Argolis|mimari,tarih|Tiyatro yaklaşık 14.000 kişiliktir. Akustiğiyle ünlüdür: sahnedeki ses en üst sıralardan duyulur.
 gr16:0|Monemvasia sokakları|Lakonya|sehir,tarih|Kasabanın adı “tek giriş” demektir. Karadan ulaşan yalnızca bir yol vardır.
@@ -38,7 +38,7 @@ gr03:4|Meteora kayaları|Tesalya|doga|Manastırlara eskiden ip merdivenlerle ya 
 gr38:8|Skopelos|Sporad Adaları|sehir,doga|“Mamma Mia!” filminin birçok sahnesi Skopelos’ta çekildi.
 gr43:1|Mistra|Lakonya|tarih,mimari|Bizans’ın son imparatoru XI. Konstantinos, 1449’da Mistra’da imparator ilan edildi.
 gr41:2|Likavitos Tepesi|Atina|sehir,doga|Yaklaşık 277 metrelik tepe, Atina’nın merkezindeki en yüksek noktadır. Zirvesine füniküler çıkar.
-gr53:9|Boğa başlı kap|Girit|sanat,tarih|Knossos’ta bulunan bu Minos kabı, törenlerde sıvı sunmak için kullanılırdı. Boğa, Minos sanatında sık görülür.
+gr-39|Achilleion Sarayı|Korfu|mimari,tarih|Avusturya İmparatoriçesi Elisabeth için 1890’larda yapıldı. Adını Akhilleus’tan alır.
 gr13:0|Olympia|Elis|tarih|Antik Olimpiyat Oyunları burada yapılırdı. Olimpiyat meşalesi bugün de burada, güneş ışığıyla yakılır.
 gr05:8|Taht Odası|Girit|tarih,sanat|Knossos’taki taş taht, bulunduğu yerde duran Avrupa’nın en eski tahtı kabul edilir.
 gr33:10|Adamas Limanı|Milos|sehir|Louvre’daki ünlü Milo Venüsü heykeli 1820’de bu adada bulundu.

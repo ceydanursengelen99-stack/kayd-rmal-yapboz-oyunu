@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, on iki grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-12>
+# Bütün testler, on altı grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-16>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
@@ -13,8 +13,12 @@ case "$2" in
 7) for k in mekanik zen gunluk duello; do r y-$k node tools/test-new.js $k; done;;
 8) for k in maraton1 maraton2 maraton3 turnuva; do r y-$k node tools/test-new.js $k; done;;
 10) for k in maraton4 maraton5 maraton6 maraton7; do r y-$k node tools/test-new.js $k; done;;
-9) for k in ulke lig dokun boyut; do r y-$k node tools/test-new.js $k; done; ui b6 buttons lig gorev profil; ui b7 buttons maraton etap zen; ui b8 buttons turnuva etkinlik duello;;
-12) r tema node tools/test-tema.js; r ses node tools/test-audio.js;;
+9) for k in ulke lig dokun boyut; do r y-$k node tools/test-new.js $k; done;;
+16) ui b6 buttons lig gorev; ui b9 buttons profil; ui b7 buttons maraton; ui b10 buttons etap zen; ui b8 buttons turnuva etkinlik duello;;
+12) r tema node tools/test-tema.js; r ses node tools/test-audio.js; r tahta node tools/test-tahta.js;;
+13) for k in puan saat foto ulke duello hiz; do r q-$k node tools/test-kalite.js $k; done;;
+14) for k in cozum1 cozum2 cozum3 cozum4; do r q-$k node tools/test-kalite.js $k; done;;
+15) for k in yol en1 en2; do r q-$k node tools/test-kalite.js $k; done;;
 11) for k in sekme kayit pano liste mod; do r k-$k node tools/test-kararli.js $k; done;;
 esac
 wait; grep -E 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/[a-z]*[!gn]; echo "geçen: $(cat "$L"/*[!gn] | grep -c GEÇTİ)"

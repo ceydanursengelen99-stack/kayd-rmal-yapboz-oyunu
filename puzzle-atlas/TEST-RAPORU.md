@@ -59,3 +59,52 @@ Tekrar çalıştırma: `node tools/test-kararli.js sekme` (ayrıca `kayit`, `pan
 - Yeni görünüm kısa ekranlarda ve dik tablette tahtayı küçültmüştü (768×1024'te 744 → 656 piksel). Düzeltildi; 16 ekran boyutunda eskisinden küçük değil. `test-tema.js` bunu ve titreşim/animasyon ayarlarını denetliyor.
 - İşlemci 4 kat yavaşlatılmışken yedi ekranda saniyede 60 kare ölçüldü (masaüstü Chromium).
 - Ana menü, harita ve bulmaca ekranı ikinci kez elden geçti: pul, kart etiketleri, dağ/orman/çöl çizimli harita, bulutlar, Eyfel simgesi, bilgi paneli hizası. Harita yakınlaştırılıp sürüklenirken, işlemci 4 kat yavaşken saniyede 44 kare.
+
+## Premium kalite güncellemesi (23 Aralık 2026)
+Bütün denemeler masaüstü Chromium'da, telefon/tablet boyutu taklit edilerek yapıldı.
+
+| # | Test | Sonuç |
+|---|---|---|
+| 1 | Ana menü ve bütün ekranlardaki düğmeler | geçti |
+| 2 | 50 Türkiye bölümünün başlangıç verisi | geçti |
+| 3 | Çözülebilirlik: 50 bölüm (3'er dizilim), maraton, turnuva, günlük, etkinlik | geçti |
+| 4 | Süre ve hamle | geçti |
+| 5 | Kombo ve puan | geçti |
+| 6 | İpucu ve jokerler | geçti |
+| 7 | Kazanma, kaybetme | geçti |
+| 8 | Ülke kilidi, yeniden açılınca kalması | geçti |
+| 9 | Günlük yenileme, 4 saat dilimi, telefon saatini değiştirme | geçti |
+| 10 | 50 maraton etabı | geçti |
+| 11 | 7 mekanik ve birleşimleri | geçti |
+| 12 | Zen | geçti |
+| 13 | Sonsuz | geçti |
+| 14 | İki ayrı tarayıcı oturumuyla düello | geçti |
+| 15 | Haftalık lig geçti; çevrimiçi sıralama | test edilemedi (sunucu yok) |
+| 16 | Görevler | geçti |
+| 17 | Ödüllerin bir kez verilmesi | geçti |
+| 18 | Pasaport ve koleksiyon | geçti |
+| 19 | Kayıt korunması, bozuk kayıt | geçti |
+| 20 | Görsel yüklenmemesi | geçti |
+| 21 | Ses düzeyi ve ayarları geçti; kulakla dinleme | test edilemedi |
+| 22 | 320, 375, 390, 430, 768, 1024, 1440 piksel | geçti (gerçek telefon, Safari, Firefox test edilemedi) |
+| 23 | Yenileme, yarım oyun | geçti |
+| 24 | Hız ve bellek (işlemci 4 kat yavaş) | geçti; gerçek telefonda ölçülmedi |
+| 25 | Konsol hatası | geçti |
+
+- Kesim ölçümü 3.588 parçanın 3'ünde "kaldı" yazıyor (Akropolis Müzesi, Attalos Stoası): 3-4/720 piksel, tekrar eden sütun dokusunun ölçümü şaşırtması.
+- Düello testi arkadaşın hep daha yavaş olacağını varsayıyordu, yoğun bilgisayarda kalıyordu; bekleme rakibin süresine bağlandı. Üç uzun düğme testi 16. gruba bölündü.
+- Örnek puan: 700 bağlantı + 1.000 tamamlama + 500 yardımsız + 6 hamle × 100 + 20 saniye × 5 = 2.900. Satın alınan hamle ve süre puana çevrilmez.
+
+### Ekonomi
+| Kaynak | Altın |
+|---|---|
+| Bölüm, ilk bitiriş, 2 yıldız | 70 |
+| Aynı bölümün tekrarı | 18 |
+| 50 bölüm + 5 durak + ülke ödülü | 3.500 + 1.000 + 1.000 = 5.500 |
+| 7 günlük giriş | 545 |
+
+İpucu 40, bakma 20, mıknatıs 80, geri al 30, ek hamle 60. Bir bölüm yaklaşık bir jokeri karşılıyor. Gerçek parayla satış yok.
+Sonsuz mod benzetimi: hamlelerinin %30'u boşa giden oyuncu ortanca 9 görsel, %15'i boşa giden 15 görsel tamamlıyor.
+
+### Sunucu isteyenler
+Çevrimiçi sıralama ve lig, cihazlar arası kayıt, canlı düello, hileye karşı sunucu denetimi. Bugünkü kayıt ve düello kodu cihazda üretildiği için kararlı biri değiştirebilir.

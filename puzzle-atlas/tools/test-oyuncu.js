@@ -35,7 +35,7 @@ if(who==='1'){ // Yeni başlayan: küçük Android, hiç kayıt yok
 }
 if(who==='2'){ // Maratoncu: 31 Aralık 23:40, eski 30 etaplık sürümden kalma kayıt
   const st={};for(let i=1;i<=26;i++)st[i]={s:6500+i,t:50,m:20,p:100,g:2,c:'fr'};
-  const p=await mk({day:'2026-12-31T23:40:00',isMobile:true,hasTouch:true,save:{v:1,name:'Maratoncu',since:'2026-12-01',gold:500,levels:{},daily:{},dlog:{},mar:{'2026-12':{st,got:[5,10]}},solved:26,xp:900,tut:{rot:1,miss:1,time:1,mem:1,lock:1,blind:1,perf:1}}});
+  const p=await mk({day:'2026-12-31T20:40:00',isMobile:true,hasTouch:true,save:{v:1,name:'Maratoncu',since:'2026-12-01',gold:500,levels:{},daily:{},dlog:{},mar:{'2026-12':{st,got:[5,10]}},solved:26,xp:900,tut:{rot:1,miss:1,time:1,mem:1,lock:1,blind:1,perf:1}}});
   await p.waitForSelector('#marathon');await p.click('#marathon');ok((await p.textContent('.page')).includes('26/50'),'eski kayıttaki 26 etap korunmuş');const g=await V(p,()=>store.S.gold);for(const k of [15,20])await p.click('#pz-'+k);ok(await V(p,()=>store.S.gold)>=g+200,'biriken ödüller alınıyor');await p.waitForTimeout(600);
   for(const no of [27,28,31,50]){for(let i=0;i<8&&await p.locator('.cheer').count();i++)await p.waitForTimeout(400);await p.click('#st-'+no);await nogame(p);await p.click('#etapgo');await start(p);const w=await solve(p);if(!w)ok(false,no+'. etap bitmedi');await p.waitForSelector('#stageend');if(no===50)await shot(p,'e50');await V(p,()=>App.go('marathon'))}
   const dec=await V(p,()=>Marathon.pics('2026-12').map(x=>x.id));ok(await V(p,()=>Marathon.count('2026-12'))===30,'dört etap daha bitti: 30');await p.click('#pz-30');

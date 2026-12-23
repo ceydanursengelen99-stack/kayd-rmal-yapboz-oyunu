@@ -1,6 +1,14 @@
 // Oyuncunun modlar üstü ilerlemesi: seviye, görevler, lig, koleksiyon, geçmiş ve kutlamalar.
 const Cal = {
-  iso: d => store.today(d), now: () => new Date(),
+  iso: d => store.today(d),
+  // Oyunun günü herkes için Türkiye saatiyle (UTC+3) 00.00'da değişir; telefonun saat dilimi sonucu değiştirmez.
+  // off: cihaz saati yanlışsa sunucu saatine göre düzeltme (ms), sure: sunucu saati alındı mı
+  off: 0, sure: false,
+  now() { const t = new Date(Date.now() + Cal.off); return new Date(t.getTime() + (180 + t.getTimezoneOffset()) * 6e4); },
+  async sync() {
+    if (location.hostname === 'localhost' || !/^http/.test(location.protocol)) return;
+    try { const r = await fetch('LISANSLAR.txt?t=' + Math.random(), { method: 'HEAD', cache: 'no-store' }), d = Date.parse(r.headers.get('date')); if (!d) return; const off = d + (+r.headers.get('age') || 0) * 1000 - Date.now(), was = Cal.off; Cal.off = Math.abs(off) > 12e4 ? off : 0; Cal.sure = true; store.unskew(); if (Cal.off !== was) { League.roll(); store.subs.forEach(f => f()); } } catch {}
+  },
   parse: k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d || 1); },
   monday(d = Cal.now()) { return Cal.iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7)); },
   month: (d = Cal.now()) => Cal.iso(d).slice(0, 7),
@@ -16,7 +24,7 @@ const Cal = {
 const TITLES = { gezgin: ['Gezgin', 'Başlangıç unvanı'], kasif: ['Kaşif', '10 bölüm tamamla'], dunya: ['Dünya Gezgini', '15 farklı ülkeyi keşfet'], usta: ['Atlas Ustası', 'Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş'],
   maraton: ['Maratoncu', 'Bir maratonda 20 etap tamamla'], sampiyon: ['Hafta Sonu Şampiyonu', 'Bir turnuvada altın kupa kazan'], mevsim: ['Mevsim Yolcusu', 'Bir mevsim etkinliğini bitir'], duellocu: ['Düellocu', '5 düello kazan'], elmas: ['Elmas Yıldız', 'Elmas Lig’e çık'] };
 const FRAMES = { yok: ['Sade', 'Başlangıç'], yaprak: ['Defne', '5. seviyeye ulaş'], gumus: ['Gümüş Halka', 'Gümüş Lig’e çık'], altin: ['Altın Halka', 'Altın Lig’e çık'], platin: ['Platin Halka', 'Platin Lig’e çık'], elmas: ['Elmas Halka', 'Elmas Lig’e çık'], maraton: ['Maraton Kordonu', 'Bir maratonda 15 etap tamamla'], turnuva: ['Turnuva Tacı', 'Turnuvada dört bulmacayı da bitir'], mevsim: ['Mevsim Çelengi', 'Bir mevsim etkinliğinde 4 bulmaca bitir'] };
-const COVERS = { klasik: ['Okyanus', 'Başlangıç kapağı', '#1f62d6', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34d', 'trophy'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#1b2262', '#7ff0e6', 'rare'] };
+const COVERS = { klasik: ['Okyanus', 'Başlangıç kapağı', '#1f62d6', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34e', 'trophy'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#20365e', '#7ff0e6', 'rare'] };
 // Görevlerin üçünü de bitirince gelen nadir mühürler
 const SEALS = [['Pusula Gülü', 'compass'], ['Kervan', 'map'], ['Fener', 'flame'], ['Göçmen Kuş', 'plane'], ['Kutup Yıldızı', 'star'], ['Eski Harita', 'passport'], ['Defne', 'trophy'], ['Sonsuzluk', 'endless'], ['Mıknatıs Taşı', 'magnet'], ['Göz', 'eye'], ['Şafak', 'daily'], ['Hazine', 'gift']];
 const LEAGUES = [ // up: çevrimdışı yükselme puanı, keep: ligde kalma puanı
@@ -68,7 +76,7 @@ const Meta = {
 
   // --- görevler ---
   quests() {
-    const S = store.S, k = store.today(); if (S.quest.day !== k) {
+    const S = store.S, k = store.today(); if (k > S.quest.day) {      // saat geri alınırsa görevler yenilenmez
       const r = Engine.rng(Engine.hash('gorev ' + k)), pool = Object.keys(QUESTS), ids = []; while (ids.length < 3) ids.push(pool.splice(r() * pool.length | 0, 1)[0]);
       S.quest = { day: k, ids, p: {}, got: [] }; store.quiet();
     }
@@ -92,7 +100,7 @@ const Meta = {
 // Haftalık lig. Puan yalnızca rekabetçi modlardaki gelişmeden gelir: aynı sonucu tekrarlamak puan kazandırmaz.
 const League = {
   roll() { // hafta değiştiyse geçen haftayı sonuçlandırır
-    const L = store.S.lig, w = Cal.monday(); if (L.week === w) return; if (!L.week) { L.week = w; return store.quiet(); }
+    const L = store.S.lig, w = Cal.monday(); if (L.week >= w) return; if (!L.week) { L.week = w; return store.quiet(); }
     if (L.wait) { const o = L.wait; delete L.wait; League.finish(o.week, o.pts, League.goal(o.tier, o.pts)); }
     if (Net.A && L.joined) { L.wait = { week: L.week, tier: L.tier, pts: L.pts }; Object.assign(L, { week: w, pts: 0, joined: false }); store.quiet(); return Net.settle(); }
     // Sunucu yokken kişisel hedef: puan eşiği. Boş geçen her hafta için en çok bir lig düşülür.

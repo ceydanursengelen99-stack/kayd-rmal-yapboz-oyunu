@@ -196,8 +196,8 @@ class Game {
     const bonusMoves = Math.max(0, this.left - this.extra), S = CFG.score;
     const bonus = this.endless ? 0 : bonusMoves * S.perMoveLeft, links = this.score;
     const seconds = this.time === null || this.endless ? 0 : Math.max(0, Math.floor(this.time) - this.extraTime), timeBonus = seconds * this.perSecond;
-    const stars = this.used <= CFG.star3(this.par) ? 3 : this.used <= CFG.star2(this.par, this.budget) ? 2 : 1;
-    return { links, complete: S.complete, bonusMoves, bonus, seconds, timeBonus, total: links + S.complete + bonus + timeBonus, stars, used: this.used, maxCombo: this.maxCombo, assisted: this.assisted, spent: Math.round(this.spent), timed: this.time !== null };
+    const clean = this.assisted || this.endless ? 0 : S.clean, stars = this.used <= CFG.star3(this.par) ? 3 : this.used <= CFG.star2(this.par, this.budget) ? 2 : 1;
+    return { links, complete: S.complete, clean, bonusMoves, bonus, seconds, timeBonus, total: links + S.complete + clean + bonus + timeBonus, stars, used: this.used, maxCombo: this.maxCombo, assisted: this.assisted, spent: Math.round(this.spent), timed: this.time !== null };
   }
   toJSON() { return { ...this }; }
   // Otomatik çözücü: bölümün çözülebildiğini kanıtlar ve hamle hakkını hesaplar. Yalnızca oyuncunun yapabildiği işlemleri kullanır.

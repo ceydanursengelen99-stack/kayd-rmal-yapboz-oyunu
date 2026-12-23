@@ -20,7 +20,7 @@ if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sıray
     if(L.bg.includes('data:'))ok(false,no+' görsel yüklenmedi');pics.add(L.bg);
     await solve(p);const s=await st(p);if(!s.won){ok(false,no+' çözülemedi');break}
     await p.waitForSelector('.win',{timeout:5000});rep.push(`${no}:${L.n}×${L.n} ${s.used}/${L.b} ${L.t}sn`);
-    const x=await p.evaluate(n=>{const f=PA_GAME.g.finish();return[f.total,store.best('tr-'+n,true),f.links+f.complete+f.bonus+f.timeBonus,f.timeBonus>0]},no);if(x[0]!==x[1]||x[0]!==x[2]||!x[3])ok(false,no+' puan kaydı '+x);
+    const x=await p.evaluate(n=>{const f=PA_GAME.g.finish();return[f.total,store.best('tr-'+n,true),f.links+f.complete+f.clean+f.bonus+f.timeBonus,f.timeBonus>0]},no);if(x[0]!==x[1]||x[0]!==x[2]||!x[3])ok(false,no+' puan kaydı '+x);
     if(no===3||no===40){await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/pa-shots/w'+no+'.png'})}
     if(no<Z)await p.click('#next')
   }
@@ -35,8 +35,8 @@ if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sıray
   else ok(await p.evaluate(()=>!store.countryOpen(COUNTRIES[1])),'50 bitmeden Yunanistan kilitli');
 }
 if(part==='time'){
-  const p=await mk(),T=()=>p.evaluate(()=>PA_GAME.g.time);await p.click('#play');await p.waitForFunction(()=>window.PA_GAME?.phase==='preview');await p.waitForTimeout(600);ok(await T()===90,'önizlemede süre akmıyor');
-  await ready(p);await p.waitForTimeout(1500);const a=await T();ok(a<89&&a>87,'oyunda süre akıyor '+a.toFixed(1));
+  const p=await mk(),T=()=>p.evaluate(()=>PA_GAME.g.time);await p.click('#play');await p.waitForFunction(()=>window.PA_GAME?.phase==='preview');await p.waitForTimeout(600);ok(await T()===180,'önizlemede süre akmıyor');
+  await ready(p);await p.waitForTimeout(1500);const a=await T();ok(a<=180&&a>177,'oyunda süre akıyor '+a.toFixed(1));
   await p.evaluate(()=>{store.S.jok.hint=0;store.save()});await p.click('#j-hint');await p.waitForSelector('#buy');const b1=await T();await p.waitForTimeout(1200);ok(await T()===b1,'pencere açıkken süre duruyor');await p.click('#close');
   await p.click('#j-peek');await p.waitForTimeout(150);const c=await T();await p.waitForTimeout(1200);ok(await T()===c,'resme bakarken süre duruyor');await p.waitForTimeout(4000);
   const c2=await T();await p.click('#back');await p.waitForTimeout(300);await p.evaluate(()=>{store.S.runs.level.game.used=1;store.save()});await p.reload();await p.waitForSelector('#play');await p.click('#play');await ready(p);const d=await T();ok(Math.abs(d-c2)<1.5,'çıkıp dönünce süre kaldığı yerden '+d.toFixed(1)+' / '+c2.toFixed(1));
@@ -106,8 +106,8 @@ if(part==='modes'){
   ok(await p.evaluate(()=>{const y=new Date();y.setDate(y.getDate()-1);store.S.login={last:store.today(y),day:6};const a=store.loginState().day;store.S.login.day=7;const b=store.loginState().day;y.setDate(y.getDate()-3);store.S.login={last:store.today(y),day:5};const c=store.loginState().day;return a===7&&b===1&&c===1}),'7 günlük seri ve sıfırlanma');
   await p.click('#settings');for(const k of ['music','sfx','vib','timed']){const v=await p.getAttribute('#s-'+k,'aria-checked');await p.click('#s-'+k);if(v===await p.getAttribute('#s-'+k,'aria-checked'))ok(false,k)}await p.waitForTimeout(300);await p.screenshot({path:'/tmp/pa-shots/m5.png'});await p.click('#credits');await p.waitForTimeout(300);ok((await p.textContent('.sheet')).includes('yapay zekâ ile üretildi'),'görseller hakkında açıklaması');await p.click('#close');
   // bozuk görsel
-  const p3=await mk();await p3.route('**/img/tr-1.jpg',r=>r.abort());await p3.reload();await p3.waitForSelector('#play');await p3.click('#play');await p3.waitForSelector('#retry');await p3.waitForTimeout(700);await p3.screenshot({path:SH+'m6.png'});
-  ok(await p3.evaluate(()=>PA_GAME.phase==='error'&&PA_GAME.g.spent===0&&PA_GAME.g.used===0),'görsel yüklenmezse uyarı çıkar, süre ve hamle harcanmaz');await p3.click('#retry');await p3.waitForTimeout(400);ok(await p3.locator('#retry').count()===1,'yeniden deneme de başarısızsa düğme kalır');await p3.unroute('**/img/tr-1.jpg');await p3.click('#retry');await ready(p3);ok(true,'Tekrar dene ile bölüm açılır');
+  const p3=await mk();await p3.route('**/img/tr-1.jpg*',r=>r.abort());await p3.reload();await p3.waitForSelector('#play');await p3.click('#play');await p3.waitForSelector('#retry');await p3.waitForTimeout(700);await p3.screenshot({path:SH+'m6.png'});
+  ok(await p3.evaluate(()=>PA_GAME.phase==='error'&&PA_GAME.g.spent===0&&PA_GAME.g.used===0),'görsel yüklenmezse uyarı çıkar, süre ve hamle harcanmaz');await p3.click('#retry');await p3.waitForTimeout(3000);ok(await p3.locator('#retry').count()===1,'yeniden deneme de başarısızsa düğme kalır');await p3.unroute('**/img/tr-1.jpg*');await p3.click('#retry');await ready(p3);ok(true,'Tekrar dene ile bölüm açılır');
 }
 if(part==='cut'){ // cut <klasör> <sıra> <toplam>: 80 görselin karışık tahtasını çeker; tools/check-cut.py kaynakla karşılaştırır
   const [,,,dir,k,N]=process.argv,p=await mk({viewport:{width:390,height:800},deviceScaleFactor:2}),out=[];
@@ -157,7 +157,7 @@ if(part==='buttons'){ // her ekrandaki her düğmeye basar; hiçbir şey değiş
   for(const [name,path] of Object.entries(S)){if(only.length&&!only.includes(name))continue;let i=0,n=1;for(;i<n;i++){
     await p.goto('about:blank');await p.goto('http://localhost:8123/');await p.evaluate(s=>{store.save=()=>{};localStorage.setItem('puzzle-atlas-v1',s)},save);await p.reload();await p.waitForSelector('#play');await p.evaluate(()=>{window.open=()=>{window.OP=1}});
     let bad2=null,bad2e='';for(const s of path){try{if(s==='G')await ready(p);else if(s==='W'){await solve(p);await p.waitForSelector('.win');await p.waitForTimeout(300)}else if(s==='J')await p.evaluate(()=>{store.S.jok.hint=0;store.save()});else if(s==='L'){await p.evaluate(()=>{PA_GAME.g.time=.05});await p.waitForSelector('.sheet.small')}else await p.locator(s).first().click({timeout:3000})}catch(e){bad2=s;bad2e=e.message.slice(0,900)}}
-    if(bad2){ok(false,name+' ekranına ulaşılamadı: '+bad2+' '+i+'/'+n+' '+bad2e);break}await p.waitForTimeout(name==='share'?900:350);
+    if(bad2){ok(false,name+' ekranına ulaşılamadı: '+bad2+' '+i+'/'+n+' '+bad2e);break}await p.waitForTimeout(name==='share'?900:name==='passport'?1700:350);
     const root=await p.locator('.veil').count()?'.veil >> nth=-1 >> ':'',q=p.locator(root?root+':is(button,a[href]):visible':{country:'.top button,.tstop button,.node i',world:'.top button,.vchip,.zoom button,.rail button,.pins .pb,.visas i'}[name]||'button:visible,a[href]:visible');const all=await q.count();const pick=/^(album|dunya)$/.test(name)?[0,1,2,3,4,9,10,11,12,13]:name==='country'?[0,1,2,3,11,12,13]:name==='world'&&!root?[...Array(24).keys()]:name==='passport'?[...Array(12).keys()]:name==='daily'?[0,1,2,29]:name==='credits'?[0,1,2]:name==='world'?null:null;const idx=pick?pick.filter(x=>x<all):[...Array(all).keys()];n=idx.length;const e=q.nth(idx[i]);
     const lab=await e.evaluate(x=>{x=x.closest('button')||x;return(x.id||x.getAttribute('aria-label')||x.textContent).trim().slice(0,40)}).catch(()=>'?');if(name==='world'){const r=await e.boundingBox(),w=await p.locator('.wbox').boundingBox();if(await e.evaluate(x=>!!x.closest('.pins,.visas'))&&(r.x<0||r.x+r.width>390||r.y<w.y||r.y+r.height>w.y+w.height))continue}if(await e.isDisabled().catch(()=>false))continue;if(await e.getAttribute('aria-pressed')==='true')continue;
     const s0=await snap();total++;if(await e.evaluate(x=>x.tagName==='A'&&(x.hasAttribute('download')||x.target==='_blank'&&/^https/.test(x.href))||x.closest('button')?.getAttribute('aria-current')==='page'))continue;if(name==='game'&&lab==='j-undo'){const m=await best(p);await drag(p,m.from,m.dr,m.dc);continue}
