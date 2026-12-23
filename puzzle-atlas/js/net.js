@@ -88,7 +88,7 @@ const Net = {
       hist: uniq([...S.hist, ...c.hist], x => JSON.stringify(x)).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 40), prof: empty ? { ...S.prof, ...c.prof } : S.prof, own: Object.fromEntries(Object.keys(F.own).map(k => [k, { ...c.own[k], ...S.own[k] }])),
       mar: deep(S.mar, c.mar, (a, b) => ({ st: best(a.st, b.st), got: uniq([...a.got, ...b.got], x => x) })), tour: deep(S.tour, c.tour, (a, b) => ({ st: best(a.st, b.st), cup: M(a.cup || 0, b.cup || 0) })), ev: deep(S.ev, c.ev, (a, b) => ({ st: best(a.st, b.st) })),
       zen: { ...S.zen, done: deep(S.zen.done, c.zen.done, (a, b) => deep(a, b, M)) },
-      duels: { uid: c.duels.uid || S.duels.uid, open: { ...c.duels.open, ...S.duels.open }, friends: { ...c.duels.friends, ...S.duels.friends }, log: uniq([...S.duels.log, ...c.duels.log], x => x.id).slice(0, 40), w: M(S.duels.w, c.duels.w), l: M(S.duels.l, c.duels.l), t: M(S.duels.t, c.duels.t) } });
+      duels: { uid: c.duels.uid || S.duels.uid, open: { ...c.duels.open, ...S.duels.open }, fin: { ...c.duels.fin, ...S.duels.fin }, friends: { ...c.duels.friends, ...S.duels.friends }, log: uniq([...S.duels.log, ...c.duels.log], x => x.id).slice(0, 40), w: M(S.duels.w, c.duels.w), l: M(S.duels.l, c.duels.l), t: M(S.duels.t, c.duels.t) } });
   },
   async pull() { // açılışta: başka cihazda yazılmış daha yeni kayıt varsa birleştir
     try { const [s] = await Net.get(['saves/' + Net.A.uid]); if (s && !store.S.wiped && Net.A.uid + Engine.hash(s.j) !== Net.sig) { Net.merge(JSON.parse(s.j)); store.save(); } } catch {}

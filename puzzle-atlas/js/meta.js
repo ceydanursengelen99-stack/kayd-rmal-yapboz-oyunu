@@ -39,7 +39,7 @@ const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
   fresh: () => ({ xp: 0, solved: 0, quest: { day: '', ids: [], p: {}, got: [] }, seals: {}, hist: [], fast: 0,
     prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0 }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {} },
-    lig: { tier: 0, week: '', pts: 0, best: 0, log: [] }, mar: {}, tour: {}, ev: {}, drace: {}, tut: {}, pics: {}, bout: {}, zen: { done: {}, song: 0 }, duels: { uid: '', open: {}, friends: {}, log: [], w: 0, l: 0, t: 0 } }),
+    lig: { tier: 0, week: '', pts: 0, best: 0, log: [] }, mar: {}, tour: {}, ev: {}, drace: {}, tut: {}, pics: {}, bout: {}, zen: { done: {}, song: 0 }, duels: { uid: '', open: {}, friends: {}, log: [], fin: {}, w: 0, l: 0, t: 0 } }),
   // Eski kayıtlara yeni alanları ekler; var olan ilerleme seviyeye sayılır
   fill(S, o) {
     const F = Meta.fresh(); for (const k in F) S[k] = o?.[k] === undefined ? F[k] : Array.isArray(F[k]) || typeof F[k] !== 'object' ? o[k] : { ...F[k], ...o[k] };

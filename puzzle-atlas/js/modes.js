@@ -87,7 +87,7 @@ const Modes = {
     }
     if (has('lock')) { const V = mixBy(cells, r() * 2 ** 32).slice(0, n - 2 || 1), c = V.length; o.locks = V.map((v, i) => ({ v, need: Math.max(2, Math.round(all * (.1 + .35 * i / Math.max(1, c)))) })); }
     const par = Math.max(1, Game.par(o));
-    return new Game({ ...o, par, budget: has('time') ? 0 : has('perf') ? par + Math.max(1, Math.round(par * .2)) : Math.ceil(par * d.factor) + (has('blind') || has('mem') ? 2 : 0), free: has('time'), time: d.limit });
+    return new Game({ ...o, par, budget: d.budget || (has('time') ? 0 : has('perf') ? par + Math.max(1, Math.round(par * .2)) : Math.ceil(par * d.factor) + (has('blind') || has('mem') ? 2 : 0)), free: has('time'), time: d.limit });
   },
   // Tamamlanma yüzdesi: kurulan bağlantı / bütün bağlantılar
   pct: g => g.won ? 100 : Math.min(99, Math.floor(g.links().size / (2 * g.n * (g.n - 1)) * 100)),
@@ -99,6 +99,7 @@ const Modes = {
   // Sonucu kaydeder, ödülleri verir
   finish(d, g) {
     const S = store.S, won = g.won, out = { won, news: [], gold: 0, prev: 0 }; let r, league = 0;
+    if (d.mode === 'code') { const e = S.duels.open[d.duel], m = e ? e.me : Modes.race(g); if (m) { delete S.runs[d.key]; store.save(); return { r: { ...m, left: 0, sec: 0, stars: 0 }, out: { ...out, won: m.p === 100, old: true, xp: 0 } }; } }   // düello yalnızca bir kez sonuçlanır
     if (d.mode === 'marathon' || d.mode === 'event') {
       r = won ? Modes.stage(d, g) : { p: Modes.pct(g), s: 0, t: Math.round(g.spent), m: g.used, stars: 0 };
       if (won) {

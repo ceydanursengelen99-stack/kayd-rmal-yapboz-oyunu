@@ -14,25 +14,52 @@ const store = {
   clean(o) {
     const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
     r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
+    if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
   },
   load(raw) {
-    const F = store.fresh(); let o = raw;
-    try { o ??= JSON.parse((localStorage.getItem(store.KEY) || 'null').replace(/"(x-[\w]+-\d+)(?=["|:])/g, (m, id) => SWAP[id] ? '"' + SWAP[id] : m)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
-    if (o && o.v === 1) o = store.clean(o);
+    const F = store.fresh(); let o = null;      // raw yalnızca tarayıcı kaydı yoksa kullanılır: diskteki daha yenidir
+    try { store.last = localStorage.getItem(store.KEY); o = JSON.parse((store.last || 'null').replace(/"(x-[\w]+-\d+)(?=["|:])/g, (m, id) => SWAP[id] ? '"' + SWAP[id] : m)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
+    o ??= raw; if (o && o.v === 1) o = store.clean(o);
     store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, jok: { ...F.jok, ...o.jok }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
     // Süresi geçmiş yarım oyunlar
     const R = store.S.runs, live = { marathon: Cal.month(), tour: Cal.saturday(), event: Season.current() && Season.key(Season.current()) }; for (const k in R) { const [m, id] = k.split(':'); if (m in live && id !== live[m]) delete R[k]; }
-    League.roll();
+    store.base = JSON.stringify(store.S); League.roll();
   },
-  save() {
-    try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); store.persistent = true; } catch { store.persistent = false; }
-    store.subs.forEach(f => f());
+  save() { store.quiet(); store.subs.forEach(f => f()); },
+  // Diske yazar. Başka sekme bu arada yazdıysa iki değişiklik birleştirilir, eski kayıt yenisinin üstüne konmaz.
+  last: null, base: '{}',                       // last: diskte son gördüğümüz metin, base: o andaki kaydımız
+  quiet(force) {
+    try {
+      const raw = localStorage.getItem(store.KEY);
+      if (!force && raw !== null && raw !== store.last) { let d; try { d = JSON.parse(raw); } catch {} if (d && d.v === 1) store.join(store.S, JSON.parse(store.base), store.clean(d)); }
+      const s = JSON.stringify(store.S); localStorage.setItem(store.KEY, s); store.last = store.base = s; store.persistent = true;
+    } catch { store.persistent = false; }
+  },
+  // Başka sekmenin yazdığı daha yeni kaydı alır
+  sync() {
+    let raw; try { raw = localStorage.getItem(store.KEY); } catch { return false; }
+    if (raw === null || raw === store.last) return false; store.load(); store.subs.forEach(f => f()); return true;
+  },
+  // Üç yönlü birleştirme: m bizim, b ortak eski, d diskteki. m yerinde değişir.
+  SUM: ['gold', 'xp', 'solved', 'w', 'l', 'hint', 'peek', 'undo', 'magnet', 'extra', 'pts'], LOW: ['fast', 'mv', 'tm'],
+  join(m, b, d, path = '') {
+    const obj = x => x && typeof x === 'object' && !Array.isArray(x), J = JSON.stringify; if (!obj(b)) b = {};
+    for (const k of new Set([...Object.keys(m), ...Object.keys(d)])) {
+      const mk = m[k], dk = d[k], bk = b[k], p = path ? path + '.' + k : k;
+      if (J(mk) === J(bk)) { if (dk === undefined) delete m[k]; else m[k] = dk; continue; }
+      if (J(dk) === J(bk) || J(dk) === J(mk)) continue;
+      if (/^duels\.open\.[^.]+\.(me|them|r)$/.test(p)) { if (dk) m[k] = dk; continue; }        // düelloda ilk yazılan sonuç geçerlidir
+      if (/^runs\./.test(p)) { if ((dk?.at || 0) > (mk?.at || 0)) m[k] = dk; continue; }         // yarım oyun bölünmez
+      if (typeof mk === 'number' && typeof dk === 'number') m[k] = store.SUM.includes(k) ? dk + mk - (bk || 0) : store.LOW.includes(k) ? Math.min(mk || dk, dk || mk) : Math.max(mk, dk);
+      else if (Array.isArray(mk) && Array.isArray(dk)) { const s = new Set(); m[k] = [...mk, ...dk].filter(x => { const t = x?.id || J(x); return !s.has(t) && s.add(t); }).slice(0, 60); }
+      else if (obj(mk) && obj(dk)) store.join(mk, bk, dk, p);
+      else if (mk === undefined || mk === null) m[k] = dk;
+    }
   },
   // Oyun iki sekmede açıksa: öteki sekmenin kaydını al, üstüne eski hâli yazma
-  listen: () => addEventListener('storage', e => { if (e.key !== store.KEY || !e.newValue) return; store.load(); store.subs.forEach(f => f()); }),
-  quiet() { try { localStorage.setItem(store.KEY, JSON.stringify(store.S)); } catch {} },   // ekranı yeniden çizdirmeden kaydet
-  reset() { try { localStorage.removeItem(store.KEY + '-yedek'); } catch {} store.S = store.fresh(); store.save(); },
+  listen() { addEventListener('storage', e => { if (e.key === store.KEY && e.newValue) store.sync(); }); addEventListener('pageshow', store.sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) store.sync(); }); },
+  reset() { try { localStorage.removeItem(store.KEY + '-yedek'); } catch {} try { localStorage.removeItem('pa-sekme'); } catch {} store.S = store.fresh(); store.quiet(true); store.save(); },
 
   // --- ilerleme ---
   done: id => !!store.S.levels[id],

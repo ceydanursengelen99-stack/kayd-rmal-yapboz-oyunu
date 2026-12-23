@@ -38,8 +38,7 @@ function Friends({ go, open }) {
   const act = async f => { if (busy) return; setBusy(true); try { await f(); } catch (e) { open({ k: 'toast', text: Net.say(e) }); await Net.refresh(); } setBusy(false); };
   const share = async () => {
     const text = `Puzzle Atlas’ta benimle yarış! Kullanıcı adım: ${Net.A.name}`, url = Net.link();
-    if (navigator.share) try { return await navigator.share({ title: 'Puzzle Atlas', text, url }); } catch (e) { if (e.name === 'AbortError') return; }
-    try { await navigator.clipboard.writeText(text + '\n' + url); open({ k: 'toast', text: 'Davet bağlantısı kopyalandı.' }); } catch { open({ k: 'text', title: 'Davet bağlantın', text: text + '\n' + url }); }
+    open({ k: 'text', title: 'Davet bağlantın', text: text + '\n' + url });
   };
   const P = Net.pairs || [], inn = P.filter(p => !p.ok && p.from !== Net.A.uid), out = P.filter(p => !p.ok && p.from === Net.A.uid), fr = P.filter(p => p.ok).sort((a, b) => (b.race && !b.mine) - (a.race && !a.mine) || (b.race?.at || 0) - (a.race?.at || 0));
   const row = (p, sub, body) => { const w = Net.who(p.o); return html`<li key=${p.id} data-f=${w.key || ''}><div class="fr"><${Face} i=${w.av}/><span><b>${w.name}</b><small>${sub}</small></span>${p.ok && html`<button class="more" aria-label=${w.name + ' arkadaşlıktan çıkar'} onClick=${() => open({ k: 'unfriend', pair: p })}><${Icon} k="x"/></button>`}</div>${body}</li>`; };

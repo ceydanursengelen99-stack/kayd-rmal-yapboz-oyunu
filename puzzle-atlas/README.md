@@ -8,6 +8,7 @@
 - `js/stage.js` sonuç penceresi, öğretici, sıralama tablosu; `js/screens.js` ana menü, alt gezinme ve yeni sayfalar
 - Yeni maraton teması, etkinlik tarihi ya da mekanik: `js/modes.js` başındaki listeler. Yeni görsel: `js/content.js`
 - `js/gizlilik.js` gizlilik metni ve iletişim adresi; değişince `node tools/gizlilik.js` ile `gizlilik.html` yenilenir
+- `js/tabs.js` aynı oyunun iki sekmede açılması ve ödüllerin bir kez verilmesi; kayıt birleştirme `js/store.js` içinde (`join`)
 - `js/i18n.js` sayı biçimi, `js/store.js` kayıt
 - `js/daily.js` günlük yarış sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır

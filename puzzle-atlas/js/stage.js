@@ -7,7 +7,7 @@ const stageCard = (d, r) => ({ level: d.level, head: stageName(d), title: d.leve
 function StageSheet({ r, out, up, d, url, go, open, again, back }) {
   const l = d.level, won = out.won, zen = d.zen, code = d.mode === 'code' && store.S.duels.open[d.duel], next = d.mode === 'marathon' ? d.no < Marathon.STAGES && d.ym === Cal.month() && { mode: 'marathon', ym: d.ym, no: d.no + 1 } : d.mode === 'tour' ? d.no < 4 && Cal.weekend() && { mode: 'tour', k: d.k, no: d.no + 1 } : d.mode === 'event' ? d.no < 6 && { mode: 'event', ev: d.ev, no: d.no + 1 } : null;
   const hide = !won && d.mech.includes('blind'), rec = out.record && out.prev > 0, race = ['daily', 'tour', 'code'].includes(d.mode);
-  const rows = zen ? [] : [['Hamle', r.m], ['Süre', mmss(r.t)], ['Tamamlanan', '%' + r.p], ...(won && race ? [['Kalan hamle', `${r.left} × ${CFG.race.perMove}`], ['Kalan süre', `${r.sec} sn × ${CFG.race.perSecond}`]] : won ? [['Hamle verimi', '%' + r.mv], ['Hız', '%' + r.tm]] : []), ...(out.gold ? [['Altın', '+' + out.gold]] : [])];
+  const rows = zen || code?.r ? [] : [['Hamle', r.m], ['Süre', mmss(r.t)], ['Tamamlanan', '%' + r.p], ...(won && race ? [['Kalan hamle', `${r.left} × ${CFG.race.perMove}`], ['Kalan süre', `${r.sec} sn × ${CFG.race.perSecond}`]] : won ? [['Hamle verimi', '%' + r.mv], ['Hız', '%' + r.tm]] : []), ...(out.gold ? [['Altın', '+' + out.gold]] : [])];
   return html`<div class="veil">${won && !zen && html`<${Confetti}/>`}<div class=${'sheet win' + (won ? '' : ' lost')} id="stageend">
     ${!hide && html`<figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button>${won && !zen && html`<${Stars} n=${r.stars} big/>`}</figure>`}
     ${zen ? html`<h2>${l.title}</h2><p class="calm">Acele yok. Bu resmi ${d.n}×${d.n} olarak tamamladın.</p>` : html`
@@ -17,10 +17,10 @@ function StageSheet({ r, out, up, d, url, go, open, again, back }) {
       ${!won && !race && html`<p>%${r.p} tamamladın. Bu etabı istediğin kadar deneyebilirsin.</p>`}${!won && race && d.mode !== 'code' && html`<p>Bitiremediğin için tamamlanan yüzde puan oldu.</p>`}`}
     ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${Icon} k="trophy"/> ${x}</li>`)}</ul>`}
     ${rows.length > 0 && html`<dl class="sum">${rows.map(([a, b]) => html`<div key=${a}><dt>${a}</dt><dd class=${a === 'Altın' ? 'g' : ''}>${b}</dd></div>`)}</dl>`}
-    <p class="xpl" id="xpl">+${out.xp} deneyim${out.lig ? `, +${num(out.lig)} lig puanı` : ''}${out.season && won ? `. Toplam: ${num(out.season)}` : ''}</p>
+    ${!out.old && html`<p class="xpl" id="xpl">+${out.xp} deneyim${out.lig ? `, +${num(out.lig)} lig puanı` : ''}${out.season && won ? `. Toplam: ${num(out.season)}` : ''}</p>`}
     ${!hide && html`<div class="fact"><h3>${where(l)}</h3><p><b>Biliyor muydun?</b> ${l.fact}</p><${Credit} l=${l}/></div>`}
     ${d.mode === 'daily' && won && html`<p class="soonmsg" id="dmsg">${out.visa ? `${l.land} vizesi pasaportuna eklendi. ` : ''}${out.streak > 1 ? `${out.streak} gündür üst üste oynuyorsun!` : 'Yarın yeni bir ülke geliyor.'}</p>`}
-    ${code && html`<${CodeResult} e=${code} open=${open}/>`}
+    ${out.old && html`<p class="soonmsg" id="olddone">Bu düello daha önce sonuçlandı. Geçerli olan ilk sonucun gösteriliyor.</p>`}${code && html`<${CodeResult} e=${code} open=${open} go=${go}/>`}
     ${next && (won || d.mode === 'tour') && html`<button class="cta" id="next" onClick=${() => go('game', next)}>Sıradaki <${Icon} k="next"/></button>`}
     ${zen && html`<button class="cta" id="zmore" onClick=${() => go('zen')}>Başka bir resim seç</button>`}
     ${d.mode !== 'code' && html`<div class="row"><button class=${won ? 'sec' : 'cta'} id="again" onClick=${again}><${Icon} k="retry"/> ${won ? 'Tekrar oyna' : 'Tekrar dene'}</button>${!hide && html`<button class="sec" id="share" onClick=${() => open({ k: 'share', card: zen ? { ...stageCard(d, r), big: `${d.n}×${d.n}`, unit: 'parça', stars: 0, facts: [[r.m, 'hamle'], [l.land || 'Atlas', 'rota'], [d.n * d.n, 'parça']], ask: 'Bir nefes al.', text: `Puzzle Atlas Zen modunda ${l.title} görselini tamamladım.` } : stageCard(d, r) })}><${Icon} k="share"/> Paylaş</button>`}</div>`}
@@ -28,10 +28,37 @@ function StageSheet({ r, out, up, d, url, go, open, again, back }) {
   </div></div>`;
 }
 const duelLine = m => m.p === 100 ? `${num(m.s)} puan, ${m.m} hamle${m.t ? ', ' + mmss(m.t) : ''}` : `%${m.p} tamamladı`;
-const shareText = async (text, open) => { if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(text); open({ k: 'toast', text: 'Kopyalandı. Mesaj olarak yapıştırıp gönder.' }); } catch { open({ k: 'text', title: 'Kopyala ve gönder', text }); } };
-function CodeResult({ e, open }) {
-  return html`${e.r && html`<div class="vs"><div class=${e.r === 'w' ? 'w' : ''}><b>Sen</b><span>${num(e.me.s)}</span><small>${duelLine(e.me)}</small></div><div class=${e.r === 'l' ? 'w' : ''}><b>${e.them.n}</b><span>${num(e.them.s)}</span><small>${duelLine(e.them)}</small></div></div><h2 id="dres">${{ w: 'Kazandın!', l: `${e.them.n} kazandı`, t: 'Berabere' }[e.r]}</h2>`}
-    ${(!e.r || e.from !== 'me') && html`<p>${e.r ? `${e.them.n} sonucu görsün diye yanıt kodunu gönder.` : 'Şimdi kodu arkadaşına gönder. O da aynı tahtayı çözsün.'}</p><button class="cta" id="sendduel" onClick=${() => shareText(e.r ? `Puzzle Atlas düellosunu oynadım. Yanıt kodunu Düello sayfasına yapıştır:\n${Duel.pack(e)}` : Duel.text(e), open)}><${Icon} k="share"/> ${e.r ? 'Yanıt kodunu gönder' : 'Meydan okuma kodunu gönder'}</button>`}`;
+const shareText = (text, open, title = 'Kodu gönder') => open({ k: 'text', title, text });
+// Panoya yazar ve gerçekten yazılıp yazılmadığına bakar: 'yes' okunup doğrulandı, 'maybe' tarayıcı kabul etti ama okutmuyor, 'no' yazılmadı
+async function copyText(box, text) {
+  const put = e => { e.clipboardData.setData('text/plain', text); e.preventDefault(); }, quick = p => Promise.race([p, new Promise((_, no) => setTimeout(no, 1500))]); let sent = false;
+  box.focus(); box.select(); box.setSelectionRange(0, text.length);
+  document.addEventListener('copy', put); try { sent = document.execCommand('copy'); } catch {} document.removeEventListener('copy', put);
+  try { await quick(navigator.clipboard.writeText(text)); sent = true; } catch {}
+  try { if ((await navigator.permissions.query({ name: 'clipboard-read' })).state === 'granted') return (await quick(navigator.clipboard.readText())).replace(/\r/g, '') === text ? 'yes' : 'no'; } catch {}
+  return sent ? 'maybe' : 'no';
+}
+const COPY = { yes: 'Kopyalandı. Panodan okunup doğrulandı.', maybe: 'Kopyalama isteği gönderildi, ama bu tarayıcı panoyu denetletmiyor. Yapıştırınca metin çıkmazsa yukarıdan seçip elle kopyala.', no: 'Tarayıcı kopyalamaya izin vermedi. Metin seçili: üstüne basılı tutup “Kopyala”yı seç ya da Ctrl+C (Mac’te ⌘C) kullan.' };
+function CopyBox({ text }) {
+  const box = useRef(), [st, setSt] = useState(''), send = async () => { try { await navigator.share({ text }); } catch (e) { if (e.name !== 'AbortError') setSt('Paylaşım menüsü açılamadı. Metni kopyalayıp gönderebilirsin.'); } };
+  return html`<textarea id="sharetext" ref=${box} readonly rows="7" aria-label="Gönderilecek metin" value=${text} onFocus=${e => e.target.select()}/>
+    <button class="cta" id="docopy" onClick=${async () => { setSt(''); setSt(COPY[await copyText(box.current, text)]); }}><${Icon} k="check"/> Kopyala</button>
+    ${navigator.share && html`<button class="sec" id="dosend" onClick=${send}><${Icon} k="share"/> Uygulama seçip gönder</button>`}
+    <p class="muted" id="copied" role="status">${st || 'Metni kopyalayıp arkadaşına mesajla gönder.'}</p>`;
+}
+// Sonuç karşılaştırması: puan, süre, hamle ve kazanan
+function Versus({ x }) {
+  const a = x.me, b = x.them, line = (n, v, w) => html`<tr key=${n}><th scope="row">${n}</th>${[a, b].map((m, i) => html`<td key=${i} class=${w && w(m, i ? a : b) ? 'w' : ''}>${v(m)}</td>`)}</tr>`;
+  const why = x.r === 't' ? 'Puanlarınız ve süreleriniz eşit.' : a.s === b.s ? 'Puanlar eşit, daha hızlı bitiren kazandı.' : `Puan farkı ${num(Math.abs(a.s - b.s))}.`;
+  return html`<h2 id="dres">${{ w: 'Kazandın!', l: `${x.n} kazandı`, t: 'Berabere' }[x.r]}</h2><p>${why}</p><table class="cmp" id="cmp"><thead><tr><td/><th scope="col" class=${x.r === 'w' ? 'w' : ''}>Sen</th><th scope="col" class=${x.r === 'l' ? 'w' : ''}>${x.n}</th></tr></thead><tbody>
+    ${line('Puan', m => num(m.s), (m, o) => m.s > o.s)}${line('Süre', m => mmss(m.t))}${line('Hamle', m => m.m)}${line('Tamamlanan', m => '%' + m.p)}</tbody></table>`;
+}
+function CodeResult({ e, open, go }) {
+  const x = Duel.result(e), l = PIC(e.lv), n = e.n > 0 ? e.n : e.size, reply = x && x.from && x.from !== 'me' && x.seed !== undefined;
+  return html`${x && html`<${Versus} x=${x}/><p class="muted">${l.title}, ${n}×${n}. İkiniz de aynı görseli, aynı dizilimi, aynı hamle hakkını ve aynı süreyi kullandınız.</p>`}
+    ${!x && html`<p>Sonucun kaydedildi. Şimdi kodu arkadaşına gönder, o da aynı tahtayı çözsün.</p>`}${reply && html`<p>${x.n} sonucu görsün diye yanıt kodunu gönder.</p>`}
+    ${(!x || reply) && html`<button class="cta" id="sendduel" onClick=${() => shareText(Duel.text(x ? Duel.entry(x) : e), open, x ? 'Yanıt kodun' : 'Meydan okuma kodun')}><${Icon} k="share"/> ${x ? 'Yanıt kodunu gönder' : 'Meydan okuma kodunu gönder'}</button>`}
+    ${x?.u && html`<button class="sec" id="rematch" onClick=${() => go('game', { mode: 'code', duel: Duel.create(n, x.u, true).id })}><${Icon} k="retry"/> Rövanş iste</button>`}`;
 }
 
 // Mekaniklerin elle denenen kısa öğreticisi: 2×2'lik gerçek bir tahta

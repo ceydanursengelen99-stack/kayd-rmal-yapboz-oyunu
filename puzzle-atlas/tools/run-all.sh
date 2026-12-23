@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, on grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-10> [görsel paketi]
+# Bütün testler, on bir grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-11> [görsel paketi]
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
@@ -9,10 +9,11 @@ case "$2" in
 3) ui touch touch; ui extras extras; ui b1 buttons menu daily settings gift gold photo credits;;
 5) ui b2 buttons world album; ui b3 buttons passport country dunya ranks; ui b4 buttons game joker lost endless; ui b5 buttons win share stage;;
 4) for k in 0 1 2 3 4; do ui cut$k cut "$L" $k 5; done; wait; python3 tools/check-cut.py "$L" "$3" > "$L/kesim";;   # $3: açılmış görsel paketi
-6) for k in 0 1 2 3 mantik; do r mod$k node tools/test-modes.js $k; done;;
+6) for k in 0 1 2 3 karma mantik; do r mod$k node tools/test-modes.js $k; done;;
 7) for k in mekanik zen gunluk duello; do r y-$k node tools/test-new.js $k; done;;
 8) for k in maraton1 maraton2 maraton3 turnuva; do r y-$k node tools/test-new.js $k; done;;
 10) for k in maraton4 maraton5 maraton6 maraton7; do r y-$k node tools/test-new.js $k; done;;
 9) for k in ulke lig dokun boyut; do r y-$k node tools/test-new.js $k; done; ui b6 buttons lig gorev profil maraton etap zen turnuva etkinlik duello;;
+11) for k in sekme kayit pano liste mod; do r k-$k node tools/test-kararli.js $k; done;;
 esac
 wait; grep -E 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/[a-z]*[!gn]; echo "geçen: $(cat "$L"/*[!gn] | grep -c GEÇTİ)"

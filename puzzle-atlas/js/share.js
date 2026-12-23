@@ -27,7 +27,7 @@ function ShareModal({ m, open, W }) {
   const [c, setC] = useState(null), text = m.card.text + (APP_URL() ? '\n' + APP_URL() : ''); useEffect(() => { let on = true; cardImage(m.card).then(x => on && setC(x), () => on && setC({})); return () => { on = false; }; }, []);
   const can = c?.file && navigator.canShare?.({ files: [c.file] }), top = window.self === window.top;
   const send = async () => { try { await navigator.share({ files: [c.file], text }); } catch (e) { if (e.name !== 'AbortError') open({ k: 'toast', text: 'Paylaşım açılamadı. Resmi kaydedip gönderebilirsin.' }); } };
-  const copy = async () => { try { await navigator.clipboard.writeText(text); open({ k: 'toast', text: 'Metin kopyalandı, istediğin yere yapıştır.' }); } catch { open({ k: 'text', title: 'Paylaşım metni', text }); } };
+  const copy = () => open({ k: 'text', title: 'Paylaşım metni', text });
   return W('Paylaş', html`${!c ? html`<div class="spin2" role="status" aria-label="Kart hazırlanıyor"/>` : c.url ? html`<img class="scard" id="scard" src=${c.url} alt=${m.card.text}/>` : html`<p>${text}</p>`}
     ${can && html`<button class="cta" id="sendcard" onClick=${send}><${Icon} k="share"/> Kartı gönder</button>`}
     ${c?.url && (top ? html`<a class="sec" id="savecard" href=${c.url} download="puzzle-atlas.jpg">Resmi kaydet</a>` : html`<p class="muted">Resmi kaydetmek için üstüne basılı tut.</p>`)}
