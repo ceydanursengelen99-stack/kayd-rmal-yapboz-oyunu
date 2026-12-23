@@ -20,7 +20,7 @@ if(/^cozum/.test(part)){ // her bulmacayı yalnızca oyuncunun yapabildiği işl
       const A=run(c=>Engine.homeMove(c,n)),B=run(c=>{const m=Engine.bestMove(c,n);return m&&m.net>0?m.next:Engine.homeMove(c,n)}),m=how(A[0]<B[0]?A[1]:B[1]);if(!m||!g.move(...m))return g.left<=0?'hamle bitti':'taşınamadı'}
       return g.won?'':'bitmedi'};
     const L=[];
-    if(k<=2)for(const l of LEVELS.filter(l=>l.country==='tr'&&l.no%2===k-1))for(let s=0;s<3;s++)L.push(['bölüm '+l.no,Game.create({n:l.n,seed:l.no*97+s*13+5,factor:CFG.moveFactor(l.no)})]);
+    if(k<=2)for(const l of LEVELS.filter(l=>l.country==='tr'&&l.no%2===k-1))for(let s=0;s<3;s++)L.push(['bölüm '+l.no,Game.create({n:l.n,seed:l.no*97+s*13+5,factor:CFG.moveFactor(l.no,ZOR[l.id])})]);
     if(k===3)for(let i=1;i<=50;i++)L.push(['etap '+i,Modes.game(Marathon.def(Cal.month(),i))]);
     if(k===4){for(let i=1;i<=50;i+=2)L.push(['ocak etap '+i,Modes.game(Marathon.def('2027-01',i))]);for(const d of Tour.defs(Tour.key()))L.push(['turnuva '+d.no,Modes.game(d)]);L.push(['günlük',store.daily().def?Modes.game(store.daily().def):Game.create({n:CFG.daily.size,seed:7,factor:CFG.daily.factor})]);for(const e of EVENTS)for(const d of Season.defs(e))L.push([e.id+' '+d.no,Modes.game(d)])}
     const bad=[];let m={};for(const [n,g] of L){const r=solve(g);if(r)bad.push(n+': '+r);if(!g.free&&g.left<0)bad.push(n+': hak aşıldı');(m[g.n]||=[]).push(g.used/g.budget)}

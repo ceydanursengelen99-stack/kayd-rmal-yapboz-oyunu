@@ -190,6 +190,8 @@ class Game {
   hint() { const m = Engine.bestMove(this.cells, this.n); return m && (m.net <= 0 || this.seen.includes(m.next.join())) ? Engine.bestMove(this.cells, this.n, true, this.seen) : m; }
   magnet() { const m = this.hint(); if (!m) return null; this.assisted = true; return this.move(m.from, m.dr, m.dc, true); }
   addTime(s) { this.time += s; this.extraTime += s; this.assisted = true; }
+  // Üst üste kaybedene karşılıksız destek: yardımlı sayılmaz, artan kısmı puana da çevrilmez
+  ease(k) { if (!k) return; this.eased = Math.max(CFG.help.least, Math.ceil(this.par * k)); this.extra += this.eased; if (this.time !== null) { const s = Math.round(this.time * k); this.time += s; this.extraTime += s; } }
   addMoves(k) { this.extra += k; this.assisted = true; }
   // Bitiriş hesabı. Sonradan eklenen hamle ve süre bonus puana çevrilmez.
   finish() {

@@ -82,18 +82,20 @@ function GameScreen(P) {
   const pick = n => { R.seen ||= []; const fit = LEVELS.filter(l => n < 5 ? l.n === n : l.n >= 5), left = fit.filter(l => !R.seen.includes(l.id)), o = (left.length ? left : fit.filter(l => l !== R.level)).sort((a, b) => (ZOR[a.id] || 0) - (ZOR[b.id] || 0));
     // Zorluk görselin kendisinden de gelir: ilerledikçe birbirine benzeyen, ayrıntısı az parçalar seçilir
     const w = Math.max(4, Math.ceil(o.length * .4)), at = Math.round((o.length - w) * Math.min(1, ((R.stage || 1) - 1) / 24)), c = o.slice(Math.max(0, at), Math.max(0, at) + w), l = c[Math.random() * c.length | 0]; R.seen.push(l.id); return l; };
+  // Aynı bölümde üst üste kaybedene destek
+  const fails = () => store.S.fail.id === R.level.id ? store.S.fail.n : 0, helpFor = n => n < CFG.help.from ? 0 : Math.min(CFG.help.max, (n - CFG.help.from + 1) * CFG.help.step);
   const make = () => {
     if (D) { R.level = D.level; R.g = Modes.game(D); R.endAt = 0; }
     else if (mode === 'duel') { const r = R.race, c = CFG.duel[r.n]; R.level = raceLevel(r); R.g = Game.create({ n: r.n, seed: r.seed, factor: c.factor, time: c.time, perSecond: CFG.duelPerSecond }); }
     else if (mode === 'endless') { R.stage = 1; R.seen = []; R.level = pick(CFG.endless.size(1)); R.g = Game.create({ n: CFG.endless.size(1), seed: seed(), factor: CFG.endless.startFactor, endless: true, time: CFG.endless.startTime }); }
-    else { R.level = LEVELS.find(l => l.id === levelId); R.g = Game.create({ n: R.level.n, seed: seed(), factor: CFG.moveFactor(R.level.no), time: easy() ? null : CFG.time(R.level.no) }); }
+    else { R.level = LEVELS.find(l => l.id === levelId); R.g = Game.create({ n: R.level.n, seed: seed(), factor: CFG.moveFactor(R.level.no, ZOR[R.level.id]), time: easy() ? null : CFG.time(R.level.no) }); R.g.ease(helpFor(fails())); }
     R.full = R.g.time; R.best = undefined; R.passed = 0; R.bar0 = store.S.endless.best;
   };
   const easy = () => R.level.no <= CFG.easyLevels && !store.S.set.timed;
   // İlk bölümlerde saate dokununca süre açılır/kapanır; yalnızca ilk hamleden önce
   const toggleTime = () => {
     if (!['preview', 'play'].includes(R.phase)) return; if (R.g.used) return open({ k: 'toast', text: 'Süre, ilk hamleden önce açılıp kapatılabilir.' });
-    const on = store.S.set.timed = R.g.time === null; R.g.time = on ? CFG.time(R.level.no) : null; R.full = R.g.time; persist(); draw(); Sound.play('tap');
+    const on = store.S.set.timed = R.g.time === null; R.g.time = on ? CFG.time(R.level.no) : null; R.g.extraTime = 0; R.full = R.g.time; persist(); draw(); Sound.play('tap');
     open({ k: 'toast', text: on ? 'Süre açık. Kalan her saniye puan kazandırır.' : 'Süre kapalı. Rahatça oyna.' });
   };
   const fresh = () => { Tabs.take(RK); R.away = false; Meta.hold = true; make(); persist(); setNote(null); deal(); };
@@ -109,6 +111,7 @@ function GameScreen(P) {
 
   // İlk üç bölümün kısa yönlendirmeleri
   const coach = () => {
+    if (R.g.eased) setTip(`Bu denemede ${R.g.eased} ek hamlen var. Bu sefer olacak!`);
     R.T = null; if (mode !== 'level' || R.level.no > CFG.tutorialLevels || store.done(R.level.id) && !P.teach) return;
     if (R.level.no === 1) { R.T = 0; draw(); later(point, 80); }
     if (R.level.no === 2) setTip('Üst üste birleştir, kombo çarpanın büyüsün. Boşa giden hamle komboyu sıfırlar.');
@@ -144,9 +147,10 @@ function GameScreen(P) {
     if (g.won) {
       set('won'); const v = view.current; v.locked = true;
       if (mode === 'endless') return nextStage();
+      if (store.S.fail.id === R.level.id) store.S.fail = { id: '', n: 0 };
       const r = g.result(), out = store.winLevel(R.level, r); cinema(() => { setNote({ k: 'win', r, out }); });
       const nx = mode === 'level' && store.level(R.level.country, R.level.no + 1); if (nx) loadPhoto(nx);       // sıradaki görsel hazır olsun
-    } else if (g.lost) { view.current.cancel(); view.current.select(null); set('lost'); later(() => { Sound.play('fail'); setNote({ k: 'lost' }); }, 500); }
+    } else if (g.lost) { if (mode === 'level' && !g.fell) { store.S.fail = { id: R.level.id, n: fails() + 1 }; g.fell = true; persist(); } view.current.cancel(); view.current.select(null); set('lost'); later(() => { Sound.play('fail'); setNote({ k: 'lost' }); }, 500); }
   };
   // Biten bulmaca: kenarlar kaybolur, fotoğraf bütün olarak öne çıkar, sonra sonuç gelir. Dokununca atlanır.
   const cinema = then => {
@@ -251,6 +255,7 @@ function GameScreen(P) {
     ${note?.k === 'duel' && html`<${DuelSheet} m=${note.m} pid=${pairId} level=${l} url=${url} go=${go} open=${open}/>`}
     ${note?.k === 'lost' && html`<div class="veil"><div class="sheet small lose"><div class="ring" style=${{ '--p': pct }}><b>%${pct}</b></div>
       <h2>${g.timeUp ? 'Süre bitti' : 'Hamleler bitti'}</h2><p>${pct >= 75 ? 'Çok yaklaşmıştın! ' : ''}${pct ? `Resmin yüzde ${pct} kadarını birleştirdin.` : 'Henüz birleşen parça yoktu.'} ${g.timeUp ? 'Komşu renkleri önce gözünle eşleştirmek zaman kazandırır.' : 'Büyük bir grubu taşımak da tek hamle sayılır.'}</p>
+      ${mode === 'level' && helpFor(fails()) > 0 && html`<p class="helpn" id="helpn"><${I3} k="bulb" s=${28}/> Yeni denemede ek hamle${g.time === null ? '' : ' ve ek süre'} bizden!</p>`}
       ${mode === 'endless' ? html`<p class="muted">${g.assisted ? 'Bu oyunda yardım kullandın, puanın yardımlı rekorlara yazılır.' : 'Ek süre ya da hamle alırsan puanın yardımlı rekorlara yazılır.'}</p><button class="cta" id="finish" onClick=${giveUp}>Oyunu bitir, puanı kaydet</button>` : html`<button class="cta" id="again" onClick=${fresh}><${Icon} k="retry"/> Yeniden dene</button>`}
       ${store.S.gold >= CFG.extraTimePrice && (g.timeUp || !store.S.jok.extra) && html`<button class="sec" id="buytime" onClick=${() => { store.sync(); if (!own() || store.S.gold < CFG.extraTimePrice) return; store.S.gold -= CFG.extraTimePrice; Sound.play('coin'); gainMoves(CFG.extraMoves); }}><${Icon} k="coin"/> ${CFG.extraTimePrice} altınla ${g.timeUp ? CFG.extraTime + ' saniye' : CFG.extraMoves + ' hamle'} al</button>`}
       ${!g.timeUp && store.S.jok.extra > 0 && html`<button class="sec" id="useextra" onClick=${() => { store.sync(); if (!own() || store.S.jok.extra < 1) return; store.S.jok.extra--; gainMoves(CFG.extraMoves); }}><${Icon} k="extra"/> Ek hamle jokeri kullan (${store.S.jok.extra})</button>`}

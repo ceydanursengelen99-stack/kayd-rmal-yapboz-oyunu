@@ -417,3 +417,6 @@ g.land path.route{fill:#ffffff3d!important;stroke-opacity:1}g.land path.on{fill:
  .world .rail{flex-direction:column;overflow:hidden auto;padding:10px;min-height:0;scroll-snap-type:none;box-shadow:-3px 0 0 #7fe9ff}.world .rail .stop,.world .rail .stop.cur{width:100%;grid-template-columns:1fr;gap:6px;padding:8px 10px}.world .stop .bar{display:block}.world .stop .sinfo{min-height:52px}.world .stop .um{width:80px;height:80px}}
 @media(prefers-reduced-motion:reduce){.pins .cur .um,.pins .pb::before{animation:none!important}}.noanim .pins .cur .um,.noanim .pins .pb::before{animation:none!important}
 @media(max-height:680px) and (orientation:portrait){.world .rail{padding-block:8px calc(10px + env(safe-area-inset-bottom))}.world .rail .stop,.world .rail .stop.cur{padding:7px 10px 9px;gap:5px}.world .stop .sx{display:none}.world .stop .sinfo{min-height:50px}.stop .um{width:82px;height:82px}.vchip{min-height:44px;font-size:15px;padding:0 11px}}
+
+/* Üst üste kaybedene destek notu */
+.helpn{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 12px;padding:10px 14px;border-radius:16px;background:#fff3c4;border:2px solid #ffd325;color:#14215d;font-weight:700;font-size:16px;line-height:1.25;text-align:left}

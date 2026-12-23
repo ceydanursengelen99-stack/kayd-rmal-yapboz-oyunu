@@ -9,10 +9,18 @@ const CFG = {
     perSecond: 5,                     // kalan her saniye
   },
   // Hamle hakkı = çözücünün bulduğu çözüm uzunluğu × katsayı
-  moveFactor: no => no <= 2 ? 3 : no <= 5 ? 2.6 : no <= 10 ? 2.1 : no <= 14 ? 1.9 : no <= 19 ? 1.7 : no <= 35 ? 1.6 : 1.5,
+  // Zorluk dalga dalga artar: her tahta boyu rahat başlar, yavaşça sıkılaşır. 10'un katları biraz zor, hemen sonrası soluklanma bölümüdür.
+  // zor: görselin kendi zorluğu (content.js ZOR, 0-9). Parçaları birbirine benzeyen görselde hak biraz artar.
+  moveFactor: (no, zor = 0) => {
+    if (no <= 2) return 3; if (no <= 5) return 2.7;
+    const [a, b, from, to] = no <= 14 ? [6, 14, 2.2, 2] : no <= 35 ? [15, 35, 2, 1.76] : [36, 50, 1.86, 1.76];
+    return from + (to - from) * (no - a) / (b - a) + (no % 10 ? no % 10 === 1 ? .1 : 0 : -.08) + zor / 9 * .12;
+  },
+  // Aynı bölümde üst üste bu kadar kaybedince yeni denemede ek hamle ve süre (oran). Karşılıksızdır, puana çevrilmez.
+  help: { from: 2, step: .1, max: .3, least: 3 },
   // Süre (saniye). Yalnızca oynarken akar: pencere açıkken, resim gösterilirken ve sekme arkadayken durur.
   // Her yeni tahta boyunda süre önce bollaşır, sonra yavaşça kısalır.
-  time: no => no <= 5 ? 180 : no <= 10 ? 240 : no <= 14 ? 210 : no <= 17 ? 360 : no <= 20 ? 330 : no <= 27 ? 310 : no <= 35 ? 290 : no <= 40 ? 480 : no <= 45 ? 450 : 420,
+  time: no => no <= 5 ? 180 : no <= 10 ? 240 : no <= 14 ? 225 : no <= 20 ? 360 : no <= 27 ? 345 : no <= 35 ? 330 : no <= 40 ? 540 : no <= 45 ? 520 : 500,
   easyLevels: 5,                      // bu bölümlerde süre isteğe bağlıdır (Ayarlar ya da saate dokunma)
   timeLow: 15,                        // son bu kadar saniyede uyarı
   extraTime: 30, extraTimePrice: 60,   // aynı altınla, hamle bitince extraMoves kadar hamle

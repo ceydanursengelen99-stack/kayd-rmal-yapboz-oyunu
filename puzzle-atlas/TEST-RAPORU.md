@@ -200,3 +200,13 @@ Kredi harcanmadı; bütün şehirler Blender'da yazılan kendi 3B sahnelerimiz.
 - Şehirler gerçek yerlerinde değil, bölüm yolunun boşluklarında duruyor. Yapılar sadeleştirilmiş minyatürlerdir, birebir ölçekli değildir.
 - Gerçek telefonda, Safari ve Firefox'ta denenmedi.
 - Bütün test grupları (1-18) ve altı oyuncu denemesi çalıştırıldı. Günlük yarışta süre testi, başka testlerle aynı anda koşarken 0,92 saniye saptı; tek başına koşunca geçti. Kesim ölçümü yine birkaç Yunanistan görselinde 3-4 piksel kayma yazdı (bilinen durum, bu güncelleme o görsellere dokunmadı).
+
+## Zorluk düzeltmesi (V4.2)
+
+- Sorun: hamle hakkı tahta boyuyla basamak basamak daralıyordu. 15, 20 ve 36. bölümlerde zorluk birden sıçrıyordu.
+- Yeni eğri dalgalıdır: her tahta boyu rahat başlar, 10'un katları biraz zordur, hemen sonrası soluklanma bölümüdür. Parçaları birbirine benzeyen görselde hak biraz artar. 11. bölümden sonra süreler de uzadı.
+- Aynı bölümde üst üste iki kez kaybeden, yeni denemede karşılıksız ek hamle ve süre alır (en az 3 hamle; %10, %20, en çok %30). Oyun "yardımlı" sayılmaz, destekten artan hamle ve süre puana dönmez.
+- `tools/sim-zorluk.js`, hamlelerinin %40'ı boşa giden bir oyuncunun Türkiye bölümlerini ilk denemede bitirme payını hesaplar: 15-35. bölümler ortalama %55'ten %89'a, 36-50. bölümler %27'den %86'ya çıktı. En zor bölüm %74. Bu bir hesaptır, gerçek oyuncu verisi değildir; süre baskısını içermez.
+- `tools/test-zorluk.js` desteği gerçek oyunda dener.
+- Bölüm sırası, tahta boyları, kayıtlar, puan ve altın kuralları değişmedi. Yarım kalmış oyunlar eski haklarıyla sürer. Günlük yarış, maraton, düello ve sonsuz mod etkilenmedi.
+- 1-19. gruplar ve altı oyuncu denemesi çalıştırıldı. "7 günlük seri" testi, Türkiye'de gece yarısı ile 03.00 arasında yanlış günü kullandığı için kalıyordu; testin tarihi düzeltildi, oyunda hata yoktu. Harita kaydırma hızı ölçümü başka testlerle aynı anda koşunca kaldı, tek başına geçti. Bilinen 4 piksellik kesim farkı (gr-46) sürüyor.
