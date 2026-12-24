@@ -283,3 +283,8 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Kod `js/duel.js` içindeki `Live` ve `js/stage.js` içindeki `Oda…` bileşenleri; sunucu Firebase Realtime Database, kurallar `server/canli-kurallar.json`. Kazananı oyuncunun cihazı bildirir: kararlı biri hile yapabilir.
 - `js/online.js` içindeki `CANLI_ADRES` boşken (ve Claude sayfasında) düello sonuç kodlarıyla sürer.
 - `tools/test-canli.js` veritabanının yerel sürümünde geçti: kurallar, üç oyunluk maç ve rövanş, süre dolması, ayrılma, yenileme, bağlantı yokluğu, 7 ekran boyu. Kurallar, üç oyunluk maç, süre dolması ve ayrılma 24 Aralık 2026’da gerçek veritabanında da geçti (`CANLI_DB=…`). Gerçek telefonda denenmedi.
+
+## Müzik (V4.8)
+
+- 23 müzik yeniden yazıldı: elle yazılmış ezgiler, telli, üflemeli ve vurmalı çalgı sesleri, bas, ritim, yankı. Hepsi oyun içinde üretilir; ses dosyası ve telif sorunu yok.
+- `tools/muzik.js` ölçümü: akort farkı en çok 2 sent, vurgulu notalar akorun içinde, düzeyler −24,7 ile −26 LUFS arasında, patlama yok. Telefonda ve kulakla denenmedi.

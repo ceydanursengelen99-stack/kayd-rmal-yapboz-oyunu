@@ -26,4 +26,4 @@ Test: `bash tools/run-all.sh /tmp/pa-log 1` … `24` (4. grup için sona açılm
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.
-Test: Firebase yerel sürümü (auth 9099, firestore 8085, proje `demo-atlas`) açıkken `node tools/test-net.js` ve ardından `node tools/test-boards.js`. Ses: `node tools/test-audio.js`.
+Test: Firebase yerel sürümü (auth 9099, firestore 8085, proje `demo-atlas`) açıkken `node tools/test-net.js` ve ardından `node tools/test-boards.js`. Ses: `node tools/test-audio.js`. Müzikleri dosyaya yazıp ölçmek için: `node tools/muzik.js <klasör>`.
