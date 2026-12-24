@@ -275,3 +275,9 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - 24 grup ve altı oyuncu denemesi çalıştırıldı. Çıkan hatalar düzeltilip ilgili gruplar yeniden geçti: sıradan 8 harfli bir kelime sonuç kodu sanılıyordu, sonuç kodunun sağlaması zayıftı (256'da 1, şimdi 4096'da 1).
 - Grup 4 (parça kesimi) 3.588 parçanın 5'inde ölçüm uyarısı veriyor. Kareler gözle bakıldı, kesim doğru; fark taşın çerçevesinden geliyor.
 - Denenmedi: gerçek telefon, Safari, Firefox, WhatsApp, claude.ai üzerindeki yayında bağlantının açılması.
+
+## Canlı düello (sunucu adresi bekleniyor)
+
+- Kodla düelloda rakibin yüzdesi ve hamlesi canlı görünür, iki taraf aynı anda başlar, sonuç kod girmeden gelir (`js/duel.js` içinde `Live`). Hesap gerekmez; Firebase Realtime Database kullanılır, kuralları `server/canli-kurallar.json`.
+- `js/online.js` içindeki `CANLI_ADRES` boşken oyun eskisi gibi sonuç kodlarıyla çalışır. Claude sayfası dış sunucuya bağlanamadığından orada hep böyledir.
+- `tools/test-canli.js` veritabanının yerel sürümünde geçti: kurallar, iki tarayıcı arasında bütün düello, bağlantı yokken oynama, 7 ekran boyu. Gerçek sunucuda henüz denenmedi.

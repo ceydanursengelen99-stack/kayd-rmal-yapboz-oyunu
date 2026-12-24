@@ -69,19 +69,35 @@ function RoomSend({ text, id }) {
   const box = useRef(), [cp, set] = useState('');
   return html`<div class="row"><a class="cta wa" id=${id} href=${'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener"><${Icon} k="share"/> WhatsApp</a><button class="sec" id=${id + 'c'} onClick=${async () => set(await copyText(box.current, text))}>Kopyala</button></div><textarea class="rtext" ref=${box} readonly rows="2" aria-label="Gönderilecek mesaj" value=${text}/>${cp && html`<p class="muted" role="status">${cp === 'no' ? 'Kopyalanamadı. Kutudaki metne basılı tutup kopyala.' : 'Kopyalandı, mesaja yapıştır.'}</p>`}`;
 }
+const useLive = e => useEffect(() => Live.hold(e), [e?.id, !!e?.r]);
+// Oyun sırasında rakibin çubuğu
+function LiveBar({ e }) {
+  useLive(e); const r = Live.rival(), t = !Live.ok ? 'Bağlanıyor…' : Live.full() ? 'Bu odada zaten iki kişi var' : !r ? 'Henüz gelmedi' : r.s === 0 ? 'Henüz başlamadı' : r.s === 2 ? (r.k === 100 ? `${r.m} hamlede bitirdi` : `%${r.k} ile bitti`) : `%${r.k}, ${r.m} hamle`;
+  return html`<div class="rival" id="rival"><span class="face lf">${(r?.n || '?')[0].toLocaleUpperCase('tr')}</span><span><b>${r?.n || 'Arkadaşın'}</b><small>${t}</small><i><u style=${{ width: (r?.k || 0) + '%' }}/></i></span></div>`;
+}
 function RoomModal({ m, open, go, W }) {
-  const e = store.S.duels.open[m.id]; if (!e) return W('Düello', html`<p>Bu düello artık kayıtlı değil.</p>`);
+  const e = store.S.duels.open[m.id], [n, setN] = useState(null), [er, setEr] = useState(false), start = () => go('game', { mode: 'code', duel: m.id }); useLive(e);
+  const ran = e && store.S.runs['code:' + e.id]?.endAt, at = Live.d?.go;
+  useEffect(() => { if (!at || !e || e.me || ran || Live.left() < -1500) return; let last = 9; const f = () => { const l = Math.ceil(Live.left() / 1000); if (l <= 0) { clearInterval(id); return start(); } if (l !== last) { last = l; setN(Math.min(3, l)); Sound.play('tap'); } }, id = setInterval(f, 100); f(); return () => clearInterval(id); }, [at]);
+  if (!e) return W('Düello', html`<p>Bu düello artık kayıtlı değil.</p>`);
   if (e.me) return W('Kodla düello', html`<${RoomEnd} e=${e} open=${open}/>`);
   const run = store.S.runs['code:' + e.id]?.endAt;
   return W('Düello kodu', html`<p class="rcode" id="rcode">${Room.show(e.rk)}</p><p><b>${SIZES[e.n][0]}</b>, ${e.n}×${e.n}, ${e.k.b} hamle, ${mmss(e.k.s)}</p>
-    <ol class="rsteps"><li>Arkadaşın bu kodu Düello sayfasına girsin.</li><li>“3, 2, 1” deyip birlikte başlayın.</li><li>Bitince sonuç kodlarınızı karşılaştırın.</li></ol>
-    <button class="cta" id="rgo" onClick=${() => go('game', { mode: 'code', duel: e.id })}><${Icon} k="play"/> ${run ? 'Devam et (süre akıyor)' : 'Başla'}</button>${!run && html`<${RoomSend} id="rwa" text=${Room.invite(e)}/>`}`);
+    ${Live.on() && !run && LiveLobby({ n, er, start, go: async () => setEr(!await Live.go()) }) || html`<ol class="rsteps"><li>Arkadaşın bu kodu Düello sayfasına girsin.</li><li>“3, 2, 1” deyip birlikte başlayın.</li><li>Bitince sonuç kodlarınızı karşılaştırın.</li></ol>
+    <button class="cta" id="rgo" onClick=${() => go('game', { mode: 'code', duel: e.id })}><${Icon} k="play"/> ${run ? 'Devam et (süre akıyor)' : 'Başla'}</button>`}${!run && html`<${RoomSend} id="rwa" text=${Room.invite(e)}/>`}`);
+}
+function LiveLobby({ n, er, start, go }) {
+  const r = Live.rival(), here = Live.here(), late = Live.d?.go || r?.s > 0;
+  if (n) return html`<p class="rcount" id="rcount" role="status">${n}</p><p>Birlikte başlıyorsunuz!</p>`;
+  return html`<p class=${'rwho' + (here ? ' on' : '')} id="rwho" role="status">${!Live.ok ? 'Bağlanıyor…' : Live.full() ? 'Bu odada zaten iki kişi var. Yeni bir kod oluştur.' : here ? `${r.n} geldi, hazır!` : r?.s === 2 ? `${r.n} oyununu bitirdi, sıra sende.` : r?.s === 1 ? `${r.n} oynamaya başladı.` : 'Arkadaşın bekleniyor…'}</p>
+    ${here && !late ? html`<button class="cta" id="rgo" onClick=${go}><${Icon} k="play"/> Birlikte başla</button>` : html`<button class=${late ? 'cta' : 'sec'} id="ralone" disabled=${Live.full()} onClick=${start}>${late ? 'Başla' : 'Beklemeden başla'}</button>`}${er && html`<p class="err" role="alert">Başlatılamadı. İnternetini kontrol edip yeniden dene.</p>`}`;
 }
 // Biten kodlu düello: kendi sonuç kodun ve arkadaşınınkini gireceğin kutu, ikisi de varsa karşılaştırma
 function RoomEnd({ e, open }) {
+  useLive(e); const lr = Live.on() && !e.r ? Live.rival() : null;
   const x = Duel.result(e), n = e.n > 0 ? e.n : e.size, [t, setT] = useState(''), [err, setErr] = useState(''), mine = Room.pack(e.rk, n, e.me);
   const add = ev => { ev.preventDefault(); const r = Room.add(e.id, t); if (r) return setErr(r); setErr(''); const v = Duel.result(e)?.r; Sound.play(v === 'w' ? 'record' : 'drop'); };
-  return html`<div class="rend">${x ? html`<${Versus} x=${x}/>` : html`<p class="myres">Sonuç kodun</p>`}${x ? html`<p class="muted">Arkadaşın da görsün: sonuç kodun <b id="rmine">${mine}</b></p>` : html`<p class="rcode" id="rmine">${mine}</p><${RoomSend} id="rsw" text=${Room.reply(e, mine)}/>
+  return html`<div class="rend">${x ? html`<${Versus} x=${x}/>` : html`<p class="myres">Sonuç kodun</p>`}${x ? html`<p class="muted">Arkadaşın da görsün: sonuç kodun <b id="rmine">${mine}</b></p>` : html`<p class="rcode" id="rmine">${mine}</p>${Live.on() && Live.ok && html`<p class="rwho" id="rwho" role="status">${lr ? lr.s === 1 ? `${lr.n} hâlâ oynuyor: %${lr.k}` : `${lr.n} henüz başlamadı` : 'Arkadaşın bitirince sonuç kendiliğinden gelir.'}</p>`}<${RoomSend} id="rsw" text=${Room.reply(e, mine)}/>
     <form class="radd" onSubmit=${add}><label for="rthem">Arkadaşının sonuç kodu</label><div><input id="rthem" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="300" placeholder="ABCD-2345" value=${t} onChange=${ev => { setT(ev.target.value); setErr(''); }}/><button class="cta" id="radd" disabled=${!t.trim()}>Karşılaştır</button></div><p class="err" role="alert">${err}</p></form>`}
     ${x && html`<button class="cta" id="ragain" onClick=${() => open({ k: 'room', id: Room.open(Room.make(n)).id })}><${Icon} k="retry"/> Yeni kodla rövanş</button>`}</div>`;
 }

@@ -27,3 +27,10 @@ if (typeof ONLINE !== 'undefined' && ONLINE) {
   put('Çocuklar', 'Oyun çocuklardan gerçek ad, e-posta ya da telefon istemez. Çocukların hesap açarken bir büyüğüne danışması gerekir. Oyun içinde sohbet, gerçek parayla satın alma ve reklam yoktur.');
   put('Değişiklikler', 'Veri kullanımı değişirse bu metin önce güncellenir ve tarihi değişir.');
 }
+// Canlı düello: yalnızca kodla düello sırasında veri gider
+if (typeof CANLI_ADRES !== 'undefined' && CANLI_ADRES) {
+  const B = GIZLILIK.bolum; if (!(typeof ONLINE !== 'undefined' && ONLINE)) { GIZLILIK.ozet = 'GLOBIX üyelik, e-posta ya da telefon istemez. Reklam ve kullanım takibi yoktur. İlerlemen kendi cihazında durur. Yalnızca kodla düello yaparken oyundaki adın ve o oyunun durumu sunucu üzerinden arkadaşına gider.'; B[0][1] = B[0][1].replace('bize gönderilmez.', 'düello dışında sunucuya gönderilmez.'); }
+  B.splice(1, 0, ['Kodla düelloda sunucuya gidenler', 'Düello kodu oluşturduğunda ya da girdiğinde oyundaki adın, oyuncu kodun, yüzde kaç tamamladığın, hamle sayın, sonucun ve saat Google’ın Firebase hizmetine yazılır. Bunları düello kodunu bilen herkes görebilir. Google, bağlantı sırasında IP adresini de işler. Ad olarak takma ad kullanmanı öneririz.']);
+  GIZLILIK.tarih = '24 Aralık 2026';
+}
+

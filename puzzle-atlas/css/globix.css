@@ -523,3 +523,9 @@ a.wa{text-decoration:none;margin-bottom:10px}#chtext{width:100%;margin-top:10px;
 .zre{margin:10px 0 0;font-weight:700}
 @media(max-height:700px){.sheet:has(#zo-go) .zlv img{width:48px;height:48px}.sheet:has(.pick3){padding-block:16px}}
 @media(max-height:479px) and (orientation:landscape){.sheet:has(#zo-go){padding-block:8px}.sheet:has(#zo-go) :is(.zlv,.zre){margin-top:4px}.sheet:has(#zo-go) #zo-go{margin-top:6px}.sheet:has(#zo-go) .pick3{margin-top:6px}}
+.rwho{margin:8px auto;padding:8px 12px;border-radius:14px;background:#e4ecff;color:#14215d;font-weight:700}.rwho.on{background:#d9f5d5;color:#14591c}.rcount{font:800 92px/1.1 "Baloo 2",sans-serif;color:#1744f5;margin:8px 0}.lf{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#1744f5;color:#fff;font:800 20px "Baloo 2",sans-serif}
+.sheet:has(#rcount) :is(.row,.rtext){display:none}
+@media(max-height:479px) and (orientation:landscape){.sheet:has(#rwho):has(#rcode) .rtext{height:1px;min-height:0;padding:0;border:0;margin:0;opacity:0}.rwho{margin:4px auto;padding:5px 12px}.rcount{font-size:64px;margin:0}}
+.rtext{display:block}@media(max-height:479px) and (orientation:landscape){.sheet:has(#rwho):has(#rcode) .rtext{position:absolute;bottom:0}.sheet:has(#rcode):has(#rwho) .row{margin:10px 0 6px}}
+@media(max-width:379px){#rival{align-items:center;padding-block:7px}#rival small{float:none;display:block}#rival i{margin-top:3px}}
+@media(max-height:479px) and (orientation:landscape){.sheet:has(#rcode):has(#rwho){padding-block:8px}.sheet:has(#rcode):has(#rwho) :is(p,.rcode){margin-block:4px}.sheet:has(#rcode):has(#rwho) .rcode{font-size:28px;padding-block:4px 0}}

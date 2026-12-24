@@ -4,3 +4,7 @@
 const SUNUCU = null;
 // Claude sayfası dış sunucuya bağlanamaz; oyun orada çevrimdışı kalır, GitHub Pages adresinde çevrimiçi olur.
 const ONLINE = SUNUCU && !/claude/.test(globalThis.location?.hostname || '') ? SUNUCU : null;
+// Kodla düelloda rakibi canlı görmek: Firebase Realtime Database adresi, 'https://….firebasedatabase.app'. Hesap gerekmez.
+// Adres gizli değildir; yazılabilecekleri server/canli-kurallar.json sınırlar. Doldurduktan sonra: node tools/gizlilik.js
+const CANLI_ADRES = null;
+const CANLI = CANLI_ADRES && !/claude/.test(globalThis.location?.hostname || '') ? CANLI_ADRES : null;
