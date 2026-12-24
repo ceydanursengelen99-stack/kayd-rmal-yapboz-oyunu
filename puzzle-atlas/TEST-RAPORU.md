@@ -276,10 +276,10 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Grup 4 (parça kesimi) 3.588 parçanın 5'inde ölçüm uyarısı veriyor. Kareler gözle bakıldı, kesim doğru; fark taşın çerçevesinden geliyor.
 - Denenmedi: gerçek telefon, Safari, Firefox, WhatsApp, claude.ai üzerindeki yayında bağlantının açılması.
 
-## Canlı düello odası (adres eklendi, güvenlik kuralları bekleniyor)
+## Canlı düello odası (gerçek sunucuda denendi)
 
 - Kodu oluşturan odayı kurar; arkadaşı gelince iki tarafta da ad, avatar ve seviye görünür. Oyunu yalnızca kuran başlatır, 3-2-1 sonrası ikisi aynı anda oynar.
 - Maç 1, 3 ya da 5 oyundur. İlk tamamlayanla oyun iki tarafta da biter. Süre dolarsa önde olan kazanır, çıkan oyunu kaybeder, hamle sınırı yoktur. Sonra sıradaki oyun ya da rövanş sorulur; iki taraf da kabul edince başlar.
 - Kod `js/duel.js` içindeki `Live` ve `js/stage.js` içindeki `Oda…` bileşenleri; sunucu Firebase Realtime Database, kurallar `server/canli-kurallar.json`. Kazananı oyuncunun cihazı bildirir: kararlı biri hile yapabilir.
 - `js/online.js` içindeki `CANLI_ADRES` boşken (ve Claude sayfasında) düello sonuç kodlarıyla sürer.
-- `tools/test-canli.js` veritabanının yerel sürümünde geçti: kurallar, üç oyunluk maç ve rövanş, süre dolması, ayrılma, yenileme, bağlantı yokluğu, 7 ekran boyu. Gerçek sunucuda ve gerçek telefonda denenmedi.
+- `tools/test-canli.js` veritabanının yerel sürümünde geçti: kurallar, üç oyunluk maç ve rövanş, süre dolması, ayrılma, yenileme, bağlantı yokluğu, 7 ekran boyu. Kurallar, üç oyunluk maç, süre dolması ve ayrılma 24 Aralık 2026’da gerçek veritabanında da geçti (`CANLI_DB=…`). Gerçek telefonda denenmedi.
