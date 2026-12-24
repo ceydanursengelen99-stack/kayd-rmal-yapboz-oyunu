@@ -37,7 +37,7 @@ const QUESTS = {
   temiz: { t: 'Yardım almadan bir bölüm bitir', need: 1, gold: 35, xp: 50, on: e => e.mode === 'level' && !e.assisted, go: ['world'] },
   yildiz: { t: 'Bir bölümden üç yıldız kazan', need: 1, gold: 40, xp: 50, on: e => e.mode === 'level' && e.stars === 3, go: ['world'] },
   gunluk: { t: 'Günlük yarışı bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
-  zen: { t: 'Zen modunda bir bulmaca tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
+  zen: { t: 'Zen modunda bir bulmaca tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'], old: 1 },
   etap: { t: 'Bir maraton etabı bitir', need: 1, gold: 40, xp: 60, on: e => e.mode === 'marathon', go: ['marathon'] },
   rekor: { t: 'Kişisel rekorunu geliştir', need: 1, gold: 45, xp: 60, on: e => e.record, go: ['ranks'] },
   kombo: { t: 'Bir bölümde 4’lü kombo yap', need: 1, gold: 35, xp: 50, on: e => ['level', 'endless'].includes(e.mode) && e.combo >= 4, go: ['world'] },
@@ -79,7 +79,7 @@ const Meta = {
   // --- görevler ---
   quests() {
     const S = store.S, k = store.today(); if (k > S.quest.day) {      // saat geri alınırsa görevler yenilenmez
-      const r = Engine.rng(Engine.hash('gorev ' + k)), pool = Object.keys(QUESTS), ids = []; while (ids.length < 3) ids.push(pool.splice(r() * pool.length | 0, 1)[0]);
+      const r = Engine.rng(Engine.hash('gorev ' + k)), pool = Object.keys(QUESTS).filter(q => !QUESTS[q].old), ids = []; while (ids.length < 3) ids.push(pool.splice(r() * pool.length | 0, 1)[0]);
       S.quest = { day: k, ids, p: {}, got: [] }; store.quiet();
     }
     return S.quest.ids.map(id => { const q = QUESTS[id], n = Math.min(q.need, S.quest.p[id] || 0); return { id, ...q, n, done: n >= q.need, got: S.quest.got.includes(id) }; });

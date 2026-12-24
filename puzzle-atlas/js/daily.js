@@ -30,3 +30,8 @@ function MyRecords() {
   const rows = [['En yüksek puan', b ? num(b.r.best) : '–', b?.l.title], ['En uzun kombo', store.maxCombo() || '–', c && c.r.cb >= (S.endless.cb || 0) ? c.l.title : S.endless.cb ? 'Sonsuz Mod' : ''], ...fast, ['Sonsuz mod', S.endless.best ? num(S.endless.best) : '–', S.endless.runs[0] && `en çok ${Math.max(...S.endless.runs.map(r => r.stage)) - 1} görsel`], ['Günlük yarış', A.best ? num(A.best) : '–', A.long ? `en uzun seri ${A.long} gün` : '']];
   return html`<p class="lead">Jokersiz oyunlardaki en iyi sonuçların</p><div class="tiles rec" id="myrec">${rows.map(([a, v, s]) => html`<div key=${a}><b>${v}</b><span>${a}</span>${s && html`<small>${s}</small>`}</div>`)}</div>`;
 }
+// Ana menüde yer almayan iki serbest mod
+function FreePlay({ go }) {
+  const r = store.S.runs.endless, on = r && (r.stage > 1 || r.game.used);
+  return html`<h2 class="sech">Serbest oyun</h2><div class="cont" id="freeplay">${[['endless', 'inf', 'Sonsuz Mod', on ? `Devam et: ${r.stage}. görseldesin` : 'Bitirdikçe yeni görsel gelir, rekorunu kır', () => go('game', { mode: 'endless' })], ['zen', 'lotus', 'Zen Modu', 'Resmini seç, süresiz ve hamlesiz oyna', () => go('zen')]].map(([id, k, t, d, f]) => html`<div key=${id}><button id=${id} onClick=${f}><${I3} k=${k} s=${46}/><span><b>${t}</b><small>${d}</small></span></button></div>`)}</div>`;
+}

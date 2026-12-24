@@ -110,7 +110,7 @@ function Ranks({ go }) {
   }, [, sub, rows] = T[tab];
   return html`<section class="page rnk"><${Top} title="Rekorlarım" go=${go}/>
     <div class="chips" role="group" aria-label="Sıralama">${Object.entries(T).map(([k, v]) => html`<button key=${k} aria-pressed=${tab === k} onClick=${() => setTab(k)}>${v[0]}</button>`)}</div>
-    ${tab === 'me' ? html`<${MyRecords}/>` : rows === null ? html`<div class="empty"><${Icon} k="lock"/><h2>Önce kayıt ol</h2><p>Arkadaşlarınla sıralamayı görmek için hesap gerekiyor.</p><button class="cta" onClick=${() => go('friends')}>Kayıt ol ya da giriş yap</button></div>`
+    ${tab === 'me' ? html`<${MyRecords}/><${FreePlay} go=${go}/>` : rows === null ? html`<div class="empty"><${Icon} k="lock"/><h2>Önce kayıt ol</h2><p>Arkadaşlarınla sıralamayı görmek için hesap gerekiyor.</p><button class="cta" onClick=${() => go('friends')}>Kayıt ol ya da giriş yap</button></div>`
       : html`<p class="lead">${sub}</p>${rows.length ? html`<ol class="ranks">${rows.map(([a, b], i) => html`<li key=${i}><i>${i + 1}</i><span>${a}</span><b>${num(b)}</b></li>`)}</ol>` : html`<div class="empty"><${I3} k="trophy" s=${84}/><h2>Henüz rekor yok</h2><p>İlk yardımsız rekorun burada görünecek.</p></div>`}${!['friends', 'me'].includes(tab) && html`<p class="foot">Yalnızca kendi rekorların listelenir.</p>`}`}</section>`;
 }
 

@@ -434,7 +434,7 @@ g.land path.route{fill:#ffffff3d!important;stroke-opacity:1}g.land path.on{fill:
 
 /* Menü: sakin zemin, tek belirgin düğme, ötekiler aynı renkte */
 .app[data-s=menu]{background:radial-gradient(90% 46% at 50% 42%,#3f6bff,#0000),linear-gradient(#1d3bd0,#1b2f9e 60%,#16247a)}
-.gmain{grid-template-columns:1fr}.gsub{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gmain{grid-template-columns:1fr}.gsub{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .gmain .gb-play{--a:#ffe26a;--b:#ffc51f;--c:#b87900;color:#14215d;justify-content:center;gap:12px;min-height:clamp(66px,9.8dvh,88px)}
 .gmain .gb-play b{font-size:clamp(25px,7.4cqw,34px);color:#14215d;text-shadow:none;font-style:normal}.gmain .gb-play small{font-size:15px;color:#14215d;text-shadow:none;font-weight:700}
 .gsub .gs{--a:#3148b8;--b:#22358f;--c:#111b57;flex-direction:column;justify-content:center;gap:3px;padding:7px 3px 9px;min-height:clamp(74px,10.4dvh,94px);text-align:center;box-shadow:inset 0 0 0 1.5px #ffffff2e,0 4px 0 var(--c),0 8px 14px #0b105252}
