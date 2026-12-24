@@ -66,7 +66,7 @@ const Net = {
   },
 
   // --- bulut kaydı ---
-  DATA: ['levels', 'gold', 'jok', 'endless', 'daily', 'login', 'since', 'claims', 'world', 'dlog', 'xp', 'solved', 'fast', 'quest', 'seals', 'hist', 'prof', 'own', 'lig', 'mar', 'tour', 'ev', 'drace', 'tut', 'pics', 'zen', 'duels'],
+  DATA: ['levels', 'gold', 'jok', 'endless', 'daily', 'login', 'since', 'claims', 'world', 'dlog', 'xp', 'solved', 'fast', 'quest', 'seals', 'hist', 'prof', 'own', 'lig', 'mar', 'tour', 'ev', 'drace', 'tut', 'pics', 'zen', 'duels', 'city', 'rent'],
   snap: () => JSON.stringify(Object.fromEntries(Net.DATA.map(k => [k, store.S[k]]))),
   merge(c) { // buluttaki kayıt ile bu cihazdakini birleştirir; hiçbir rekor kaybolmaz
     const S = store.S, empty = !Object.keys(S.levels).length, M = Math.max, L = { ...c.levels };
@@ -87,6 +87,7 @@ const Net = {
       quest: c.quest.day === S.quest.day ? { ...S.quest, p: deep(S.quest.p, c.quest.p, M), got: uniq([...S.quest.got, ...c.quest.got], x => x) } : c.quest.day > S.quest.day ? c.quest : S.quest,
       hist: uniq([...S.hist, ...c.hist], x => JSON.stringify(x)).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 40), prof: empty ? { ...S.prof, ...c.prof } : S.prof, own: Object.fromEntries(Object.keys(F.own).map(k => [k, { ...c.own[k], ...S.own[k] }])),
       mar: deep(S.mar, c.mar, (a, b) => ({ st: best(a.st, b.st), got: uniq([...a.got, ...b.got], x => x) })), tour: deep(S.tour, c.tour, (a, b) => ({ st: best(a.st, b.st), cup: M(a.cup || 0, b.cup || 0) })), ev: deep(S.ev, c.ev, (a, b) => ({ st: best(a.st, b.st) })),
+      city: deep(S.city, c.city, M), rent: S.rent > c.rent ? S.rent : c.rent,
       zen: { ...S.zen, done: deep(S.zen.done, c.zen.done, (a, b) => deep(a, b, M)) },
       duels: { uid: c.duels.uid || S.duels.uid, open: { ...c.duels.open, ...S.duels.open }, fin: { ...c.duels.fin, ...S.duels.fin }, friends: { ...c.duels.friends, ...S.duels.friends }, log: uniq([...S.duels.log, ...c.duels.log], x => x.id).slice(0, 40), w: M(S.duels.w, c.duels.w), l: M(S.duels.l, c.duels.l), t: M(S.duels.t, c.duels.t) } });
   },

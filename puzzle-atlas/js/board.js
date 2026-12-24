@@ -2,7 +2,7 @@
 class BoardView {
   constructor(el, onMove) {
     Object.assign(this, { el, onMove, n: 0, cells: [], tiles: [], locked: true, sel: null, drag: null, cell: 0 });
-    this.fx = document.createElement('div'); this.fx.className = 'fx';
+    el.dataset.skin = Skin.now(); this.fx = document.createElement('div'); this.fx.className = 'fx';
     this.on = { pointerdown: e => this.down(e), pointermove: e => this.moveTo(e), pointerup: e => this.up(e), pointercancel: () => this.cancel(), lostpointercapture: () => this.cancel(), contextmenu: e => e.preventDefault() };
     for (const k in this.on) el.addEventListener(k, this.on[k]);
     this.ro = new ResizeObserver(() => this.layout()); this.ro.observe(el.parentElement);

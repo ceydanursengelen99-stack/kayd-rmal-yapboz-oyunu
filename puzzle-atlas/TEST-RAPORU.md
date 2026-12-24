@@ -242,3 +242,15 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Maraton ve etkinlik tahtaları önceki sürümle birebir aynı (142/142). Yarım kalmış eski bir bölüm kaydı kuralsız olarak sürer.
 - Gerçek telefon, Safari ve Firefox denenmedi. Zorluğun oyuncuya nasıl geldiği gerçek oyuncularla ölçülmedi.
 - 1-21. gruplar ve altı oyuncu denemesi çalıştırıldı. Kesim testinde 3.588 parçadan 4'ü (gr-21, gr-34, gr-46; ince çizgili, birbirine benzeyen parçalar) 720 pikselde 3-4 piksel kayık ölçülüyor. V4.3'te de aynı parçada aynı sonuç çıktı; bu sürümle gelmedi, gözle fark edilmiyor.
+
+## V4.5 — Altının amacı
+
+- **Şehirler** (`js/meta.js` içinde `City`, fiyatlar `CFG.city`): haritadaki 30 şehir, bulundukları bölüm bitince altınla üç kademede canlanır: ışıklar, şenlik, altın şehir. Türkiye'nin tamamı 14.660 altın tutar. İlk kademe 80 altınla başlar.
+- **Şehir geliri:** her kademe günde 2 altın getirir. Ertesi gün başlar, en çok üç günlük birikir, haritadan toplanır. Saati ileri alıp geri çevirmek gelir vermez.
+- **Taş Atölyesi** (`SKINS`): 8 taş görünümü. Fildişi baştan açık, altısı 250-2.000 altın, Altın taş bir ülkenin bütün şehirleri altın şehir olunca gelir. Oyunu kolaylaştırmaz. 15 şehri canlandıran "Şehir Mimarı" unvanını alır.
+- `tools/test-sehir.js`: fiyat, gelir, bozuk kayıt, iki sekme, gerçek dokunuşla satın alma, yenileme ve 7 ekran boyu.
+- Eski kayıtlar korunur. Sunucu kapalı olduğu için şehir kayıtlarının buluta gidişi denenmedi, yalnızca birleştirme kuralı yazıldı.
+- 320 pikselde yeni tabelalar dört sandığa 3 piksel değiyordu, düzeltildi.
+- Fiyatların gerçek oyuncuya nasıl geldiği ölçülmedi. Gerçek telefon, Safari ve Firefox denenmedi.
+- 1-22. gruplar ve altı oyuncu denemesi çalıştırıldı. Özet komutu adı "n" ya da "g" ile biten kayıtları atlıyordu, düzeltildi. Bu yüzden görünmeyen Zen ipucu testi hep iki parça bekliyordu; oyun doğruydu, test düzeltildi.
+- Kesim testinde kalan tek parça gr-34'te (benzer ince çizgiler): 720 pikselde 6 piksel ölçüldü, benzerlik 1.0. Kesim kodu bu sürümde değişmedi.

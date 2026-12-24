@@ -285,11 +285,12 @@ function OverSheet({ r, out, go, open, again }) {
 
 function WinSheet({ r, out, mode, level: l, url, go, open, again }) {
   const C = COUNTRIES.find(c => c.code === l.country), next = store.level(l.country, l.no + 1), land = COUNTRIES[COUNTRIES.indexOf(C) + 1], first = land && store.level(land.code, 1);
-  const share = () => open({ k: 'share', card: scoreCard(l, r, mode) });
+  const share = () => open({ k: 'share', card: scoreCard(l, r, mode) }), towns = City.list(l.country), town = out.first && towns.find(q => q.no === l.no);
   return html`<div class="veil"><${Confetti}/><div class=${'sheet win' + (out.isRecord && out.prev > 0 ? ' nrec' : '')}>
     <figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button><${Stars} n=${r.stars} big/></figure>
     ${out.isRecord && out.prev > 0 && html`<p class="newrec"><${I3} k="trophy" s=${30}/> ${out.overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru'}</p>`}
     <p class=${'huge ' + CFG.tint(r.total)} id="total"><${Count} v=${r.total} from=${0} ms=${1300}/></p>
+    ${town && html`<button class="newtown" id="newtown" onClick=${() => go('country', { code: l.country, town: towns.indexOf(town) })}><${I3} k="map" s=${24}/><span><b>${town.name}</b> canlanmayı bekliyor</span><${Icon} k="next"/></button>`}
     ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${I3} k="gift" s=${22}/> ${x}</li>`)}</ul>`}
     <dl class="sum">
       <div><dt>Bağlantılar</dt><dd>${num(r.links)}</dd></div><div><dt>Tamamlama</dt><dd>${num(r.complete)}</dd></div><div><dt>${r.assisted ? 'Yardımlı çözüm' : 'Yardımsız çözüm'}</dt><dd>${r.clean ? num(r.clean) : '–'}</dd></div><div><dt>Kalan ${r.bonusMoves} hamle</dt><dd>${num(r.bonus)}</dd></div>

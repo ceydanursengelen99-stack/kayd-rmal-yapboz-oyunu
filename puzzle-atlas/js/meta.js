@@ -22,11 +22,13 @@ const Cal = {
 
 // Kazanılabilen her şey. rare: nadir
 const TITLES = { gezgin: ['Gezgin', 'Başlangıç unvanı'], kasif: ['Kaşif', '10 bölüm tamamla'], dunya: ['Dünya Gezgini', '15 farklı ülkeyi keşfet'], usta: ['Globix Ustası', 'Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş'],
-  maraton: ['Maratoncu', 'Bir maratonda 20 etap tamamla'], sampiyon: ['Hafta Sonu Şampiyonu', 'Bir turnuvada altın kupa kazan'], mevsim: ['Mevsim Yolcusu', 'Bir mevsim etkinliğini bitir'], duellocu: ['Düellocu', '5 düello kazan'], elmas: ['Elmas Yıldız', 'Elmas Lig’e çık'] };
+  maraton: ['Maratoncu', 'Bir maratonda 20 etap tamamla'], sampiyon: ['Hafta Sonu Şampiyonu', 'Bir turnuvada altın kupa kazan'], mevsim: ['Mevsim Yolcusu', 'Bir mevsim etkinliğini bitir'], duellocu: ['Düellocu', '5 düello kazan'], elmas: ['Elmas Yıldız', 'Elmas Lig’e çık'], mimar: ['Şehir Mimarı', 'Bir ülkenin 15 şehrini de canlandır'] };
 const FRAMES = { yok: ['Sade', 'Başlangıç'], yaprak: ['Defne', '5. seviyeye ulaş'], gumus: ['Gümüş Halka', 'Gümüş Lig’e çık'], altin: ['Altın Halka', 'Altın Lig’e çık'], platin: ['Platin Halka', 'Platin Lig’e çık'], elmas: ['Elmas Halka', 'Elmas Lig’e çık'], maraton: ['Maraton Kordonu', 'Bir maratonda 15 etap tamamla'], turnuva: ['Turnuva Tacı', 'Turnuvada dört bulmacayı da bitir'], mevsim: ['Mevsim Çelengi', 'Bir mevsim etkinliğinde 4 bulmaca bitir'] };
 const COVERS = { klasik: ['Lacivert Deri', 'Başlangıç kapağı', '#12365e', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34e', 'trophy'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#20365e', '#7ff0e6', 'rare'] };
 // Görevlerin üçünü de bitirince gelen nadir mühürler
 const SEALS = [['Pusula Gülü', 'compass'], ['Kervan', 'map'], ['Fener', 'flame'], ['Göçmen Kuş', 'plane'], ['Kutup Yıldızı', 'star'], ['Eski Harita', 'passport'], ['Defne', 'trophy'], ['Sonsuzluk', 'endless'], ['Mıknatıs Taşı', 'magnet'], ['Göz', 'eye'], ['Şafak', 'daily'], ['Hazine', 'gift']];
+// Taş görünümleri: [ad, altın fiyatı ya da kazanma yolu]. Yalnızca görünüştür, oyunu kolaylaştırmaz. Renkleri: css/globix.css [data-skin]
+const SKINS = { kum: ['Fildişi', 0], ceviz: ['Ceviz', 250], mermer: ['Mermer', 450], cini: ['Turkuaz Çini', 700], yesim: ['Yeşim', 1000], lav: ['Lav Taşı', 1400], gece: ['Gece Taşı', 2000], altin: ['Altın', 'Bir ülkenin 15 şehrini de altın şehir yap'] };
 const LEAGUES = [ // up: çevrimdışı yükselme puanı, keep: ligde kalma puanı
   { name: 'Bronz', col: ['#ffb98a', '#a8521d'], up: 1500, keep: 0, gold: 50 }, { name: 'Gümüş', col: ['#f4f8ff', '#8794bd'], up: 3000, keep: 600, gold: 100, frame: 'gumus' }, { name: 'Altın', col: ['#ffe98a', '#e08a00'], up: 5000, keep: 1200, gold: 200, frame: 'altin' },
   { name: 'Platin', col: ['#b5fbf2', '#159a9f'], up: 7000, keep: 2000, gold: 350, frame: 'platin' }, { name: 'Elmas', col: ['#d5c9ff', '#5b3fe0'], up: Infinity, keep: 3000, gold: 600, frame: 'elmas', title: 'elmas' }];
@@ -46,7 +48,7 @@ const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Sonsu
 const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
   fresh: () => ({ xp: 0, solved: 0, quest: { day: '', ids: [], p: {}, got: [] }, seals: {}, hist: [], fast: 0,
-    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0 }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {} },
+    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '',
     lig: { tier: 0, week: '', pts: 0, best: 0, log: [] }, mar: {}, tour: {}, ev: {}, drace: {}, tut: {}, pics: {}, bout: {}, zen: { done: {}, song: 0 }, duels: { uid: '', open: {}, friends: {}, log: [], fin: {}, w: 0, l: 0, t: 0 } }),
   // Eski kayıtlara yeni alanları ekler; var olan ilerleme seviyeye sayılır
   fill(S, o) {
@@ -63,7 +65,7 @@ const Meta = {
   hold: false,
   cheer(c) { if (Meta.quietly) return; c = { ...c, id: Math.random() }; ['stamp', 'league'].includes(c.k) ? Meta.fx.unshift(c) : Meta.fx.push(c); },   // tören, kısa bildirimlerin önüne geçer
   give(kind, id, meta) { const O = store.S.own[kind]; if (O[id]) return false; O[id] = meta || store.today(); if (kind !== 'stamp') Meta.cheer({ k: 'item', kind, id, name: Meta.name(kind, id) }); return true; },
-  name(kind, id) { return kind === 'title' ? TITLES[id][0] : kind === 'frame' ? FRAMES[id][0] : kind === 'cover' ? Meta.cover(id)[0] : id; },
+  name(kind, id) { return kind === 'title' ? TITLES[id][0] : kind === 'frame' ? FRAMES[id][0] : kind === 'cover' ? Meta.cover(id)[0] : kind === 'skin' ? SKINS[id][0] : id; },
   cover(id) { if (COVERS[id]) return COVERS[id]; const [t, k] = id.split(':'); if (t === 'mar') { const m = THEMES[+k.split('-')[1] - 1]; return [m.name + ' ' + k.split('-')[0], 'Maratonun 30 etabını bitir', m.col[1], m.col[0], 'flame']; } const e = EVENTS.find(e => e.id === k); return e ? [e.name, 'Etkinliği tamamla', e.col[1], e.col[0], 'star'] : COVERS.klasik; },
   lands() { const S = store.S, s = new Set(Object.keys(S.pics).map(id => PIC(id)?.country).filter(Boolean).concat(Object.keys(S.world).map(id => DAILY.find(l => l.id === id)?.country))); if (Object.keys(S.levels).length) for (const c of COUNTRIES) if (store.cleared(c.code)) s.add(c.code); for (const m of Object.values(S.mar)) for (const r of Object.values(m.st || {})) r.c && s.add(r.c); s.delete(undefined); return s; },
   unlock() {
@@ -114,4 +116,32 @@ const League = {
   },
   add(k) { League.roll(); const L = store.S.lig; k = Math.round(k); L.pts += k; if (Net.on && Net.A) { L.joined = true; Net.post(League.bid(), { s: L.pts, t: 0, m: 0 }); } return k; },
   bid: (w = store.S.lig.week, t = store.S.lig.tier) => `w_${w}_${t}`,
+};
+
+// Haritadaki minyatür şehirler: altınla üç kademede canlanır, canlanan şehir her gün altın biriktirir. Yerleri YOL.cities içinde.
+const City = {
+  STEP: [['Işıkları yak', 'Sokaklar ve pencereler ışıldar.'], ['Şenlik kur', 'Bayraklar asılır, balonlar havalanır.'], ['Altın şehir yap', 'Altın kuşak ve havai fişekler gelir.']],
+  list: c => YOL.cities(c),
+  at: (c, i) => store.S.city[c + ':' + i] || 0,
+  open: (c, i) => store.cleared(c) >= City.list(c)[i].no,
+  price(c, i) { const k = City.at(c, i), F = CFG.city; return k > 2 ? 0 : Math.round((F.base + i * F.step + Math.max(0, COUNTRIES.findIndex(x => x.code === c)) * F.land) * F.mul[k] / 10) * 10; },
+  // Bir kademe canlandırır. Verdiği ödülün adını da döndürür.
+  raise(c, i) {
+    const S = store.S, p = City.price(c, i); if (!p || !City.open(c, i) || S.gold < p) return false;
+    S.gold -= p; S.city[c + ':' + i] = City.at(c, i) + 1; S.rent ||= store.today();
+    const all = City.list(c).map((_, k) => City.at(c, k)); if (all.every(k => k > 0)) Meta.give('title', 'mimar'); if (all.every(k => k > 2)) Meta.give('skin', 'altin');
+    store.save(); return true;
+  },
+  stars: () => Object.values(store.S.city).reduce((s, k) => s + k, 0),
+  daily: () => City.stars() * CFG.city.rent,
+  // Biriken gelir. İlk şehir canlandıktan sonraki günden başlar.
+  rent() { const r = store.S.rent; if (!r) return 0; const d = Math.round((Cal.parse(store.today()) - Cal.parse(r)) / 864e5); return Math.max(0, Math.min(CFG.city.keep, d)) * City.daily(); },
+  claimRent() { const g = City.rent(); if (!g) return 0; store.S.gold += g; store.S.rent = store.today(); store.save(); return g; },
+  // Altını yeten, henüz canlanmamış şehirler
+  ready: c => City.list(c).map((_, i) => i).filter(i => City.open(c, i) && !City.at(c, i) && store.S.gold >= City.price(c, i)),
+};
+const Skin = {
+  now() { const k = store.S.prof.skin; return SKINS[k] && store.S.own.skin[k] ? k : 'kum'; },
+  buy(k) { const S = store.S, p = SKINS[k]?.[1]; if (S.own.skin[k] || typeof p !== 'number' || S.gold < p) return false; S.gold -= p; S.own.skin[k] = store.today(); S.prof.skin = k; store.save(); return true; },
+  wear(k) { if (!store.S.own.skin[k]) return false; store.S.prof.skin = k; store.save(); return true; },
 };

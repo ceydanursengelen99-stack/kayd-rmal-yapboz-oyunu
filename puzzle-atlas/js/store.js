@@ -15,6 +15,7 @@ const store = {
     const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
     r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
     if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
+    if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
   },
   load(raw) {
@@ -148,7 +149,7 @@ const store = {
     return { ready: true, day: last === y ? day % 7 + 1 : 1 };
   },
   // Saati ileri kalmış bir cihazın yazdığı tarihleri, sunucu saati bilinince bugüne çeker
-  unskew() { const S = store.S, k = store.today(); let c = 0; if (S.login.last > k) { S.login.last = k; c = 1; } if (S.quest.day > k) { S.quest.day = k; c = 1; } if (S.lig.week > Cal.monday()) { S.lig.week = Cal.monday(); c = 1; } if (c) store.save(); },
+  unskew() { const S = store.S, k = store.today(); let c = 0; if (S.login.last > k) { S.login.last = k; c = 1; } if (S.quest.day > k) { S.quest.day = k; c = 1; } if (S.rent > k) { S.rent = k; c = 1; } if (S.lig.week > Cal.monday()) { S.lig.week = Cal.monday(); c = 1; } if (c) store.save(); },
   claimLogin() { const s = store.loginState(); if (!s.ready) return 0; const g = CFG.login[s.day - 1]; store.S.login = { last: store.today(), day: s.day }; store.S.gold += g; store.save(); return g; },
   buy(k) { const p = CFG.jokers[k].price; if (store.S.gold < p) return false; store.S.gold -= p; store.S.jok[k]++; store.save(); return true; },
 };

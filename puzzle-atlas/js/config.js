@@ -52,6 +52,8 @@ const CFG = {
     undo:   { start: 3, price: 30 },
     extra:  { start: 1, price: 60 },
   },
+  // Şehirleri canlandırma: fiyat = (base + sıra × step + ülke × land) × mul[kademe]. Her kademe günde rent altın getirir, en çok keep gün birikir.
+  city: { base: 80, step: 10, land: 60, mul: [1, 2, 3.5], rent: 2, keep: 3 },
   login: [25, 35, 50, 60, 75, 100, 200],        // 7 günlük giriş ödülü (altın)
   endless: {
     size: s => s <= 3 ? 3 : s <= 7 ? 4 : s <= 12 ? 5 : s <= 20 ? 6 : s % 3 ? 6 : 5,   // 21'den sonra her üçüncüsü soluklanma tahtası
