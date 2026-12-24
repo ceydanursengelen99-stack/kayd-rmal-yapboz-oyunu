@@ -22,7 +22,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `19` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `21` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.

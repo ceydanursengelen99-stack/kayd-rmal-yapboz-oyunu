@@ -132,6 +132,7 @@ class Game {
       scored: [], assisted: false, hist: [], seen: [], endless: false,
       time: null, extraTime: 0, spent: 0, perSecond: CFG.score.perSecond,
       free: false,            // hamle sınırı yok (Zen, zaman yarışı)
+      mech: null,             // özel bölümün kuralları (js/modes.js Special)
       rot: null,              // rot[parça] = 0-3 çeyrek dönüş; 0 = düz
       miss: null,             // { v: eksik parça, opts: [{ x, y }], ok: doğru seçenek, bad: [denenmiş yanlışlar] }
       locks: null, idle: 0,   // locks: [{ v: parça, need: açılması için gereken bağlantı }]
@@ -187,19 +188,31 @@ class Game {
   rotate(p) {
     if (!this.rot || this.won || this.timeUp) return null; const v = this.cells[p], before = this.links();
     if (!this.rot[v] || this.miss?.v === v || Engine.group(this.cells, this.n, p, before).length > 1) return null;
-    this.rot = this.rot.slice(); this.rot[v] = (this.rot[v] + 1) % 4; return { ...this.count(before, 1, false), turned: v };
+    this.rot = this.rot.slice(); this.rot[v] = (this.rot[v] + 1) % 4; return { ...this.keep(this.count(before, 1, false)), turned: v };
   }
   // Eksik parça için seçenek dener. Yanlış seçim bir hamle (süreli oyunda 5 saniye) götürür.
   guess(i) {
     const m = this.miss; if (!m || this.won || this.lost || m.bad.includes(i)) return null; const before = this.links();
-    if (i !== m.ok) { this.miss = { ...m, bad: [...m.bad, i] }; if (this.free) { if (this.time !== null) this.time = Math.max(0, this.time - 5); } else this.used++; return { wrong: true }; }
-    this.miss = null; return { ...this.count(before, 1, false), found: m.v };
+    if (i !== m.ok) { this.miss = { ...m, bad: [...m.bad, i] }; if (this.free) { if (this.time !== null) this.time = Math.max(0, this.time - 5); } else { this.used++; this.hist.forEach(h => h.used++); } return { wrong: true }; }
+    this.miss = null; return { ...this.keep(this.count(before, 1, false)), found: m.v };
   }
+  // Döndürme ve parça bulma geri alınmaz: kazandırdığı puan geri al jokerinde de kalır
+  keep(r) { if (r.fresh.length) this.hist = this.hist.map(h => ({ ...h, score: h.score + r.points, scored: h.scored.concat(r.fresh), combo: h.combo + 1, maxCombo: Math.max(h.maxCombo, h.combo + 1) })); return r; }
   undo() { const h = this.hist.pop(); if (!h) return false; Object.assign(this, h); this.seen = this.seen.slice(0, -1); this.assisted = true; return true; }
   hint() { const m = Engine.bestMove(this.cells, this.n); return m && (m.net <= 0 || this.seen.includes(m.next.join())) ? Engine.bestMove(this.cells, this.n, true, this.seen) : m; }
   // İpucu düğmesinin gösterdiği hamle: çözüme kalan yolu kesinlikle kısaltır. Mümkünse az parça taşıyan kolay hamle seçilir.
   tip() { if (this.won) return null; const { cells, n } = this, m = Engine.bestMove(cells, n, false, [], 25); return m && m.net > 0 && Engine.solve(m.next, n) < Engine.solve(cells, n) ? m : Engine.plan(cells, n); }
-  magnet() { const m = this.hint(); if (!m) return null; this.assisted = true; return this.move(m.from, m.dr, m.dc, true); }
+  // Sıradaki doğru işlem, özel kurallarla birlikte: { opt } parça seç, { turn } parçayı çevir ya da { from, dr, dc } taşı
+  aid() {
+    if (this.won) return null; if (this.miss) return { opt: this.miss.ok };
+    const t = this.rot?.findIndex(k => k) ?? -1; if (t >= 0) return { turn: this.cells.indexOf(t) };
+    return this.locks?.length ? this.safe(new Set(this.seen)) || this.safe(new Set()) : this.tip();
+  }
+  // Mıknatıs: eksik parçayı bulur, ters parçaların hepsini düzeltir ya da en iyi hamleyi yapar
+  magnet() {
+    const a = this.aid(); if (!a) return null; this.assisted = true; if (a.opt !== undefined) return this.guess(a.opt);
+    if (a.turn !== undefined) { const before = this.links(); this.rot = null; return this.keep(this.count(before, 1, false)); }
+    const m = this.locks?.length ? a : this.hint(); if (!m) return null; return this.move(m.from, m.dr, m.dc, true); }
   addTime(s) { this.time += s; this.extraTime += s; this.assisted = true; }
   // Üst üste kaybedene karşılıksız destek: yardımlı sayılmaz, artan kısmı puana da çevrilmez
   ease(k) { if (!k) return; this.eased = Math.max(CFG.help.least, Math.ceil(this.par * k)); this.extra += this.eased; if (this.time !== null) { const s = Math.round(this.time * k); this.time += s; this.extraTime += s; } }
@@ -224,13 +237,17 @@ class Game {
   step(seen) {
     if (this.miss) return this.guess(this.miss.ok);
     const t = this.rot?.findIndex(k => k) ?? -1; if (t >= 0) return this.rotate(this.cells.indexOf(t));
+    const b = this.safe(seen); return b && this.move(b.from, b.dr, b.dc);
+  }
+  // Kilitli parçalara dokunmayan en iyi hamle
+  safe(seen) {
     const { n, cells } = this, L = this.links(), held = this.locks || [], still = nx => held.every(l => nx.indexOf(l.v) === cells.indexOf(l.v)); let best = null;
     for (const g of Engine.groups(cells, n, L)) for (let dr = 1 - n; dr < n; dr++) for (let dc = 1 - n; dc < n; dc++) {
       const nx = Engine.shift(cells, n, g, dr, dc); if (!nx || !still(nx) || seen.has(nx.join())) continue;
       let fix = 0; nx.forEach((v, i) => { fix += (v === i) - (cells[i] === i); });
-      const val = (Engine.links(nx, n).size - L.size) * 100 + fix * 30; if (!best || val > best.val) best = { val, p: g[0], dr, dc };
+      const val = (Engine.links(nx, n).size - L.size) * 100 + fix * 30; if (!best || val > best.val) best = { val, from: g[0], dr, dc, next: nx };
     }
-    return best && this.move(best.p, best.dr, best.dc);
+    return best;
   }
   // Bitene kadar oynar, harcanan hamleyi verir; çözemezse 0
   static par(o) {

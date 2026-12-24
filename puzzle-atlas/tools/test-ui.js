@@ -4,16 +4,16 @@ require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const SH='/tmp/pa-shot
 (async()=>{
 const b=await chromium.launch();
 const mk=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:800},...o});const p=await c.newPage();p.on('pageerror',e=>{console.log('SAYFA HATASI',e.message);bad++});
-  await p.goto('http://localhost:8123/');await p.waitForSelector('#play');await p.evaluate(()=>{store.S.set.music=false;store.S.set.timed=true});return p};
+  await p.goto('http://localhost:8123/');await p.waitForSelector('#play');await p.evaluate(()=>{store.S.set.music=false;store.S.set.timed=true;for(const m in MECH)store.S.tut[m]=1});return p};
 const st=p=>p.evaluate(()=>{const g=PA_GAME.g;return{cells:g.cells,n:g.n,left:g.left,used:g.used,score:g.score,combo:g.combo,phase:PA_GAME.phase,assisted:g.assisted,won:g.won}});
 const ready=async p=>{await p.waitForFunction(()=>window.PA_GAME&&['preview','play'].includes(PA_GAME.phase));if(await p.evaluate(()=>PA_GAME.phase)==='preview')await p.click('.board');await p.waitForFunction(()=>PA_GAME.phase==='play')};
 const drag=async(p,from,dr,dc)=>{const bx=await p.locator('.board').boundingBox(),n=(await st(p)).n,c=bx.width/n,x=bx.x+(from%n+.5)*c,y=bx.y+(Math.floor(from/n)+.5)*c;await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dc*c/2,y+dr*c/2,{steps:3});await p.mouse.move(x+dc*c,y+dr*c,{steps:3});await p.mouse.up()};
-const best=p=>p.evaluate(()=>{const g=PA_GAME.g,m=g.tip();return m&&{from:m.from,dr:m.dr,dc:m.dc}});
-const solve=async p=>{for(let k=0;k<60;k++){const s=await st(p);if(s.won||s.phase!=='play')break;const m=await best(p);await drag(p,m.from,m.dr,m.dc)}};
+const best=p=>p.evaluate(()=>{const g=PA_GAME.g,m=g.aid();return m&&{opt:m.opt,turn:m.turn,from:m.from,dr:m.dr,dc:m.dc}});
+const solve=async p=>{for(let k=0;k<200;k++){const s=await st(p);if(s.won||s.phase!=='play')break;const m=await best(p);if(m.opt!==undefined)await p.click('#opt-'+m.opt);else if(m.turn!==undefined){const x=await p.locator('.board').boundingBox(),c=x.width/s.n;await p.mouse.click(x.x+(m.turn%s.n+.5)*c,x.y+((m.turn/s.n|0)+.5)*c)}else await drag(p,m.from,m.dr,m.dc)}};
 const perm=c=>[...c].sort((a,b)=>a-b).every((v,i)=>v===i);
 
 if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sırayla, gerçek sürüklemeyle bitirir
-  const A=+process.argv[3]||1,Z=+process.argv[4]||50,p=await mk();await p.evaluate(a=>{for(let i=1;i<a;i++)store.S.levels['tr-'+i]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};store.save()},A);await p.click('#play');let rep=[],pics=new Set();
+  const A=+process.argv[3]||1,Z=+process.argv[4]||50,p=await mk();await p.evaluate(a=>{for(const m in MECH)store.S.tut[m]=1;for(let i=1;i<a;i++)store.S.levels['tr-'+i]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};store.save()},A);await p.click('#play');let rep=[],pics=new Set();
   for(let no=A;no<=Z;no++){
     await ready(p);const L=await p.evaluate(()=>({no:PA_GAME.level.no,n:PA_GAME.level.n,b:PA_GAME.g.budget,t:PA_GAME.full,bg:document.querySelector('.tile i').style.backgroundImage}));
     if(L.no!==no){ok(false,'bölüm sırası '+no+' beklenirken '+L.no);break}
@@ -115,7 +115,7 @@ if(part==='cut'){ // cut <klasör> <sıra> <toplam>: 80 görselin karışık tah
   await p.evaluate(()=>{for(const l of LEVELS)store.S.levels[l.id]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};store.save()});
   const ids=await p.evaluate(()=>[...LEVELS,...DAILY].map(l=>l.id));
   for(const id of ids.filter((_,i)=>i%N==k)){
-    await p.goto('http://localhost:8123/');await p.waitForSelector('#play');
+    await p.goto('http://localhost:8123/');await p.waitForSelector('#play');await p.evaluate(()=>{Special.MAP={}});
     if(id[1]==='r'){await p.evaluate(i=>App.go('game',{mode:'level',levelId:i}),id);await p.waitForFunction(i=>window.PA_GAME?.level?.id===i,id)}
     else{await p.evaluate(i=>{const o=store.today;let d=0;while(store.daily().level.id!==i&&++d<40)store.today=(x=new Date())=>{const y=new Date(x);y.setDate(y.getDate()+d);return o(y)}},id);await p.click('#daily');await p.click('#dplay')}
     await ready(p);await p.waitForFunction(()=>!document.getAnimations().some(a=>a.effect?.target?.closest?.('.tile')&&a.playState==='running'));await p.waitForTimeout(900);const x=await p.evaluate(()=>({id:PA_GAME.level.id,title:PA_GAME.level.title,n:PA_GAME.g.n,cells:PA_GAME.g.cells}));if(x.id!==id)ok(false,id+' yerine '+x.id+' açıldı');

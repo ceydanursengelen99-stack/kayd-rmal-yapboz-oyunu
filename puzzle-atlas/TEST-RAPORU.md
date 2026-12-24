@@ -222,3 +222,23 @@ Kredi harcanmadı; bütün şehirler Blender'da yazılan kendi 3B sahnelerimiz.
 - `tools/test-ipucu.js` bütün son iki parça durumlarını (1.086) ve yalnız ipucuyla oynanan 672 oyunu dener. `tools/test-dokunus.js` kaydırmayı gerçek ekranda dener.
 - Testler sırasında ikinci bir ipucu hatası bulundu: yaklaşık 1.200 oyunda bir ipucu aynı hamleler arasında dönüyordu. Artık yalnızca çözüme kalan yolu kısaltan hamle gösteriliyor, döngü olamaz.
 - 1-20. gruplar ve altı oyuncu denemesi çalıştırıldı. Yatay telefonda "Aylık Maraton" yazısı taşıyordu, düzeltildi. Harita açılış canlandırması testi, başka testlerle aynı anda koşunca bir kez kaldı, tek başına geçti. Gerçek telefon, Safari ve Firefox denenmedi.
+
+## V4.4 — Bölümlere yeni kurallar
+
+Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Special`). Türkiye ve Yunanistan'da 19'ar özel bölüm bulunur, arka arkaya iki özel bölüm gelmez.
+
+| Kural | Türkiye'de ilk bölüm |
+|---|---|
+| Rotasyon | 7 |
+| Kilitli Parçalar | 12 |
+| Kayıp Parça | 17 |
+| Hafıza | 21 |
+| Kör Keşif | 29 |
+
+- Her kural önce tek başına ve kolay bir görselde gelir. İlk seferinde elle denenen öğretici açılır, sonra adının yazdığı sarı etikete dokununca kısa anlatım açılır.
+- İpucu, mıknatıs ve geri al jokerleri bu kuralları tanır. İpucu kilitli parçayı oynatmayan hamleyi, ters parçayı ya da doğru seçeneği gösterir.
+- `tools/test-ozel.js`: 1.156 rastgele özel tahtanın hepsi yalnız ipucunu izleyerek bitti; en kötüsünde hamle hakkının %57'si harcandı.
+- `tools/test-ozelui.js`: beş kural gerçek dokunuşla bitirildi, yenileyince kaldığı yerden sürdü; 7 ekran boyunda çakışma yok.
+- Maraton ve etkinlik tahtaları önceki sürümle birebir aynı (142/142). Yarım kalmış eski bir bölüm kaydı kuralsız olarak sürer.
+- Gerçek telefon, Safari ve Firefox denenmedi. Zorluğun oyuncuya nasıl geldiği gerçek oyuncularla ölçülmedi.
+- 1-21. gruplar ve altı oyuncu denemesi çalıştırıldı. Kesim testinde 3.588 parçadan 4'ü (gr-21, gr-34, gr-46; ince çizgili, birbirine benzeyen parçalar) 720 pikselde 3-4 piksel kayık ölçülüyor. V4.3'te de aynı parçada aynı sonuç çıktı; bu sürümle gelmedi, gözle fark edilmiyor.

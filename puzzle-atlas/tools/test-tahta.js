@@ -6,7 +6,7 @@ const cd=await c.newCDPSession(p),T=(type,pts)=>cd.send('Input.dispatchTouchEven
 const box=()=>V(()=>{const r=document.querySelector('.board').getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,n:PA_GAME.g.n,c:r.width/PA_GAME.g.n}});
 // DOM = kurallar: her parça tam bir kez, kendi hücresinde
 const sound=()=>V(()=>{const g=PA_GAME.g,n=g.n,r=document.querySelector('.board').getBoundingClientRect(),c=r.width/n,T=[...document.querySelectorAll('.board>.tile')];if(new Set(g.cells).size!==n*n||T.length!==n*n)return 'sayı';for(let q=0;q<n*n;q++){const t=T[g.cells[q]].getBoundingClientRect();if(Math.abs(t.left-r.left-q%n*c)>1.5||Math.abs(t.top-r.top-(q/n|0)*c)>1.5)return 'parça '+g.cells[q]+' yerinde değil'}return ''});
-await open('tr-14');
+await open('tr-13');
 // iki hamleyle grup oluştur
 for(let i=0;i<3;i++){const B=await box(),m=await V(()=>PA_GAME.g.hint()),x=B.x+(m.from%B.n+.5)*B.c,y=B.y+((m.from/B.n|0)+.5)*B.c;await T('touchStart',[[x,y]]);await T('touchMove',[[x+m.dc*B.c/2,y+m.dr*B.c/2]]);await T('touchMove',[[x+m.dc*B.c,y+m.dr*B.c]]);await T('touchEnd',[]);await p.waitForTimeout(450)}
 let B=await box();const G=await V(()=>{const g=PA_GAME.g,n=g.n,L=Engine.links(g.cells,n);let best=[];for(let q=0;q<n*n;q++){const k=Engine.group(g.cells,n,q,L);if(k.length>best.length)best=k}return best});ok(G.length>1,'birleşik grup var: '+G.length+' parça');

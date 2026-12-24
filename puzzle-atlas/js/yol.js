@@ -40,10 +40,10 @@ function Land({ code, r, items }) {
 }
 
 function MapNode({ no, l, s, stars, pop, next, onClick }) {
-  const n = l.n, nm = s === 'locked' ? '' : l.title;
+  const n = l.n, M = Special.of(l), nm = s === 'locked' ? '' : s === 'open' && M.includes('blind') ? 'Gizli görsel' : l.title;
   return html`<button id=${'lv-' + no} class=${'node ' + s + (stars === 3 ? ' s3' : '') + (no < 50 && YOL.nx(no + 1) > YOL.nx(no) ? ' nl' : '') + (s === 'done' && next ? ' pv' : '') + (pop ? ' ' + pop : '')} style=${{ left: YOL.nx(no) / 2 + '%', top: `calc(${YOL.ny(no)} * var(--u))` }} onClick=${onClick}
-    aria-label=${`Bölüm ${no}${nm && ', ' + nm}, ${n}×${n}, ${s === 'done' ? `tamamlandı, ${stars} yıldız` : s === 'open' ? 'sıradaki bölüm' : 'kilitli'}`}>
-    <i>${s === 'done' ? html`<u style=${mini(l)}/><${Mk} k="ring" s=${0}/><em>${no}</em>` : s === 'open' ? html`<${Mk} k=${'c' + n} s=${0}/><b>${no}</b>` : html`<${Mk} k=${'i' + n} s=${0}/><em>${no}<${Mk} k="lock" s=${24}/></em>`}</i>
+    aria-label=${`Bölüm ${no}${nm && ', ' + nm}, ${n}×${n}, ${s === 'done' ? `tamamlandı, ${stars} yıldız` : s === 'open' ? 'sıradaki bölüm' : 'kilitli'}${M.length ? ', özel bölüm: ' + M.map(k => MECH[k].name).join(' ve ') : ''}`}>
+    <i>${s === 'done' ? html`<u style=${mini(l)}/><${Mk} k="ring" s=${0}/><em>${no}</em>` : s === 'open' ? html`<${Mk} k=${'c' + n} s=${0}/><b>${no}</b>` : html`<${Mk} k=${'i' + n} s=${0}/><em>${no}<${Mk} k="lock" s=${24}/></em>`}${M.length > 0 && s !== 'done' && html`<s class="spc">${M.map(k => html`<${I3} key=${k} k=${M3[k]} s=${20}/>`)}</s>`}</i>
     ${s !== 'locked' && html`<span><b>${nm}</b>${s === 'done' ? html`<${Stars} n=${stars}/>` : html`<small>${n}×${n}, oyna</small>`}</span>`}</button>`;
 }
 

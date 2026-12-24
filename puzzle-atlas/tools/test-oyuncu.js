@@ -7,7 +7,7 @@ const mk=async({day,save,...o}={})=>{const c=await b.newContext({viewport:{width
   p.on('pageerror',e=>{console.log('SAYFA HATASI',e.message.slice(0,300),(e.stack||'').split('\n')[1]);bad++});p.on('console',m=>{if(m.type()==='error'&&!/ERR_/.test(m.text())){console.log('KONSOL',m.text().slice(0,250));bad++}});p.on('response',r=>{if(r.status()>=400&&!/favicon/.test(r.url())){console.log('EKSİK DOSYA',r.url());bad++}});
   if(save)await p.addInitScript(s=>{if(!localStorage.getItem('puzzle-atlas-v1'))localStorage.setItem('puzzle-atlas-v1',s)},typeof save==='string'?save:JSON.stringify(save));await p.goto(U);return p};
 const shot=(p,n)=>p.screenshot({path:'/tmp/pa-shots/o'+who+n+'.png'}),sec=()=>Math.round((Date.now()-T0)/1000)+' sn';
-const start=async p=>{await p.waitForFunction(()=>['preview','play'].includes(window.PA_GAME?.phase));if(await V(p,()=>PA_GAME.phase)==='preview')await p.click('.board');await p.waitForFunction(()=>PA_GAME.phase==='play')};
+const start=async p=>{await p.waitForFunction(()=>['preview','play'].includes(window.PA_GAME?.phase)||document.querySelector('#lskip'));for(let i=0;i<3&&await p.locator('#lskip').count();i++){await p.click('#lskip');await p.waitForTimeout(150)}await p.waitForFunction(()=>['preview','play'].includes(window.PA_GAME?.phase));if(await V(p,()=>PA_GAME.phase)==='preview')await p.click('.board');await p.waitForFunction(()=>PA_GAME.phase==='play')};
 const nogame=p=>V(p,()=>{window.PA_GAME=null});
 // sıradaki en iyi işlem: seçenek, döndürme ya da sürükleme
 const act=p=>V(p,()=>{const g=PA_GAME.g;if(g.won||PA_GAME.phase!=='play')return null;if(g.miss)return{opt:g.miss.ok};const t=g.rot?.findIndex(k=>k)??-1;if(t>=0)return{tap:g.cells.indexOf(t)};const n=g.n;

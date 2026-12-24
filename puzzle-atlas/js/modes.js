@@ -1,10 +1,10 @@
 // Günlük, maraton, turnuva, etkinlik, Zen ve kodlu düello bulmacalarının tarifi ve sonuç hesabı. DOM yok.
 const MECH = {
-  rot: { name: 'Rotasyon', ic: 'undo', d: 'Bazı parçalar yan ya da ters duruyor.', how: 'Ters duran parçaya dokun, düzelene kadar dönsün. Döndürmek hamle harcamaz.' },
-  miss: { name: 'Kayıp Parça', ic: 'hint', d: 'Bir parça eksik.', how: 'Tahtadaki boşluğa hangi parça uyuyor? Aşağıdaki seçeneklerden birine dokun.' },
-  mem: { name: 'Hafıza', ic: 'eye', d: 'Resmi birkaç saniye görürsün, sonra parçalar sise gömülür.', how: 'Resmi aklında tut. Tuttuğun ve doğru birleşen parçaların sisi kalkar.' },
-  blind: { name: 'Kör Keşif', ic: 'compass', d: 'Referans resim gösterilmez.', how: 'Ne olduğunu bilmiyorsun. Renkleri ve çizgileri izleyerek parçaları birleştir.' },
-  lock: { name: 'Kilitli Parçalar', ic: 'lock', d: 'Kilitli parçalar yerinden oynamaz.', how: 'Kilidin üstündeki sayı kadar bağlantı kur, kilit açılsın.' },
+  rot: { name: 'Rotasyon', s: 'Rotasyon', ic: 'undo', d: 'Bazı parçalar yan ya da ters duruyor.', how: 'Ters duran parçaya dokun, düzelene kadar dönsün. Döndürmek hamle harcamaz.' },
+  miss: { name: 'Kayıp Parça', s: 'Eksik', ic: 'hint', d: 'Bir parça eksik.', how: 'Tahtadaki boşluğa hangi parça uyuyor? Aşağıdaki seçeneklerden birine dokun.' },
+  mem: { name: 'Hafıza', s: 'Hafıza', ic: 'eye', d: 'Resmi birkaç saniye görürsün, sonra parçalar sise gömülür.', how: 'Resmi aklında tut. Tuttuğun ve doğru birleşen parçaların sisi kalkar.' },
+  blind: { name: 'Kör Keşif', s: 'Gizli', ic: 'compass', d: 'Referans resim gösterilmez.', how: 'Ne olduğunu bilmiyorsun. Renkleri ve çizgileri izleyerek parçaları birleştir.' },
+  lock: { name: 'Kilitli Parçalar', s: 'Kilit', ic: 'lock', d: 'Kilitli parçalar yerinden oynamaz.', how: 'Kilidin üstündeki sayı kadar bağlantı kur, kilit açılsın.' },
   time: { name: 'Zaman Yarışı', ic: 'daily', d: 'Hamle serbest, süre kısa.', how: 'Süre bitmeden resmi tamamla. İstediğin kadar hamle yapabilirsin.' },
   perf: { name: 'Kusursuz Çözüm', ic: 'star', d: 'Çok az hamlen var.', how: 'Her hamleyi düşünerek yap. Boşa harcayacak hamlen yok.' },
 };
@@ -67,6 +67,19 @@ const Season = {
   defs: e => POOL('ev:' + e.id).slice(0, 6).map((level, i) => Modes.make({ mode: 'event', key: `event:${Season.key(e)}:${i + 1}`, ev: e.id, k: Season.key(e), no: i + 1, level, n: [3, 4, 4, 5, 5, 6][i], mech: i === 3 ? [e.mech[0]] : i === 5 ? [e.mech[1]] : [], seed: Engine.hash(`etkinlik ${Season.key(e)} ${i}`), factor: 2 })),
   rec: k => store.S.ev[k] ||= { st: {} }, count: k => Object.keys(store.S.ev[k]?.st || {}).length,
 };
+// Dünya Keşfi'nin özel bölümleri. Her kural önce tek başına, kolay bir bölümde tanıtılır; aralarda düz bölümler dinlendirir.
+const Special = {
+  MAP: {
+    tr: { 7: ['rot'], 10: ['rot'], 12: ['lock'], 14: ['lock'], 17: ['miss'], 19: ['rot'], 21: ['mem'], 23: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
+    gr: { 6: ['rot'], 9: ['miss'], 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'lock'], 22: ['miss'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] },
+  },
+  of: l => Special.MAP[l.country]?.[l.no] || [],
+  // Fazladan düşünme payı: süre bu kadar uzar
+  slow: { rot: 1.2, lock: 1.15, miss: 1.1, mem: 1.2, blind: 1.25 },
+  time: l => Math.round(CFG.time(l.no) * Special.of(l).reduce((s, k) => s * Special.slow[k], 1)),
+  game(l, seed) { const mech = Special.of(l), g = Modes.game({ n: l.n, seed, mech, factor: CFG.moveFactor(l.no, ZOR[l.id]), limit: Special.time(l) }); g.mech = mech; return g; },
+  preview: (m, n) => m.includes('mem') ? 3000 + n * 600 : CFG.previewMs,
+};
 const ZEN = { doga: 'Doğa', sehir: 'Şehirler', mimari: 'Mimari', hayvan: 'Hayvanlar', cicek: 'Çiçekler', sanat: 'Sanat' };
 const Zen = { SIZES: [3, 4, 5, 6, 8], def: (id, n) => ({ mode: 'zen', key: `zen:${id}:${n}`, level: PIC(id), n, mech: [], seed: Math.random() * 2 ** 32 >>> 0, zen: true, preview: 1600 }), saved: () => Object.entries(store.S.runs).filter(([k, r]) => k.startsWith('zen:') && r && PIC(k.split(':')[1])).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)) };
 
@@ -86,7 +99,7 @@ const Modes = {
       const opts = mixBy(far, r() * 2 ** 32).reduce((s, p) => s.length < 3 && s.every(q => Math.hypot(q.x - p.x, q.y - p.y) >= .9) ? [...s, p] : s, []), ok = r() * (opts.length + 1) | 0; opts.splice(ok, 0, { x, y }); o.miss = { v, opts, ok, bad: [] };
     }
     if (has('lock')) { const V = mixBy(cells, r() * 2 ** 32).slice(0, n - 2 || 1), c = V.length; o.locks = V.map((v, i) => ({ v, need: Math.max(2, Math.round(all * (.1 + .35 * i / Math.max(1, c)))) })); }
-    const par = Math.max(1, Game.par(o));
+    const par = Math.max(1, Game.par(o) || Engine.solve(cells, n));
     return new Game({ ...o, par, budget: d.budget || (has('time') ? 0 : has('perf') ? par + Math.max(1, Math.round(par * .2)) : Math.ceil(par * d.factor) + (has('blind') || has('mem') ? 2 : 0)), free: has('time'), time: d.limit });
   },
   // Tamamlanma yüzdesi: kurulan bağlantı / bütün bağlantılar
