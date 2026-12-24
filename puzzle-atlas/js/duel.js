@@ -11,9 +11,9 @@ const Duel = {
   // Yarışın kuralları kodla taşınır: b hamle hakkı, s süre, h dizilimin özeti. İki oyuncu da bunları kullanır.
   rules(e) { const c = CFG.duel[e.n], g = Modes.game(Modes.make({ mode: 'code', level: PIC(e.lv), n: e.n, mech: [], seed: e.seed, factor: c.factor, limit: c.time })); return { b: g.budget, s: g.time, h: Engine.hash(g.cells.join()) }; },
   def(id) { const e = store.S.duels.open[id]; if (!e || !PIC(e.lv)) return null; const c = CFG.duel[e.n]; return Modes.make({ mode: 'code', key: 'code:' + id, duel: id, level: PIC(e.lv), n: e.n, mech: [], seed: e.seed, factor: c.factor, limit: e.k?.s || c.time, budget: e.k?.b }); },
-  mine(d, r) { const e = store.S.duels.open[d.duel]; if (!e || e.me) return; e.me = { s: r.s, t: r.t, m: r.m, p: r.p }; if (e.them) Duel.settle(e); },
+  mine(d, r) { const e = store.S.duels.open[d.duel]; if (!e || e.me) return; e.me = e.rk ? Room.read(e.rk, Room.pack(e.rk, e.n, r)) : { s: r.s, t: r.t, m: r.m, p: r.p }; if (e.them) Duel.settle(e); },
   verdict: (a, b) => a.s !== b.s ? (a.s > b.s ? 'w' : 'l') : a.p === 100 && a.t !== b.t ? (a.t < b.t ? 'w' : 'l') : 't',
-  settle(e) { const D = store.S.duels; if (e.r) return; e.r = Duel.verdict(e.me, e.them); Duel.log({ id: e.id, n: e.them.n, u: e.them.u, lv: e.lv, size: e.n, me: e.me, them: { s: e.them.s, t: e.them.t, m: e.them.m, p: e.them.p }, r: e.r, d: store.today(), seed: e.seed, from: e.from, k: e.k }); if (e.them.u) D.friends[e.them.u] = { n: e.them.n }; Duel.trim(); },
+  settle(e) { const D = store.S.duels; if (e.r) return; e.r = Duel.verdict(e.me, e.them); Duel.log({ id: e.id, n: e.them.n, u: e.them.u, lv: e.lv, size: e.n, me: e.me, them: { s: e.them.s, t: e.them.t, m: e.them.m, p: e.them.p }, r: e.r, d: store.today(), seed: e.seed, from: e.from, k: e.k, ...(e.rk && { rk: e.rk }) }); if (e.them.u) D.friends[e.them.u] = { n: e.them.n }; Duel.trim(); },
   log(x) { const D = store.S.duels; if (D.fin[x.id] || D.log.some(o => o.id === x.id)) return; D.fin[x.id] = 1; D.log = [x, ...D.log].slice(0, 40); D[x.r]++; Meta.unlock(); },
   trim() { const O = store.S.duels.open; Object.values(O).filter(e => e.r).sort((a, b) => b.id.localeCompare(a.id)).slice(20).forEach(e => delete O[e.id]); },
   sum: s => Engine.hash('atlas düello ' + s).toString(36).padStart(7, '0'),
@@ -55,6 +55,44 @@ const Duel = {
   stats(u) { const L = store.S.duels.log.filter(x => x.u === u), c = r => L.filter(x => x.r === r).length; return { w: c('w'), l: c('l'), t: c('t') }; },
   // Canlı (çevrimiçi) yarışların sonucunu da aynı geçmişe yazar
   sync() { for (const p of Net.pairs || []) if (p.ok && p.race && Net.over(p) && !store.S.duels.log.some(x => x.id === p.race.id)) { const f = m => ({ s: m.t, t: 0, m: m.m, p: m.s === 'done' ? 100 : 0 }); Duel.log({ id: p.race.id, n: Net.who(p.o).name, u: '', lv: p.race.lv, size: p.race.n, me: f(p.mine), them: f(p.theirs), r: { win: 'w', lose: 'l', tie: 't' }[verdict(p)], d: store.today(), on: 1 }); store.quiet(); } },
+};
+
+// Kısa kodla düello: 6 haneli kod tahtanın kendisidir (boyut + tohum + sağlama). Kodu giren herkes aynı tahtayı açar, sunucu gerekmez.
+// Bitince 8 haneli sonuç kodu (hamle, yüzde, kalan saniye, oyuncu izi, sağlama) karşılaştırılır. Kayıt Duel ile ortaktır.
+const Room = {
+  A: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', SZ: [4, 5, 6], LV: { 4: [1, 20], 5: [15, 40], 6: [31, 50] },     // görselin zorluğu da seçimle artar
+  enc(v, n) { let s = ''; for (; n--; v = Math.floor(v / 32)) s = Room.A[v % 32] + s; return s; }, dec: s => [...s].reduce((v, c) => v * 32 + Room.A.indexOf(c), 0),
+  hash: (s, m) => Engine.hash('oda ' + s) % m,
+  make(n, seed = Math.random() * 2 ** 23 | 0) { const v = Room.SZ.indexOf(+n) * 2 ** 23 + seed; return Room.enc(v * 32 + Room.hash(v, 32), 6); },
+  show: c => c.slice(0, 3) + '-' + c.slice(3),
+  parse(c) { const x = Room.dec(c), v = Math.floor(x / 32), n = Room.SZ[Math.floor(v / 2 ** 23)]; if (!n || Room.hash(v, 32) !== x % 32) return null; const [a, b] = Room.LV[n], L = LEVELS.filter(l => l.no >= a && l.no <= b); return { n, seed: v % 2 ** 23, lv: L[Room.hash('foto ' + c, L.length)].id }; },
+  // Mesajın içinden düello kodunu bulur
+  find(t) { const s = String(t).toUpperCase(), K = '([A-HJ-NP-Z2-9]{3})', m = s.match(/#D-([A-HJ-NP-Z2-9]{6})(?![A-Z0-9])/) || s.match(new RegExp('^\\s*' + K + '[-\\s]?' + K + '\\s*$')) || s.match(new RegExp('(?:^|[\\s:])' + K + '-' + K + '(?![-A-Z0-9])')); return m ? m.slice(1).join('') : ''; },
+  open(c) { const D = store.S.duels, id = 'oda' + c; if (D.open[id]) return D.open[id]; if (D.fin[id]) return null; const p = Room.parse(c); if (!p) return null; const e = D.open[id] = { id, rk: c, ...p, at: store.today(), from: 'me', to: '', me: null, them: null }; e.k = Duel.rules(e); store.save(); return e; },
+  // Yazılanı işler: { id } açılacak düello, { err } ya da null (düello kodu değil)
+  take(t) {
+    if (/PD\d\.|#m-/i.test(t)) return null;      // uzun kod ya da meydan okuma bağlantısı
+    const r = Room.code8(t); if (r) { const e = Object.values(store.S.duels.open).find(e => e.rk && !e.r && Room.read(e.rk, r)); return e ? e.me ? { id: e.id, err: Room.add(e.id, r) } : { err: 'Bu bir sonuç kodu. Önce kendi oyununu bitir.' } : { err: 'Bu sonuç kodunun düellosu bu cihazda yok.' }; }
+    if (/^\s*PA-/i.test(t)) return { err: 'Bu oyuncu kodu. Arkadaşından düello kodunu iste ya da aşağıdan arkadaş ekle.' };
+    const c = Room.find(t); if (!c) return null; if (!Room.parse(c)) return { err: 'Kod hatalı. Harfleri arkadaşınla bir daha karşılaştır.' };
+    const e = Room.open(c); return e ? { id: e.id } : { err: 'Bu kodla oynadınız. Yeni bir kod oluşturun.' };
+  },
+  code8(t) { const s = String(t).toUpperCase(), K = '([A-HJ-NP-Z2-9]{4})', m = s.match(new RegExp('^\\s*' + K + '[-\\s]?' + K + '\\s*$')) || s.match(new RegExp('[\\s:]' + K + '-' + K + '(?![-A-Z0-9])')); return m ? m[1] + m[2] : ''; },
+  left(e, r) { return r.p === 100 ? Math.max(0, Math.round((r.s - CFG.race.done - (e.b - r.m) * CFG.race.perMove) / CFG.race.perSecond)) : 0; },
+  rule(c) { return Duel.rules(Room.parse(c)); },
+  pack(c, n, r, u = Duel.me()) { const k = Room.rule(c), d = (r.m * 128 + r.p) * 512 + Room.left(k, r), g = Room.hash('kim ' + u, 16), s = Room.enc((d * 16 + g) * 4096 + Room.hash([c, d, g], 4096), 8); return s.slice(0, 4) + '-' + s.slice(4); },
+  read(c, t) {
+    const s = String(t).replace('-', ''), x = Room.dec(s), h = x % 4096, y = Math.floor(x / 4096), g = y % 16, d = Math.floor(y / 16), sec = d % 512, p = Math.floor(d / 512) % 128, m = Math.floor(d / 65536), k = Room.rule(c), R = CFG.race;
+    if (Room.hash([c, d, g], 4096) !== h || p > 100 || m > k.b || sec > k.s || p === 100 && !m) return null; return { s: p === 100 ? R.done + (k.b - m) * R.perMove + sec * R.perSecond : p * 50, t: p === 100 ? k.s - sec : 0, m, p };
+  },
+  // Arkadaşın sonucunu ekler; sorun varsa yazısını döndürür
+  add(id, t) {
+    const e = store.S.duels.open[id], s = Room.code8(t); if (!e?.me) return 'Önce kendi oyununu bitir.'; if (e.r) return ''; if (!s) return 'Sonuç kodu 8 harf ya da rakamdır, örneğin ABCD-2345.'; if (s === Room.pack(e.rk, e.n, e.me).replace('-', '')) return 'Bu senin kendi sonuç kodun. Arkadaşınınkini yaz.';
+    const r = Room.read(e.rk, s); if (!r) return 'Bu sonuç başka bir düelloya ait ya da yanlış yazıldı.'; e.them = { u: '', n: 'Arkadaşın', ...r }; Duel.settle(e); store.save(); return '';
+  },
+  invite: e => `GLOBIX’te düello yapalım! ${SIZES[e.n][0]}, ${e.n}×${e.n}. Düello kodu: ${Room.show(e.rk)}\nDokun, aynı tahta açılsın: ${Chal.base()}#d-${e.rk.toLowerCase()}`,
+  reply: (e, c) => `GLOBIX düellomuz (${Room.show(e.rk)}): ${e.me.p === 100 ? `${e.me.m} hamlede bitirdim, ${num(e.me.s)} puan` : `%${e.me.p} tamamladım`}. Sonuç kodum: ${c}`,
+  boot() { const h = location.hash; if (!/^#d-/i.test(h)) return null; try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Room.take(h) || { err: 'Düello bağlantısı eksik ya da bozuk.' }; },
 };
 
 // Bağlantıyla meydan okuma: bir bölümü bitiren oyuncu, aynı tahtayı açan bir bağlantı gönderir. Az hamle kazanır, eşitse az süre.

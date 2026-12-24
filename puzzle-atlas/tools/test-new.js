@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-new.js <parça> — yeni modları ve sayfaları gerçek fare/dokunma olaylarıyla dener. Sunucu: python3 -m http.server 8123
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium}=require('playwright');const part=process.argv[2],SH=process.env.SHOTS||'/tmp/pa-shots/n-';let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{

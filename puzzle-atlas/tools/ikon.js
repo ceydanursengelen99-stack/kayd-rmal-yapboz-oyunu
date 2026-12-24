@@ -1,3 +1,4 @@
+require('./orta');
 // Oyunun kendi ikon seti: her simge burada çizilir, aynı ışık, kontur ve kalınlık kuralıyla img/ui/ikon.webp sayfasına basılır.
 // node tools/ikon.js <çıktı.png>   (sonra: python3 -c "from PIL import Image; Image.open('x.png').save('img/ui/ikon.webp',quality=90)")
 const fs=require('fs'),{chromium}=require('playwright');

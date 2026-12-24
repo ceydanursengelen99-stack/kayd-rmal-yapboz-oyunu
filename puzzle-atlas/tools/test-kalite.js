@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-kalite.js <parça> — kalite güncellemesinin denetimleri. Sunucu: python3 -m http.server 8123
 // parçalar: cozum1..4 puan saat foto ulke yol en1 en2 duello hiz sigma
 const {chromium}=require('playwright'),part=process.argv[2];let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
@@ -58,8 +59,8 @@ if(part==='saat'){
   await V(q,()=>App.go('daily'));await q.click('#dplay');await start(q);await wait(q,1500);const t1=await V(q,()=>[PA_GAME.g.time,PA_GAME.g.cells.join()]);await q.reload();await q.waitForSelector('#play');await wait(q,2500);await V(q,()=>App.go('daily'));await q.click('#dplay');await start(q);await wait(q,700);const t2=await V(q,()=>[PA_GAME.g.time,PA_GAME.g.cells.join()]);ok(t2[1]===t1[1]&&t2[0]<t1[0]-2,`yenilemek süre kazandırmıyor: ${t1[0].toFixed(1)} → ${t2[0].toFixed(1)}`);
 }
 if(part==='foto'){
-  let n=0;const p=await mk();await p.route('**/img/tr-3.jpg*',r=>++n<3?r.abort():r.continue());await V(p,()=>App.go('game',{mode:'level',levelId:'tr-3'}));await start(p);ok(n===3,'yükleme iki kez başarısız olunca üçüncüde kendiliğinden açıldı');
-  const s=await mk();await s.route('**/img/tr-3.jpg*',async r=>{await new Promise(f=>setTimeout(f,3000));r.continue()});await V(s,()=>App.go('game',{mode:'level',levelId:'tr-3'}));await wait(s,2000);ok(await V(s,()=>PA_GAME.phase==='load'&&PA_GAME.g.spent===0),'fotoğraf yüklenirken süre işlemiyor');await start(s);const tm=await V(s,()=>[PA_GAME.g.time,PA_GAME.level.id]);ok(tm[0]===null||tm[0]>179,'yüklenince süre tam başlıyor '+tm);
+  let n=0;const p=await mk();await p.route('**/img/tr-49.jpg*',r=>++n<3?r.abort():r.continue());await V(p,()=>App.go('game',{mode:'level',levelId:'tr-3'}));await start(p);ok(n===3,'yükleme iki kez başarısız olunca üçüncüde kendiliğinden açıldı');
+  const s=await mk();await s.route('**/img/tr-49.jpg*',async r=>{await new Promise(f=>setTimeout(f,3000));r.continue()});await V(s,()=>App.go('game',{mode:'level',levelId:'tr-3'}));await wait(s,2000);ok(await V(s,()=>PA_GAME.phase==='load'&&PA_GAME.g.spent===0),'fotoğraf yüklenirken süre işlemiyor');await start(s);const tm=await V(s,()=>[PA_GAME.g.time,PA_GAME.level.id]);ok(tm[0]===null||tm[0]>179,'yüklenince süre tam başlıyor '+tm);
   const d=await mk();const id=await V(d,()=>store.daily().level.img);await d.route('**/'+id+'*',r=>r.abort());await V(d,()=>App.go('daily'));await wait(d,2600);ok(await d.locator('.dhero .photo i').count()===1&&(await d.textContent('.dhero')).length>10,'günlük kart: fotoğraf gelmese de küçük önizleme ve açıklama var: '+(await d.locator('.dhero small').allTextContents()));
   const e=await mk();await V(e,()=>App.go('daily'));await e.waitForSelector('.dhero .photo img');await wait(e,500);ok(await V(e,()=>{const i=document.querySelector('.dhero .photo img'),c=getComputedStyle(i);return i.naturalWidth>800&&c.filter==='none'&&c.objectFit==='cover'}),'günlük kartta fotoğraf net ve oranı korunuyor');
 }
@@ -86,7 +87,7 @@ if(/^en/.test(part)){
         for(const e of document.querySelectorAll('.gname span,.gname b,.top h1,.sech,.wbody h2')){if(vis(e)&&(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflow==='hidden'||e.matches('.gname span')&&e.scrollHeight>e.clientHeight+6))o.push('kesik '+e.textContent.slice(0,24))}
         return[...new Set(o)]});if(r.length)F.push(g[0]+(g[1]?.mode||'')+': '+r.slice(0,6).join('; '))}
     // en uzun adlı bölüm
-    const T=await V(p,()=>LEVELS.filter(l=>l.country==='tr').sort((a,b)=>b.title.length-a.title.length)[0].id);await V(p,id=>App.go('game',{mode:'level',levelId:id}),T);await wait(p,900);if(await V(p,()=>{const e=document.querySelector('.gname span');return e.scrollHeight>e.clientHeight+3}))F.push('uzun ad kesik');
+    const T=await V(p,()=>LEVELS.filter(l=>!Special.of(l).length).sort((a,b)=>b.title.length-a.title.length)[0].id);await V(p,id=>App.go('game',{mode:'level',levelId:id}),T);await wait(p,900);if(await V(p,()=>{const e=document.querySelector('.gname span');return e.scrollHeight>e.clientHeight+3}))F.push('uzun ad kesik');
     ok(!F.length,`${w}×${h}: ${PG.length} ekranda taşma, küçük düğme, kesik ad yok${F.length?'\n   '+F.join('\n   '):''}`);await p.context().close()}
 }
 if(part==='duello'){

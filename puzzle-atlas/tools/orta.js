@@ -1,0 +1,3 @@
+// Testler için: bölüm başındaki zorluk sorusuna kendiliğinden "Orta" yanıtı verir, yarım bölümü sürdürür. global.SOR = true ise karışmaz.
+const { chromium } = require('playwright'), launch = chromium.launch.bind(chromium);
+chromium.launch = async (...a) => { const b = await launch(...a), nc = b.newContext.bind(b); b.newContext = async (...o) => { const c = await nc(...o); if (!global.SOR) await c.addInitScript(() => { new MutationObserver(() => (document.querySelector('#zo-go') || document.querySelector('#zo-1'))?.click()).observe(document, { childList: true, subtree: true }); }); return c; }; return b; };

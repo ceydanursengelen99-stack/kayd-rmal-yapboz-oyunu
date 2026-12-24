@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-zorluk.js — üst üste kaybedince gelen destek, gerçek oyunda. Sunucu: python3 -m http.server 8123
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}}),V=(f,a)=>p.evaluate(f,a);p.setDefaultTimeout(9000);p.on('pageerror',e=>ok(false,'sayfa hatası '+e.message));

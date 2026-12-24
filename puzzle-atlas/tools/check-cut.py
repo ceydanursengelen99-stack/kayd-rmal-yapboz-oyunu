@@ -2,7 +2,7 @@
 import json,sys,glob
 import numpy as np
 from PIL import Image
-d,z=sys.argv[1],'img';M={x['id']:{'file':x['id']+'.jpg','title':x['title']} for f in glob.glob(d+'/b*.json') for x in json.load(open(f))}
+d,z=sys.argv[1],'img';M={x['id']:{'file':x['pic']+'.jpg','title':x['title']} for f in glob.glob(d+'/b*.json') for x in json.load(open(f))}
 A=lambda p:np.asarray(Image.open(p).convert('L').resize((720,720),Image.LANCZOS),float)
 src={k:A(f"{z}/{v['file']}") for k,v in M.items()};co=lambda a,b:((a-a.mean())*(b-b.mean())).mean()/(a.std()*b.std()+1e-6)
 small={k:np.asarray(Image.fromarray(v.astype('uint8')).resize((48,48),Image.BOX),float) for k,v in src.items()}

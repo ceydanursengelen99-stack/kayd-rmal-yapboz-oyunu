@@ -1,3 +1,4 @@
+require('./orta');
 // Yeni görünümün denetimi: ek süre düğmesi, simge dosyası, yazı karşıtlığı. Sunucu: 8123
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log(c?'GEÇTİ':'KALDI',m);if(!c)bad++};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:360,height:740}});p.on('pageerror',e=>ok(0,'sayfa hatası '+e.message));p.on('response',r=>{if(r.status()>=400)ok(0,'eksik dosya '+r.url())});

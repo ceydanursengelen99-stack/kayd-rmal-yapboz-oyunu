@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-kararli.js <sekme|kayit|pano|liste|mod> — kayıt güvenliği: iki sekme, yenileme, pano, düello listeleri, modların süre ve ödülleri. Sunucu: python3 -m http.server 8123
 const who=process.argv[2];
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium,devices}=require('playwright');const T0=Date.now();let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};

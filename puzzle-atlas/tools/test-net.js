@@ -1,3 +1,4 @@
+require('./orta');
 // Hesap, arkadaş ve yarış testi. Firebase yerel sürümü (auth 9099, firestore 8085) ve http.server 8123 açık olmalı.
 const {chromium}=require('playwright');const D=process.env.SHOT||'/tmp',PRJ='demo-atlas';let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 const FB='http://127.0.0.1:8085',AU='http://127.0.0.1:9099',cfg=`const ONLINE={key:'k',project:'${PRJ}',auth:'${AU}/identitytoolkit.googleapis.com',token:'${AU}/securetoken.googleapis.com',db:'${FB}'};`;

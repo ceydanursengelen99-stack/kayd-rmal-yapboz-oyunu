@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-ui.js <parça> — oyunu gerçek fare/dokunma olaylarıyla oynar. Sunucu: python3 -m http.server 8123
 const {chromium}=require('playwright');const part=process.argv[2]||'levels';
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const SH='/tmp/pa-shots/';let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
@@ -118,7 +119,7 @@ if(part==='cut'){ // cut <klasör> <sıra> <toplam>: 80 görselin karışık tah
     await p.goto('http://localhost:8123/');await p.waitForSelector('#play');await p.evaluate(()=>{Special.MAP={}});
     if(id[1]==='r'){await p.evaluate(i=>App.go('game',{mode:'level',levelId:i}),id);await p.waitForFunction(i=>window.PA_GAME?.level?.id===i,id)}
     else{await p.evaluate(i=>{const o=store.today;let d=0;while(store.daily().level.id!==i&&++d<40)store.today=(x=new Date())=>{const y=new Date(x);y.setDate(y.getDate()+d);return o(y)}},id);await p.click('#daily');await p.click('#dplay')}
-    await ready(p);await p.waitForFunction(()=>!document.getAnimations().some(a=>a.effect?.target?.closest?.('.tile')&&a.playState==='running'));await p.waitForTimeout(900);const x=await p.evaluate(()=>({id:PA_GAME.level.id,title:PA_GAME.level.title,n:PA_GAME.g.n,cells:PA_GAME.g.cells}));if(x.id!==id)ok(false,id+' yerine '+x.id+' açıldı');
+    await ready(p);await p.waitForFunction(()=>!document.getAnimations().some(a=>a.effect?.target?.closest?.('.tile')&&a.playState==='running'));await p.waitForTimeout(900);const x=await p.evaluate(()=>({id:PA_GAME.level.id,pic:PA_GAME.level.pic||PA_GAME.level.id,title:PA_GAME.level.title,n:PA_GAME.g.n,cells:PA_GAME.g.cells}));if(x.id!==id)ok(false,id+' yerine '+x.id+' açıldı');
     await p.locator('.board').screenshot({path:`${dir}/${id}.png`});await p.evaluate(()=>{document.querySelector('.board')});out.push(x)}
   require('fs').writeFileSync(`${dir}/b${k}.json`,JSON.stringify(out));ok(out.length>0,out.length+' tahta çekildi');
 }
@@ -138,7 +139,7 @@ if(part==='extras'){
   p=await mk();await p.evaluate(()=>{for(let i=1;i<10;i++)store.S.levels['tr-'+i]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};store.save()});await p.click('#play');await ready(p);await solve(p);await p.waitForSelector('#claim-tr-d1');await p.waitForTimeout(500);await p.screenshot({path:SH+'x4.png'});
   const g0=await p.evaluate(()=>[store.S.gold,store.S.jok.hint]);await p.click('#claim-tr-d1 button');const g1=await p.evaluate(()=>[store.S.gold,store.S.jok.hint]);ok(g1[0]===g0[0]+100&&g1[1]===g0[1]+1&&await p.evaluate(()=>!store.claimStop(STOPS[0])),'durak ödülü bir kez verilir');
   await p.click('#share');await p.waitForSelector('#scard',{timeout:8000});await p.waitForTimeout(500);await p.screenshot({path:SH+'x5.png'});const c=await p.evaluate(async()=>{const i=document.querySelector('#scard');await i.decode();return[i.naturalWidth,i.naturalHeight,i.src]});require('fs').writeFileSync(SH+'kart.jpg',Buffer.from(c[2].split(',')[1],'base64'));ok(c[0]===1080&&c[1]===1350,'paylaşım kartı oluştu');
-  const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#savecard')]);ok(dl.suggestedFilename()==='globix.jpg','kart kaydedilir');await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.click('#chcopy');await p.waitForTimeout(400);ok((await p.evaluate(()=>navigator.clipboard.readText())).includes('Geleneksel Türk halıları'),'metin kopyalanır');
+  const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#savecard')]);ok(dl.suggestedFilename()==='globix.jpg','kart kaydedilir');await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.click('#chcopy');await p.waitForTimeout(400);ok((await p.evaluate(()=>navigator.clipboard.readText())).includes('Kelebekler Vadisi'),'metin kopyalanır');
   // telefon paylaşımı (tarayıcı desteği taklit edilir)
   await p.click('#close');await p.evaluate(()=>{navigator.canShare=()=>true;navigator.share=async d=>{window.SENT=d.files[0].size}});await p.click('#share').catch(()=>{});await p.waitForSelector('#sendcard');await p.click('#sendcard');ok(await p.evaluate(()=>SENT>20000),'Kartı gönder, resmi paylaşıma verir');await p.click('#close');
   // ülke ödülü: 50 bölüm bitmiş eski kayıt (yeni alanlar yok)

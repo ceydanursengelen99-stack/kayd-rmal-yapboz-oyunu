@@ -1,3 +1,4 @@
+require('./orta');
 // Tahta hissi: gecikme, grup bütünlüğü, yığın sırası, rastgele hamlelerde kayıp/çift parça. Sunucu: 8123
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log(c?'GEÇTİ':'KALDI',m);if(!c)bad++};
 (async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2}),p=await c.newPage();p.on('pageerror',e=>ok(0,'sayfa hatası '+e.message));await p.goto('http://localhost:8123/');await p.waitForSelector('#play');const V=(f,a)=>p.evaluate(f,a);

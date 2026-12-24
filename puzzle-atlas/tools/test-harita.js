@@ -1,3 +1,4 @@
+require('./orta');
 // Ülke haritasının 15 zorunlu denetimi, 16: minyatür şehirler, 17: dünya haritasındaki minyatürler (sunucu: 8123). node tools/test-harita.js [a|b|c ya da 1..17]
 const {chromium}=require('playwright');const only=process.argv.slice(2);let bad=0;const ok=(n,c,m)=>{if(only.length&&!only.includes(''+n))return;console.log(c?'GEÇTİ':'KALDI',n+'.',m);if(!c)bad++};
 const U='http://localhost:8123/',err=[],W=[[320,568],[375,667],[390,844],[430,932],[768,1024],[1024,768],[1440,900],[844,390]];

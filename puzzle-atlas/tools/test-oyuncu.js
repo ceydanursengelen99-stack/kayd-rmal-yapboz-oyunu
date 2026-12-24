@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-oyuncu.js <1-6> — beş ayrı oyuncu gibi baştan sona oynar: yalnızca ekrandaki düğmelere ve parçalara basar.
 // 1 yeni başlayan, 2 maratoncu (yılbaşı gecesi), 3 sabırsız (rastgele), 4 düellocu, 5 eski oyuncu, 6 aksilikler. Sunucu: python3 -m http.server 8123
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium,devices}=require('playwright');const who=process.argv[2],T0=Date.now();let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};

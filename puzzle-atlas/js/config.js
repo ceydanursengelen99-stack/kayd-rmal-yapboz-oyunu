@@ -18,6 +18,12 @@ const CFG = {
   },
   // Aynı bölümde üst üste bu kadar kaybedince yeni denemede ek hamle ve süre (oran). Karşılıksızdır, puana çevrilmez.
   help: { from: 2, step: .1, max: .3, least: 3 },
+  // Bölüme başlarken seçilen zorluk. ease: puana çevrilmeyen ek hamle, mv: hamle hakkı çarpanı (cap: en çok bu katsayı), tm: süre çarpanı (0 = süresiz)
+  zorluk: [
+    { name: 'Kolay', d: 'Süre yok, bol hamle', ease: .35, mv: 1, tm: 0, gold: 1 },
+    { name: 'Orta', d: 'Dengeli hamle ve süre', ease: 0, mv: 1, tm: 1, gold: 1 },
+    { name: 'Zor', d: 'Az hamle, kısa süre, 1,5 kat altın', ease: 0, mv: .88, cap: 2, tm: .75, gold: 1.5 },
+  ],
   // Süre (saniye). Yalnızca oynarken akar: pencere açıkken, resim gösterilirken ve sekme arkadayken durur.
   // Her yeni tahta boyunda süre önce bollaşır, sonra yavaşça kısalır.
   time: no => no <= 5 ? 180 : no <= 10 ? 240 : no <= 14 ? 225 : no <= 20 ? 360 : no <= 27 ? 345 : no <= 35 ? 330 : no <= 40 ? 540 : no <= 45 ? 520 : 500,

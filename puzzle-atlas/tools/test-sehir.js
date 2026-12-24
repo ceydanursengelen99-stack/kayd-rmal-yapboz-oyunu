@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-sehir.js <kural|akis|ekran> — altınla canlanan şehirler, günlük gelir ve Taş Atölyesi. Sunucu: python3 -m http.server 8123
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium}=require('playwright'),part=process.argv[2];let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch(),V=(p,f,a)=>p.evaluate(f,a),lv=(n,c='tr')=>Object.fromEntries([...Array(n)].map((_,i)=>[c+'-'+(i+1),{best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1}]));

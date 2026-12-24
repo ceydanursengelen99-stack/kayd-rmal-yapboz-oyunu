@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-ozelui.js <oyna|joker|ekran> — özel bölümler gerçek ekranda. Sunucu: python3 -m http.server 8123
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium}=require('playwright'),part=process.argv[2];let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch(),V=(p,f,a)=>p.evaluate(f,a),all={rot:1,miss:1,mem:1,blind:1,lock:1,time:1,perf:1};

@@ -264,3 +264,14 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - `tools/test-meydan.js`: 100 bölümün hepsinde bağlantı aynı tahtayı kuruyor; iki ayrı tarayıcı arasında gönder, oyna, cevap ver döngüsü gerçek sürüklemeyle denendi; 7 ekran boyunda pencereler sığıyor.
 - Oyun Claude adresindeyken bağlantı `CFG.page` adresini, kendi sitendeyken sitenin adresini kullanır. Bağlantının yayındaki Claude sayfasında ve gerçek WhatsApp'ta açılması buradan denenemedi.
 - 1-23. gruplar ve altı oyuncu denemesi çalıştırıldı. Kaydırma hızı testi başka testlerle aynı anda koşunca kaldı, tek başına geçti. Kesim testinde gr-34 görselinde bilinen küçük ölçüm sapması sürüyor (4/720).
+
+## V4.7 — Kısa kodla düello, zorluk seçimi, fotoğraf sırası
+
+- **Kısa kod:** Düello sayfasında "Düello kodu oluştur" 6 haneli bir kod verir (ABC-234). Arkadaş kodu yazınca ya da bağlantıya dokununca aynı görsel, dizilim, hamle hakkı ve süre açılır (`js/duel.js` içinde `Room`). Kod tahtanın kendisidir, sunucu gerekmez.
+- Bitince 8 haneli sonuç kodu çıkar; iki taraf birbirinin kodunu girince puan, süre ve hamle karşılaştırılır. Rakibin hamleleri canlı görünmez, bunun için sunucu gerekir.
+- **Zorluk:** Bölüm ana menüden ya da haritadan açılınca Kolay, Orta, Zor sorulur. Kolay: süre yok, ek hamle. Orta: önceki kurallar. Zor: az hamle, dörtte üç süre, 1,5 kat altın. Yarım kalan bölümde ayrıca "Devam et" çıkar; "Sonraki bölüm" sormadan aynı zorlukla başlar.
+- **Fotoğraf sırası:** 100 fotoğraf parça benzerliği, ayrıntı azlığı ve tekrar eden desene göre ölçüldü (`tools/zorluk-foto.py`), ilk 10 bölüm elle seçildi. Bölüm kimlikleri aynı kaldığı için yıldız, altın ve ilerleme korunur; eski oyuncunun bitirdiği bölümde başka bir fotoğraf görünebilir.
+- `tools/test-oda.js`: 600 kod, 300 sonuç kodu, iki tarayıcı arasında baştan sona düello, üç zorluk ve 7 ekran boyu. Öteki testlerde zorluk sorusunu `tools/orta.js` "Orta" ile yanıtlar.
+- 24 grup ve altı oyuncu denemesi çalıştırıldı. Çıkan hatalar düzeltilip ilgili gruplar yeniden geçti: sıradan 8 harfli bir kelime sonuç kodu sanılıyordu, sonuç kodunun sağlaması zayıftı (256'da 1, şimdi 4096'da 1).
+- Grup 4 (parça kesimi) 3.588 parçanın 5'inde ölçüm uyarısı veriyor. Kareler gözle bakıldı, kesim doğru; fark taşın çerçevesinden geliyor.
+- Denenmedi: gerçek telefon, Safari, Firefox, WhatsApp, claude.ai üzerindeki yayında bağlantının açılması.

@@ -1,3 +1,4 @@
+require('./orta');
 // node tools/test-dokunus.js — kaydırma hissi ve ipucu, gerçek ekranda. Sunucu: python3 -m http.server 8123
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844}}),V=(f,a)=>p.evaluate(f,a),W=t=>p.waitForTimeout(t);p.setDefaultTimeout(9000);p.on('pageerror',e=>ok(false,'sayfa hatası '+e.message));

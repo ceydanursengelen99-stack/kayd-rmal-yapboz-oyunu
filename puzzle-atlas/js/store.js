@@ -3,7 +3,7 @@ const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
   fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: Object.fromEntries(Object.entries(CFG.jokers).map(([k, j]) => [k, j.start])),
     levels: {}, endless: { best: 0, assisted: 0, cb: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
-    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false } }),
+    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false, zor: 1 } }),
   today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
   // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
   mend(f, o) {
@@ -15,6 +15,7 @@ const store = {
     const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
     r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
     if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
+    if (r.set && ![0, 1, 2].includes(r.set.zor)) r.set.zor = 1;
     if (r.ch) r.ch = keep(r.ch, Chal.clean);
     if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
@@ -82,12 +83,12 @@ const store = {
   maxCombo: () => Math.max(store.S.endless.cb || 0, ...Object.values(store.S.levels).map(r => r.cb || 0), 0),   // yardımsız oyunlardaki en uzun kombo
   record: () => Math.max(0, ...LEVELS.map(l => store.best(l.id, true))),   // genel rekor: yardımsız
 
-  winLevel(l, r) {
+  winLevel(l, r, z = 1) {
     const news = store.personal(l, r), S = store.S, G = CFG.gold, old = S.levels[l.id], first = !old, key = r.assisted ? 'assisted' : 'best';
     const rec = old || { best: 0, assisted: 0, stars: 0, date: store.today(), plays: 0 };
     const isRecord = r.total > rec[key], overall = !r.assisted && r.total > store.record();
     let gold = G.base + G.perStar * r.stars; gold = first ? gold + G.firstClear : Math.round(gold * G.replay);
-    if (isRecord && !first) gold += G.record;
+    if (isRecord && !first) gold += G.record; gold = Math.round(gold * CFG.zorluk[z].gold);
     S.levels[l.id] = { ...rec, ...news.rec, [key]: Math.max(rec[key], r.total), stars: Math.max(rec.stars, r.stars), plays: rec.plays + 1 };
     S.gold += gold; S.runs.level = null; const c = COUNTRIES.find(c => c.code === l.country), full = first && store.countryDone(c); if (full) Meta.cheer({ k: 'stamp', code: c.code });
     const m = Meta.done({ mode: 'level', id: l.id, title: l.title, score: r.total, stars: r.stars, spent: r.spent, used: r.used, assisted: r.assisted, combo: r.maxCombo, record: isRecord && rec[key] > 0, recText: overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru' });

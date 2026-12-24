@@ -1,3 +1,4 @@
+require('./orta');
 // Her müzik temasını ve ses efektini tarayıcıda çalar, ses düzeyini ölçer. Sunucu: 8123
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const half=process.argv[2];

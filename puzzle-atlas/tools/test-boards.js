@@ -1,3 +1,4 @@
+require('./orta');
 // Sıralama, oyuncu kodu ve hafta sonu testi; Firebase yerel sürümü gerekir (bkz. test-net.js)
 const {chromium}=require('playwright');let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};const PRJ='demo-atlas',FB='http://127.0.0.1:8085',AU='http://127.0.0.1:9099';
 const cfg=`const ONLINE={key:'k',project:'${PRJ}',auth:'${AU}/identitytoolkit.googleapis.com',token:'${AU}/securetoken.googleapis.com',db:'${FB}'};`,SH=process.env.SHOTS||'/tmp/pa-shots/n-';

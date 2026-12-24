@@ -739,7 +739,7 @@ const SHEETS = [['tr', LEVELS.filter(l => l.country === 'tr')], ['gr', LEVELS.fi
 const CELL = {}; for (const [s, L] of SHEETS) L.forEach((l, i) => CELL[l.id] = [s, i % 10, i / 10 | 0]);
 // Tek bir küçük görsel: <img src=${BLANK} style=${mini(l)}/>
 const BLANK = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22/%3E';
-const mini = l => { const [s, x, y] = CELL[l.id]; return { backgroundImage: `url("img/t/${s}.jpg")`, backgroundPosition: `${x / 9 * 100}% ${y / 4 * 100}%`, backgroundSize: '1000% 500%' }; };
+const mini = l => { const [s, x, y] = CELL[l.pic || l.id]; return { backgroundImage: `url("img/t/${s}.jpg")`, backgroundPosition: `${x / 9 * 100}% ${y / 4 * 100}%`, backgroundSize: '1000% 500%' }; };
 // Yayından kaldırılan görseller ve yerlerine gelenler. Eski kayıtlar ve düello kodları yenisini açar.
 const SWAP = {"x-eiffel-7": "x-eiffel-2",
   "x-grandpl-10": "x-etretat-3",
@@ -754,5 +754,14 @@ const SWAP = {"x-eiffel-7": "x-eiffel-2",
   "x-mim8-6": "x-bath-0",
   "x-tur9-6": "x-lofot-0"};
 
-// Görselin kendi zorluğu (0 kolay, 9 zor): parçaların renkçe benzerliği ve ayrıntı azlığından ölçüldü. Sonsuz Mod sıralamasında kullanılır.
-const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":4,"tr-6":5,"tr-7":1,"tr-8":0,"tr-9":5,"tr-10":3,"tr-11":7,"tr-12":3,"tr-13":1,"tr-14":2,"tr-15":2,"tr-16":6,"tr-17":3,"tr-18":3,"tr-19":5,"tr-20":9,"tr-21":2,"tr-22":7,"tr-23":7,"tr-24":8,"tr-25":7,"tr-26":3,"tr-27":5,"tr-28":8,"tr-29":1,"tr-30":8,"tr-31":4,"tr-32":9,"tr-33":1,"tr-34":4,"tr-35":5,"tr-36":1,"tr-37":3,"tr-38":3,"tr-39":2,"tr-40":5,"tr-41":3,"tr-42":5,"tr-43":8,"tr-44":0,"tr-45":6,"tr-46":9,"tr-47":4,"tr-48":6,"tr-49":0,"tr-50":5,"gr-1":0,"gr-2":0,"gr-3":0,"gr-4":4,"gr-5":8,"gr-6":0,"gr-7":4,"gr-8":2,"gr-9":6,"gr-10":0,"gr-11":6,"gr-12":9,"gr-13":4,"gr-14":1,"gr-15":2,"gr-16":3,"gr-17":2,"gr-18":8,"gr-19":1,"gr-20":7,"gr-21":6,"gr-22":7,"gr-23":1,"gr-24":6,"gr-25":4,"gr-26":8,"gr-27":7,"gr-28":2,"gr-29":1,"gr-30":8,"gr-31":5,"gr-32":1,"gr-33":4,"gr-34":9,"gr-35":2,"gr-36":9,"gr-37":6,"gr-38":9,"gr-39":6,"gr-40":7,"gr-41":7,"gr-42":9,"gr-43":8,"gr-44":7,"gr-45":8,"gr-46":9,"gr-47":5,"gr-48":9,"gr-49":4,"gr-50":3};
+// Görselin kendi zorluğu (0 kolay, 9 zor): parçaların renkçe benzerliği ve ayrıntı azlığından ölçüldü. Bölüm sırasında, hamle hakkında ve Sonsuz Mod’da kullanılır. Tekrar eden desenler (çini, halı) elle yükseltildi.
+const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":8,"tr-6":5,"tr-7":1,"tr-8":0,"tr-9":5,"tr-10":6,"tr-11":7,"tr-12":3,"tr-13":1,"tr-14":2,"tr-15":2,"tr-16":6,"tr-17":3,"tr-18":3,"tr-19":5,"tr-20":9,"tr-21":2,"tr-22":7,"tr-23":7,"tr-24":8,"tr-25":7,"tr-26":3,"tr-27":5,"tr-28":8,"tr-29":1,"tr-30":8,"tr-31":4,"tr-32":9,"tr-33":1,"tr-34":4,"tr-35":5,"tr-36":1,"tr-37":3,"tr-38":3,"tr-39":2,"tr-40":5,"tr-41":3,"tr-42":5,"tr-43":8,"tr-44":0,"tr-45":6,"tr-46":9,"tr-47":4,"tr-48":6,"tr-49":0,"tr-50":5,"gr-1":0,"gr-2":0,"gr-3":0,"gr-4":4,"gr-5":8,"gr-6":0,"gr-7":4,"gr-8":2,"gr-9":6,"gr-10":0,"gr-11":6,"gr-12":9,"gr-13":4,"gr-14":1,"gr-15":2,"gr-16":3,"gr-17":2,"gr-18":8,"gr-19":1,"gr-20":7,"gr-21":6,"gr-22":7,"gr-23":1,"gr-24":6,"gr-25":4,"gr-26":8,"gr-27":7,"gr-28":2,"gr-29":1,"gr-30":8,"gr-31":5,"gr-32":1,"gr-33":4,"gr-34":9,"gr-35":2,"gr-36":9,"gr-37":6,"gr-38":9,"gr-39":6,"gr-40":7,"gr-41":7,"gr-42":9,"gr-43":8,"gr-44":7,"gr-45":8,"gr-46":9,"gr-47":5,"gr-48":9,"gr-49":4,"gr-50":3};
+
+// Bölümlerin fotoğraf sırası: kolaydan zora (parçaların birbirine benzerliği, ayrıntı azlığı ve tekrar eden desen; tools/zorluk-foto.py).
+// Bölüm kimliği (tr-5) yerinde kalır, yalnızca hangi fotoğrafın geldiği değişir; böylece yıldızlar ve ilerleme korunur. l.pic: fotoğrafın kimliği.
+const SIRA = {
+  tr: '1 7 49 15 13 33 39 37 2 36 12 44 34 17 21 29 35 3 18 31 8 47 14 27 38 4 42 41 6 19 40 22 26 48 50 9 30 20 45 10 24 25 43 16 28 23 11 46 32 5',
+  gr: '3 10 2 1 6 23 14 19 28 32 50 33 35 25 29 15 16 44 17 20 7 41 49 8 47 18 27 21 34 11 45 24 13 39 9 31 26 37 4 43 40 30 48 22 46 36 5 38 42 12',
+};
+{ const P = Object.fromEntries(LEVELS.map(l => [l.id, { img: l.img, title: l.title, place: l.place, cats: l.cats, fact: l.fact, pic: l.id, z: ZOR[l.id] }]));
+  for (const c in SIRA) SIRA[c].split(' ').forEach((k, i) => { const { z, ...p } = P[c + '-' + k], l = LEVELS.find(l => l.id === `${c}-${i + 1}`); Object.assign(l, p); ZOR[l.id] = z; }); }
