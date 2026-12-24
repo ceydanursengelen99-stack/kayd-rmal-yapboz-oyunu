@@ -199,7 +199,7 @@ function GameScreen(P) {
     window.PA_GAME = R;                      // otomatik testler için
     const snap = () => { const r = store.S.runs[RK]; if (r) { r.game = R.g.toJSON(); r.at = Date.now(); store.quiet(); } };   // süre dahil son hâli sakla
     let last = performance.now(), saved = last;
-    const drop = mode === 'canli' ? Live.hold(P.code, P.host) : null;
+    const drop = mode === 'canli' ? Live.hold(P.code, P.host, P.bot) : null;
     const clock = setInterval(() => {        // süre yalnızca gerçekten oynanırken akar
       if (mode === 'canli') liveTick();
       if (R.away || !['won', 'lost'].includes(R.phase) && !own()) return; const now = performance.now(), raw = (now - last) / 1000, dt = Math.min(1, raw), g = R.g; last = now;
@@ -293,7 +293,7 @@ function OverSheet({ r, out, go, open, again }) {
     <p class=${'huge ' + CFG.tint(r.score)} id="total"><${Count} v=${r.score} from=${0} ms=${1200}/></p>
     ${n > 0 ? html`<div class="solved" id="solved" aria-label=${n + ' fotoğraf çözüldü'}>${r.ids.slice(-7).map((id, i) => html`<img key=${i} src=${BLANK} style=${mini(PIC(id))} alt=${PIC(id).title}/>`)}${n > 7 && html`<b>+${n - 7}</b>`}</div>` : html`<p>Bu kez ilk fotoğraf tamamlanmadı. Köşe parçalarından başlamak işini kolaylaştırır.</p>`}
     <dl class="sum"><div><dt>Fotoğraf</dt><dd>${n}</dd></div><div><dt>En yüksek kombo</dt><dd id="ovcombo">${r.maxCombo}</dd></div><div><dt>Hamle</dt><dd>${r.used}</dd></div><div><dt>Süre</dt><dd>${mmss(r.spent)}</dd></div><div><dt>Altın</dt><dd class="g"><${I3} k="coin" s=${20}/>+${out.gold}</dd></div><div><dt>Deneyim</dt><dd>+${out.xp}</dd></div></dl>
-    <button class="cta" id="again" onClick=${again}><${Icon} k="retry"/> Tekrar oyna</button>
+    <button class="cta" id="tozen" onClick=${() => go('zen')}><${Icon} k="play"/> Serbest Oyun’a geç</button>
     <div class="row"><button class="sec" id="tohome" onClick=${() => go('menu')}><${Icon} k="back"/> Ana menü</button>${n > 0 && html`<button class="sec" id="share" onClick=${() => open({ k: 'share', card: endlessCard(r) })}><${Icon} k="share"/> Paylaş</button>`}</div></div></div>`;
 }
 
@@ -326,5 +326,5 @@ const Goals = ({ g, mode, D }) => {
   const S = CFG.score, R = CFG.race, lim = [CFG.star3(g.par), CFG.star2(g.par, g.budget), g.budget], now = lim.findIndex(x => g.used <= x);
   const rows = mode === 'level' ? null : D?.zen ? [['Süre ve hamle', 'sınırsız'], ['Yardımlar', 'serbest']] : mode === 'canli' ? [['Kazanan', 'ilk bitiren'], ['Süre dolarsa', 'önde olan'], ['Hamle', 'sınırsız']] : mode === 'meydan' ? [['Kazanan', 'az hamle'], ['Eşitlikte', 'az süre']] : mode === 'daily' || mode === 'code' || mode === 'tour' ? [['Tamamlama', num(R.done)], ['Kalan her hamle', '+' + R.perMove], ['Kalan her saniye', '+' + R.perSecond]]
     : mode === 'endless' ? [['Her görsel', '+' + num(S.complete)], ['Yeni bağlantı', '+' + S.links[1]], ['Kombo', `en çok ×${S.comboMax}`]] : mode === 'level' || mode === 'duel' ? [['Yeni bağlantı', '+' + S.links[1]], ['Kombo', `en çok ×${S.comboMax}`]] : [['Kalan hamle ve süre', 'yıldızı belirler']];
-  return html`<aside class="goals">${rows ? html`<h3>${D?.zen ? 'Zen' : mode === 'canli' ? 'Kurallar' : 'Puanlama'}</h3>${rows.map(([a, b]) => html`<p key=${a}><span>${a}</span><b>${b}</b></p>`)}` : html`<h3>Yıldız hedefi</h3>${[3, 2, 1].map((k, i) => html`<p key=${k} class=${i === now ? 'on' : i < now ? 'off' : ''}><span class="stars">${[1, 2, 3].map(j => html`<${I3} key=${j} k="star" s=${22} c=${j > k ? 'dim' : ''}/>`)}</span><b>${lim[i]} hamle</b></p>`)}<h3>Bonuslar</h3><p><span>Kalan her hamle</span><b>+${S.perMoveLeft}</b></p>${g.time !== null && html`<p><span>Kalan her saniye</span><b>+${S.perSecond}</b></p>`}<p class=${g.assisted ? 'off' : ''}><span>Yardımsız çözüm</span><b>+${S.clean}</b></p>`}</aside>`;
+  return html`<aside class="goals">${rows ? html`<h3>${D?.zen ? 'Serbest oyun' : mode === 'canli' ? 'Kurallar' : 'Puanlama'}</h3>${rows.map(([a, b]) => html`<p key=${a}><span>${a}</span><b>${b}</b></p>`)}` : html`<h3>Yıldız hedefi</h3>${[3, 2, 1].map((k, i) => html`<p key=${k} class=${i === now ? 'on' : i < now ? 'off' : ''}><span class="stars">${[1, 2, 3].map(j => html`<${I3} key=${j} k="star" s=${22} c=${j > k ? 'dim' : ''}/>`)}</span><b>${lim[i]} hamle</b></p>`)}<h3>Bonuslar</h3><p><span>Kalan her hamle</span><b>+${S.perMoveLeft}</b></p>${g.time !== null && html`<p><span>Kalan her saniye</span><b>+${S.perSecond}</b></p>`}<p class=${g.assisted ? 'off' : ''}><span>Yardımsız çözüm</span><b>+${S.clean}</b></p>`}</aside>`;
 };

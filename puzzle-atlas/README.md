@@ -5,7 +5,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - `js/levels.js` ülkeler ve bölümler (yeni içerik yalnızca buraya eklenir)
 - `js/engine.js` saf oyun kuralları, `js/board.js` tahta ve sürükleme, `js/game-screen.js` oyun ekranı, `js/app.js` diğer ekranlar
 - `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
-- `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` kodla düello
+- `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` düello: kodla, canlı oda (`Live`) ve bilgisayara karşı (`Bot`; hızı `PACE`)
 - `css/style.css` yerleşim, `css/tema.css` renk ve 3D görünüm, `js/cizim.js` logo, gezgin avatarları ve 3D simgeler (`img/ui/ikon.webp`)
 - `css/globix.css` GLOBIX görünümü (başında menü, pasaport ve lig kuralları); `js/yol.js` ülke yolundaki bölge çizimleri; simgeleri üretme `tools/ikon.js`
 - Minyatür şehirler: `tools/3b/sehir.py` (30 şehir ve 6 ülke sahnesi), haritaya `ulke.py` içindeki `SEH` sırasıyla yerleşir; tabelaları `js/yol.js` `cities` çizer, ikisinin sırası aynı olmalı. Dünya haritasındaki 8 ülke minyatürü `tools/3b/ulkemini.py` → `img/ui/ulkeler.webp`, zemin `tools/3b/dunya.py`
@@ -22,7 +22,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `24` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `25` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.

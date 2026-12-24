@@ -81,7 +81,16 @@ const Special = {
   preview: (m, n) => m.includes('mem') ? 3000 + n * 600 : CFG.previewMs,
 };
 const ZEN = { doga: 'Doğa', sehir: 'Şehirler', mimari: 'Mimari', hayvan: 'Hayvanlar', cicek: 'Çiçekler', sanat: 'Sanat' };
-const Zen = { SIZES: [3, 4, 5, 6, 8], def: (id, n) => ({ mode: 'zen', key: `zen:${id}:${n}`, level: PIC(id), n, mech: [], seed: Math.random() * 2 ** 32 >>> 0, zen: true, preview: 1600 }), saved: () => Object.entries(store.S.runs).filter(([k, r]) => k.startsWith('zen:') && r && PIC(k.split(':')[1])).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)) };
+// Serbest oyun (eski Zen ve Sonsuz). total: koleksiyondaki görsel sayısı, hep artar; run: ayrılmadan üst üste bitirilenler
+const Zen = {
+  SIZES: [3, 4, 5, 6, 8], run: 0, GOALS: [[10, 50], [25, 100], [50, 200], [100, 400], [250, 800], [500, 1500], [1000, 3000]],
+  total: () => Object.values(store.S.zen.done).reduce((s, o) => s + Object.values(o).reduce((a, b) => a + b, 0), 0),
+  goal: () => Zen.GOALS[store.S.zen.goal || 0],
+  // Bu boyda henüz bitirilmemiş bir görsel: önce seçili konudan, sonra ötekilerden; hepsi bittiyse herhangi biri
+  next(n, not) { const Z = store.S.zen, c = Z.cat || 'doga', all = k => POOL('z:' + k).filter(l => l.id !== not), neu = L => L.filter(l => !Z.done[l.id]?.[n] && !store.S.runs[`zen:${l.id}:${n}`]), L = [neu(all(c)), neu(Object.keys(ZEN).flatMap(all)), all(c)].find(x => x.length); return L[Math.random() * L.length | 0].id; },
+  done(out) { const Z = store.S.zen; Zen.run++; out.total = Zen.total(); out.run = Zen.run; out.newBest = Zen.run > (Z.best || 0) && Z.best > 0; Z.best = Math.max(Z.best || 0, Zen.run); out.best = Z.best; for (let g; (g = Zen.goal()) && out.total >= g[0];) { Z.goal = (Z.goal || 0) + 1; out.gold += g[1]; out.news.push(`${g[0]} görsellik koleksiyon: ${num(g[1])} altın`); } },
+  def: (id, n) => ({ mode: 'zen', key: `zen:${id}:${n}`, level: PIC(id), n, mech: [], seed: Math.random() * 2 ** 32 >>> 0, zen: true, preview: 1600 }), saved: () => Object.entries(store.S.runs).filter(([k, r]) => k.startsWith('zen:') && r && PIC(k.split(':')[1])).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)),
+};
 
 const Modes = {
   REF: { 3: 45, 4: 110, 5: 220, 6: 360, 8: 900 },
@@ -133,7 +142,7 @@ const Modes = {
     } else if (d.mode === 'meydan') {
       r = Modes.race(g); r.s = 0; out.gold = Chal.mine(d.ch, r, won);
     } else if (d.mode === 'zen') {
-      r = { p: 100, s: 0, t: Math.round(g.spent), m: g.used, stars: 0 }; const Z = S.zen.done[d.level.id] ||= {}; out.first = !Z[d.n]; Z[d.n] = (Z[d.n] || 0) + 1; out.gold = out.first ? 10 + d.n * 2 : 3;
+      r = { p: 100, s: 0, t: Math.round(g.spent), m: g.used, stars: 0 }; const Z = S.zen.done[d.level.id] ||= {}; out.first = !Z[d.n]; Z[d.n] = (Z[d.n] || 0) + 1; out.gold = out.first ? 10 + d.n * 2 : 3; Zen.done(out);
     } else { r = Modes.race(g); Duel.mine(d, r); if (won) out.gold = 20; }
     if (won && d.level.set) S.pics[d.level.id] ||= store.today();
     S.gold += out.gold - (d.mode === 'daily' && won ? out.gold : 0);      // günlük ödül winDaily içinde eklendi

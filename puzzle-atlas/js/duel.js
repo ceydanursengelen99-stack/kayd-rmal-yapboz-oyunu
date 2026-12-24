@@ -93,20 +93,20 @@ const Room = {
   },
   invite: e => `GLOBIX’te düello yapalım! ${SIZES[e.n][0]}, ${e.n}×${e.n}. Düello kodu: ${Room.show(e.rk)}\nDokun, aynı tahta açılsın: ${Chal.base()}#d-${e.rk.toLowerCase()}`,
   reply: (e, c) => `GLOBIX düellomuz (${Room.show(e.rk)}): ${e.me.p === 100 ? `${e.me.m} hamlede bitirdim, ${num(e.me.s)} puan` : `%${e.me.p} tamamladım`}. Sonuç kodum: ${c}`,
-  boot() { const h = location.hash; if (!/^#d-/i.test(h)) { const x = Live.saved(); return x && !Live.c ? { oda: x.c, host: x.host } : null; } try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Room.take(h) || { err: 'Düello bağlantısı eksik ya da bozuk.' }; },
+  boot() { const h = location.hash; if (!/^#d-/i.test(h)) { const x = Live.saved(); return x && !Live.c ? { oda: x.c, host: x.host, bot: x.bot } : null; } try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Room.take(h) || { err: 'Düello bağlantısı eksik ya da bozuk.' }; },
 };
 
 // Canlı oda (js/online.js CANLI doluysa): oda/{kod} altında iki oyuncunun durumu (a: kuran, b: gelen) ve her oyunun başlangıcı ile kazananı durur.
 // s: 0 hazır, 1 oynuyor, 2 bitirdi, 3 süresi doldu, 4 ayrıldı. Kazananı ilk yazan belirler, sunucu ikinci yazıyı kabul etmez.
 const Live = {
-  WAIT: 3500, LOOK: 3100, c: '', es: null, d: null, off: 0, ok: false, held: 0, SES: 'pa-oda',      // WAIT: 3-2-1, LOOK: resme bakma süresi
+  WAIT: 3500, LOOK: 3100, c: '', es: null, d: null, off: 0, ok: false, held: 0, bot: null, SES: 'pa-oda',      // WAIT: 3-2-1, LOOK: resme bakma süresi
   draw() { store.subs.forEach(f => f()); }, url: p => `${CANLI}/oda/${Live.c}${p}.json`, now: () => Date.now() + Live.off,
   // Ekran açıkken odada tutar; oda ve oyun ekranı kapanınca birkaç saniye sonra odadan çıkılır
-  hold(c, host) { if (!CANLI || !c) return () => {}; Live.held++; clearTimeout(Live.bye); if (Live.c !== c) { Live.stop(); Live.c = c; Live.host = host; Live.me = { s: 0, k: 0, m: 0, i: 0, rd: 0, ...(host && { g: 3 }) }; Live.keep(); Live.listen(); } return () => { Live.held--; clearTimeout(Live.bye); Live.bye = setTimeout(() => Live.held || Live.leave(), 2500); }; },
-  keep() { try { sessionStorage.setItem(Live.SES, JSON.stringify({ c: Live.c, host: Live.host, t: Date.now() })); } catch {} },
-  saved() { try { const x = JSON.parse(sessionStorage.getItem(Live.SES)); return CANLI && x && Date.now() - x.t < 36e5 && Room.parse(x.c) ? x : null; } catch { return null; } },
-  leave() { if (!Live.c) return; if (Live.seat) { const b = Live.body({ s: 4 }); fetch(Live.url('/' + Live.seat), { method: 'PUT', body: b, keepalive: true }).catch(() => {}); } for (const k in store.S.runs) if (k.startsWith('canli:')) delete store.S.runs[k]; try { sessionStorage.removeItem(Live.SES); } catch {} Live.stop(); store.quiet(); },
-  stop() { Live.es?.close(); clearTimeout(Live.re); clearInterval(Live.beat); clearTimeout(Live.wt); Object.assign(Live, { c: '', es: null, d: null, ok: false, me: null, want: 0, seat: '', sent: 0, t: 0, dec: -1, st: -1 }); },
+  hold(c, host, bot) { const b = bot >= 0; if (!c || !CANLI && !b) return () => {}; Live.held++; clearTimeout(Live.bye); if (Live.c !== c) { const old = Live.saved(); Live.stop(); Live.c = c; Live.host = host || b; Live.me = { s: 0, k: 0, m: 0, i: 0, rd: 0, ...(Live.host && { g: 3 }) }; if (b) Bot.sit(bot, old?.c === c && old.d); else { Live.keep(); Live.listen(); } } return () => { Live.held--; clearTimeout(Live.bye); Live.bye = setTimeout(() => Live.held || Live.leave(), Live.bot !== null && !Live.r(0) ? 0 : 2500); }; },
+  keep() { try { sessionStorage.setItem(Live.SES, JSON.stringify({ c: Live.c, host: Live.host, t: Date.now(), ...(Live.bot !== null && { bot: Live.bot, d: Live.d }) })); } catch {} },
+  saved() { try { const x = JSON.parse(sessionStorage.getItem(Live.SES)); return x && (CANLI || x.bot >= 0) && Date.now() - x.t < 36e5 && Room.parse(x.c) ? x : null; } catch { return null; } },
+  leave() { if (!Live.c) return; if (Live.seat && Live.bot === null) { const b = Live.body({ s: 4 }); fetch(Live.url('/' + Live.seat), { method: 'PUT', body: b, keepalive: true }).catch(() => {}); } for (const k in store.S.runs) if (k.startsWith('canli:')) delete store.S.runs[k]; try { sessionStorage.removeItem(Live.SES); } catch {} Live.stop(); store.quiet(); },
+  stop() { Live.es?.close(); clearTimeout(Live.re); clearInterval(Live.beat); clearTimeout(Live.wt); Object.assign(Live, { bot: null, c: '', es: null, d: null, ok: false, me: null, want: 0, seat: '', sent: 0, t: 0, dec: -1, st: -1 }); },
   listen() {
     const c = Live.c; Live.es?.close(); const es = Live.es = new EventSource(Live.url('')), take = (ev, merge) => {
       if (Live.c !== c || Live.es !== es) return; const { path, data } = JSON.parse(ev.data), P = path.split('/').filter(Boolean), last = P.pop(); let o = Live.d ||= {};
@@ -117,7 +117,7 @@ const Live = {
     es.addEventListener('put', ev => take(ev)); es.addEventListener('patch', ev => take(ev, 1)); es.onerror = () => { if (Live.c !== c || Live.es !== es) return; Live.ok = false; Live.draw(); if (es.readyState === 2) { clearTimeout(Live.re); Live.re = setTimeout(() => Live.c === c && Live.listen(), 3000); } };
     clearInterval(Live.beat); Live.beat = setInterval(() => { if (!document.hidden) Live.say({}); Live.draw(); }, 8000);
   },
-  wake() { if (!Live.c || !CANLI) return; if (document.hidden) { Live.hid = Date.now(); return; } if (!Live.ok || Date.now() - (Live.hid || Date.now()) > 15000) Live.listen(); Live.say({}); },
+  wake() { if (!Live.c || !CANLI || Live.bot !== null) return; if (document.hidden) { Live.hid = Date.now(); return; } if (!Live.ok || Date.now() - (Live.hid || Date.now()) > 15000) Live.listen(); Live.say({}); },
   // Oturacağım yer: kuran a, gelen b. Gelen, kuran odadaysa oturabilir.
   spot() { const D = Live.d, u = Duel.me(), free = x => !x || x.u === u || x.s === 4 || Live.now() - x.t > 6e5; return Live.host ? (free(D.a) ? 'a' : '') : D.a && D.a.u !== u && free(D.b) ? 'b' : ''; },
   sync() {
@@ -129,7 +129,7 @@ const Live = {
   },
   full: () => !!Live.d && !Live.seat && !Live.spot() && !!Live.d.a, empty: () => !!Live.d && !Live.host && !Live.d.a,
   rival: () => Live.d && !Live.full() ? Live.d[Live.host ? 'b' : 'a'] || null : null,
-  here: () => { const r = Live.rival(); return !!r && r.s !== 4 && Live.now() - r.t < 25000; },
+  here: () => { const r = Live.rival(); return !!r && r.s !== 4 && (Live.bot !== null || Live.now() - r.t < 25000); },
   r: i => Live.d?.r?.['g' + i], next() { let i = 0; while (Live.r(i)?.win) i++; return i; },
   games: () => Live.d?.a?.g || 3,
   // Maçın durumu: a ve b'nin aldığı oyunlar; over: maç bitti, kazanan a, b ya da t
@@ -139,25 +139,49 @@ const Live = {
   endAt: i => { const go = Live.r(i)?.go; return go ? go - Live.off + Live.WAIT + Live.LOOK + CFG.duel[Room.parse(Live.c).n].time * 1000 : 0; },
   body: o => JSON.stringify({ u: Duel.me(), n: String(store.S.name || 'Gezgin').slice(0, 20), av: store.S.prof.av || 0, lv: Meta.level(), ...Live.me, ...o, t: { '.sv': 'timestamp' } }),
   // En son durumu yollar; arka arkaya hamlelerde saniyede bir istekle yetinir
-  say(o) { if (!CANLI || !Live.c || !Live.me) return; Object.assign(Live.me, o); if (!Live.d) return; Live.want = 1; Live.send(); },
+  say(o) { if (Live.bot !== null) return Bot.say(o); if (!CANLI || !Live.c || !Live.me) return; Object.assign(Live.me, o); if (!Live.d) return; Live.want = 1; Live.send(); },
   async send() {
     if (Live.busy || !Live.want || !Live.c) return; const c = Live.c, wait = 800 - (Date.now() - (Live.last || 0)); clearTimeout(Live.wt); if (wait > 0) { Live.wt = setTimeout(Live.send, wait); return; }
     const s = Live.seat || Live.spot(); if (!s) { Live.want = 0; return; } Live.busy = 1; Live.want = 0; Live.last = Live.sent = Date.now(); let ok = 0;
     try { const x = await fetch(Live.url('/' + s), { method: 'PUT', body: Live.body() }); ok = x.ok || x.status === 401 || x.status === 400; } catch {}
     Live.busy = 0; if (Live.want || !ok && Live.c === c) { Live.want = 1; clearTimeout(Live.wt); Live.wt = setTimeout(Live.send, ok ? 300 : 2500); }
   },
-  async start(i) { if (Live.st === i) return true; Live.st = i; let ok = 0; try { const r = await fetch(Live.url(`/r/g${i}/go`), { method: 'PUT', body: '{".sv":"timestamp"}' }); ok = r.ok || r.status === 401; } catch {} if (!ok) Live.st = -1; return !!ok; },
+  async start(i) { if (Live.bot !== null) return Bot.start(i); if (Live.st === i) return true; Live.st = i; let ok = 0; try { const r = await fetch(Live.url(`/r/g${i}/go`), { method: 'PUT', body: '{".sv":"timestamp"}' }); ok = r.ok || r.status === 401; } catch {} if (!ok) Live.st = -1; return !!ok; },
   // Oyunu bitirir. how: f tamamladı, s süre doldu, q rakip ayrıldı. Bağlantı koparsa yazana kadar yeniden dener.
   async decide(i, how, me, t) {
     if (Live.dec === i) return; Live.dec = i; const c = Live.c, r = Live.rival(), rv = r?.i === i ? r : { k: 0, m: 0 }, my = Live.seat, ot = my === 'a' ? 'b' : 'a', s = how !== 's' || me.k > rv.k ? my : me.k < rv.k ? ot : 't';
     const b = JSON.stringify({ s, y: how, ['k' + my]: me.k, ['m' + my]: me.m, ['k' + ot]: how === 'f' ? Math.min(99, rv.k) : rv.k, ['m' + ot]: rv.m, t: Math.max(0, Math.round(t)) });
-    while (Live.c === c && !Live.r(i)?.win) { let x; try { x = await fetch(Live.url(`/r/g${i}/win`), { method: 'PUT', body: b }); } catch {} if (x && !x.ok && x.status !== 401 && x.status < 500) return; await new Promise(f => setTimeout(f, 1500)); }
+    if (Live.bot !== null) return Bot.win(i, JSON.parse(b)); while (Live.c === c && !Live.r(i)?.win) { let x; try { x = await fetch(Live.url(`/r/g${i}/win`), { method: 'PUT', body: b }); } catch {} if (x && !x.ok && x.status !== 401 && x.status < 500) return; await new Promise(f => setTimeout(f, 1500)); }
   },
   // Biten oyunu geçmişe yazar (bir kez)
   record(d, w) {
-    const id = `canli-${d.c}-${d.no}`, D = store.S.duels, r = Live.rival(), a = Live.seat, b = a === 'a' ? 'b' : 'a', f = x => ({ s: w['k' + x], t: w.t, m: w['m' + x], p: w['k' + x] }), res = w.s === 't' ? 't' : w.s === a ? 'w' : 'l'; if (D.fin[id]) return res;
+    if (Live.bot !== null) return Bot.record(d, w); const id = `canli-${d.c}-${d.no}`, D = store.S.duels, r = Live.rival(), a = Live.seat, b = a === 'a' ? 'b' : 'a', f = x => ({ s: w['k' + x], t: w.t, m: w['m' + x], p: w['k' + x] }), res = w.s === 't' ? 't' : w.s === a ? 'w' : 'l'; if (D.fin[id]) return res;
     Duel.log({ id, n: r?.n || 'Arkadaşın', u: r?.u || '', lv: d.level.id, size: d.n, me: f(a), them: f(b), r: res, d: store.today(), live: w.y }); if (r?.u) D.friends[r.u] ||= { n: r.n };
     if (res === 'w') store.S.gold += 10; Meta.done({ mode: 'canli', id: d.level.id, title: d.level.title, score: 0, spent: w.t, used: w['m' + a], lost: res !== 'w' }); store.save(); return res;
+  },
+};
+// Bilgisayar rakip: canlı odanın ikinci koltuğuna oturur, sunucu gerekmez. Bir insan gibi adım adım ilerler; ne zaman biteceği oyunun başında bellidir, oyuncuya göre değişmez.
+const Bot = {
+  N: { 4: 0, 5: 1, 6: 2 }, NAME: ['Kolay', 'Orta', 'Zor'], PACE: [.95, .8, .72], GOLD: [3, 6, 10],      // PACE: sürenin ortalama ne kadarında bitirir
+  sit(v, d) {
+    Object.assign(Live, { bot: v, seat: 'a', ok: true, off: 0 }); Live.d = d || { a: { g: 3 }, b: { u: 'BOT', n: 'Bilgisayar', bot: v, av: 0, lv: 0, s: 0, k: 0, m: 0, i: 0, rd: 0 }, r: {} };
+    if (d) { Live.me.g = d.a.g; Live.me.rd = d.a.rd || 0; } Bot.say({}); Live.beat = setInterval(Bot.think, 250); Live.draw();
+  },
+  say(o) { Object.assign(Live.me, o); const D = Live.d; if (!D) return; D.a = { u: Duel.me(), n: store.S.name, av: store.S.prof.av, lv: Meta.level(), ...Live.me }; if (Live.me.rd > D.b.rd) D.b.rd = Live.me.rd; Live.keep(); },
+  start(i) { if (!Live.r(i)) { Live.d.r['g' + i] = { go: Date.now() }; Object.assign(Live.d.b, { s: 0, k: 0, m: 0, i }); Live.keep(); Live.draw(); } return true; },
+  win(i, w) { const g = Live.r(i); if (!g || g.win) return; g.win = w; Live.keep(); Live.draw(); },
+  // Oyunun planı: T bitiş saniyesi, at her hamlesinin anı. Kodla aynı çıkar, sayfa yenilense de değişmez.
+  plan(c, i, v) { const p = Room.parse(c), r = Engine.rng(Engine.hash(`bot ${c} ${i}`)), T = CFG.duel[p.n].time * Bot.PACE[v] * (.86 + r() * .28), M = Math.round(p.n * p.n * (1.1 + r() * .4)), w = [...Array(M)].map((_, j) => (1.5 - j / M) * (.4 + r() * 1.2)), sum = w.reduce((a, b) => a + b, 0); let x = 0; return { T, at: w.map(y => (x += y) / sum * T) }; },
+  think() {
+    const i = Live.next(), g = Live.r(i), b = Live.d?.b; if (!g || g.win) return; const t = (Date.now() - g.go - Live.WAIT - Live.LOOK) / 1000; if (t < 0) return;
+    const lim = CFG.duel[Room.parse(Live.c).n].time, P = Bot.P?.k === Live.c + i ? Bot.P : Bot.P = { k: Live.c + i, ...Bot.plan(Live.c, i, Live.bot) }, m = P.at.filter(x => x <= Math.min(t, lim)).length, k = Math.min(99, Math.round((m / P.at.length) ** 1.15 * 100)), s = t >= lim ? 3 : 1;
+    if (t >= P.T && P.T < lim) { Object.assign(b, { s: 2, k: 100, m: P.at.length }); return Bot.win(i, { s: 'b', y: 'f', ka: Math.min(99, Live.me.k), kb: 100, ma: Live.me.m, mb: P.at.length, t: Math.round(P.T) }); }
+    if (b.m !== m || b.s !== s) { Object.assign(b, { s, k, m, i }); Live.draw(); }
+  },
+  // Arkadaş düellolarından ayrı sayılır, geçmiş listesine girmez
+  record(d, w) {
+    const S = store.S, id = d.c + d.no, B = S.duels.bot ||= { w: 0, l: 0, t: 0 }, res = w.s === 't' ? 't' : w.s === 'a' ? 'w' : 'l'; if (B.last === id) return res; B.last = id; B[res]++; if (res === 'w') S.gold += Bot.GOLD[Live.bot];
+    Meta.done({ mode: 'bot', id: d.level.id, title: d.level.title, score: 0, spent: w.t, used: w.ma, lost: res !== 'w' }); store.save(); return res;
   },
 };
 if (globalThis.document) { document.addEventListener('visibilitychange', () => Live.wake()); addEventListener('online', () => Live.wake()); }

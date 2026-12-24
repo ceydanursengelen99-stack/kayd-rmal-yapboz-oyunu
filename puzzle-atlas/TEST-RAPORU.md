@@ -288,3 +288,11 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 
 - 23 müzik yeniden yazıldı: elle yazılmış ezgiler, telli, üflemeli ve vurmalı çalgı sesleri, bas, ritim, yankı. Hepsi oyun içinde üretilir; ses dosyası ve telif sorunu yok.
 - `tools/muzik.js` ölçümü: akort farkı en çok 2 sent, vurgulu notalar akorun içinde, düzeyler −24,7 ile −26 LUFS arasında, patlama yok. Telefonda ve kulakla denenmedi.
+
+## Yeni menü: Düello ve Serbest Oyun (V5.0)
+
+- Ana menü: Oyna, Düello, Serbest Oyun, Günlük Yarış, Aylık Maraton. Zen ile Sonsuz, Serbest Oyun'da birleşti.
+- **Serbest Oyun:** süre, hamle sınırı ve kaybetmek yok; "Sıradaki görsel" o boyda bitirilmemiş bir görsel getirir. Koleksiyonum tamamlanan her görselde artar (eski Zen görselleri sayılır), 10, 25, 50, 100, 250, 500 ve 1000 görselde altın verir. En iyi seri, Serbest Oyun'dan ayrılmadan üst üste bitirilen görsel sayısıdır. Yarım Sonsuz oyunu buradan sürdürülür, eski Sonsuz rekoru Rekorlar'da durur.
+- **Bilgisayara karşı:** Kolay 4×4, Orta 5×5, Zor 6×6; 1, 3 ya da 5 oyun ve rövanş. İnternet gerekmez. Rakibin bitiş süresi oyunun başında bellidir ve oyuncuya göre değişmez. Ortanca bitiş (400 deneme): Kolay 144/150 sn (yüzde 31'inde yetişemez, önde olan kazanır), Orta 192/240 sn, Zor 258/360 sn. Bu süreler tahmindir, gerçek oyuncularla ayarlanmadı. Galibiyetler arkadaş düellolarından ayrı sayılır.
+- `tools/test-bot.js` (25. grup): plan, üç oyunluk maç, yenileme, yenilgi, rövanş, ayrı sayaç, sunucuya istek gitmemesi, Serbest Oyun kayıtları ve 7 ekran boyu geçti.
+- 25 grup ve altı oyuncu denemesi çalıştırıldı. Aynı anda koşarken zaman aşımına uğrayan parçalar yeniden koşunca geçti. Grup 4 parça kesimindeki bilinen ölçüm uyarısı sürüyor. Gerçek telefon, Safari ve Firefox denenmedi.

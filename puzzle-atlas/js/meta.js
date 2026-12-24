@@ -37,13 +37,13 @@ const QUESTS = {
   temiz: { t: 'Yardım almadan bir bölüm bitir', need: 1, gold: 35, xp: 50, on: e => e.mode === 'level' && !e.assisted, go: ['world'] },
   yildiz: { t: 'Bir bölümden üç yıldız kazan', need: 1, gold: 40, xp: 50, on: e => e.mode === 'level' && e.stars === 3, go: ['world'] },
   gunluk: { t: 'Günlük yarışı bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
-  zen: { t: 'Zen modunda bir bulmaca tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
+  zen: { t: 'Serbest Oyun’da bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
   etap: { t: 'Bir maraton etabı bitir', need: 1, gold: 40, xp: 60, on: e => e.mode === 'marathon', go: ['marathon'] },
   rekor: { t: 'Kişisel rekorunu geliştir', need: 1, gold: 45, xp: 60, on: e => e.record, go: ['ranks'] },
   kombo: { t: 'Bir bölümde 4’lü kombo yap', need: 1, gold: 35, xp: 50, on: e => ['level', 'endless'].includes(e.mode) && e.combo >= 4, go: ['world'] },
   hizli: { t: 'Bir bulmacayı 2 dakikanın altında bitir', need: 1, gold: 40, xp: 50, on: e => e.spent > 0 && e.spent < 120 && !['zen', 'endless'].includes(e.mode), go: ['menu'] },
 };
-const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Sonsuz mod', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', marathon: 'Maraton', zen: 'Zen', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
+const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Sonsuz mod', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Serbest oyun', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
 
 const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
@@ -91,7 +91,7 @@ const Meta = {
 
   // --- her biten bulmaca buradan geçer ---
   done(e) { // e: { mode, title, id, score, stars, spent, used, assisted, record, combo, lost, league }
-    const S = store.S, xp = e.lost ? 5 : ({ zen: 30, level: 40, endless: 30, daily: 80, marathon: 60, tour: 70, event: 50, code: 50, duel: 50, canli: 50 }[e.mode] || 30) + (e.stars || 0) * 10;
+    const S = store.S, xp = e.lost ? 5 : ({ zen: 30, level: 40, endless: 30, daily: 80, marathon: 60, tour: 70, event: 50, code: 50, duel: 50, canli: 50, bot: 30 }[e.mode] || 30) + (e.stars || 0) * 10;
     S.hist = [{ m: e.mode, n: e.title, s: Math.round(e.score || 0), t: Math.round(e.spent || 0), u: e.used, d: store.today(), ...(e.lost && { x: 1 }) }, ...S.hist].slice(0, 40);
     if (!e.lost) { S.solved += e.count ?? 1; if (e.spent > 0 && !e.assisted && e.mode !== 'endless' && (!S.fast || e.spent < S.fast)) S.fast = Math.round(e.spent); }
     Meta.quests(); if (!e.lost) for (const id of S.quest.ids) if (QUESTS[id].on(e)) S.quest.p[id] = (S.quest.p[id] || 0) + 1;
