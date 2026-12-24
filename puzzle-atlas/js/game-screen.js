@@ -95,13 +95,13 @@ function GameScreen(P) {
     if (D) { R.level = D.level; R.g = Modes.game(D); R.endAt = 0; }
     else if (mode === 'duel') { const r = R.race, c = CFG.duel[r.n]; R.level = raceLevel(r); R.g = Game.create({ n: r.n, seed: r.seed, factor: c.factor, time: c.time, perSecond: CFG.duelPerSecond }); }
     else if (mode === 'endless') { R.stage = 1; R.seen = []; R.level = pick(CFG.endless.size(1)); R.g = Game.create({ n: CFG.endless.size(1), seed: seed(), factor: CFG.endless.startFactor, endless: true, time: CFG.endless.startTime }); }
-    else { R.level = LEVELS.find(l => l.id === levelId); R.sd = seed(); R.g = Special.of(R.level).length ? Special.game(R.level, R.sd) : Game.create({ n: R.level.n, seed: R.sd, factor: CFG.moveFactor(R.level.no, ZOR[R.level.id]), time: easy() ? null : CFG.time(R.level.no) }); 
+    else { R.level = LEVELS.find(l => l.id === levelId); const w = CFG.warm(R.level.no, store.S.set.zor); R.sd = Chal.pack(seed(), R.level.n, w); R.g = Special.of(R.level).length ? Special.game(R.level, R.sd, w) : Game.create({ n: R.level.n, seed: R.sd, warm: w, factor: CFG.moveFactor(R.level.no, ZOR[R.level.id]), time: easy() ? null : CFG.time(R.level.no) }); 
       R.z = store.S.set.zor; const Z = CFG.zorluk[R.z], g = R.g; g.ease(helpFor(fails()) + Z.ease); R.b0 = g.budget + (g.eased || 0);
       if (Z.mv < 1) g.budget = Math.max(g.par + 2, Math.min(g.budget, Math.ceil(g.par * Math.min(Z.cap, CFG.moveFactor(R.level.no, ZOR[R.level.id]) * Z.mv))));
       if (!Z.tm) { g.time = null; g.extraTime = 0; } else if (Z.tm < 1) g.time = Math.round((g.time ?? CFG.time(R.level.no)) * Z.tm); }
     R.full = R.g.time; R.best = undefined; R.passed = 0; R.bar0 = store.S.endless.best;
   };
-  const easy = () => R.level.no <= CFG.easyLevels && !store.S.set.timed;
+  const easy = () => R.level.no <= CFG.gentle && !store.S.set.timed;
   // İlk bölümlerde saate dokununca süre açılır/kapanır; yalnızca ilk hamleden önce
   const toggleTime = () => {
     if (!['preview', 'play'].includes(R.phase)) return; if (R.g.used) return open({ k: 'toast', text: 'Süre, ilk hamleden önce açılıp kapatılabilir.' });
@@ -115,7 +115,7 @@ function GameScreen(P) {
     Tabs.take(RK);
     if (mode === 'duel') { R.race = Net.pairs.find(p => p.id === pairId).race; R.rid = R.race.id; }
     const s = store.S.runs[RK], l = s && (mode !== 'duel' || s.rid === R.rid) && (!D || s.game.n === D.n) && (mode === 'duel' ? [raceLevel(R.race)] : D ? [D.level] : LEVELS).find(x => x.id === s.level);
-    if (l && (mode !== 'level' || s.level === levelId) && (mode !== 'daily' || s.day === D.day)) { R.level = l; R.stage = s.stage; R.g = new Game(s.game); R.sd = s.sd; R.b0 = s.b0; R.z = s.z ?? 1; R.endAt = s.endAt; R.seen = s.seen; R.full = mode === 'duel' ? CFG.duel[R.g.n].time : D ? D.limit : mode === 'endless' ? CFG.endless.startTime : Math.round((R.g.mech ? Special.time(l) : CFG.time(l.no)) * (mode === 'level' && CFG.zorluk[R.z].tm || 1)); if (s.game.time === undefined) R.g.time = R.full; if (s.game.spent === undefined) R.g.spent = Math.max(0, (R.full || 0) - (R.g.time || 0)); R.resume = R.g.used > 0 || R.stage > 1 || !!R.endAt; }
+    if (l && (mode !== 'level' || s.level === levelId) && (mode !== 'daily' || s.day === D.day)) { R.level = l; R.stage = s.stage; R.g = new Game(s.game); R.sd = s.sd; R.b0 = s.b0; R.z = s.z ?? 1; R.endAt = s.endAt; R.seen = s.seen; R.full = mode === 'duel' ? CFG.duel[R.g.n].time : D ? D.limit : mode === 'endless' ? CFG.endless.startTime : Math.round((R.g.mech ? Special.time(l, R.g.n) : CFG.time(l.no, R.g.n)) * (mode === 'level' && CFG.zorluk[R.z].tm || 1)); if (s.game.time === undefined) R.g.time = R.full; if (s.game.spent === undefined) R.g.spent = Math.max(0, (R.full || 0) - (R.g.time || 0)); R.resume = R.g.used > 0 || R.stage > 1 || !!R.endAt; }
     else make();
   }
 
@@ -161,7 +161,7 @@ function GameScreen(P) {
       set('won'); const v = view.current; v.locked = true;
       if (mode === 'endless') return nextStage();
       if (store.S.fail.id === R.level.id) store.S.fail = { id: '', n: 0 };
-      const r = g.result(), out = store.winLevel(R.level, r, R.z); cinema(() => { setNote({ k: 'win', r, out, ch: R.sd !== undefined && R.b0 ? { seed: R.sd, b: R.b0 } : null }); });
+      const r = g.result(), out = store.winLevel(R.level, r, R.z, g.n); cinema(() => { setNote({ k: 'win', r, out, ch: R.sd !== undefined && R.b0 ? { seed: R.sd, b: R.b0 } : null }); });
       const nx = mode === 'level' && store.level(R.level.country, R.level.no + 1); if (nx) loadPhoto(nx);       // sıradaki görsel hazır olsun
     } else if (g.lost) { if (mode === 'level' && !g.fell) { store.S.fail = { id: R.level.id, n: fails() + 1 }; g.fell = true; persist(); } view.current.cancel(); view.current.select(null); set('lost'); later(() => { Sound.play('fail'); setNote({ k: 'lost' }); }, 500); }
   };
@@ -241,7 +241,7 @@ function GameScreen(P) {
     <header class="gtop">
       <button class="round" id="back" onClick=${back} aria-label="Geri dön"><${Icon} k="back"/></button>
       <div class="gname"><b>${!secret && l.country && html`<${Flag} c=${l.country}/> `}${mode === 'level' ? html`Bölüm ${l.no}${R.z !== 1 && html` <em class=${'zc z' + R.z} id="zc">${CFG.zorluk[R.z].name}</em>`}` : D ? D.mode === 'marathon' ? `${D.no}. etap` : stageName(D) : mode === 'duel' ? 'Yarış' : `Sonsuz, ${R.stage}. görsel`}</b>${!D && mech().length ? html`<button class="mchip" id="mchip" aria-label=${mech().map(m => MECH[m].name).join(' ve ') + ', nasıl oynanır?'} onClick=${() => open({ k: 'rules', list: mech() })}>${mech().map(m => html`<${I3} key=${m} k=${M3[m]} s=${20}/>`)}<b>${mech().length > 1 ? mech().length + ' kural' : MECH[mech()[0]].s}</b></button>` : html`<span>${secret ? 'Gizli görsel' : l.title}</span>`}</div>
-      <${Clock} R=${R} toggle=${mode === 'level' && R.z === 1 && l.no <= CFG.easyLevels ? toggleTime : null}/>
+      <${Clock} R=${R} toggle=${mode === 'level' && R.z === 1 && l.no <= CFG.gentle ? toggleTime : null}/>
       ${g.free ? html`<div class="left" role="status"><b>${g.used}</b><span>hamle</span></div>` : html`<div class=${'left' + (g.left <= 3 ? ' low' : '')} role="status"><b>${Math.max(0, g.left)}</b><span>hamle</span></div>`}
     </header>
     <div class="hwrap">${D ? html`<div class="hud st"><div><span>Tamamlanan</span><b id="pct">%${pct}</b></div><div class="mechs">${D.mech.map(m => html`<span key=${m} title=${MECH[m].name}><${I3} k=${M3[m]} s=${20}/>${MECH[m].name}</span>`)}</div><div class="r"><span>${mode === 'canli' ? 'Oyun' : D.zen ? 'Boyut' : rival ? rival.n : 'Rekor'}</span><b>${mode === 'canli' ? `${(s => s.over ? 1 : s.n + 1)(Live.score(P.i))}/${Live.games()}` : D.zen ? `${D.n}×${D.n}` : rival ? rival.mv + ' hamle' : best ? num(best) : '–'}</b></div></div>` : html`<div class="hud">

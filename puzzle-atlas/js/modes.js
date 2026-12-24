@@ -70,14 +70,15 @@ const Season = {
 // Dünya Keşfi'nin özel bölümleri. Her kural önce tek başına, kolay bir bölümde tanıtılır; aralarda düz bölümler dinlendirir.
 const Special = {
   MAP: {
-    tr: { 7: ['rot'], 10: ['rot'], 12: ['lock'], 14: ['lock'], 17: ['miss'], 19: ['rot'], 21: ['mem'], 23: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
-    gr: { 6: ['rot'], 9: ['miss'], 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'lock'], 22: ['miss'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] },
+    tr: { 8: ['rot'], 10: ['rot'], 12: ['lock'], 14: ['lock'], 17: ['miss'], 19: ['rot'], 21: ['mem'], 23: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
+    gr: { 8: ['rot'], 10: ['miss'], 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'lock'], 22: ['miss'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] },
   },
   of: l => Special.MAP[l.country]?.[l.no] || [],
+  WAS: { 'tr-7': ['rot'], 'tr-8': [], 'gr-6': ['rot'], 'gr-8': [], 'gr-9': ['miss'], 'gr-10': [] }, was: l => Special.WAS[l.id] || Special.of(l),      // V5.1 öncesi kurallar
   // Fazladan düşünme payı: süre bu kadar uzar
   slow: { rot: 1.2, lock: 1.15, miss: 1.1, mem: 1.2, blind: 1.25 },
-  time: l => Math.round(CFG.time(l.no) * Special.of(l).reduce((s, k) => s * Special.slow[k], 1)),
-  game(l, seed) { const mech = Special.of(l), g = Modes.game({ n: l.n, seed, mech, factor: CFG.moveFactor(l.no, ZOR[l.id]), limit: Special.time(l) }); g.mech = mech; return g; },
+  time: (l, n) => Math.round(CFG.time(l.no, n) * Special.of(l).reduce((s, k) => s * Special.slow[k], 1)),
+  game(l, seed, warm) { const mech = Special.of(l), g = Modes.game({ n: l.n, seed, mech, warm, factor: CFG.moveFactor(l.no, ZOR[l.id]), limit: Special.time(l) }); g.mech = mech; return g; },
   preview: (m, n) => m.includes('mem') ? 3000 + n * 600 : CFG.previewMs,
 };
 const ZEN = { doga: 'Doğa', sehir: 'Şehirler', mimari: 'Mimari', hayvan: 'Hayvanlar', cicek: 'Çiçekler', sanat: 'Sanat' };
@@ -100,14 +101,14 @@ const Modes = {
   },
   // Aynı tarif herkes için aynı tahtayı üretir
   game(d) {
-    const { n, seed } = d, r = Engine.rng(seed), cells = Engine.shuffle(n, r), N = n * n, o = { n, cells }, has = k => d.mech.includes(k), all = 2 * n * (n - 1);
+    const { n, seed } = d, r = Engine.rng(seed), cells = Engine.warm(Engine.shuffle(n, r), n, d.warm || 0), N = n * n, had = Engine.links(cells, n).size, o = { n, cells }, has = k => d.mech.includes(k), all = 2 * n * (n - 1);
     if (d.zen) return new Game({ ...o, free: true });
     if (has('rot')) { o.rot = cells.map(() => r() < .55 ? 1 + (r() * 3 | 0) : 0); while (o.rot.filter(Boolean).length < 2) o.rot[r() * N | 0] = 1 + (r() * 3 | 0); }
     if (has('miss')) {
       const v = r() * N | 0, x = v % n, y = v / n | 0, far = []; for (let a = 0; a <= n - 1; a += .5) for (let b = 0; b <= n - 1; b += .5) if ((a % 1 || b % 1) && Math.max(Math.abs(a - x), Math.abs(b - y)) >= 1) far.push({ x: a, y: b });
       const opts = mixBy(far, r() * 2 ** 32).reduce((s, p) => s.length < 3 && s.every(q => Math.hypot(q.x - p.x, q.y - p.y) >= .9) ? [...s, p] : s, []), ok = r() * (opts.length + 1) | 0; opts.splice(ok, 0, { x, y }); o.miss = { v, opts, ok, bad: [] };
     }
-    if (has('lock')) { const V = mixBy(cells, r() * 2 ** 32).slice(0, n - 2 || 1), c = V.length; o.locks = V.map((v, i) => ({ v, need: Math.max(2, Math.round(all * (.1 + .35 * i / Math.max(1, c)))) })); }
+    if (has('lock')) { const V = mixBy(cells, r() * 2 ** 32).slice(0, n - 2 || 1), c = V.length; o.locks = V.map((v, i) => ({ v, need: had + Math.max(2, Math.round((all - had) * (.1 + .35 * i / Math.max(1, c)))) })); }
     const par = Math.max(1, Game.par(o) || Engine.solve(cells, n));
     return new Game({ ...o, par, budget: d.budget || (has('time') ? 0 : has('perf') ? par + Math.max(1, Math.round(par * .2)) : Math.ceil(par * d.factor) + (has('blind') || has('mem') ? 2 : 0)), free: has('time') || d.mode === 'canli', time: d.limit });
   },

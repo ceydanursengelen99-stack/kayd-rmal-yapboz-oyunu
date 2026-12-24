@@ -83,8 +83,8 @@ const store = {
   maxCombo: () => Math.max(store.S.endless.cb || 0, ...Object.values(store.S.levels).map(r => r.cb || 0), 0),   // yardımsız oyunlardaki en uzun kombo
   record: () => Math.max(0, ...LEVELS.map(l => store.best(l.id, true))),   // genel rekor: yardımsız
 
-  winLevel(l, r, z = 1) {
-    const news = store.personal(l, r), S = store.S, G = CFG.gold, old = S.levels[l.id], first = !old, key = r.assisted ? 'assisted' : 'best';
+  winLevel(l, r, z = 1, n = l.n) {
+    const news = store.personal(l, r, n), S = store.S, G = CFG.gold, old = S.levels[l.id], first = !old, key = r.assisted ? 'assisted' : 'best';
     const rec = old || { best: 0, assisted: 0, stars: 0, date: store.today(), plays: 0 };
     const isRecord = r.total > rec[key], overall = !r.assisted && r.total > store.record();
     let gold = G.base + G.perStar * r.stars; gold = first ? gold + G.firstClear : Math.round(gold * G.replay);
@@ -95,8 +95,10 @@ const store = {
     return { ...m, gold, first, full, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
   },
   // Yardımsız oyunlarda bölümün kişisel rekorları: mv en az hamle, tm en kısa süre, cb en uzun kombo
-  personal(l, r) {
-    const o = store.S.levels[l.id] || {}, rec = {}, list = []; if (r.assisted) return { rec, list };
+  // Bölümün tahta boyu değiştiyse eski boyun rekorları `eski` altında kalır, yeni boy baştan sayar
+  personal(l, r, n = l.n) {
+    let o = store.S.levels[l.id] || {}; const rec = {}, list = [], pn = o.n || CFG.was(l.no); if (r.assisted) return { rec, list }; rec.n = n;
+    if (pn !== n && (o.mv || o.tm)) { const e = o.eski || {}; rec.eski = { ...e, [pn]: { mv: o.mv, tm: o.tm } }; o = { ...o, ...(e[n] || { mv: 0, tm: 0 }) }; rec.mv = o.mv; rec.tm = o.tm; }
     if (!o.mv || r.used < o.mv) { rec.mv = r.used; if (o.mv) list.push(`En az hamle: ${r.used}`); }
     if (r.spent > 0 && (!o.tm || r.spent < o.tm)) { rec.tm = r.spent; if (o.tm) list.push(`En hızlı: ${mmss(r.spent)}`); }
     if (r.maxCombo > (o.cb || 0)) { rec.cb = r.maxCombo; if (o.cb) list.push(`En uzun kombo: ${r.maxCombo}`); }

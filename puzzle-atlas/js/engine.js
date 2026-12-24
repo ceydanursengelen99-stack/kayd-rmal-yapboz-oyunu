@@ -112,6 +112,12 @@ const Engine = {
     while (!Engine.solved(c) && b < a) { const m = Engine.bestMove(c, n); c = m && m.net > 0 ? m.next : Engine.homeMove(c, n); b++; }
     return Engine.solved(c) ? Math.min(a, b) : a;
   },
+  // Çözümün ilk w × %5'ini uygular: tahta bir kısmı birleşmiş başlar. En az iki hamle hep oyuncuya kalır.
+  warm(cells, n, w) {
+    if (!w) return cells; const road = f => { const R = [cells]; while (!Engine.solved(R[R.length - 1]) && R.length <= n * n) R.push(f(R[R.length - 1])); return R; };
+    const a = road(c => Engine.homeMove(c, n)), b = road(c => { const m = Engine.bestMove(c, n); return m && m.net > 0 ? m.next : Engine.homeMove(c, n); }), R = Engine.solved(b[b.length - 1]) && b.length <= a.length ? b : a, len = R.length - 1;
+    let k = Math.max(0, Math.min(Math.round(len * w / 20), len - 2)); while (k && Engine.solve(R[k], n) < 2) k--; return R[k];
+  },
   // Başlangıçta hazır bağlantı ve yerinde duran parça olmasın.
   shuffle(n, rnd) {
     let best = null, bv = 99;
@@ -138,8 +144,8 @@ class Game {
       locks: null, idle: 0,   // locks: [{ v: parça, need: açılması için gereken bağlantı }]
     }, o);   // time: kalan saniye, null = süresiz
   }
-  static create({ n, seed, factor, ...rest }) {
-    const cells = Engine.shuffle(n, Engine.rng(seed)), par = Engine.solve(cells, n);
+  static create({ n, seed, factor, warm = 0, ...rest }) {
+    const cells = Engine.warm(Engine.shuffle(n, Engine.rng(seed)), n, warm), par = Engine.solve(cells, n);
     return new Game({ n, cells, par, budget: Math.ceil(par * factor), ...rest });
   }
   // Şu an bağlanamayan parçalar

@@ -296,3 +296,11 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - **Bilgisayara karşı:** Kolay 4×4, Orta 5×5, Zor 6×6; 1, 3 ya da 5 oyun ve rövanş. İnternet gerekmez. Rakibin bitiş süresi oyunun başında bellidir ve oyuncuya göre değişmez. Ortanca bitiş (400 deneme): Kolay 144/150 sn (yüzde 31'inde yetişemez, önde olan kazanır), Orta 192/240 sn, Zor 258/360 sn. Bu süreler tahmindir, gerçek oyuncularla ayarlanmadı. Galibiyetler arkadaş düellolarından ayrı sayılır.
 - `tools/test-bot.js` (25. grup): plan, üç oyunluk maç, yenileme, yenilgi, rövanş, ayrı sayaç, sunucuya istek gitmemesi, Serbest Oyun kayıtları ve 7 ekran boyu geçti.
 - 25 grup ve altı oyuncu denemesi çalıştırıldı. Aynı anda koşarken zaman aşımına uğrayan parçalar yeniden koşunca geçti. Grup 4 parça kesimindeki bilinen ölçüm uyarısı sürüyor. Gerçek telefon, Safari ve Firefox denenmedi.
+
+## Kolaylaştırma (V5.1)
+
+- Tahta boyları `js/config.js` `sizes` içinde: 1-3 3×3, 4-7 kolay 4×4, 8'den sonra 3×3, 4×4, 5×5 karışık, 6×6 yalnızca 39, 43, 47 ve 50. bölümlerde. Önceden 15-35 hep 5×5, 36-50 hep 6×6 idi. İlk özel kural 8. bölümde gelir.
+- **Kolay:** tahtanın bir kısmı birleşmiş başlar (`CFG.warm`), süre yok, ek hamle payı yüzde 60. 4-7. bölümler Orta'da da biraz hazır gelir. Zor'da hazır parça yok. Ortalama çözüm Kolay'da 4×4 için 9 hamleden 4-5'e, 5×5 için 16'dan 9'a iner.
+- **Kolay bilgisayar rakip:** ilk 3 oyun 3×3 (2:00), sonraki 4 oyun 4×4 (3:30), sonra karışık; ortanca bitişi 115 ve 199 sn. İki taraf da aynı hazır yüzdeyle başlar.
+- Boyu değişen bölümde yıldız ve en iyi puan durur; eski hamle ve süre rekoru `eski` altında saklanır, yeni boy baştan sayar. Yarım oyunlar ve eski meydan okuma bağlantıları eski boylarıyla açılır.
+- `tools/test-boy.js` (26. grup). 26 grup, altı oyuncu ve canlı düello (yerel sunucu) çalıştırıldı; yük altında zaman aşımına uğrayanlar tek başına geçti. Bölüm 1-50 gerçek sürüklemeyle bitirildi. Grup 4'teki bilinen ölçüm uyarısı 1 parçada sürüyor. Gerçek oyuncu ve telefonla denenmedi.

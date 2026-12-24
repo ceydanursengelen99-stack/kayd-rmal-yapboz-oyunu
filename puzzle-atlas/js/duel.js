@@ -135,8 +135,9 @@ const Live = {
   // Maçın durumu: a ve b'nin aldığı oyunlar; over: maç bitti, kazanan a, b ya da t
   score(upto = Live.next()) { const G = Live.games(); let s = { a: 0, b: 0, n: 0, over: '' }; for (let i = 0; i < upto; i++) { if (s.over) s = { a: 0, b: 0, n: 0, over: '' }; const w = Live.r(i)?.win; if (!w) break; if (w.s !== 't') s[w.s]++; s.n++; if (Math.max(s.a, s.b) > G / 2 || s.n >= G) s.over = s.a > s.b ? 'a' : s.b > s.a ? 'b' : 't'; } return s; },
   // Kod yalnızca ilk oyunu değil bütün maçı belirler: her oyunda başka görsel ve dizilim
-  def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const [a, b] = Room.LV[p.n], L = LEVELS.filter(l => l.no >= a && l.no <= b); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, mech: [], seed: p.seed + i * 7919, factor: 2, limit: CFG.duel[p.n].time }); },
-  endAt: i => { const go = Live.r(i)?.go; return go ? go - Live.off + Live.WAIT + Live.LOOK + CFG.duel[Room.parse(Live.c).n].time * 1000 : 0; },
+  def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const ez = Live.bot === 0; if (ez) p.n = Bot.size(i); const [a, b] = ez ? [1, 14] : Room.LV[p.n], L = LEVELS.filter(l => l.no >= a && l.no <= b); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, mech: [], seed: p.seed + i * 7919, factor: 2, warm: ez ? p.n === 3 ? 4 : 6 : 0, limit: ez ? CFG.botEasy[p.n] : CFG.duel[p.n].time }); },
+  lim: i => Live.bot === 0 ? CFG.botEasy[Bot.size(i)] : CFG.duel[Room.parse(Live.c).n].time,
+  endAt: i => { const go = Live.r(i)?.go; return go ? go - Live.off + Live.WAIT + Live.LOOK + Live.lim(i) * 1000 : 0; },
   body: o => JSON.stringify({ u: Duel.me(), n: String(store.S.name || 'Gezgin').slice(0, 20), av: store.S.prof.av || 0, lv: Meta.level(), ...Live.me, ...o, t: { '.sv': 'timestamp' } }),
   // En son durumu yollar; arka arkaya hamlelerde saniyede bir istekle yetinir
   say(o) { if (Live.bot !== null) return Bot.say(o); if (!CANLI || !Live.c || !Live.me) return; Object.assign(Live.me, o); if (!Live.d) return; Live.want = 1; Live.send(); },
@@ -163,24 +164,26 @@ const Live = {
 // Bilgisayar rakip: canlı odanın ikinci koltuğuna oturur, sunucu gerekmez. Bir insan gibi adım adım ilerler; ne zaman biteceği oyunun başında bellidir, oyuncuya göre değişmez.
 const Bot = {
   N: { 4: 0, 5: 1, 6: 2 }, NAME: ['Kolay', 'Orta', 'Zor'], PACE: [.95, .8, .72], GOLD: [3, 6, 10],      // PACE: sürenin ortalama ne kadarında bitirir
+  // Kolay rakibe karşı ilk 3 oyun 3×3, sonraki 4 oyun 4×4, sonra karışık. Boy oyun başlarken yazılır, yenilenince değişmez.
+  size(i) { const k = (store.S.duels.bot?.k || 0) + Math.max(0, i - Live.next()); return Live.r(i)?.n || (k < 3 ? 3 : k < 7 ? 4 : [4, 3, 4][k % 3]); },
   sit(v, d) {
     Object.assign(Live, { bot: v, seat: 'a', ok: true, off: 0 }); Live.d = d || { a: { g: 3 }, b: { u: 'BOT', n: 'Bilgisayar', bot: v, av: 0, lv: 0, s: 0, k: 0, m: 0, i: 0, rd: 0 }, r: {} };
     if (d) { Live.me.g = d.a.g; Live.me.rd = d.a.rd || 0; } Bot.say({}); Live.beat = setInterval(Bot.think, 250); Live.draw();
   },
   say(o) { Object.assign(Live.me, o); const D = Live.d; if (!D) return; D.a = { u: Duel.me(), n: store.S.name, av: store.S.prof.av, lv: Meta.level(), ...Live.me }; if (Live.me.rd > D.b.rd) D.b.rd = Live.me.rd; Live.keep(); },
-  start(i) { if (!Live.r(i)) { Live.d.r['g' + i] = { go: Date.now() }; Object.assign(Live.d.b, { s: 0, k: 0, m: 0, i }); Live.keep(); Live.draw(); } return true; },
+  start(i) { if (!Live.r(i)) { Live.d.r['g' + i] = { go: Date.now(), n: Bot.size(i) }; const p = Modes.pct(Modes.game(Live.def(Live.c, i))); Live.r(i).p = p; Object.assign(Live.d.b, { s: 0, k: p, m: 0, i }); Live.keep(); Live.draw(); } return true; },
   win(i, w) { const g = Live.r(i); if (!g || g.win) return; g.win = w; Live.keep(); Live.draw(); },
   // Oyunun planı: T bitiş saniyesi, at her hamlesinin anı. Kodla aynı çıkar, sayfa yenilense de değişmez.
-  plan(c, i, v) { const p = Room.parse(c), r = Engine.rng(Engine.hash(`bot ${c} ${i}`)), T = CFG.duel[p.n].time * Bot.PACE[v] * (.86 + r() * .28), M = Math.round(p.n * p.n * (1.1 + r() * .4)), w = [...Array(M)].map((_, j) => (1.5 - j / M) * (.4 + r() * 1.2)), sum = w.reduce((a, b) => a + b, 0); let x = 0; return { T, at: w.map(y => (x += y) / sum * T) }; },
+  plan(c, i, v, n = Room.parse(c).n, lim = CFG.duel[n].time) { const r = Engine.rng(Engine.hash(`bot ${c} ${i}`)), T = lim * Bot.PACE[v] * (.86 + r() * .28), M = Math.round(n * n * (1.1 + r() * .4)), w = [...Array(M)].map((_, j) => (1.5 - j / M) * (.4 + r() * 1.2)), sum = w.reduce((a, b) => a + b, 0); let x = 0; return { T, at: w.map(y => (x += y) / sum * T) }; },
   think() {
     const i = Live.next(), g = Live.r(i), b = Live.d?.b; if (!g || g.win) return; const t = (Date.now() - g.go - Live.WAIT - Live.LOOK) / 1000; if (t < 0) return;
-    const lim = CFG.duel[Room.parse(Live.c).n].time, P = Bot.P?.k === Live.c + i ? Bot.P : Bot.P = { k: Live.c + i, ...Bot.plan(Live.c, i, Live.bot) }, m = P.at.filter(x => x <= Math.min(t, lim)).length, k = Math.min(99, Math.round((m / P.at.length) ** 1.15 * 100)), s = t >= lim ? 3 : 1;
+    const lim = Live.lim(i), P = Bot.P?.k === Live.c + i ? Bot.P : Bot.P = { k: Live.c + i, ...Bot.plan(Live.c, i, Live.bot, Live.bot ? undefined : Bot.size(i), lim) }, m = P.at.filter(x => x <= Math.min(t, lim)).length, k = Math.min(99, Math.round((g.p || 0) + (m / P.at.length) ** 1.15 * (100 - (g.p || 0)))), s = t >= lim ? 3 : 1;
     if (t >= P.T && P.T < lim) { Object.assign(b, { s: 2, k: 100, m: P.at.length }); return Bot.win(i, { s: 'b', y: 'f', ka: Math.min(99, Live.me.k), kb: 100, ma: Live.me.m, mb: P.at.length, t: Math.round(P.T) }); }
     if (b.m !== m || b.s !== s) { Object.assign(b, { s, k, m, i }); Live.draw(); }
   },
   // Arkadaş düellolarından ayrı sayılır, geçmiş listesine girmez
   record(d, w) {
-    const S = store.S, id = d.c + d.no, B = S.duels.bot ||= { w: 0, l: 0, t: 0 }, res = w.s === 't' ? 't' : w.s === 'a' ? 'w' : 'l'; if (B.last === id) return res; B.last = id; B[res]++; if (res === 'w') S.gold += Bot.GOLD[Live.bot];
+    const S = store.S, id = d.c + d.no, B = S.duels.bot ||= { w: 0, l: 0, t: 0 }, res = w.s === 't' ? 't' : w.s === 'a' ? 'w' : 'l'; if (B.last === id) return res; B.last = id; B[res]++; if (!Live.bot) B.k = (B.k || 0) + 1; if (res === 'w') S.gold += Bot.GOLD[Live.bot];
     Meta.done({ mode: 'bot', id: d.level.id, title: d.level.title, score: 0, spent: w.t, used: w.ma, lost: res !== 'w' }); store.save(); return res;
   },
 };
@@ -192,8 +195,11 @@ const Chal = {
   base() { const L = globalThis.location; return L && /^https?:$/.test(L.protocol) && !/claude/.test(L.hostname) && window.self === window.top ? L.origin + L.pathname : CFG.page; },
   level: k => LEVELS.find(l => l.id === String(k).split('-').slice(0, 2).join('-')),
   key: (l, seed) => l.id + '-' + (seed >>> 0).toString(36),
-  tile(l, seed, b) { return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: l.n, mech: Special.of(l), seed, factor: CFG.moveFactor(l.no, ZOR[l.id]), budget: b, limit: null }); },
+  // Tohumun 2^32 üstü tahtayı anlatır: boy × 16 + hazır pay. Eski bağlantılarda boştur, onlar eski boy ve kurallarla açılır.
+  pack: (seed, n, w) => (seed >>> 0) + (n * 16 + w) * 2 ** 32,
+  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32); return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 : CFG.was(l.no), warm: c % 16, mech: c ? Special.of(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(l.no, ZOR[l.id], c >> 4) : 1.68, budget: b, limit: null }); },
   def(k) { const e = store.S.ch[k], l = Chal.level(k); return e && l ? Chal.tile(l, e.seed, e.b) : null; },
+  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4; return Number.isSafeInteger(s) && (!c || n > 2 && n < 7 && c % 16 <= 10); },
   sign: g => (Engine.hash([g.cells, g.rot, g.miss?.ok, g.locks?.map(x => x.v)].join('|')) % 46656).toString(36),
   sum: s => (Engine.hash('meydan ' + s) % 1679616).toString(36).padStart(4, '0'),
   name: { to: s => BigInt('0x' + [...new TextEncoder().encode(s)].map(x => x.toString(16).padStart(2, '0')).join('')).toString(36), from: s => { let v = 0n; for (const c of s) v = v * 36n + BigInt(parseInt(c, 36)); let h = v.toString(16); if (h.length % 2) h = '0' + h; return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } },
@@ -206,9 +212,9 @@ const Chal = {
     const m = String(text).toLowerCase().match(/(?:^|[^a-z0-9])(m-([a-z]{2})(\d{1,2})((?:-[a-z0-9]{1,48}){8}))-([a-z0-9]{4})(?![a-z0-9])/); if (!m) return null; if (Chal.sum(m[1]) !== m[5]) return { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' };
     try {
       const [sd, b, mv, tm, fl, sg, u, nm] = m[4].slice(1).split('-'), n = s => parseInt(s, 36), l = LEVELS.find(l => l.id === m[2] + '-' + m[3]), x = { l, seed: n(sd), b: n(b), u: u.toUpperCase(), n: Chal.name.from(nm).replace(/[\u0000-\u001f\u007f\ufffd]/g, '').trim().slice(0, 20) || 'Arkadaşın', r: { mv: n(mv), tm: n(tm), a: Math.max(1, n(fl) >> 1), j: n(fl) & 1 } };
-      if (!l || x.seed >= 2 ** 32 || !/^[A-Z2-9]{6}$/.test(x.u) || x.r.mv < 1 || x.r.mv > 500 || x.r.tm > 86400 || x.r.a > 999) return { err: 'Bu meydan okuma açılamadı.' };
+      if (!l || !Chal.okSeed(x.seed) || !/^[A-Z2-9]{6}$/.test(x.u) || x.r.mv < 1 || x.r.mv > 500 || x.r.tm > 86400 || x.r.a > 999) return { err: 'Bu meydan okuma açılamadı.' };
       const low = Modes.game({ ...Chal.tile(l, x.seed), budget: 0 }); if (Chal.sign(low) !== sg) return { err: 'Oyunun sürümleri farklı. İkiniz de sayfayı yenileyip yeni bir meydan okuma başlatın.' };
-      if (x.b < low.budget || x.b > low.budget * 2 + CFG.help.least) return { err: 'Bu meydan okuma açılamadı.' }; return x;
+      if (x.b < low.budget || x.b > low.budget * 2.4 + CFG.help.least) return { err: 'Bu meydan okuma açılamadı.' }; return x;
     } catch { return { err: 'Bu meydan okuma açılamadı.' }; }
   },
   // Kazanılan bölümü meydan okumaya çevirir
@@ -231,10 +237,10 @@ const Chal = {
   },
   trim() { const C = store.S.ch; Object.entries(C).reverse().sort((a, b) => b[1].t - a[1].t).slice(CFG.chal.keep).forEach(([k]) => Chal.drop(k)); },
   drop(k) { delete store.S.ch[k]; delete store.S.runs['meydan:' + k]; },
-  clean(e, k) { const N = (...a) => a.every(v => Number.isFinite(v) && v >= 0), R = m => m && N(m.mv, m.tm, m.a); return !!Chal.level(k) && e && N(e.seed, e.b, e.n, e.t) && (e.me === null || R(e.me)) && e.them && Object.values(e.them).every(m => R(m) && typeof m.n === 'string'); },
+  clean(e, k) { const N = (...a) => a.every(v => Number.isFinite(v) && v >= 0), R = m => m && N(m.mv, m.tm, m.a); return !!Chal.level(k) && e && N(e.seed, e.b, e.n, e.t) && Chal.okSeed(e.seed) && (e.me === null || R(e.me)) && e.them && Object.values(e.them).every(m => R(m) && typeof m.n === 'string'); },
   card(k) {
-    const e = store.S.ch[k], l = Chal.level(k), hide = Special.of(l).includes('blind'), t = hide ? 'Gizli görsel' : l.title, mv = e.me.mv, o = Chal.top(e), v = Chal.verdict(e), a = `GLOBIX’te ${hide ? 'gizli görseli' : l.title + ' görselini'} ${mv} hamlede bitirdim${e.me.j ? ' (jokerle)' : ''}.`;
-    return { mode: 'level', level: l, hide, ch: k, head: 'Meydan okuma', title: t, big: num(mv), unit: 'hamlede bitirdim', facts: [[mmss(e.me.tm), 'süre'], [`${l.n}×${l.n}`, 'boyut'], e.me.j ? ['Jokerle', 'çözüm'] : ['Jokersiz', 'çözüm']], ask: 'Sen kaç hamlede bitirirsin?', text: v === 'w' ? `${a} ${o.n} ${o.mv} hamlede kalmıştı. Beni geçebilir misin?` : v ? `${a} ${v === 't' ? 'Berabere kaldık!' : 'Bu sefer sen kazandın.'} Rövanş için aynı tahtayı yeniden dene:` : `${a} Sen kaç hamlede bitirirsin? Dokun, aynı tahta açılsın:` };
+    const e = store.S.ch[k], l = Chal.level(k), N = Chal.tile(l, e.seed).n, hide = Special.of(l).includes('blind'), t = hide ? 'Gizli görsel' : l.title, mv = e.me.mv, o = Chal.top(e), v = Chal.verdict(e), a = `GLOBIX’te ${hide ? 'gizli görseli' : l.title + ' görselini'} ${mv} hamlede bitirdim${e.me.j ? ' (jokerle)' : ''}.`;
+    return { mode: 'level', level: l, hide, ch: k, head: 'Meydan okuma', title: t, big: num(mv), unit: 'hamlede bitirdim', facts: [[mmss(e.me.tm), 'süre'], [`${N}×${N}`, 'boyut'], e.me.j ? ['Jokerle', 'çözüm'] : ['Jokersiz', 'çözüm']], ask: 'Sen kaç hamlede bitirirsin?', text: v === 'w' ? `${a} ${o.n} ${o.mv} hamlede kalmıştı. Beni geçebilir misin?` : v ? `${a} ${v === 't' ? 'Berabere kaldık!' : 'Bu sefer sen kazandın.'} Rövanş için aynı tahtayı yeniden dene:` : `${a} Sen kaç hamlede bitirirsin? Dokun, aynı tahta açılsın:` };
   },
   // Adres çubuğundan gelen meydan okumayı bir kez okur, sonra adresi temizler
   boot() { let h = ''; try { h = decodeURIComponent(location.hash); } catch {} if (!/^#m-/.test(h)) return null; try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Chal.take(h) || { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' }; },

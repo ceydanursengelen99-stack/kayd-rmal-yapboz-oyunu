@@ -104,11 +104,11 @@ const odaMe = () => ({ n: store.S.name, av: store.S.prof.av, lv: Meta.level() })
 const OdaVs = ({ mid, w }) => { const r = Live.rival(); return html`<div class="ovs" id="ovs"><${OdaSide} p=${odaMe()} w=${w === 'w'}/><div class="om">${mid || html`<${I3} k="swords" s=${48}/>`}</div><${OdaSide} p=${r} w=${w === 'l'}/></div>`; };
 const Count3 = ({ n }) => html`<p class="rcount" id="rcount" role="status" key=${n}>${n}</p>`;
 function OdaModal({ m, open, go, close, W }) {
-  const bot = m.bot >= 0; useOda(m.code, m.host, m.bot); const i = Live.next(), n = useStart(i, go, m.code), p = Room.parse(m.code), host = Live.c ? Live.host : m.host, r = Live.rival(), here = Live.here(), G = Live.games(), sc = Live.score(), [late, setLate] = useState(false), [busy, setBusy] = useState(0);
+  const bot = m.bot >= 0; useOda(m.code, m.host, m.bot); const i = Live.next(), n = useStart(i, go, m.code), p = Room.parse(m.code), D = Live.def(m.code, i) || { n: p.n, limit: CFG.duel[p.n].time }, host = Live.c ? Live.host : m.host, r = Live.rival(), here = Live.here(), G = Live.games(), sc = Live.score(), [late, setLate] = useState(false), [busy, setBusy] = useState(0);
   useEffect(() => { const id = setTimeout(() => setLate(true), 6000); return () => clearTimeout(id); }, []);
   useEffect(() => { if (here && !bot) Sound.play('record'); }, [here]);
   if (n) return W('Hazır ol!', html`<${OdaVs}/><${Count3} n=${n}/>`);
-  const info = html`<p class="oinf"><b>${SIZES[p.n][0]}</b>, ${p.n}×${p.n}, ${mmss(CFG.duel[p.n].time)}. İlk bitiren kazanır.</p>`;
+  const info = html`<p class="oinf"><b>${SIZES[p.n][0]}</b>, ${D.n}×${D.n}, ${mmss(D.limit)}. İlk bitiren kazanır.</p>`;
   if (!Live.ok && late) return W('Bağlantı yok', html`<p id="onone">Düello sunucusuna ulaşılamadı. İnternetini kontrol et, bağlanınca oda kendiliğinden açılır.</p><button class="sec" id="ooff" onClick=${() => { const e = Room.open(m.code); Live.leave(); e ? open({ k: 'room', id: e.id }) : close(); }}>Bağlantısız oyna, sonuç kodlarını karşılaştır</button>`);
   if (Live.full()) return W('Oda dolu', html`<p id="ofull">Bu odada zaten iki kişi var. Yeni bir kod oluştur.</p><button class="cta" onClick=${() => open({ k: 'rnew' })}>Yeni kod</button>`);
   return W(bot ? 'Bilgisayara karşı' : 'Düello odası', html`${!here && !bot && html`<p class="rcode" id="rcode">${Room.show(m.code)}</p>`}<${OdaVs}/>

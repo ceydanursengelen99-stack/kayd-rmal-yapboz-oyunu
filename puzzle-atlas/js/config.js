@@ -8,26 +8,26 @@ const CFG = {
     perMoveLeft: 100,
     perSecond: 5,                     // kalan her saniye
   },
-  // Hamle hakkı = çözücünün bulduğu çözüm uzunluğu × katsayı
-  // Zorluk dalga dalga artar: her tahta boyu rahat başlar, yavaşça sıkılaşır. 10'un katları biraz zor, hemen sonrası soluklanma bölümüdür.
-  // zor: görselin kendi zorluğu (content.js ZOR, 0-9). Parçaları birbirine benzeyen görselde hak biraz artar.
-  moveFactor: (no, zor = 0) => {
-    if (no <= 2) return 3; if (no <= 5) return 2.7;
-    const [a, b, from, to] = no <= 14 ? [6, 14, 2.2, 2] : no <= 35 ? [15, 35, 2, 1.76] : [36, 50, 1.86, 1.76];
-    return from + (to - from) * (no - a) / (b - a) + (no % 10 ? no % 10 === 1 ? .1 : 0 : -.08) + zor / 9 * .12;
-  },
+  // Bölümlerin tahta boyu, sırayla 1-50 (iki ülkede aynı): önce 3×3, sonra kolay 4×4, 8'den sonra karışık. Büyük tahtadan sonra küçüğü dinlendirir.
+  sizes: '3334444' + '3443445' + '4345445' + '4534545' + '4553545' + '5456455' + '64556456',
+  size: no => +CFG.sizes[no - 1],
+  was: no => no <= 5 ? 3 : no <= 14 ? 4 : no <= 35 ? 5 : 6,      // V5.1 öncesi boylar: eski rekorlar ve eski meydan okuma bağlantıları için
+  gentle: 7,                          // bu bölüme kadar hak bol, süre isteğe bağlı
+  // Hamle hakkı = çözücünün bulduğu çözüm uzunluğu × katsayı. Tahta boyuna bağlıdır, ilerledikçe yavaşça sıkılaşır; 10'un katları biraz zordur.
+  // zor: görselin kendi zorluğu (content.js ZOR, 0-9). Parçaları birbirine benzeyen görselde hak artar.
+  moveFactor: (no, zor = 0, n = CFG.size(no)) => no <= CFG.gentle ? 3 : { 3: 3, 4: 2.6, 5: 2.35, 6: 2.32 }[n] - no / 50 * .5 - (no % 10 ? 0 : .06) + zor / 9 * .15,
+  // Tahtanın ne kadarı hazır birleşmiş başlar, 5'lik yüzde: Kolay'da hep, 4-7. bölümlerde Orta'da da. (z: zorluk 0-2)
+  warm: (no, z) => z > 1 ? 0 : z ? no > 3 && no <= CFG.gentle ? 6 : 0 : no <= 3 ? 5 : no <= CFG.gentle ? 10 : 8,
   // Aynı bölümde üst üste bu kadar kaybedince yeni denemede ek hamle ve süre (oran). Karşılıksızdır, puana çevrilmez.
   help: { from: 2, step: .1, max: .3, least: 3 },
   // Bölüme başlarken seçilen zorluk. ease: puana çevrilmeyen ek hamle, mv: hamle hakkı çarpanı (cap: en çok bu katsayı), tm: süre çarpanı (0 = süresiz)
   zorluk: [
-    { name: 'Kolay', d: 'Süre yok, bol hamle', ease: .35, mv: 1, tm: 0, gold: 1 },
+    { name: 'Kolay', d: 'Süre yok, kısmen hazır', ease: .6, mv: 1, tm: 0, gold: 1 },
     { name: 'Orta', d: 'Dengeli hamle ve süre', ease: 0, mv: 1, tm: 1, gold: 1 },
     { name: 'Zor', d: 'Az hamle, kısa süre, 1,5 kat altın', ease: 0, mv: .88, cap: 2, tm: .75, gold: 1.5 },
   ],
   // Süre (saniye). Yalnızca oynarken akar: pencere açıkken, resim gösterilirken ve sekme arkadayken durur.
-  // Her yeni tahta boyunda süre önce bollaşır, sonra yavaşça kısalır.
-  time: no => no <= 5 ? 180 : no <= 10 ? 240 : no <= 14 ? 225 : no <= 20 ? 360 : no <= 27 ? 345 : no <= 35 ? 330 : no <= 40 ? 540 : no <= 45 ? 520 : 500,
-  easyLevels: 5,                      // bu bölümlerde süre isteğe bağlıdır (Ayarlar ya da saate dokunma)
+  time: (no, n = CFG.size(no)) => Math.round({ 3: 180, 4: 240, 5: 360, 6: 540 }[n] * (1 - no / 500) / 5) * 5,
   timeLow: 15,                        // son bu kadar saniyede uyarı
   extraTime: 30, extraTimePrice: 60,   // aynı altınla, hamle bitince extraMoves kadar hamle
   star3: par => Math.ceil(par * 1.25) + 1,      // bu kadar hamle veya altı: 3 yıldız
@@ -78,6 +78,7 @@ const CFG = {
     previewMs: 1800,
   },
   // Arkadaşla yarış: parça sayısına göre hamle katsayısı ve süre
+  botEasy: { 3: 120, 4: 210 },                   // Kolay bilgisayar rakibe karşı süre (sn)
   duel: { 4: { factor: 1.9, time: 150 }, 5: { factor: 1.7, time: 240 }, 6: { factor: 1.6, time: 360 } }, duelPerSecond: 10,
   daily: { size: 6, factor: 1.35, time: 240, previewMs: 1500, perSecond: 10, gold: 50, streakGold: 5, streakMax: 10 },
   lockIdle: 4,                                  // kilitli bulmacada bu kadar sonuçsuz hamleden sonra bir kilit kendiliğinden açılır

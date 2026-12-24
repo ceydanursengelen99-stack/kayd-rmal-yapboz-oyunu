@@ -765,3 +765,4 @@ const SIRA = {
 };
 { const P = Object.fromEntries(LEVELS.map(l => [l.id, { img: l.img, title: l.title, place: l.place, cats: l.cats, fact: l.fact, pic: l.id, z: ZOR[l.id] }]));
   for (const c in SIRA) SIRA[c].split(' ').forEach((k, i) => { const { z, ...p } = P[c + '-' + k], l = LEVELS.find(l => l.id === `${c}-${i + 1}`); Object.assign(l, p); ZOR[l.id] = z; }); }
+LEVELS.forEach(l => { l.n = CFG.size(l.no); });       // tahta boyu yalnızca CFG.sizes'tan gelir
