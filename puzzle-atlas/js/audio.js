@@ -64,7 +64,7 @@ const Sound = {
   // Ekrana göre müzik
   themeFor(name, p = {}) {
     if (name === 'zen' || p.mode === 'zen') return SONGS[store.S.zen.song || 0][1]; if (name === 'events' || p.mode === 'event') return p.ev || Season.current()?.id || 'menu'; if (name === 'marathon' || p.mode === 'marathon') return 'marathon'; if (name === 'tour' || p.mode === 'tour') return 'tour';
-    if (['daily', 'code', 'duel'].includes(p.mode)) return 'race'; const c = name === 'country' ? p.code : p.mode === 'level' ? p.levelId?.split('-')[0] : ''; return THEME[c] ? c : 'menu';
+    if (['daily', 'code', 'duel', 'canli'].includes(p.mode)) return 'race'; const c = name === 'country' ? p.code : p.mode === 'level' ? p.levelId?.split('-')[0] : ''; return THEME[c] ? c : 'menu';
   },
   theme(name) { if (Sound.name === name) return; Sound.name = name; if (Sound.timer) { Sound.stopMusic(); Sound.music(); } },
   music() {

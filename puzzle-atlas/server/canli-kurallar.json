@@ -3,21 +3,29 @@
     "oda": {
       "$c": {
         ".read": "$c.matches(/^[A-HJ-NP-Z2-9]{6}$/)",
-        "go": {
-          ".write": "$c.matches(/^[A-HJ-NP-Z2-9]{6}$/) && !data.exists()",
-          ".validate": "newData.val() == now"
+        "r": {
+          "$i": {
+            "go": {
+              ".write": "$c.matches(/^[A-HJ-NP-Z2-9]{6}$/) && $i.matches(/^g[0-9]{1,3}$/) && !data.exists()",
+              ".validate": "newData.val() == now"
+            },
+            "win": {
+              ".write": "$i.matches(/^g[0-9]{1,3}$/) && !data.exists() && data.parent().child('go').exists()",
+              ".validate": "newData.hasChildren(['s', 'y', 'ka', 'kb', 'ma', 'mb', 't'])",
+              "s": { ".validate": "newData.isString() && newData.val().matches(/^[abt]$/)" },
+              "y": { ".validate": "newData.isString() && newData.val().matches(/^[fsq]$/)" },
+              "$v": { ".validate": "$v.matches(/^(ka|kb|ma|mb|t)$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000" }
+            },
+            "$x": { ".validate": false }
+          }
         },
         "$s": {
-          ".write": "$c.matches(/^[A-HJ-NP-Z2-9]{6}$/) && $s.matches(/^[ab]$/) && newData.exists() && (!data.exists() || (data.child('u').val() == newData.child('u').val() && !data.child('r').exists()))",
-          ".validate": "newData.hasChildren(['u', 'n', 's', 'k', 'm', 't'])",
+          ".write": "$c.matches(/^[A-HJ-NP-Z2-9]{6}$/) && $s.matches(/^[ab]$/) && newData.exists() && (!data.exists() || data.child('u').val() == newData.child('u').val() || data.child('s').val() == 4 || data.child('t').val() < now - 600000)",
+          ".validate": "newData.hasChildren(['u', 'n', 'av', 'lv', 's', 'k', 'm', 'i', 't'])",
           "u": { ".validate": "newData.isString() && newData.val().matches(/^[A-Z2-9]{6}$/)" },
           "n": { ".validate": "newData.isString() && newData.val().length <= 20" },
-          "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2" },
-          "k": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-          "m": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
           "t": { ".validate": "newData.val() == now" },
-          "r": { ".validate": "newData.isString() && newData.val().matches(/^[A-HJ-NP-Z2-9]{8}$/)" },
-          "$x": { ".validate": false }
+          "$v": { ".validate": "$v.matches(/^(av|lv|g|s|k|m|i|rd)$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000" }
         }
       }
     }

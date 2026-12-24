@@ -100,7 +100,7 @@ const Modes = {
     }
     if (has('lock')) { const V = mixBy(cells, r() * 2 ** 32).slice(0, n - 2 || 1), c = V.length; o.locks = V.map((v, i) => ({ v, need: Math.max(2, Math.round(all * (.1 + .35 * i / Math.max(1, c)))) })); }
     const par = Math.max(1, Game.par(o) || Engine.solve(cells, n));
-    return new Game({ ...o, par, budget: d.budget || (has('time') ? 0 : has('perf') ? par + Math.max(1, Math.round(par * .2)) : Math.ceil(par * d.factor) + (has('blind') || has('mem') ? 2 : 0)), free: has('time'), time: d.limit });
+    return new Game({ ...o, par, budget: d.budget || (has('time') ? 0 : has('perf') ? par + Math.max(1, Math.round(par * .2)) : Math.ceil(par * d.factor) + (has('blind') || has('mem') ? 2 : 0)), free: has('time') || d.mode === 'canli', time: d.limit });
   },
   // Tamamlanma yüzdesi: kurulan bağlantı / bütün bağlantılar
   pct: g => g.won ? 100 : Math.min(99, Math.floor(g.links().size / (2 * g.n * (g.n - 1)) * 100)),
@@ -145,6 +145,6 @@ const Modes = {
   def(mode, p) {
     if (mode === 'daily') { const d = store.daily(); return Modes.make({ mode, key: 'daily', day: d.key, level: d.level, n: d.n, mech: [], seed: d.seed, factor: CFG.daily.factor, limit: CFG.daily.time }); }
     if (mode === 'marathon') return Marathon.def(p.ym, p.no); if (mode === 'tour') return Tour.defs(p.k)[p.no - 1]; if (mode === 'event') return Season.defs(EVENTS.find(e => e.id === p.ev))[p.no - 1];
-    if (mode === 'zen') return Zen.def(p.id, p.n); if (mode === 'code') return Duel.def(p.duel); if (mode === 'meydan') return Chal.def(p.ch); return null;
+    if (mode === 'zen') return Zen.def(p.id, p.n); if (mode === 'code') return Duel.def(p.duel); if (mode === 'canli') return Live.def(p.code, p.i); if (mode === 'meydan') return Chal.def(p.ch); return null;
   },
 };

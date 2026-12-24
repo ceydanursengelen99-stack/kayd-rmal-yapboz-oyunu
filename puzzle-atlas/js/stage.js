@@ -64,43 +64,74 @@ function ZorModal({ m, go, W }) {
     <${Pick3} pre="zo-" now=${store.S.set.zor} list=${CFG.zorluk.map((z, i) => [i, z.name, z.d])} on=${i => { store.S.set.zor = i; store.S.runs.level = null; store.quiet(); go('game', { mode: 'level', levelId: l.id }); }}/>${!half && html`<p class="muted">Sonraki bölümler de böyle başlar. Haritadan ya da ana menüden girince değiştirebilirsin.</p>`}`);
 }
 // ---------- Kısa kodla düello ----------
-function RoomNew({ open, W }) { return W('Düello zorluğu', html`<p>Seçimin iki tarafta da aynı olur.</p><${Pick3} pre="rn-" list=${Object.entries(SIZES).map(([n, [a, b]]) => [+n, a, `${b}, ${mmss(CFG.duel[n].time)}`])} on=${n => open({ k: 'room', id: Room.open(Room.make(n)).id })}/>`); }
+function RoomNew({ open, W }) { return W('Düello zorluğu', html`<p>Seçimin iki tarafta da aynı olur.</p><${Pick3} pre="rn-" list=${Object.entries(SIZES).map(([n, [a, b]]) => [+n, a, `${b}, ${mmss(CFG.duel[n].time)}`])} on=${n => CANLI ? open({ k: 'oda', code: Room.make(n), host: true }) : open({ k: 'room', id: Room.open(Room.make(n)).id })}/>`); }
 function RoomSend({ text, id }) {
   const box = useRef(), [cp, set] = useState('');
   return html`<div class="row"><a class="cta wa" id=${id} href=${'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener"><${Icon} k="share"/> WhatsApp</a><button class="sec" id=${id + 'c'} onClick=${async () => set(await copyText(box.current, text))}>Kopyala</button></div><textarea class="rtext" ref=${box} readonly rows="2" aria-label="Gönderilecek mesaj" value=${text}/>${cp && html`<p class="muted" role="status">${cp === 'no' ? 'Kopyalanamadı. Kutudaki metne basılı tutup kopyala.' : 'Kopyalandı, mesaja yapıştır.'}</p>`}`;
 }
-const useLive = e => useEffect(() => Live.hold(e), [e?.id, !!e?.r]);
-// Oyun sırasında rakibin çubuğu
-function LiveBar({ e }) {
-  useLive(e); const r = Live.rival(), t = !Live.ok ? 'Bağlanıyor…' : Live.full() ? 'Bu odada zaten iki kişi var' : !r ? 'Henüz gelmedi' : r.s === 0 ? 'Henüz başlamadı' : r.s === 2 ? (r.k === 100 ? `${r.m} hamlede bitirdi` : `%${r.k} ile bitti`) : `%${r.k}, ${r.m} hamle`;
-  return html`<div class="rival" id="rival"><span class="face lf">${(r?.n || '?')[0].toLocaleUpperCase('tr')}</span><span><b>${r?.n || 'Arkadaşın'}</b><small>${t}</small><i><u style=${{ width: (r?.k || 0) + '%' }}/></i></span></div>`;
-}
 function RoomModal({ m, open, go, W }) {
-  const e = store.S.duels.open[m.id], [n, setN] = useState(null), [er, setEr] = useState(false), start = () => go('game', { mode: 'code', duel: m.id }); useLive(e);
-  const ran = e && store.S.runs['code:' + e.id]?.endAt, at = Live.d?.go;
-  useEffect(() => { if (!at || !e || e.me || ran || Live.left() < -1500) return; let last = 9; const f = () => { const l = Math.ceil(Live.left() / 1000); if (l <= 0) { clearInterval(id); return start(); } if (l !== last) { last = l; setN(Math.min(3, l)); Sound.play('tap'); } }, id = setInterval(f, 100); f(); return () => clearInterval(id); }, [at]);
-  if (!e) return W('Düello', html`<p>Bu düello artık kayıtlı değil.</p>`);
+  const e = store.S.duels.open[m.id]; if (!e) return W('Düello', html`<p>Bu düello artık kayıtlı değil.</p>`);
   if (e.me) return W('Kodla düello', html`<${RoomEnd} e=${e} open=${open}/>`);
   const run = store.S.runs['code:' + e.id]?.endAt;
   return W('Düello kodu', html`<p class="rcode" id="rcode">${Room.show(e.rk)}</p><p><b>${SIZES[e.n][0]}</b>, ${e.n}×${e.n}, ${e.k.b} hamle, ${mmss(e.k.s)}</p>
-    ${Live.on() && !run && LiveLobby({ n, er, start, go: async () => setEr(!await Live.go()) }) || html`<ol class="rsteps"><li>Arkadaşın bu kodu Düello sayfasına girsin.</li><li>“3, 2, 1” deyip birlikte başlayın.</li><li>Bitince sonuç kodlarınızı karşılaştırın.</li></ol>
-    <button class="cta" id="rgo" onClick=${() => go('game', { mode: 'code', duel: e.id })}><${Icon} k="play"/> ${run ? 'Devam et (süre akıyor)' : 'Başla'}</button>`}${!run && html`<${RoomSend} id="rwa" text=${Room.invite(e)}/>`}`);
-}
-function LiveLobby({ n, er, start, go }) {
-  const r = Live.rival(), here = Live.here(), late = Live.d?.go || r?.s > 0;
-  if (n) return html`<p class="rcount" id="rcount" role="status">${n}</p><p>Birlikte başlıyorsunuz!</p>`;
-  return html`<p class=${'rwho' + (here ? ' on' : '')} id="rwho" role="status">${!Live.ok ? 'Bağlanıyor…' : Live.full() ? 'Bu odada zaten iki kişi var. Yeni bir kod oluştur.' : here ? `${r.n} geldi, hazır!` : r?.s === 2 ? `${r.n} oyununu bitirdi, sıra sende.` : r?.s === 1 ? `${r.n} oynamaya başladı.` : 'Arkadaşın bekleniyor…'}</p>
-    ${here && !late ? html`<button class="cta" id="rgo" onClick=${go}><${Icon} k="play"/> Birlikte başla</button>` : html`<button class=${late ? 'cta' : 'sec'} id="ralone" disabled=${Live.full()} onClick=${start}>${late ? 'Başla' : 'Beklemeden başla'}</button>`}${er && html`<p class="err" role="alert">Başlatılamadı. İnternetini kontrol edip yeniden dene.</p>`}`;
+    <ol class="rsteps"><li>Arkadaşın bu kodu Düello sayfasına girsin.</li><li>“3, 2, 1” deyip birlikte başlayın.</li><li>Bitince sonuç kodlarınızı karşılaştırın.</li></ol>
+    <button class="cta" id="rgo" onClick=${() => go('game', { mode: 'code', duel: e.id })}><${Icon} k="play"/> ${run ? 'Devam et (süre akıyor)' : 'Başla'}</button>${!run && html`<${RoomSend} id="rwa" text=${Room.invite(e)}/>`}`);
 }
 // Biten kodlu düello: kendi sonuç kodun ve arkadaşınınkini gireceğin kutu, ikisi de varsa karşılaştırma
 function RoomEnd({ e, open }) {
-  useLive(e); const lr = Live.on() && !e.r ? Live.rival() : null;
   const x = Duel.result(e), n = e.n > 0 ? e.n : e.size, [t, setT] = useState(''), [err, setErr] = useState(''), mine = Room.pack(e.rk, n, e.me);
   const add = ev => { ev.preventDefault(); const r = Room.add(e.id, t); if (r) return setErr(r); setErr(''); const v = Duel.result(e)?.r; Sound.play(v === 'w' ? 'record' : 'drop'); };
-  return html`<div class="rend">${x ? html`<${Versus} x=${x}/>` : html`<p class="myres">Sonuç kodun</p>`}${x ? html`<p class="muted">Arkadaşın da görsün: sonuç kodun <b id="rmine">${mine}</b></p>` : html`<p class="rcode" id="rmine">${mine}</p>${Live.on() && Live.ok && html`<p class="rwho" id="rwho" role="status">${lr ? lr.s === 1 ? `${lr.n} hâlâ oynuyor: %${lr.k}` : `${lr.n} henüz başlamadı` : 'Arkadaşın bitirince sonuç kendiliğinden gelir.'}</p>`}<${RoomSend} id="rsw" text=${Room.reply(e, mine)}/>
+  return html`<div class="rend">${x ? html`<${Versus} x=${x}/>` : html`<p class="myres">Sonuç kodun</p>`}${x ? html`<p class="muted">Arkadaşın da görsün: sonuç kodun <b id="rmine">${mine}</b></p>` : html`<p class="rcode" id="rmine">${mine}</p><${RoomSend} id="rsw" text=${Room.reply(e, mine)}/>
     <form class="radd" onSubmit=${add}><label for="rthem">Arkadaşının sonuç kodu</label><div><input id="rthem" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="300" placeholder="ABCD-2345" value=${t} onChange=${ev => { setT(ev.target.value); setErr(''); }}/><button class="cta" id="radd" disabled=${!t.trim()}>Karşılaştır</button></div><p class="err" role="alert">${err}</p></form>`}
-    ${x && html`<button class="cta" id="ragain" onClick=${() => open({ k: 'room', id: Room.open(Room.make(n)).id })}><${Icon} k="retry"/> Yeni kodla rövanş</button>`}</div>`;
+    ${x && html`<button class="cta" id="ragain" onClick=${() => CANLI ? open({ k: 'rnew' }) : open({ k: 'room', id: Room.open(Room.make(n)).id })}><${Icon} k="retry"/> Yeni kodla rövanş</button>`}</div>`;
 }
+
+// ---------- Canlı oda ----------
+const liveWhy = (y, r, n) => y === 'q' ? (r === 'w' ? `${n} oyundan ayrıldı.` : 'Oyundan ayrıldın.') : y === 's' ? (r === 't' ? 'Süre doldu, ikiniz de aynı yerdeydiniz.' : r === 'w' ? 'Süre doldu, sen daha öndeydin.' : `Süre doldu, ${n} daha öndeydi.`) : r === 'w' ? 'Bulmacayı önce sen tamamladın.' : `${n} bulmacayı senden önce tamamladı.`;
+const useOda = (code, host) => useEffect(() => Live.hold(code, host), [code]);
+// Başlangıç anı gelince iki cihazda birden sayar ve oyunu açar
+function useStart(i, go, code) {
+  const [n, setN] = useState(0), at = Live.c === code ? Live.r(i)?.go : 0, won = Live.r(i)?.win;
+  useEffect(() => { if (!at || won) return; loadPhoto(Live.def(code, i).level); let last = 0; const f = () => { const l = Math.min(3, Math.ceil((at + Live.WAIT - Live.now()) / 1000)); if (l <= 0) { clearInterval(id); return go('game', { mode: 'canli', code, i, host: Live.host }); } if (l !== last) { last = l; setN(l); Sound.play('tick'); } }, id = setInterval(f, 50); f(); return () => clearInterval(id); }, [at, i]);
+  return n;
+}
+// İki oyuncu yan yana: avatar, ad, seviye
+const OdaSide = ({ p, s = 72, w }) => html`<div class=${'os' + (w ? ' w' : '')}>${w && html`<${I3} k="crown" s=${34}/>`}${p ? html`<${Face} i=${p.av} s=${s}/>` : html`<${Initial} n="?" s=${s}/>`}<b>${p ? p.n : 'Bekleniyor'}</b><small>${p ? `Seviye ${p.lv}` : 'Kodu gönder'}</small></div>`;
+const odaMe = () => ({ n: store.S.name, av: store.S.prof.av, lv: Meta.level() });
+const OdaVs = ({ mid, w }) => { const r = Live.rival(); return html`<div class="ovs" id="ovs"><${OdaSide} p=${odaMe()} w=${w === 'w'}/><div class="om">${mid || html`<${I3} k="swords" s=${48}/>`}</div><${OdaSide} p=${r} w=${w === 'l'}/></div>`; };
+const Count3 = ({ n }) => html`<p class="rcount" id="rcount" role="status" key=${n}>${n}</p>`;
+function OdaModal({ m, open, go, close, W }) {
+  useOda(m.code, m.host); const i = Live.next(), n = useStart(i, go, m.code), p = Room.parse(m.code), host = Live.c ? Live.host : m.host, r = Live.rival(), here = Live.here(), G = Live.games(), sc = Live.score(), [late, setLate] = useState(false), [busy, setBusy] = useState(0);
+  useEffect(() => { const id = setTimeout(() => setLate(true), 6000); return () => clearTimeout(id); }, []);
+  useEffect(() => { if (here) Sound.play('record'); }, [here]);
+  if (n) return W('Hazır ol!', html`<${OdaVs}/><${Count3} n=${n}/>`);
+  const info = html`<p class="oinf"><b>${SIZES[p.n][0]}</b>, ${p.n}×${p.n}, ${mmss(CFG.duel[p.n].time)}. İlk bitiren kazanır.</p>`;
+  if (!Live.ok && late) return W('Bağlantı yok', html`<p id="onone">Düello sunucusuna ulaşılamadı. İnternetini kontrol et, bağlanınca oda kendiliğinden açılır.</p><button class="sec" id="ooff" onClick=${() => { const e = Room.open(m.code); Live.leave(); e ? open({ k: 'room', id: e.id }) : close(); }}>Bağlantısız oyna, sonuç kodlarını karşılaştır</button>`);
+  if (Live.full()) return W('Oda dolu', html`<p id="ofull">Bu odada zaten iki kişi var. Yeni bir kod oluştur.</p><button class="cta" onClick=${() => open({ k: 'rnew' })}>Yeni kod</button>`);
+  return W('Düello odası', html`${!here && html`<p class="rcode" id="rcode">${Room.show(m.code)}</p>`}<${OdaVs}/>
+    <p class=${'rwho' + (here ? ' on' : '')} id="rwho" role="status">${!Live.ok ? 'Bağlanıyor…' : Live.empty() ? 'Oda henüz açık değil. Kodu kontrol et ya da arkadaşının odayı açmasını iste.' : here ? (host ? `${r.n} geldi! Oyunu başlatabilirsin.` : `Hazırsın. ${r.n} oyunu başlatınca birlikte oynayacaksınız.`) : r?.s === 4 ? `${r.n} odadan ayrıldı.` : r ? `${r.n} şu an oyun ekranında değil.` : 'Arkadaşın bekleniyor…'}</p>
+    ${host ? html`<fieldset class="ogs" id="ogs"><legend>Kaç oyun oynansın?</legend><div>${[1, 3, 5].map(g => html`<button key=${g} id=${'og-' + g} aria-pressed=${G === g} disabled=${i > 0 && !sc.over} onClick=${() => { if (Live.d?.a) Live.d.a.g = g; Live.say({ g }); Sound.play('tap'); Live.draw(); }}><b>${g}</b><span>${g === 1 ? 'tek oyun' : `${(g + 1) / 2} alan kazanır`}</span></button>`)}</div></fieldset>
+      <button class="cta" id="ostart" disabled=${!here || !Live.seat || busy} onClick=${async () => { setBusy(1); if (!await Live.start(i)) { setBusy(0); open({ k: 'toast', text: 'Başlatılamadı. İnternetini kontrol et.' }); } }}><${Icon} k="play"/> Oyunu başlat</button>`
+    : r && html`<p class="oinf" id="oinf"><b>${G === 1 ? 'Tek oyun' : `${G} oyunluk maç, ${(G + 1) / 2} alan kazanır`}</b></p>`}${info}
+    ${host && !here && html`<${RoomSend} id="rwa" text=${Room.invite({ rk: m.code, n: p.n })}/>`}`);
+}
+// Oyun sırasında iki oyuncunun durumu
+function OdaBar({ i, pct }) {
+  const r = Live.rival(), s = Live.score(i), a = Live.seat || 'a', b = a === 'a' ? 'b' : 'a', on = r?.i === i, k = on ? r.k : 0, t = !Live.ok ? 'bağlanıyor…' : !r || r.s === 4 ? 'ayrıldı' : !Live.here() ? 'bağlantısı koptu' : on ? `%${k}` : '%0', Z = s.over ? { a: 0, b: 0 } : s;
+  const side = (p, id, k, t) => html`<div class="ob" id=${id}><${Face} i=${p.av} s=${38}/><span><b>${p.n}</b><small>Sv. ${p.lv} · <em>${t}</em></small><i><u style=${{ width: k + '%' }}/></i></span></div>`;
+  return html`<div class="obar" id="obar">${side(odaMe(), 'ome', pct, `%${pct}`)}<strong id="oscore">${Z[a]}–${Z[b]}</strong>${side(r || { n: 'Arkadaşın', av: 0, lv: 1 }, 'rival', k, t)}</div>`;
+}
+function OdaEnd({ w, r, d, go }) {
+  const i = d.no + 1, n = useStart(i, go, d.c), s = Live.score(i), a = Live.seat || 'a', b = a === 'a' ? 'b' : 'a', rv = Live.rival(), name = rv?.n || 'Arkadaşın', me = Live.me?.rd >= i, he = rv?.rd >= i, gone = !rv || rv.s === 4, G = Live.games(), big = s.over && G > 1, quit = () => { Live.leave(); go('duel'); };
+  const head = big ? (s.over === 't' ? 'Maç berabere!' : s.over === a ? 'Maçı kazandın!' : `Maçı ${name} kazandı`) : r === 'w' ? 'Kazandın!' : r === 't' ? 'Berabere!' : `${name} kazandı`;
+  return html`<div class="veil"><div class="sheet small oend" id="oend" role="dialog" aria-label=${head}>${(big ? s.over === a : r === 'w') && html`<${Confetti}/>`}<h2 id="dres">${head}</h2><p>${liveWhy(w.y, r, name)}</p>
+    <${OdaVs} w=${big ? s.over === a ? 'w' : s.over === b ? 'l' : '' : r} mid=${html`<strong class="osc" id="osc">${s[a]}–${s[b]}</strong>`}/>
+    <p class="ores" id="ores"><span>%${w['k' + a]}, ${w['m' + a]} hamle</span><span>%${w['k' + b]}, ${w['m' + b]} hamle</span></p>
+    ${n ? html`<${Count3} n=${n}/>` : gone ? html`<p class="rwho" id="rwho" role="status">${name} odadan ayrıldı.</p>` : html`<h3 id="oask">${s.over ? 'Rövanş ister misin?' : `${s.n + 1}. oyuna hazır mısın?`}</h3>${(me || he) && html`<p class=${'rwho' + (he ? ' on' : '')} id="rwho" role="status">${me ? he ? 'Başlıyor…' : `${name} bekleniyor…` : s.over ? `${name} rövanş istiyor!` : `${name} hazır!`}</p>`}
+      ${!me && html`<button class="cta" id="onext" onClick=${() => { Sound.play('tap'); Live.say({ rd: i, s: 0 }); Live.sync(); Live.draw(); }}><${Icon} k="play"/> ${s.over ? 'Evet, rövanş!' : 'Hazırım'}</button>`}`}
+    ${!n && html`<button class="txt" id="oquit" onClick=${quit}>${gone || s.over ? 'Düello sayfası' : 'Maçtan çık'}</button>`}</div></div>`;
+}
+const OdaQuit = ({ close, go, W }) => W('Oyundan çık', html`<p>Şimdi çıkarsan bu oyunu arkadaşın kazanır.</p><div class="row"><button class="sec" id="ostay" onClick=${close}>Devam et</button><button class="sec danger" id="oleave" onClick=${() => { Live.leave(); go('duel'); }}>Çık</button></div>`);
 
 const duelLine = m => m.p === 100 ? `${num(m.s)} puan, ${m.m} hamle${m.t ? ', ' + mmss(m.t) : ''}` : `%${m.p} tamamladı`;
 const shareText = (text, open, title = 'Kodu gönder') => open({ k: 'text', title, text });
@@ -124,11 +155,12 @@ function CopyBox({ text }) {
 // Sonuç karşılaştırması: puan, süre, hamle ve kazanan
 function Versus({ x }) {
   const a = x.me, b = x.them, line = (n, v, w) => html`<tr key=${n}><th scope="row">${n}</th>${[a, b].map((m, i) => html`<td key=${i} class=${w && w(m, i ? a : b) ? 'w' : ''}>${v(m)}</td>`)}</tr>`;
-  const why = x.r === 't' ? 'Puanlarınız ve süreleriniz eşit.' : a.s === b.s ? 'Puanlar eşit, daha hızlı bitiren kazandı.' : `Puan farkı ${num(Math.abs(a.s - b.s))}.`;
+  const why = x.live ? liveWhy(x.live, x.r, x.n) : x.r === 't' ? 'Puanlarınız ve süreleriniz eşit.' : a.s === b.s ? 'Puanlar eşit, daha hızlı bitiren kazandı.' : `Puan farkı ${num(Math.abs(a.s - b.s))}.`;
   return html`${x.r === 'w' && html`<${Confetti}/>`}<div class="face2"><span class=${x.r === 'w' ? 'w' : ''}>${x.r === 'w' && html`<${I3} k="crown" s=${44}/>`}<${Face} i=${store.S.prof.av} s=${76}/><b>Sen</b></span><${I3} k=${x.r === 't' ? 'handshake' : 'swords'} s=${52}/><span class=${x.r === 'l' ? 'w' : ''}>${x.r === 'l' && html`<${I3} k="crown" s=${44}/>`}<${Initial} n=${x.n} s=${76}/><b>${x.n}</b></span></div><h2 id="dres">${{ w: 'Kazandın!', l: `${x.n} kazandı`, t: 'Berabere' }[x.r]}</h2><p>${why}</p><table class="cmp" id="cmp"><thead><tr><td/><th scope="col" class=${x.r === 'w' ? 'w' : ''}>Sen</th><th scope="col" class=${x.r === 'l' ? 'w' : ''}>${x.n}</th></tr></thead><tbody>
-    ${line('Puan', m => num(m.s), (m, o) => m.s > o.s)}${line('Süre', m => mmss(m.t))}${line('Hamle', m => m.m)}${line('Tamamlanan', m => '%' + m.p)}</tbody></table>`;
+    ${!x.live && html`${line('Puan', m => num(m.s), (m, o) => m.s > o.s)}${line('Süre', m => mmss(m.t))}`}${line('Hamle', m => m.m)}${line('Tamamlanan', m => '%' + m.p)}</tbody></table>`;
 }
 function CodeResult({ e, open, go }) {
+  if (e.live) return html`<${Versus} x=${e}/><button class="cta" onClick=${() => open({ k: 'rnew' })}><${I3} k="swords" s=${28}/> Yeni düello</button>`;
   if (e.rk) return html`<${RoomEnd} e=${e} open=${open}/>`;
   const x = Duel.result(e), l = PIC(e.lv), n = e.n > 0 ? e.n : e.size, reply = x && x.from && x.from !== 'me' && x.seed !== undefined;
   return html`${x && html`<${Versus} x=${x}/><p class="muted">${l.title}, ${n}×${n}. İkiniz de aynı görseli, aynı dizilimi, aynı hamle hakkını ve aynı süreyi kullandınız.</p>`}
