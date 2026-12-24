@@ -8,7 +8,7 @@ const mk=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:80
 const st=p=>p.evaluate(()=>{const g=PA_GAME.g;return{cells:g.cells,n:g.n,left:g.left,used:g.used,score:g.score,combo:g.combo,phase:PA_GAME.phase,assisted:g.assisted,won:g.won}});
 const ready=async p=>{await p.waitForFunction(()=>window.PA_GAME&&['preview','play'].includes(PA_GAME.phase));if(await p.evaluate(()=>PA_GAME.phase)==='preview')await p.click('.board');await p.waitForFunction(()=>PA_GAME.phase==='play')};
 const drag=async(p,from,dr,dc)=>{const bx=await p.locator('.board').boundingBox(),n=(await st(p)).n,c=bx.width/n,x=bx.x+(from%n+.5)*c,y=bx.y+(Math.floor(from/n)+.5)*c;await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dc*c/2,y+dr*c/2,{steps:3});await p.mouse.move(x+dc*c,y+dr*c,{steps:3});await p.mouse.up()};
-const best=p=>p.evaluate(()=>{const g=PA_GAME.g,m=g.hint();return m&&{from:m.from,dr:m.dr,dc:m.dc}});
+const best=p=>p.evaluate(()=>{const g=PA_GAME.g,m=g.tip();return m&&{from:m.from,dr:m.dr,dc:m.dc}});
 const solve=async p=>{for(let k=0;k<60;k++){const s=await st(p);if(s.won||s.phase!=='play')break;const m=await best(p);await drag(p,m.from,m.dr,m.dc)}};
 const perm=c=>[...c].sort((a,b)=>a-b).every((v,i)=>v===i);
 
@@ -80,7 +80,7 @@ if(part==='rules'){
   // geri al
   if(!s2.won){await p.click('#j-undo');const s3=await st(p);ok(s3.score===s1.score&&s3.combo===1&&s3.left===s1.left&&''+s3.cells===''+s1.cells&&s3.assisted,'geri al hamle, kombo, puan ve dizilimi eski haline getirir')}
   // jokerler
-  const j=()=>p.evaluate(()=>({...store.S.jok}));let j0=await j();await p.click('#j-hint');ok(await p.locator('.tile.hint').count()===2&&(await j()).hint===j0.hint-1,'ipucu iki parçayı gösterir');
+  const j=()=>p.evaluate(()=>({...store.S.jok}));let j0=await j();await p.click('#j-hint');ok(await p.locator('.tile.hint').count()>0&&await p.locator('.goal').count()===await p.locator('.tile.hint').count()&&(await j()).hint===j0.hint-1,'ipucu taşınacak parçayı ve yerini gösterir');
   let q=await st(p);await p.click('#j-magnet');let q2=await st(p);ok(q2.left===q.left&&q2.score>=q.score&&(await j()).magnet===j0.magnet-1&&perm(q2.cells),'mıknatıs bağ kurar, hamle harcamaz');
   if(!(q2.won)){await p.click('#j-extra');ok((await st(p)).left===q2.left+5,'ek hamle +5');await p.click('#j-peek');ok(await p.locator('img.peek').isVisible(),'resim gösteriliyor');await p.waitForTimeout(5200);ok(await p.locator('img.peek').count()===0,'5 sn sonra kapanıyor')}
   await p.evaluate(()=>{store.S.jok.hint=0;store.save()});const g0=await p.evaluate(()=>store.S.gold);await p.click('#j-hint');await p.click('#buy');ok(await p.evaluate(()=>store.S.gold)===g0-40&&(await j()).hint===1,'altınla joker alımı');

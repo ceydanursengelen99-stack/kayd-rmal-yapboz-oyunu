@@ -63,8 +63,9 @@ const Engine = {
   },
 
   // Bütün grupların bütün geçerli hamlelerini dener, en çok net bağlantı kazandıranı seçer.
-  // pair = o hamlede birbirine bağlanacak iki parça.
-  bestMove(cells, n, deep = false, seen = []) {
+  // pair = o hamlede birbirine bağlanacak iki parça. Ekranda bunlar değil, taşınacak parça ile gideceği yer gösterilir (BoardView.show).
+  // ease: oyuncuya gösterilen ipucunda büyük grup yerine az parça taşıyan, kolay anlaşılır hamle yeğlenir.
+  bestMove(cells, n, deep = false, seen = [], ease = .1) {
     const L = Engine.links(cells, n);
     let best = null; const all = [];
     for (const grp of Engine.groups(cells, n, L)) for (let dr = 1 - n; dr < n; dr++) for (let dc = 1 - n; dc < n; dc++) {
@@ -73,7 +74,7 @@ const Engine = {
       const M = Engine.links(next, n), fresh = [...M].filter(k => !L.has(k));
       if (!fresh.length) continue;
       let fixed = 0; next.forEach((v, i) => { fixed += (v === i) - (cells[i] === i); });
-      const val = (M.size - L.size) * 100 + fixed * 3 - grp.length * .1;
+      const val = (M.size - L.size) * 100 + fixed * 3 - grp.length * ease;
       if (!best || val > best.val || deep) {
         const ids = new Set(grp.map(p => cells[p])), key = fresh.find(k => Engine.ends(k, n).some(x => ids.has(x))) ?? fresh[0];
         const m = { val, net: M.size - L.size, from: grp[0], dr, dc, next, pair: Engine.ends(key, n) };
@@ -87,13 +88,21 @@ const Engine = {
 
   // Grubu gerçek yerine koyan hamle. Doğru yerdeki parçaları asla bozmaz, bu yüzden her dizilim
   // en çok n²-1 hamlede kesin çözülür (çözülebilirlik kanıtı).
-  homeMove(cells, n) {
+  homeStep(cells, n) {
     let best = null;
     for (const g of Engine.groups(cells, n)) {
       const p = g[0], v = cells[p], dr = (v / n | 0) - (p / n | 0), dc = v % n - p % n;
       if ((dr || dc) && (!best || g.length > best.g.length)) best = { g, dr, dc };
     }
-    return best && Engine.shift(cells, n, best.g, best.dr, best.dc);
+    return best && { from: best.g[0], dr: best.dr, dc: best.dc, next: Engine.shift(cells, n, best.g, best.dr, best.dc) };
+  },
+  homeMove: (cells, n) => Engine.homeStep(cells, n)?.next || null,
+  // solve ile aynı iki yolu dener ve kısa olanın ilk hamlesini verir: her izlenişte kalan yol bir hamle kısalır, döngü olamaz
+  plan(cells, n) {
+    const step = c => { const m = Engine.bestMove(c, n); return m && m.net > 0 ? m : Engine.homeStep(c, n); }; let a = 0, b = 0, c = cells;
+    while (!Engine.solved(c)) { c = Engine.homeMove(c, n); a++; }
+    c = cells; while (!Engine.solved(c) && b < a) { c = step(c).next; b++; }
+    return Engine.solved(c) && b <= a ? step(cells) : Engine.homeStep(cells, n);
   },
   // Bölümün "gerçek" zorluğu: bulunan en kısa çözüm uzunluğu.
   solve(cells, n) {
@@ -188,6 +197,8 @@ class Game {
   }
   undo() { const h = this.hist.pop(); if (!h) return false; Object.assign(this, h); this.seen = this.seen.slice(0, -1); this.assisted = true; return true; }
   hint() { const m = Engine.bestMove(this.cells, this.n); return m && (m.net <= 0 || this.seen.includes(m.next.join())) ? Engine.bestMove(this.cells, this.n, true, this.seen) : m; }
+  // İpucu düğmesinin gösterdiği hamle: çözüme kalan yolu kesinlikle kısaltır. Mümkünse az parça taşıyan kolay hamle seçilir.
+  tip() { if (this.won) return null; const { cells, n } = this, m = Engine.bestMove(cells, n, false, [], 25); return m && m.net > 0 && Engine.solve(m.next, n) < Engine.solve(cells, n) ? m : Engine.plan(cells, n); }
   magnet() { const m = this.hint(); if (!m) return null; this.assisted = true; return this.move(m.from, m.dr, m.dc, true); }
   addTime(s) { this.time += s; this.extraTime += s; this.assisted = true; }
   // Üst üste kaybedene karşılıksız destek: yardımlı sayılmaz, artan kısmı puana da çevrilmez

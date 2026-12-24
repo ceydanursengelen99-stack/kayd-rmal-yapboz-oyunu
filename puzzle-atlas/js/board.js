@@ -10,7 +10,7 @@ class BoardView {
   destroy() { this.ro.disconnect(); for (const k in this.on) this.el.removeEventListener(k, this.on[k]); this.el.replaceChildren(); }
   setup(n, url, cells) {
     this.n = n; this.url = url; this.sel = null; this.drag = null; this.cells = cells.slice();
-    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; d.append(f); return d; })), this.fx);
+    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx);
     this.fx.replaceChildren(); this.layout();
   }
   layout() {
@@ -19,19 +19,23 @@ class BoardView {
     const c = Math.floor(w / this.n), s = c * this.n; if (c !== this.cell) this.cancel(); this.cell = c;
     this.el.style.width = this.el.style.height = s + 'px';
     this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; });
-    this.el.classList.add('still'); this.draw(); this.el.offsetWidth; this.el.classList.remove('still');
+    this.el.classList.add('still'); this.draw(); this.el.offsetWidth; this.el.classList.remove('still'); if (this.tipped) this.show(this.tipped);
   }
   xy(p) { return [p % this.n * this.cell, (p / this.n | 0) * this.cell]; }
   update(cells) { this.cells = cells.slice(); this.draw(); }
-  // Bağlı kenarda boşluk ve köşe yuvarlaması yok: çizgi kaybolur.
+  // Bağlı kenarda boşluk ve köşe yuvarlaması yok: çizgi kaybolur. Boştaki parça kalın bir taş gibi durur:
+  // i = fotoğraflı yüz, s = altından görünen taş kenarı, q = kenar parlaması ve gölgesi.
   draw() {
-    const { n, cells } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = 1.5, R = Math.max(6, this.cell * .1);
+    const { n, cells } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = Math.max(1.5, this.cell * .022), R = Math.max(7, this.cell * .13), H = Math.max(3, Math.min(9, this.cell * .075));
     cells.forEach((v, p) => {
       const d = this.tiles[v], [x, y] = this.xy(p), c = v % n;
       const r = !L || L.has(v * 2) && c < n - 1, l = !L || c > 0 && L.has((v - 1) * 2), b = !L || L.has(v * 2 + 1), u = !L || v >= n && L.has((v - n) * 2 + 1);
       d.style.transform = `translate3d(${x}px,${y}px,0)`;
       const q = (a, b) => a || b ? '0px' : R + 'px', k = o => o ? '0px' : g + 'px';
-      d.firstChild.style.clipPath = `inset(${k(u)} ${k(r)} ${k(b)} ${k(l)} round ${q(u, l)} ${q(u, r)} ${q(b, r)} ${q(b, l)})`;
+      const [f, wall, rim] = d.children, side = [k(u), k(r), b ? '0px' : g + H + 'px', k(l)], cor = `${q(u, l)} ${q(u, r)} ${q(b, r)} ${q(b, l)}`, t = !L ? 0 : this.G?.rot?.[v] || 0;
+      f.style.clipPath = `inset(${[0, 1, 2, 3].map(j => side[(j + t) % 4]).join(' ')} round ${cor})`;      // çevrilmiş parçada taş kenarı yine altta kalır
+      wall.style.cssText = b ? 'display:none' : `inset:${k(u)} ${k(r)} ${g}px ${k(l)};border-radius:${cor}`;
+      rim.style.cssText = u && r && b && l ? 'display:none' : `inset:${side.join(' ')};border-radius:${cor};box-shadow:${[[u, 'inset 0 2px 0 #ffffff94'], [l, 'inset 1.5px 0 0 #ffffff59'], [r, 'inset -1.5px 0 0 #0b145838'], [b, 'inset 0 -2px 0 #0b145852']].filter(x => !x[0]).map(x => x[1]).join(',')}`;
       d.classList.toggle('shade', !b); d.classList.toggle('lk', r || l || b || u); this.deco(d, v);
     });
   }
@@ -61,7 +65,7 @@ class BoardView {
     e.preventDefault(); if (this.group(p).some(q => this.G?.locked(this.cells[q]))) { if (this.sel === null && this.G.rot && this.onTurn?.(p)) return; Sound.play('bad'); return this.shake(this.group(p)); }
     const { n } = this, grp = this.group(p), rs = grp.map(q => q / n | 0), cs = grp.map(q => q % n);
     try { this.el.setPointerCapture(e.pointerId); } catch {}
-    this.drag = { id: e.pointerId, p, grp, x: e.clientX, y: e.clientY, dx: 0, dy: 0, live: false, off: '0,0',
+    this.drag = { id: e.pointerId, t: performance.now(), p, grp, x: e.clientX, y: e.clientY, dx: 0, dy: 0, live: false, off: '0,0',
       lim: [-Math.min(...cs), n - 1 - Math.max(...cs), -Math.min(...rs), n - 1 - Math.max(...rs)].map(k => k * this.cell) };
     Sound.play('pick');
   }
@@ -74,16 +78,22 @@ class BoardView {
       D.raf = 0; if (this.drag !== D) return;
       for (const p of D.grp) { const [x, y] = this.xy(p); this.tiles[this.cells[p]].style.transform = `translate3d(${x + D.dx}px,${y + D.dy - 5}px,0)`; }
       const dr = Math.round(D.dy / this.cell), dc = Math.round(D.dx / this.cell), off = dr + ',' + dc;
-      if (off !== D.off) { D.off = off; const P = new Set(D.grp); this.markIds('brk', dr || dc ? Engine.breaks(this.cells, this.n, D.grp, dr, dc, this.G?.off) : null); this.mark('to', dr || dc ? D.grp.map(q => q + dr * this.n + dc).filter(q => !P.has(q)) : null); Sound.play('drag'); }
+      if (off !== D.off) { D.off = off; const P = new Set(D.grp); this.markIds('brk', dr || dc ? Engine.breaks(this.cells, this.n, D.grp, dr, dc, this.G?.off) : null); 
+        // Kaydırma hissi: taşınan parça nereye gelirse ötekiler o anda yer açar
+        const nx = dr || dc ? Engine.shift(this.cells, this.n, D.grp, dr, dc) : this.cells, held = nx && this.G?.locks?.some(l => this.cells.indexOf(l.v) !== nx.indexOf(l.v));
+        this.cells.forEach((v, p) => { if (P.has(p)) return; const [x, y] = this.xy(nx && !held ? nx.indexOf(v) : p); this.tiles[v].style.transform = `translate3d(${x}px,${y}px,0)`; }); Sound.play('drag'); }
     });
   }
   end() { const D = this.drag; this.drag = null; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 210); }   // yerine otururken de üstte kalır
-    if (D?.raf) cancelAnimationFrame(D.raf); this.mark('to'); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
+    if (D?.raf) cancelAnimationFrame(D.raf); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
   cancel() { if (this.drag) { this.end(); this.draw(); } }
   up(e) {
     if (!this.drag || e.pointerId !== this.drag.id) return;
     const D = this.end();
-    if (D.live) { const dr = Math.round(D.dy / this.cell), dc = Math.round(D.dx / this.cell); if (!dr && !dc || !this.onMove(D.p, dr, dc)) { this.draw(); Sound.play('drop'); } return; }
+    if (D.live) { let dr = Math.round(D.dy / this.cell), dc = Math.round(D.dx / this.cell);
+      // Kısa ve hızlı kaydırış parçayı o yöne bir kare iter
+      if (!dr && !dc && performance.now() - D.t < 260 && Math.max(Math.abs(D.dx), Math.abs(D.dy)) > this.cell * .22) Math.abs(D.dx) > Math.abs(D.dy) ? dc = Math.sign(D.dx) : dr = Math.sign(D.dy);
+      if (!dr && !dc || !this.onMove(D.p, dr, dc)) { this.draw(); Sound.play('drop'); } return; }
     const a = this.sel, b = D.p, n = this.n;
     if (a === null && this.G?.rot && D.grp.length === 1 && this.onTurn?.(b)) return;
     if (a === null) return this.select(b);
@@ -92,9 +102,14 @@ class BoardView {
     // önce seçili grup hedefe; sığmıyorsa hedefteki grup seçilinin yerine
     if (!this.onMove(a, dr, dc) && !this.onMove(b, -dr, -dc)) { Sound.play('bad'); this.shake([a, b]); }
   }
-  // Öğretici: parmak izi, tutulacak parçadan hedefe doğru kayar
+  // İpucu: taşınacak parça (ya da grup) parlar, gideceği yer çerçevelenir, parmak yolu gösterir
+  show(m) {
+    this.guide(m); this.tipped = m; const G = this.group(m.from); this.mark('hint', G);
+    const n = this.n, T = new Set(G.map(p => p + m.dr * n + m.dc));
+    this.goals = [...T].map(p => { const [x, y] = this.xy(p), c = p % n, e = [T.has(p - n), c < n - 1 && T.has(p + 1), T.has(p + n), c > 0 && T.has(p - 1)], d = document.createElement('div'); d.className = 'goal'; d.style.cssText = `left:${x}px;top:${y}px;width:${this.cell}px;height:${this.cell}px;border-width:${e.map(o => o ? '0' : '4px').join(' ')};border-radius:${[[0, 3], [0, 1], [2, 1], [2, 3]].map(([a, b]) => e[a] || e[b] ? '0' : '14px').join(' ')}`; this.el.append(d); return d; });
+  }
   guide(m) {
-    this.hand?.remove(); this.hand = null; if (!m) return;
+    this.hand?.remove(); this.hand = null; this.tipped = null; this.goals?.forEach(d => d.remove()); this.goals = null; this.mark('hint'); if (!m) return;
     const [x, y] = this.xy(m.from), c = this.cell, h = this.hand = document.createElement('div'); h.className = 'hand'; h.style.left = x + c / 2 + 'px'; h.style.top = y + c / 2 + 'px'; h.style.setProperty('--x', m.dc * c + 'px'); h.style.setProperty('--y', m.dr * c + 'px');
     h.innerHTML = '<svg viewBox="0 0 48 56"><path d="M17 30V9a5 5 0 0 1 10 0v15l11 3a7 7 0 0 1 5 8l-2 11a9 9 0 0 1-9 7H22a10 10 0 0 1-8-4L4 37a4.600 4.600 0 0 1 7-6Z" fill="#fff" stroke="#20365e" stroke-width="3.500" stroke-linejoin="round"/></svg>'; this.el.append(h);
   }

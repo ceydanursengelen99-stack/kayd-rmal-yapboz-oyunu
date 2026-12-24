@@ -210,3 +210,15 @@ Kredi harcanmadı; bütün şehirler Blender'da yazılan kendi 3B sahnelerimiz.
 - `tools/test-zorluk.js` desteği gerçek oyunda dener.
 - Bölüm sırası, tahta boyları, kayıtlar, puan ve altın kuralları değişmedi. Yarım kalmış oyunlar eski haklarıyla sürer. Günlük yarış, maraton, düello ve sonsuz mod etkilenmedi.
 - 1-19. gruplar ve altı oyuncu denemesi çalıştırıldı. "7 günlük seri" testi, Türkiye'de gece yarısı ile 03.00 arasında yanlış günü kullandığı için kalıyordu; testin tarihi düzeltildi, oyunda hata yoktu. Harita kaydırma hızı ölçümü başka testlerle aynı anda koşunca kaldı, tek başına geçti. Bilinen 4 piksellik kesim farkı (gr-46) sürüyor.
+
+## Arkadaş denemesinden gelen yorum (V4.3)
+
+| Yorum | Neden | Düzeltme |
+|---|---|---|
+| İpucu yanlış veriyor, son iki parçada başka taşları gösteriyor | Yanlış duran bir parça ile yerinde duran komşusu parlıyordu. 6×6'da son iki parça yanlışken 630 durumun 595'inde böyleydi | Taşınacak parça parlıyor, gideceği yer çerçeveleniyor, parmak yolu gösteriyor. Büyük grup yerine kolay hamle yeğleniyor. Mıknatıs ve çözücü aynı kaldı |
+| Menü karışık, renkler gereksiz canlı | Beş ayrı renkte beş büyük düğme, desenli zemin | Sakin mavi zemin, tek belirgin "Oyna" düğmesi, öteki dört mod aynı renkte. Rekor yokken rekor kutusu çıkmıyor. Oyundaki jokerler de tek renk |
+| Çok foto duruyor, taş gibi ve kaydırmalı olsun | Parçalar düz kesilmiş fotoğraftı | Parçaların altından taş kenarı görünüyor. Sürüklerken öteki parçalar o anda yer açıyor. Kısa ve hızlı kaydırış parçayı bir kare itiyor |
+
+- `tools/test-ipucu.js` bütün son iki parça durumlarını (1.086) ve yalnız ipucuyla oynanan 672 oyunu dener. `tools/test-dokunus.js` kaydırmayı gerçek ekranda dener.
+- Testler sırasında ikinci bir ipucu hatası bulundu: yaklaşık 1.200 oyunda bir ipucu aynı hamleler arasında dönüyordu. Artık yalnızca çözüme kalan yolu kısaltan hamle gösteriliyor, döngü olamaz.
+- 1-20. gruplar ve altı oyuncu denemesi çalıştırıldı. Yatay telefonda "Aylık Maraton" yazısı taşıyordu, düzeltildi. Harita açılış canlandırması testi, başka testlerle aynı anda koşunca bir kez kaldı, tek başına geçti. Gerçek telefon, Safari ve Firefox denenmedi.

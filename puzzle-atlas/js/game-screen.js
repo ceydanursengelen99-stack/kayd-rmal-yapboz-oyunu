@@ -32,7 +32,7 @@ function Clock({ R, toggle }) {
 const STAGED = ['daily', 'marathon', 'tour', 'event', 'zen', 'code'];
 const HOME = { daily: 'daily', marathon: 'marathon', tour: 'tour', event: 'events', zen: 'zen', code: 'duel', duel: 'friends' };
 // İlk bölümün öğretici adımları: [vurgulanan yer, yazı, düğme]
-const TEACH = [['', 'Parıldayan iki parçayı yan yana getir: birini tut, sürükle, bırak.'], ['', 'Güzel! Birleşen parçalar artık birlikte hareket eder. Bir eşleşme daha yap.'],
+const TEACH = [['', 'Parıldayan parçayı tut, çerçeveli yere sürükle ve bırak.'], ['', 'Güzel! Birleşen parçalar artık birlikte hareket eder. Bir eşleşme daha yap.'],
   ['combo', 'Üst üste eşleştirdikçe kombo büyür, puanın katlanır. Boşa giden hamle komboyu sıfırlar.', 'Anladım'], ['moves', 'Her taşıma bir hamle harcar. Hamlelerin bitmeden resmi tamamla.', 'Anladım'],
   ['joker', 'Takılırsan İpucu’na dokun, sana doğru eşleşmeyi gösterir.', 'Anladım'], ['', 'Sıra sende, resmi tamamla!']];
 // Kombo kademesine ilk girişte telefon titrer (destekliyorsa) ve ekran hafifçe kıpırdar. Şiddetli sarsıntı yoktur.
@@ -118,9 +118,9 @@ function GameScreen(P) {
     if (R.level.no === 3) setTip('Takılırsan alttaki jokerleri kullan. Jokerli rekorlar ayrı tutulur.');
   };
   // İlk bölümün adım adım öğreticisi. Hiçbir adım tahtayı kilitlemez: oyuncu oynadıkça da ilerler.
-  const point = () => { if (R.T < 2 && R.T !== null && R.phase === 'play' && !R.g.won) view.current?.guide(showHint()); };
-  const teach = n => { R.T = Math.min(n, TEACH.length - 1); if (R.T > 1) { view.current.guide(null); view.current.markIds('hint', null); } draw(); };
-  const showHint = () => { const m = R.g.hint(); if (m) view.current.markIds('hint', m.pair); return m; };
+  const point = () => { if (R.T < 2 && R.T !== null && R.phase === 'play' && !R.g.won) showHint(); };
+  const teach = n => { R.T = Math.min(n, TEACH.length - 1); if (R.T > 1) view.current.guide(null); draw(); };
+  const showHint = () => { const m = R.g.tip(); if (!m) return m; view.current.select(null); view.current.show(m); if (R.T === null || R.T === undefined) setTip('Parlayan parçayı çerçeveli yere sürükle.'); return m; };
 
   // Ters duran parçaya dokunuş ve eksik parça seçimi
   const onTurn = p => { if (R.phase !== 'play') return false; if (!own()) return false; const res = R.g.rotate(p); if (!res) return false; if (!res.made.length) Sound.play('turn'); react(res, true); return true; };
@@ -128,7 +128,7 @@ function GameScreen(P) {
 
   const react = (res, still) => {            // geçerli bir hamlenin sesi ve görüntüsü
     if (D) res = { ...res, points: 0, calm: !!D.zen };
-    const v = view.current; v.guide(null); v.markIds('hint', null); v.update(R.g.cells);
+    const v = view.current; v.guide(null); v.update(R.g.cells);
     if (res.made.length) {
       later(() => { v.celebrate(res); Sound.play(D?.zen ? 'soft' : 'merge', res.made.length); const T = !D?.zen && res.fresh.length ? CFG.tier(res.combo) : null, up = T && tierUp(res.combo); if (T && res.combo > 1) Sound.play(up ? 'tier' : 'combo', up ? T.k : res.combo); if (up) quake(v.el.closest('.game'), T); else Sound.buzz(res.combo > 2 ? [14, 30, 20] : 14); }, 130);
       if (mode === 'endless' && !R.passed && R.bar0 > 0 && R.g.score > R.bar0) { R.passed = 1; later(() => { Sound.play('record'); setPass(true); later(() => setPass(false), 2400); }, 700); }
@@ -209,13 +209,13 @@ function GameScreen(P) {
     J[k]--; Sound.play('tap');
     if (k === 'hint') g.assisted = true;
     if (k === 'peek') { g.assisted = true; setPeek(true); R.peek = true; view.current.locked = true; later(() => { setPeek(false); R.peek = false; if (view.current) view.current.locked = R.phase !== 'play'; }, CFG.peekMs); }
-    if (k === 'undo') { g.undo(); view.current.markIds('hint', null); view.current.select(null); view.current.update(g.cells); }
+    if (k === 'undo') { g.undo(); setTip(''); view.current.guide(null); view.current.select(null); view.current.update(g.cells); }
     if (k === 'extra') g.addMoves(CFG.extraMoves);
     persist(); draw();
   };
   // Zen'de yardım serbesttir; maraton ve etkinlikte resme bakılabilir ama süre akar
   const look = () => { if (R.phase !== 'play') return; const on = !R.look; R.look = on; setPeek(on); if (view.current) view.current.locked = on; };
-  const zen = { hint: () => { if (R.phase === 'play' && !R.look) showHint(); }, undo: () => { if (R.phase !== 'play' || R.look) return; if (!g.hist.length) return open({ k: 'toast', text: 'Geri alınacak hamle yok.' }); g.undo(); view.current.markIds('hint', null); view.current.select(null); view.current.update(g.cells); persist(); draw(); } };
+  const zen = { hint: () => { if (R.phase === 'play' && !R.look) showHint(); }, undo: () => { if (R.phase !== 'play' || R.look) return; if (!g.hist.length) return open({ k: 'toast', text: 'Geri alınacak hamle yok.' }); g.undo(); setTip(''); view.current.guide(null); view.current.select(null); view.current.update(g.cells); persist(); draw(); } };
   const back = () => mode === 'level' ? go('country', { code: R.level.country }) : go(HOME[mode] || 'menu', mode === 'marathon' ? { ym: D.ym } : {});
   const g = R.g, l = R.level, secret = has('blind') && !g.won, pct = Modes.pct(g);
   const clean = !g.assisted, best = mode === 'endless' ? store.S.endless[clean ? 'best' : 'assisted'] : D ? R.best ??= stageBest(D) : mode === 'duel' ? 0 : store.best(l.id, clean);

@@ -29,14 +29,14 @@ function RecordPill({ go }) {
 function Menu({ go, open }) {
   const S = store.S, run = S.runs.level && LEVELS.find(l => l.id === S.runs.level.level), cur = store.current(), l = run && S.runs.level.game.used > 0 ? run : cur, C = COUNTRIES.find(c => c.code === (l || LEVELS.at(-1)).country);
   const x = S.xp, lv = Meta.level(), a = Meta.need(lv), b = Meta.need(lv + 1), er = S.runs.endless, big = (id, k, t, sub, f) => html`<button class=${'gb gb-' + id} id=${id} onClick=${f}><${Mk} k=${k} s=${60}/><span><b>${t}</b><small>${sub}</small></span></button>`;
-  return html`<section class="gmenu"><div class="gsky" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => html`<i key=${i} class=${'sq q' + i}/>`)}</div>
+  return html`<section class="gmenu">
     <div class="glogo"><${Logo}/></div>
     <header class="hbar"><button class="who" id="m-profile" onClick=${() => go('profile')} aria-label=${`Profil: ${S.name}, ${lv}. seviye, sonraki seviyeye ${num(b - x)} deneyim`}><${Avatar} av=${S.prof.av} frame=${S.prof.frame} s=${54}/><span class="wn"><b>Sv. ${lv}</b><span class="xp" id="xpbar"><i style=${{ width: (x - a) / (b - a) * 100 + '%' }}/><small>${num(x - a)} / ${num(b - a)}</small></span></span></button><${Gold} open=${open}/>
       <button class="round" id="settings" onClick=${() => open({ k: 'settings' })} aria-label="Ayarlar"><${I3} k="gear" s=${36}/></button></header>
-    <div class="ghead"><${RecordPill} go=${go}/></div>
+    <div class="ghead">${(S.endless.best || store.record()) > 0 && html`<${RecordPill} go=${go}/>`}</div>
     <div class="gwrap"><${Globe} go=${go}/></div>
-    <div class="gbtns"><div class="gmain">${big('play', 'plane', 'Dünyayı Keşfet', l ? `${C.name}, bölüm ${l.no}` : 'Rekorlarını geliştir', () => l ? go('game', { mode: 'level', levelId: l.id }) : go('country', { code: C.code }))}${big('endless', 'inf', 'Sonsuz Mod', er?.stage > 1 || er?.game.used ? `Devam et, ${er.stage}. fotoğraf` : 'Rekorunu kır', () => go('game', { mode: 'endless' }))}</div>
-      <div class="gsub">${[['daily', 'cal', 'Günlük Yarış'], ['marathon', 'trophy', 'Aylık Maraton'], ['zen', 'lotus', 'Zen Modu']].map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => go(id)}><${Mk} k=${k} s=${38}/><b>${t}</b></button>`)}</div>
+    <div class="gbtns"><div class="gmain">${big('play', 'plane', 'Oyna', l ? `${C.name}, bölüm ${l.no}` : 'Rekorlarını geliştir', () => l ? go('game', { mode: 'level', levelId: l.id }) : go('country', { code: C.code }))}</div>
+      <div class="gsub">${[['daily', 'cal', 'Günlük Yarış'], ['endless', 'inf', er?.stage > 1 || er?.game.used ? `Sonsuz, ${er.stage}. görsel` : 'Sonsuz Mod'], ['marathon', 'trophy', 'Aylık Maraton'], ['zen', 'lotus', 'Zen Modu']].map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => id === 'endless' ? go('game', { mode: id }) : go(id)}><${Mk} k=${k} s=${38}/><b>${t}</b></button>`)}</div>
       <${More} go=${go} pre="m-"/></div>
   </section>`;
 }
