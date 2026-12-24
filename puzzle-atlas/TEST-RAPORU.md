@@ -276,7 +276,7 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Grup 4 (parça kesimi) 3.588 parçanın 5'inde ölçüm uyarısı veriyor. Kareler gözle bakıldı, kesim doğru; fark taşın çerçevesinden geliyor.
 - Denenmedi: gerçek telefon, Safari, Firefox, WhatsApp, claude.ai üzerindeki yayında bağlantının açılması.
 
-## Canlı düello odası (sunucu adresi bekleniyor)
+## Canlı düello odası (adres eklendi, güvenlik kuralları bekleniyor)
 
 - Kodu oluşturan odayı kurar; arkadaşı gelince iki tarafta da ad, avatar ve seviye görünür. Oyunu yalnızca kuran başlatır, 3-2-1 sonrası ikisi aynı anda oynar.
 - Maç 1, 3 ya da 5 oyundur. İlk tamamlayanla oyun iki tarafta da biter. Süre dolarsa önde olan kazanır, çıkan oyunu kaybeder, hamle sınırı yoktur. Sonra sıradaki oyun ya da rövanş sorulur; iki taraf da kabul edince başlar.
