@@ -6,8 +6,8 @@ const GIZLILIK = {
   tarih: '23 Aralık 2026',
   ozet: 'GLOBIX kişisel bilgi toplamaz. Üyelik, reklam ve kullanım takibi yoktur. İlerlemen yalnızca kendi cihazında durur.',
   bolum: [
-    ['Cihazında saklananlar', 'Oyuna yazdığın ad ve seçtiğin görünüm, bölüm ilerlemen, puanların, altın ve jokerlerin, ayarların, düello geçmişin ve eklediğin arkadaşların adı ile oyuncu kodu. Bunlar tarayıcının kayıt alanında tutulur, bize gönderilmez. Adın yerine takma ad kullanabilirsin.'],
-    ['Paylaştığında', 'Düello kodunda oyundaki adın, oyuncu kodun ve o oyunun sonucu bulunur. Kod ya da paylaşım kartı yalnızca sen gönderirsen ve yalnızca seçtiğin kişiye gider. Göndermek için kullandığın uygulamanın kendi kuralları geçerlidir.'],
+    ['Cihazında saklananlar', 'Oyuna yazdığın ad ve seçtiğin görünüm, bölüm ilerlemen, puanların, altın ve jokerlerin, ayarların, düello ve meydan okuma geçmişin, eklediğin arkadaşların adı ile oyuncu kodu. Bunlar tarayıcının kayıt alanında tutulur, bize gönderilmez. Adın yerine takma ad kullanabilirsin.'],
+    ['Paylaştığında', 'Düello kodunda ve meydan okuma bağlantısında oyundaki adın, oyuncu kodun ve o oyunun sonucu bulunur. Kod, bağlantı ya da paylaşım kartı yalnızca sen gönderirsen ve yalnızca seçtiğin kişiye gider. Bağlantıyı alan herkes içindeki adı ve sonucu görebilir. Göndermek için kullandığın uygulamanın kendi kuralları geçerlidir.'],
     ['Oyunun yayınlandığı site', 'Oyunun dosyaları bir internet sitesinden yüklenir. Her sitede olduğu gibi, barındırma hizmeti IP adresi ve tarayıcı türü gibi bağlantı bilgilerini kendi kurallarına göre işleyebilir.'],
     ['Dış bağlantılar', 'Fotoğraf kaynakları Flickr ve Creative Commons sayfalarına bağlantı verir. Bu siteler yalnızca bağlantıya dokunursan açılır ve kendi gizlilik kurallarını uygular.'],
     ['Çocuklar', 'Oyun çocuklardan da kişisel bilgi istemez. Oyun içinde sohbet, gerçek parayla satın alma ve reklam yoktur.'],

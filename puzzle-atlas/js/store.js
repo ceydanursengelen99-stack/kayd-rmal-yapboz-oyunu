@@ -15,6 +15,7 @@ const store = {
     const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
     r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
     if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
+    if (r.ch) r.ch = keep(r.ch, Chal.clean);
     if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
   },

@@ -254,3 +254,13 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Fiyatların gerçek oyuncuya nasıl geldiği ölçülmedi. Gerçek telefon, Safari ve Firefox denenmedi.
 - 1-22. gruplar ve altı oyuncu denemesi çalıştırıldı. Özet komutu adı "n" ya da "g" ile biten kayıtları atlıyordu, düzeltildi. Bu yüzden görünmeyen Zen ipucu testi hep iki parça bekliyordu; oyun doğruydu, test düzeltildi.
 - Kesim testinde kalan tek parça gr-34'te (benzer ince çizgiler): 720 pikselde 6 piksel ölçüldü, benzerlik 1.0. Kesim kodu bu sürümde değişmedi.
+
+## V4.6 — Bağlantıyla meydan okuma
+
+- Bir bölümü bitirince "Meydan oku" düğmesi aynı tahtayı açan bir bağlantı hazırlar: "9 hamlede bitirdim. Sen kaç hamlede bitirirsin?" WhatsApp'tan gönderilebilir, kopyalanabilir ya da resimli kartla paylaşılabilir (`js/duel.js` içinde `Chal`).
+- Arkadaş bağlantıya dokununca davet açılır; bölüm onda kilitli olsa da aynı görseli, dizilimi, kuralı ve hamle hakkını oynar. Joker ve süre sınırı yok. Az hamle kazanır, eşitlikte az süre. Cevabı da aynı tür bir bağlantıdır.
+- Kaçıncı denemede ve jokerle mi bitirildiği iki tarafa da yazılır. Kendi bölüm ilerlemesi değişmez. İlk bitirişte 20 altın verilir, günde en çok 5 kez.
+- Sunucu yoktur: sonuç bağlantının içindedir. Sağlama kaza sonucu bozulmayı ve basit değiştirmeyi eler, kararlı bir hileciyi durdurmaz.
+- `tools/test-meydan.js`: 100 bölümün hepsinde bağlantı aynı tahtayı kuruyor; iki ayrı tarayıcı arasında gönder, oyna, cevap ver döngüsü gerçek sürüklemeyle denendi; 7 ekran boyunda pencereler sığıyor.
+- Oyun Claude adresindeyken bağlantı `CFG.page` adresini, kendi sitendeyken sitenin adresini kullanır. Bağlantının yayındaki Claude sayfasında ve gerçek WhatsApp'ta açılması buradan denenemedi.
+- 1-23. gruplar ve altı oyuncu denemesi çalıştırıldı. Kaydırma hızı testi başka testlerle aynı anda koşunca kaldı, tek başına geçti. Kesim testinde gr-34 görselinde bilinen küçük ölçüm sapması sürüyor (4/720).

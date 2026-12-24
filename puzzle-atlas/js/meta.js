@@ -43,12 +43,12 @@ const QUESTS = {
   kombo: { t: 'Bir bölümde 4’lü kombo yap', need: 1, gold: 35, xp: 50, on: e => ['level', 'endless'].includes(e.mode) && e.combo >= 4, go: ['world'] },
   hizli: { t: 'Bir bulmacayı 2 dakikanın altında bitir', need: 1, gold: 40, xp: 50, on: e => e.spent > 0 && e.spent < 120 && !['zen', 'endless'].includes(e.mode), go: ['menu'] },
 };
-const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Sonsuz mod', duel: 'Düello', code: 'Düello', marathon: 'Maraton', zen: 'Zen', tour: 'Turnuva', event: 'Etkinlik' };
+const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Sonsuz mod', duel: 'Düello', code: 'Düello', marathon: 'Maraton', zen: 'Zen', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
 
 const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
   fresh: () => ({ xp: 0, solved: 0, quest: { day: '', ids: [], p: {}, got: [] }, seals: {}, hist: [], fast: 0,
-    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '',
+    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '', ch: {},
     lig: { tier: 0, week: '', pts: 0, best: 0, log: [] }, mar: {}, tour: {}, ev: {}, drace: {}, tut: {}, pics: {}, bout: {}, zen: { done: {}, song: 0 }, duels: { uid: '', open: {}, friends: {}, log: [], fin: {}, w: 0, l: 0, t: 0 } }),
   // Eski kayıtlara yeni alanları ekler; var olan ilerleme seviyeye sayılır
   fill(S, o) {

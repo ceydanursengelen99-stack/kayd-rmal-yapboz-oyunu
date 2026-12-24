@@ -56,3 +56,57 @@ const Duel = {
   // Canlı (çevrimiçi) yarışların sonucunu da aynı geçmişe yazar
   sync() { for (const p of Net.pairs || []) if (p.ok && p.race && Net.over(p) && !store.S.duels.log.some(x => x.id === p.race.id)) { const f = m => ({ s: m.t, t: 0, m: m.m, p: m.s === 'done' ? 100 : 0 }); Duel.log({ id: p.race.id, n: Net.who(p.o).name, u: '', lv: p.race.lv, size: p.race.n, me: f(p.mine), them: f(p.theirs), r: { win: 'w', lose: 'l', tie: 't' }[verdict(p)], d: store.today(), on: 1 }); store.quiet(); } },
 };
+
+// Bağlantıyla meydan okuma: bir bölümü bitiren oyuncu, aynı tahtayı açan bir bağlantı gönderir. Az hamle kazanır, eşitse az süre.
+// Sunucu gerekmez; sonuç bağlantının içindedir. Biçim: #m-<bölüm>-<tohum>-<hak>-<hamle>-<süre>-<bayrak>-<özet>-<oyuncu>-<ad>-<sağlama>
+const Chal = {
+  base() { const L = globalThis.location; return L && /^https?:$/.test(L.protocol) && !/claude/.test(L.hostname) && window.self === window.top ? L.origin + L.pathname : CFG.page; },
+  level: k => LEVELS.find(l => l.id === String(k).split('-').slice(0, 2).join('-')),
+  key: (l, seed) => l.id + '-' + (seed >>> 0).toString(36),
+  tile(l, seed, b) { return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: l.n, mech: Special.of(l), seed, factor: CFG.moveFactor(l.no, ZOR[l.id]), budget: b, limit: null }); },
+  def(k) { const e = store.S.ch[k], l = Chal.level(k); return e && l ? Chal.tile(l, e.seed, e.b) : null; },
+  sign: g => (Engine.hash([g.cells, g.rot, g.miss?.ok, g.locks?.map(x => x.v)].join('|')) % 46656).toString(36),
+  sum: s => (Engine.hash('meydan ' + s) % 1679616).toString(36).padStart(4, '0'),
+  name: { to: s => BigInt('0x' + [...new TextEncoder().encode(s)].map(x => x.toString(16).padStart(2, '0')).join('')).toString(36), from: s => { let v = 0n; for (const c of s) v = v * 36n + BigInt(parseInt(c, 36)); let h = v.toString(16); if (h.length % 2) h = '0' + h; return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } },
+  link(k) {
+    const e = store.S.ch[k], l = Chal.level(k), m = e.me, x = n => Math.round(n).toString(36), g = Modes.game(Chal.tile(l, e.seed, e.b));
+    const s = ['m', l.country + l.no, x(e.seed), x(e.b), x(m.mv), x(m.tm), x(m.a * 2 + (m.j ? 1 : 0)), Chal.sign(g), Duel.me().toLowerCase(), Chal.name.to((store.S.name || 'Gezgin').trim().slice(0, 20) || 'Gezgin')].join('-');
+    return Chal.base() + '#' + s + '-' + Chal.sum(s);
+  },
+  parse(text) {
+    const m = String(text).toLowerCase().match(/(?:^|[^a-z0-9])(m-([a-z]{2})(\d{1,2})((?:-[a-z0-9]{1,48}){8}))-([a-z0-9]{4})(?![a-z0-9])/); if (!m) return null; if (Chal.sum(m[1]) !== m[5]) return { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' };
+    try {
+      const [sd, b, mv, tm, fl, sg, u, nm] = m[4].slice(1).split('-'), n = s => parseInt(s, 36), l = LEVELS.find(l => l.id === m[2] + '-' + m[3]), x = { l, seed: n(sd), b: n(b), u: u.toUpperCase(), n: Chal.name.from(nm).replace(/[\u0000-\u001f\u007f\ufffd]/g, '').trim().slice(0, 20) || 'Arkadaşın', r: { mv: n(mv), tm: n(tm), a: Math.max(1, n(fl) >> 1), j: n(fl) & 1 } };
+      if (!l || x.seed >= 2 ** 32 || !/^[A-Z2-9]{6}$/.test(x.u) || x.r.mv < 1 || x.r.mv > 500 || x.r.tm > 86400 || x.r.a > 999) return { err: 'Bu meydan okuma açılamadı.' };
+      const low = Modes.game({ ...Chal.tile(l, x.seed), budget: 0 }); if (Chal.sign(low) !== sg) return { err: 'Oyunun sürümleri farklı. İkiniz de sayfayı yenileyip yeni bir meydan okuma başlatın.' };
+      if (x.b < low.budget || x.b > low.budget * 2 + CFG.help.least) return { err: 'Bu meydan okuma açılamadı.' }; return x;
+    } catch { return { err: 'Bu meydan okuma açılamadı.' }; }
+  },
+  // Kazanılan bölümü meydan okumaya çevirir
+  from(l, r, o) { const k = Chal.key(l, o.seed), C = store.S.ch; if (!C[k]) { C[k] = { seed: o.seed, b: o.b, at: store.today(), t: Date.now(), n: 1, me: { mv: r.used, tm: r.spent, a: 1, j: r.assisted ? 1 : 0 }, them: {} }; Chal.trim(); store.save(); } return k; },
+  // Gelen bağlantı: { k } açılacak kayıt ya da { err }
+  take(text) {
+    const x = Chal.parse(text); if (!x || x.err) return x; const k = Chal.key(x.l, x.seed), C = store.S.ch; if (x.u === Duel.me()) return C[k] ? { k, own: 1 } : { err: 'Bu senin kendi bağlantın. Onu arkadaşına gönder.' };
+    const e = C[k] ||= { seed: x.seed, b: x.b, at: store.today(), t: Date.now(), n: 0, me: null, them: {} }, o = e.them[x.u]; if (!o || Chal.cmp(x.r, o) < 0) e.them[x.u] = { ...x.r, n: x.n }; else o.n = x.n;
+    e.t = Date.now(); Chal.trim(); store.save(); return { k };
+  },
+  cmp: (a, b) => a.mv - b.mv || a.tm - b.tm,
+  // Sıralı sonuçlar; bitirmeyen en sonda
+  table: e => [...(e.me ? [{ ...e.me, me: 1, n: 'Sen' }] : []), ...Object.values(e.them)].sort((a, b) => Chal.cmp(a, b) || (a.me ? -1 : 1)),
+  top: e => Object.values(e.them).sort(Chal.cmp)[0],
+  verdict(e) { const t = Chal.top(e); if (!t || !e.me) return ''; const c = Chal.cmp(e.me, t); return c < 0 ? 'w' : c > 0 ? 'l' : 't'; },
+  // Biten oyun: ilk denemeden sonra daha iyi sonuç kalır, kaçıncı denemede geldiği de yazılır
+  mine(k, r, won) {
+    const S = store.S, e = S.ch[k]; if (!e) return 0; e.n++; e.t = Date.now(); if (!won) return 0; const m = { mv: r.m, tm: r.t, a: e.n, j: 0 }, first = !e.me; if (first || Chal.cmp(m, e.me) < 0) e.me = m;
+    if (!first) return 0; e.w = store.today(); return Object.values(S.ch).filter(x => x.w === e.w).length <= CFG.chal.perDay ? CFG.chal.gold : 0;
+  },
+  trim() { const C = store.S.ch; Object.entries(C).reverse().sort((a, b) => b[1].t - a[1].t).slice(CFG.chal.keep).forEach(([k]) => Chal.drop(k)); },
+  drop(k) { delete store.S.ch[k]; delete store.S.runs['meydan:' + k]; },
+  clean(e, k) { const N = (...a) => a.every(v => Number.isFinite(v) && v >= 0), R = m => m && N(m.mv, m.tm, m.a); return !!Chal.level(k) && e && N(e.seed, e.b, e.n, e.t) && (e.me === null || R(e.me)) && e.them && Object.values(e.them).every(m => R(m) && typeof m.n === 'string'); },
+  card(k) {
+    const e = store.S.ch[k], l = Chal.level(k), hide = Special.of(l).includes('blind'), t = hide ? 'Gizli görsel' : l.title, mv = e.me.mv, o = Chal.top(e), v = Chal.verdict(e), a = `GLOBIX’te ${hide ? 'gizli görseli' : l.title + ' görselini'} ${mv} hamlede bitirdim${e.me.j ? ' (jokerle)' : ''}.`;
+    return { mode: 'level', level: l, hide, ch: k, head: 'Meydan okuma', title: t, big: num(mv), unit: 'hamlede bitirdim', facts: [[mmss(e.me.tm), 'süre'], [`${l.n}×${l.n}`, 'boyut'], e.me.j ? ['Jokerle', 'çözüm'] : ['Jokersiz', 'çözüm']], ask: 'Sen kaç hamlede bitirirsin?', text: v === 'w' ? `${a} ${o.n} ${o.mv} hamlede kalmıştı. Beni geçebilir misin?` : v ? `${a} ${v === 't' ? 'Berabere kaldık!' : 'Bu sefer sen kazandın.'} Rövanş için aynı tahtayı yeniden dene:` : `${a} Sen kaç hamlede bitirirsin? Dokun, aynı tahta açılsın:` };
+  },
+  // Adres çubuğundan gelen meydan okumayı bir kez okur, sonra adresi temizler
+  boot() { let h = ''; try { h = decodeURIComponent(location.hash); } catch {} if (!/^#m-/.test(h)) return null; try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Chal.take(h) || { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' }; },
+};

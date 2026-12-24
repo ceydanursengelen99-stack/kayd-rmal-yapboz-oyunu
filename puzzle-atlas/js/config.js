@@ -54,6 +54,9 @@ const CFG = {
   },
   // Şehirleri canlandırma: fiyat = (base + sıra × step + ülke × land) × mul[kademe]. Her kademe günde rent altın getirir, en çok keep gün birikir.
   city: { base: 80, step: 10, land: 60, mul: [1, 2, 3.5], rent: 2, keep: 3 },
+  // Meydan okuma bağlantısının açılacağı adres. Oyun kendi sitende açıkken bu değil, sitenin adresi kullanılır.
+  page: 'https://claude.ai/artifact/3EPMcWXKxDHkAJa5r268wn',
+  chal: { gold: 20, perDay: 5, keep: 40 },    // ilk kez biten meydan okumanın altını, günde en çok kaç kez, saklanan kayıt
   login: [25, 35, 50, 60, 75, 100, 200],        // 7 günlük giriş ödülü (altın)
   endless: {
     size: s => s <= 3 ? 3 : s <= 7 ? 4 : s <= 12 ? 5 : s <= 20 ? 6 : s % 3 ? 6 : 5,   // 21'den sonra her üçüncüsü soluklanma tahtası

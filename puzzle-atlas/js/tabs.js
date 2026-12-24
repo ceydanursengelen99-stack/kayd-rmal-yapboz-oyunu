@@ -7,7 +7,7 @@ const Tabs = {
   // Kaydı değiştiren işlemler önce diskteki en yeni kaydı alır; aynı ödül iki sekmeden iki kez kazanılamaz
   guard() {
     let deep = 0; const wrap = (o, names) => names.forEach(n => { const f = o[n]; o[n] = (...a) => { if (!deep) store.sync(); deep++; try { return f.apply(o, a); } finally { deep--; } }; });
-    wrap(store, ['winLevel', 'endEndless', 'claimStop', 'claimCountry', 'claimLogin', 'buy']); wrap(Meta, ['claim', 'claimSeal']); wrap(Marathon, ['claim']); wrap(City, ['raise', 'claimRent']); wrap(Skin, ['buy', 'wear']); wrap(Modes, ['finish']);
+    wrap(store, ['winLevel', 'endEndless', 'claimStop', 'claimCountry', 'claimLogin', 'buy']); wrap(Meta, ['claim', 'claimSeal']); wrap(Marathon, ['claim']); wrap(City, ['raise', 'claimRent']); wrap(Skin, ['buy', 'wear']); wrap(Modes, ['finish']); wrap(Chal, ['from', 'take']);
     wrap(Duel, ['create', 'accept', 'drop', 'take', 'add', 'unfriend']);
   },
 };

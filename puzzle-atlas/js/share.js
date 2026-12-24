@@ -1,5 +1,5 @@
 // Paylaşım kartı: puanı, görseli ve bilgileri tek resimde toplar. Paylaşma desteklenmiyorsa kaydetme ve metin kopyalama kalır.
-const APP_URL = () => /^https?:$/.test(location.protocol) && !/claude|localhost/.test(location.hostname) && window.self === window.top ? location.origin + location.pathname : '';
+const APP_URL = () => /localhost/.test(location.hostname) ? '' : Chal.base();
 const scoreCard = (l, r, mode) => ({ level: l, head: `${COUNTRIES.find(c => c.code === l.country).name}, bölüm ${l.no}`, title: l.title, big: num(r.total), unit: 'puan', stars: r.stars, facts: [[r.used, 'hamle'], [mmss(r.spent), 'süre'], [r.maxCombo, 'en yüksek kombo']], ask: 'Rekorumu geçebilir misin?',
   text: `GLOBIX’te ${l.title} görselini ${r.used} hamlede, ${r.maxCombo} komboyla tamamladım: ${num(r.total)} puan. Rekorumu geçebilir misin?` });
 // Sonsuz mod: r = Game.result({ score, stage, last })
@@ -9,7 +9,7 @@ const countryCard = c => { const L = LEVELS.filter(l => l.country === c.code); r
 const CARDCOL = { level: ['#1c9df0', '#0a4c93'], endless: ['#00aef0', '#073f86'], daily: ['#ff8a4a', '#a8301a'], event: ['#ff8a4a', '#a8301a'], marathon: ['#9a63fa', '#43198f'], tour: ['#9a63fa', '#43198f'], zen: ['#49b86a', '#17603f'] };
 async function cardImage(c) {
   try { await Promise.all([document.fonts.load('800 80px "Baloo 2"'), document.fonts.load('800 80px Figtree')]); } catch {}
-  let im = null; try { im = await createImageBitmap(await (await fetch(c.level.img)).blob()); } catch { try { im = new Image(); im.crossOrigin = 'anonymous'; im.src = c.level.img; await im.decode(); } catch { im = null; } }
+  let im = null; if (!c.hide) try { im = await createImageBitmap(await (await fetch(c.level.img)).blob()); } catch { try { im = new Image(); im.crossOrigin = 'anonymous'; im.src = c.level.img; await im.decode(); } catch { im = null; } }
   const load = async u => { try { const i = new Image(); i.src = u; await i.decode(); return i; } catch { return null; } }, [logo, sky] = await Promise.all([load('img/ui/logo.webp'), load('img/ui/arka-dik.webp')]);
   const make = pic => {
     const v = document.createElement('canvas'), x = v.getContext('2d'); v.width = 1080; v.height = 1350;
@@ -29,10 +29,16 @@ async function cardImage(c) {
   const blob = await new Promise(r => v.toBlob(r, 'image/jpeg', .9)); return { url, file: new File([blob], 'globix.jpg', { type: 'image/jpeg' }) };
 }
 function ShareModal({ m, open, W }) {
-  const [c, setC] = useState(null), text = m.card.text + (APP_URL() ? '\n' + APP_URL() : ''); useEffect(() => { let on = true; cardImage(m.card).then(x => on && setC(x), () => on && setC({})); return () => { on = false; }; }, []);
+  const ch = m.card.ch && store.S.ch[m.card.ch] ? m.card.ch : '', [noname] = useState(store.S.name === 'Gezgin' && !Net.A), [cp, setCp] = useState(''), box = useRef();
+  const [c, setC] = useState(null), url = ch ? Chal.link(ch) : APP_URL(), text = m.card.text + (url ? '\n' + url : ''); useEffect(() => { let on = true; cardImage(m.card).then(x => on && setC(x), () => on && setC({})); return () => { on = false; }; }, []);
   const can = c?.file && navigator.canShare?.({ files: [c.file] }), top = window.self === window.top;
   const send = async () => { try { await navigator.share({ files: [c.file], text }); } catch (e) { if (e.name !== 'AbortError') open({ k: 'toast', text: 'Paylaşım açılamadı. Resmi kaydedip gönderebilirsin.' }); } };
   const copy = () => open({ k: 'text', title: 'Paylaşım metni', text });
+  if (ch) return W('Meydan oku', html`<div class="chs">${!c ? html`<div class="spin2" role="status" aria-label="Kart hazırlanıyor"/>` : c.url && html`<img class="scard" id="scard" src=${c.url} alt=${m.card.text}/>`}<p>Arkadaşın bağlantıya dokununca <b>aynı tahta</b> açılır. Az hamlede bitiren kazanır.</p></div>
+    ${noname && html`<div class="chn"><label for="chname">Seni hangi adla görsün?</label><${NameInput} id="chname"/></div>`}
+    <a class="cta wa" id="chwa" href=${'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener"><${Icon} k="share"/> WhatsApp’tan gönder</a>
+    <div class="row"><button class="sec" id="chcopy" onClick=${async () => setCp(await copyText(box.current, text))}>Kopyala</button>${can ? html`<button class="sec" id="sendcard" onClick=${send}>Resimli gönder</button>` : top && navigator.share ? html`<button class="sec" id="chsend" onClick=${async () => { try { await navigator.share({ text }); } catch {} }}>Başka uygulama</button>` : top && c?.url ? html`<a class="sec" id="savecard" href=${c.url} download="globix.jpg">Resmi kaydet</a>` : ''}</div>
+    <textarea id="chtext" ref=${box} readonly rows="2" aria-label="Gönderilecek metin" value=${text} onFocus=${e => e.target.select()}/><p class="muted" id="copied" role="status">${cp === 'no' ? 'Kopyalanamadı. Kutudaki metne basılı tutup kopyala.' : cp ? 'Kopyalandı, mesaja yapıştır.' : ''}</p>`);
   return W('Paylaş', html`${!c ? html`<div class="spin2" role="status" aria-label="Kart hazırlanıyor"/>` : c.url ? html`<img class="scard" id="scard" src=${c.url} alt=${m.card.text}/>` : html`<p>${text}</p>`}
     ${can && html`<button class="cta" id="sendcard" onClick=${send}><${Icon} k="share"/> Kartı gönder</button>`}
     ${c?.url && (top ? html`<a class="sec" id="savecard" href=${c.url} download="globix.jpg">Resmi kaydet</a>` : html`<p class="muted">Resmi kaydetmek için üstüne basılı tut.</p>`)}

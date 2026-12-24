@@ -1,5 +1,5 @@
 // Tarifli modların ortak parçaları: sonuç penceresi, öğretici, sıralama tablosu, fotoğraf kaynağı.
-const stageName = d => d.mode === 'daily' ? 'Günlük yarış' : d.mode === 'marathon' ? `Maraton, ${d.no}. etap` : d.mode === 'tour' ? `Turnuva ${d.no}/4` : d.mode === 'event' ? `${EVENTS.find(e => e.id === d.ev).name} ${d.no}/6` : d.mode === 'zen' ? 'Zen modu' : 'Düello';
+const stageName = d => d.mode === 'daily' ? 'Günlük yarış' : d.mode === 'marathon' ? `Maraton, ${d.no}. etap` : d.mode === 'tour' ? `Turnuva ${d.no}/4` : d.mode === 'event' ? `${EVENTS.find(e => e.id === d.ev).name} ${d.no}/6` : d.mode === 'zen' ? 'Zen modu' : d.mode === 'meydan' ? 'Meydan okuma' : 'Düello';
 const stageBest = d => (d.mode === 'daily' ? store.S.drace[d.day]?.s : d.mode === 'marathon' ? store.S.mar[d.ym]?.st[d.no]?.s : d.mode === 'tour' ? Tour.rec(d.k).st[d.no]?.s : d.mode === 'event' ? store.S.ev[d.k]?.st[d.no]?.s : 0) || 0;
 const Credit = ({ l }) => BY[l.id] ? html`<p class="credit">Fotoğraf: <a href=${'https://www.flickr.com/photos/' + BY[l.id][1]} target="_blank" rel="noopener">${BY[l.id][0]}</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.tr" target="_blank" rel="noopener">CC BY 2.0</a>. Kırpıldı, rengi düzenlendi.</p>` : html`<p class="credit">Yapay zekâ ile üretilmiş temsili görsel.</p>`;
 const stageCard = (d, r) => ({ mode: d.mode, level: d.level, head: stageName(d), title: d.level.title, big: num(r.s), unit: 'puan', stars: r.stars, facts: [[r.m, 'hamle'], [mmss(r.t), 'süre'], r.cb === undefined ? ['%' + r.p, 'tamamlandı'] : [r.cb, 'en yüksek kombo']], ask: d.mode === 'daily' ? 'Bugün sen de dene!' : 'Rekorumu geçebilir misin?', text: `GLOBIX, ${stageName(d)}: ${d.level.title} görselini ${r.m} hamlede, ${mmss(r.t)} sürede ${r.p === 100 ? 'tamamladım' : 'yüzde ' + r.p + ' tamamladım'}. ${num(r.s)} puan!` });
@@ -27,6 +27,34 @@ function StageSheet({ r, out, up, d, url, go, open, again, back }) {
     ${d.mode === 'code' && html`<button class="txt" id="tohome" onClick=${back}>Düello sayfası</button>`}
   </div></div>`;
 }
+// ---------- Bağlantıyla meydan okuma ----------
+const ChTable = ({ e }) => html`<ol class="cht" id="cht">${Chal.table(e).map((x, i) => html`<li key=${i} class=${(x.me ? 'me' : '') + (i ? '' : ' one')}>${x.me ? html`<${Face} i=${store.S.prof.av} s=${42}/>` : html`<${Initial} n=${x.n} s=${42}/>`}<span><b>${x.n}</b><small>${mmss(x.tm)}${x.a > 1 ? `, ${x.a}. deneme` : ''}${x.j ? ', jokerle' : ''}</small></span><strong>${x.mv}<small> hamle</small></strong></li>`)}</ol>`;
+const chHead = e => { const v = Chal.verdict(e), t = Chal.top(e); return { w: 'Kazandın!', l: `${t?.n} önde`, t: 'Berabere!' }[v] || 'Cevap bekleniyor'; };
+const chWhy = e => { const t = Chal.top(e), d = t && Math.abs(t.mv - e.me.mv); return !t ? 'Arkadaşın cevabını gönderince burada karşılaştırırsınız.' : !Chal.cmp(e.me, t) ? 'Hamle ve süre aynı.' : d ? `${d} hamle farkla.` : 'Hamleler eşit, daha hızlı bitiren önde.'; };
+// Meydan okuma penceresi: oynanmadıysa davet, oynandıysa sonuç
+function ChalModal({ m, open, go, W }) {
+  const e = store.S.ch[m.key], l = Chal.level(m.key); if (!e) return W('Meydan okuma', html`<p>Bu meydan okuma artık kayıtlı değil.</p>`); const t = Chal.top(e), hide = Special.of(l).includes('blind'), run = store.S.runs['meydan:' + m.key], play = () => go('game', { mode: 'meydan', ch: m.key }), mech = Special.of(l);
+  if (e.me) return W(chHead(e), html`<p>${l.title}. ${chWhy(e)}</p><${ChTable} e=${e}/><button class="cta" id="chsendback" onClick=${() => open({ k: 'share', card: Chal.card(m.key) })}><${Icon} k="share"/> ${t ? 'Cevabını gönder' : 'Bağlantıyı gönder'}</button><button class="sec" id="chagain" onClick=${play}><${Icon} k="retry"/> Aynı tahtayı yeniden oyna</button>`);
+  return W(`${t.n} sana meydan okuyor!`, html`<div class="chpic">${hide ? html`<${I3} k="compass" s=${96}/>` : html`<img src=${BLANK} style=${mini(l)} alt=${l.title}/>`}<span><b>${t.mv}</b> hamle</span></div>
+    <p>${hide ? 'Gizli görseli' : html`<b>${l.title}</b> görselini`} ${t.mv} hamlede bitirdi${t.j ? ' (jokerle)' : ''}. Aynı tahta seni bekliyor!</p>
+    <p class="muted">Parçaları sürükleyip resmi tamamla. Az hamlede bitiren kazanır. ${e.b} hamle hakkın var, süre sınırı yok.${mech.length ? ` Kural: ${mech.map(k => MECH[k].name).join(' ve ')}.` : ''}</p>
+    <button class="cta" id="chgo" onClick=${play}><${Icon} k="play"/> ${run ? 'Devam et' : 'Kabul et ve oyna'}</button>`);
+}
+// Meydan okuma tahtası bitince
+function ChalSheet({ r, out, d, url, go, open, again }) {
+  const e = store.S.ch[d.ch], l = d.level, won = out.won, t = e && Chal.top(e), v = e && Chal.verdict(e), neu = !Object.keys(store.S.levels).length, home = () => neu ? go('game', { mode: 'level', levelId: LEVELS[0].id }) : go('menu');
+  if (!e) return html`<div class="veil"><div class="sheet small"><h2>Meydan okuma silinmiş</h2><button class="cta" onClick=${() => go('menu')}>Ana menü</button></div></div>`;
+  const beat = won && t && Chal.cmp({ mv: r.m, tm: r.t }, t);
+  return html`<div class="veil">${won && beat < 0 && html`<${Confetti}/>`}<div class=${'sheet win chw' + (won ? '' : ' lost')} id="chend">
+    ${won && html`<figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button></figure>`}
+    <h2>${won ? t ? beat < 0 ? 'Kazandın!' : beat ? `${t.n} önde kaldı` : 'Berabere!' : `${r.m} hamlede bitti!` : 'Hamleler bitti'}</h2>
+    <p>${won ? t ? `Sen ${r.m}, ${t.n} ${t.mv} hamlede bitirdi.` : 'Sonucun kaydedildi.' : `%${r.p} tamamladın. İstediğin kadar yeniden deneyebilirsin.`}</p>
+    ${e.me && html`<${ChTable} e=${e}/>`}
+    ${(out.gold > 0 || out.xp > 0) && html`<p class="xpl" id="xpl">${out.gold > 0 && html`<${I3} k="coin" s=${22}/>+${out.gold} altın, `}<${I3} k="bolt" s=${22}/>+${out.xp} deneyim</p>`}
+    ${won && html`<button class="cta" id="chsendback" onClick=${() => open({ k: 'share', card: Chal.card(d.ch) })}><${Icon} k="share"/> ${t ? 'Cevabını gönder' : 'Bağlantıyı gönder'}</button>`}
+    <div class="row"><button class=${won ? 'sec' : 'cta'} id="again" onClick=${again}><${Icon} k="retry"/> Yeniden dene</button><button class="sec" id="tohome" onClick=${home}>${neu ? 'Dünya turuna başla' : 'Ana menü'}</button></div></div></div>`;
+}
+
 const duelLine = m => m.p === 100 ? `${num(m.s)} puan, ${m.m} hamle${m.t ? ', ' + mmss(m.t) : ''}` : `%${m.p} tamamladı`;
 const shareText = (text, open, title = 'Kodu gönder') => open({ k: 'text', title, text });
 // Panoya yazar ve gerçekten yazılıp yazılmadığına bakar: 'yes' okunup doğrulandı, 'maybe' tarayıcı kabul etti ama okutmuyor, 'no' yazılmadı
