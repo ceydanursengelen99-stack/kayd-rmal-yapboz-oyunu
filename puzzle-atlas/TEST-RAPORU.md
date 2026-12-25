@@ -313,3 +313,9 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - `tools/test-dil.js` (27. grup): dört dilde bütün sayfa ve pencereleri iki telefon boyunda gezer, taşan ve çevrilmemiş yazı arar; ayrıca gerçek sürüklemeyle bölüm, Serbest Oyun ve bilgisayar düellosu oynar.
 - Bulunan hatalar: 11-20. bölümlerde sayfa yenilenince süre çubuğunun tam boyu yanlıştı; oyun başlığındaki bölüm adı ve kalan süre yazıları çevrilmiyordu.
 - **Eksikler:** çevirileri anadili o dil olan biri okumadı. `gizlilik.html` sayfası ve kapalı duran hesap ekranları yalnızca Türkçe. Oyunun içindeki gizlilik metni beş dilde. Arapça yok: sağdan sola yazıldığı için bütün ekranların ayrıca düzenlenmesi gerekir. Gerçek telefon, Safari ve Firefox denenmedi.
+
+## Sade menü (V5.3)
+- Ana menü: Oyna, Düello, Sonsuz. 20 bölüm bitince haber çıkar ve Maraton eklenir; maratona önceden başlamış oyuncuda hemen görünür. "Serbest Oyun" adı "Sonsuz" oldu; süreli eski oyunun kayıtları "Eski Sonsuz" adıyla durur.
+- Günlük Yarış, Hafta Sonu Turnuvası ve Etkinlikler silinmedi, gizlendi. Menü, profil, görevler, lig, rekorlar, pasaport, harita ve koleksiyondaki yolları ve ipuçları da kalktı. Kazanılmış kupa, unvan, çerçeve, vize ve rekorlar görünmeye devam eder.
+- Lig puanı yalnızca yarış modlarından geldiği için lig, Maraton ile birlikte açılır; gizliyken kimse lig düşmez. Bugünün görevlerinde gizli moda bağlı bir görev varsa, bitmediyse yapılabilir bir görevle değişir.
+- `tools/test-sade.js` (28. grup): yeni oyuncu, 120 günün görevleri, 20. bölümün gerçek sürüklemeyle bitirilmesi, eski kayıt, beş dilde sekiz ekran boyu. Gizli modların kendi testleri `ACIK=1` ile sürüyor.

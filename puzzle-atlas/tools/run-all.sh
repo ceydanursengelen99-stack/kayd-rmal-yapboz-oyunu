@@ -1,8 +1,10 @@
 #!/bin/bash
-# Bütün testler, yirmi yedi grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-27>
+# Bütün testler, yirmi sekiz grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-28>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
+# Bu gruplar gizli modları da sınar (tools/orta.js, ACIK). Ötekiler oyunu oyuncunun gördüğü haliyle açar.
+case "$2" in 1|2|3|4|5|6|7|8|9|10|11|12|13|15|16|17) export ACIK=1;; esac
 case "$2" in
 1) r engine node tools/test-engine.js; r hints node tools/test-hints.js; ui time time; ui world world; ui rules rules;;
 2) ui modes modes; ui l1 levels 1 17; ui l2 levels 18 31; ui l3 levels 32 41; ui l4 levels 42 50;;
@@ -31,5 +33,6 @@ case "$2" in
 25) for k in kural mac kayip serbest ekran; do r b-$k node tools/test-bot.js $k; done;;
 26) r boy node tools/test-boy.js;;
 27) for k in kural ilk ekran\ en ekran\ de; do r d-${k/ /} node tools/test-dil.js $k; done; wait; for k in ekran\ es ekran\ fr oyun\ en\ 320 oyun\ de\ 320; do r "d-${k// /}" node tools/test-dil.js $k; done; wait; for k in oyun\ es\ 320 oyun\ fr\ 320 oyun\ de oyun\ fr; do r "d-${k// /}" node tools/test-dil.js $k; done;;
+28) for k in yeni gorev yirmi eski sigma; do r z-$k node tools/test-sade.js $k; done;;
 esac
 wait; grep -IE 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/*; echo "geçen: $(cat $(grep -Il '' "$L"/*) | grep -c GEÇTİ)"

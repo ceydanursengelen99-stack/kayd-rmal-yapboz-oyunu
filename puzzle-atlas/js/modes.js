@@ -85,7 +85,7 @@ const Special = {
   preview: (m, n) => m.includes('mem') ? 3000 + n * 600 : CFG.previewMs,
 };
 const ZEN = { doga: 'Doğa', sehir: 'Şehirler', mimari: 'Mimari', hayvan: 'Hayvanlar', cicek: 'Çiçekler', sanat: 'Sanat' };
-// Serbest oyun (eski Zen ve Sonsuz). total: koleksiyondaki görsel sayısı, hep artar; run: ayrılmadan üst üste bitirilenler
+// Sonsuz (eski Zen; süreli eski Sonsuz ayrı kayıtta durur). total: koleksiyondaki görsel sayısı, hep artar; run: ayrılmadan üst üste bitirilenler
 const Zen = {
   SIZES: [3, 4, 5, 6, 8], run: 0, GOALS: [[10, 50], [25, 100], [50, 200], [100, 400], [250, 800], [500, 1500], [1000, 3000]],
   total: () => Object.values(store.S.zen.done).reduce((s, o) => s + Object.values(o).reduce((a, b) => a + b, 0), 0),

@@ -53,7 +53,7 @@ en yüksek kombo|best combo|beste Kombo|mejor combo|meilleur combo
 Süre|Time|Zeit|Tiempo|Temps
 Altın|Gold|Gold|Oro|Or
 Deneyim|XP|EP|EXP|XP
-Serbest Oyun’a geç|Go to Free Play|Zum Freien Spiel|Ir a Juego libre|Aller au Jeu libre
+Sonsuz’a geç|Go to Endless|Zu Endlos|Ir a Infinito|Aller à Infini
 canlanmayı bekliyor|is waiting to come to life|wartet auf Leben|espera cobrar vida|attend de s’animer
 Sonraki bölüm|Next level|Nächstes Level|Siguiente nivel|Niveau suivant
 $ yolculuğu|Journey: $|Reise: $|Viaje: $|Voyage : $
@@ -164,8 +164,6 @@ Kalan hamle ve süre|Moves and time left|Übrige Züge und Zeit|Movimientos y ti
 yıldızı belirler|decide your stars|bestimmen die Sterne|deciden las estrellas|décident des étoiles
 yok|none|keine|no hay|aucun
 var|yes|ja|sí|oui
-Serbest oyun|Free play|Freies Spiel|Juego libre|Jeu libre
-Serbest Oyun|Free Play|Freies Spiel|Juego libre|Jeu libre
 Kurallar|Rules|Regeln|Reglas|Règles
 Puanlama|Scoring|Wertung|Puntuación|Barème
 23 Aralık 2026|23 December 2026|23. Dezember 2026|23 de diciembre de 2026|23 décembre 2026
@@ -254,7 +252,7 @@ Elmas|Diamond|Diamant|Diamante|Diamant
 Yardım almadan bir bölüm bitir|Finish a level without help|Ein Level ohne Hilfe schaffen|Termina un nivel sin ayuda|Termine un niveau sans aide
 Bir bölümden üç yıldız kazan|Earn three stars in a level|Drei Sterne in einem Level holen|Gana tres estrellas en un nivel|Gagne trois étoiles sur un niveau
 Günlük yarışı bitir|Finish the daily race|Das Tagesrennen beenden|Termina la carrera diaria|Termine la course du jour
-Serbest Oyun’da bir görsel tamamla|Complete a picture in Free Play|Ein Bild im Freien Spiel schaffen|Completa una imagen en Juego libre|Termine une image en Jeu libre
+Sonsuz’da bir görsel tamamla|Complete a picture in Endless|Ein Bild in Endlos schaffen|Completa una imagen en Infinito|Termine une image en Infini
 Bir maraton etabı bitir|Finish a marathon stage|Eine Marathon-Etappe schaffen|Termina una etapa del maratón|Termine une étape du marathon
 Kişisel rekorunu geliştir|Beat a personal best|Einen persönlichen Rekord verbessern|Mejora tu marca personal|Améliore un record personnel
 Bir bölümde $’lü kombo yap|Make a $-hit combo in a level|Eine $er-Kombo in einem Level|Haz un combo de $ en un nivel|Fais un combo de $ dans un niveau

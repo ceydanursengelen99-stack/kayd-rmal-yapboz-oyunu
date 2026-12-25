@@ -83,6 +83,10 @@ const CFG = {
   duelEasy: { 3: { time: 120, warm: 4 }, 5: { time: 240, warm: 9 } },
   duel: { 3: { factor: 2.4, time: 120 }, 4: { factor: 1.9, time: 150 }, 5: { factor: 1.7, time: 240 }, 6: { factor: 1.6, time: 360 } }, duelPerSecond: 10,
   daily: { size: 6, factor: 1.35, time: 240, previewMs: 1500, perSecond: 10, gold: 50, streakGold: 5, streakMax: 10 },
+  // Menüyü sade tutmak için şimdilik gizli modlar. Birini açmak için adını buradan silmek yeter: menü, görevler, lig,
+  // pasaport ve harita kendiliğinden uyar. Adlar: daily (Günlük Yarış), tour (Hafta Sonu Turnuvası), events (Etkinlikler), marathon
+  kapali: ['daily', 'tour', 'events'],
+  maratonAt: 20,                                // Aylık Maraton bu kadar bölüm bitince açılır
   lockIdle: 4,                                  // kilitli bulmacada bu kadar sonuçsuz hamleden sonra bir kilit kendiliğinden açılır
   // Günlük yarış ve turnuva puanı: tamamlanma + kalan hamle + kalan süre
   race: { done: 5000, perMove: 100, perSecond: 10 },

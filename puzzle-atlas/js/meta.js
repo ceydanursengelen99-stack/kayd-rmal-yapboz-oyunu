@@ -37,13 +37,14 @@ const QUESTS = {
   temiz: { t: 'Yardım almadan bir bölüm bitir', need: 1, gold: 35, xp: 50, on: e => e.mode === 'level' && !e.assisted, go: ['world'] },
   yildiz: { t: 'Bir bölümden üç yıldız kazan', need: 1, gold: 40, xp: 50, on: e => e.mode === 'level' && e.stars === 3, go: ['world'] },
   gunluk: { t: 'Günlük yarışı bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
-  zen: { t: 'Serbest Oyun’da bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
+  zen: { t: 'Sonsuz’da bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
   etap: { t: 'Bir maraton etabı bitir', need: 1, gold: 40, xp: 60, on: e => e.mode === 'marathon', go: ['marathon'] },
   rekor: { t: 'Kişisel rekorunu geliştir', need: 1, gold: 45, xp: 60, on: e => e.record, go: ['ranks'] },
   kombo: { t: 'Bir bölümde 4’lü kombo yap', need: 1, gold: 35, xp: 50, on: e => ['level', 'endless'].includes(e.mode) && e.combo >= 4, go: ['world'] },
   hizli: { t: 'Bir bulmacayı 2 dakikanın altında bitir', need: 1, gold: 40, xp: 50, on: e => e.spent > 0 && e.spent < 120 && !['zen', 'endless'].includes(e.mode), go: ['menu'] },
 };
-const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Sonsuz mod', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Serbest oyun', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
+const QUEST_MODE = { gunluk: 'daily', etap: 'marathon' };   // bu görevler yalnızca modu açıkken çıkar
+const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Eski Sonsuz', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Sonsuz', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
 
 const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
@@ -76,12 +77,20 @@ const Meta = {
     if (Object.keys(S.seals).length >= SEALS.length) Meta.give('cover', 'nadir');
   },
 
+  // Modu gizli olan bir ödül, kazanılmadıkça listelerde görünmez: ulaşılamayan bir hedef gösterilmez
+  ITEM_MODE: { title: { maraton: 'marathon', sampiyon: 'tour', mevsim: 'events', elmas: 'league' }, frame: { gumus: 'league', altin: 'league', platin: 'league', elmas: 'league', maraton: 'marathon', turnuva: 'tour', mevsim: 'events' }, cover: { turnuva: 'tour' } },
+  shown(kind, id) { const m = Meta.ITEM_MODE[kind][id] || (id.startsWith('mar:') ? 'marathon' : id.startsWith('ev:') ? 'events' : ''); return !!store.S.own[kind][id] || !m || store.acik(m); },
+
   // --- görevler ---
   quests() {
-    const S = store.S, k = store.today(); if (k > S.quest.day) {      // saat geri alınırsa görevler yenilenmez
-      const r = Engine.rng(Engine.hash('gorev ' + k)), pool = Object.keys(QUESTS), ids = []; while (ids.length < 3) ids.push(pool.splice(r() * pool.length | 0, 1)[0]);
+    const S = store.S, k = store.today(), open = id => !QUEST_MODE[id] || store.acik(QUEST_MODE[id]), r = Engine.rng(Engine.hash('gorev ' + k)), pick = L => L.splice(r() * L.length | 0, 1)[0];
+    if (k > S.quest.day) {      // saat geri alınırsa görevler yenilenmez
+      const pool = Object.keys(QUESTS).filter(open), ids = []; while (ids.length < 3) ids.push(pick(pool));
       S.quest = { day: k, ids, p: {}, got: [] }; store.quiet();
     }
+    // Modu sonradan gizlenen görev, bitmediyse yapılabilir bir görevle değişir
+    const stuck = id => !open(id) && !S.quest.got.includes(id) && !(S.quest.p[id] >= QUESTS[id].need);
+    if (S.quest.ids.some(stuck)) { const pool = Object.keys(QUESTS).filter(id => open(id) && !S.quest.ids.includes(id)); S.quest.ids = S.quest.ids.map(id => stuck(id) ? pick(pool) : id); store.quiet(); }
     return S.quest.ids.map(id => { const q = QUESTS[id], n = Math.min(q.need, S.quest.p[id] || 0); return { id, ...q, n, done: n >= q.need, got: S.quest.got.includes(id) }; });
   },
   claim(id) { const S = store.S, q = Meta.quests().find(q => q.id === id); if (!q || !q.done || q.got) return false; S.quest.got.push(id); S.gold += q.gold; Meta.addXp(q.xp); store.save(); return true; },
@@ -95,7 +104,7 @@ const Meta = {
     S.hist = [{ m: e.mode, n: e.title, s: Math.round(e.score || 0), t: Math.round(e.spent || 0), u: e.used, d: store.today(), ...(e.lost && { x: 1 }) }, ...S.hist].slice(0, 40);
     if (!e.lost) { S.solved += e.count ?? 1; if (e.spent > 0 && !e.assisted && e.mode !== 'endless' && (!S.fast || e.spent < S.fast)) S.fast = Math.round(e.spent); }
     Meta.quests(); if (!e.lost) for (const id of S.quest.ids) if (QUESTS[id].on(e)) S.quest.p[id] = (S.quest.p[id] || 0) + 1;
-    const lig = e.league > 0 ? League.add(e.league) : 0; Meta.addXp(xp); Meta.unlock(); if (e.record) Meta.cheer({ k: 'record', text: e.recText || 'Yeni kişisel rekor', big: e.score }); store.save(); return { xp, lig };
+    const lig = e.league > 0 ? League.add(e.league) : 0; Meta.addXp(xp); Meta.unlock(); if (e.first && !CFG.kapali.includes('marathon') && LEVELS.filter(l => store.done(l.id)).length === CFG.maratonAt && !Object.keys(S.mar).some(k => Marathon.count(k))) Meta.cheer({ k: 'mode', name: 'Aylık Maraton açıldı!' }); if (e.record) Meta.cheer({ k: 'record', text: e.recText || 'Yeni kişisel rekor', big: e.score }); store.save(); return { xp, lig };
   },
 };
 
@@ -106,7 +115,7 @@ const League = {
     if (L.wait) { const o = L.wait; delete L.wait; League.finish(o.week, o.pts, League.goal(o.tier, o.pts)); }
     if (Net.A && L.joined) { L.wait = { week: L.week, tier: L.tier, pts: L.pts }; Object.assign(L, { week: w, pts: 0, joined: false }); store.quiet(); return Net.settle(); }
     // Sunucu yokken kişisel hedef: puan eşiği. Boş geçen her hafta için en çok bir lig düşülür.
-    League.finish(L.week, L.pts, League.goal(L.tier, L.pts)); L.week = w; L.pts = 0; store.save();
+    if (L.pts || store.acik('league')) League.finish(L.week, L.pts, League.goal(L.tier, L.pts)); L.week = w; L.pts = 0; store.save();   // lig gizliyken kimse lig düşmez
   },
   goal: (tier, pts) => pts >= LEAGUES[tier].up ? 1 : pts < LEAGUES[tier].keep ? -1 : 0,
   finish(week, pts, dir, rank, count) {

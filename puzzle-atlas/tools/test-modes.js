@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path'),part=process.argv[2];global.localStorage={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}};
 const J=['config','engine','levels','content','world','online','store','i18n','meta','modes','duel','tabs','net'].map(f=>fs.readFileSync(path.join(__dirname,'../js/'+f+'.js'),'utf8')).join('\n');
 eval(J+`;(${main.toString()})()`);
-function main(){
+function main(){CFG.kapali=[];CFG.maratonAt=0;
 let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 let T=new Date(2026,11,22,12);const at=(...a)=>{T=new Date(...a)};Cal.now=()=>new Date(T);const iso=store.today;store.today=d=>iso(d||T);store.day=b=>new Date(T.getFullYear(),T.getMonth(),T.getDate()-b);
 // Oyunun kurallarıyla bitirir; tekrar kurar ve hamle hakkına sığdığını denetler

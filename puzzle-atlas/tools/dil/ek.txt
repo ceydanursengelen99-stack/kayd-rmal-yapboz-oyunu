@@ -4,7 +4,7 @@ $. durak, $|Stop $, $|Station $, $|Parada $, $|Étape $, $
 kilitli|locked|gesperrt|bloqueado|verrouillé
 $. etap, $|Stage $, $|Etappe $, $|Etapa $, $|Étape $, $
 $ gün sonra|in $ day~in $ days|in $ Tag~in $ Tagen|en $ día~en $ días|dans $ jour~dans $ jours
-Zen: $|Zen: $|Zen: $|Zen: $|Zen : $
+Sonsuz: $|Endless: $|Endlos: $|Infinito: $|Infini : $
 $ $/50|$ $/50|$ $/50|$ $/50|$ $/50
 Işıklı Geceler $|Nights of Light $|Lichternächte $|Noches de luz $|Nuits de lumière $
 Karadeniz|Black Sea|Schwarzes Meer|Mar Negro|Mer Noire
@@ -81,3 +81,9 @@ $ ipucu|$ hint~$ hints|$ Tipp~$ Tipps|$ pista~$ pistas|$ indice~$ indices
 etap|stages|Etappen|etapas|étapes
 jokerle|with a booster|mit Joker|con comodín|avec un joker
 tarih|date|Datum|fecha|date
+Eski Sonsuz|Old Endless|Altes Endlos|Infinito antiguo|Ancien Infini
+$ vize|$ visa~$ visas|$ Visum~$ Visa|$ visado~$ visados|$ visa~$ visas
+Maratonun son etabını bitirince kupa kazanırsın.|Finish the last marathon stage to win a trophy.|Schließ die letzte Marathon-Etappe ab und gewinne einen Pokal.|Termina la última etapa del maratón para ganar un trofeo.|Termine la dernière étape du marathon pour gagner une coupe.
+Maratonda 5 etap bitirince özel damga gelir.|Finish 5 marathon stages to get a special stamp.|Für 5 Marathon-Etappen bekommst du einen Sonderstempel.|Termina 5 etapas del maratón para conseguir un sello especial.|Termine 5 étapes du marathon pour obtenir un tampon spécial.
+Aylık Maraton açıldı!|Monthly Marathon unlocked!|Monats-Marathon freigeschaltet!|¡Maratón mensual desbloqueado!|Marathon mensuel débloqué !
+Yeni özellik: ana sayfada seni bekliyor|New: it’s waiting on the home screen|Neu: Wartet auf der Startseite auf dich|Nuevo: te espera en la pantalla de inicio|Nouveau : il t’attend sur l’accueil

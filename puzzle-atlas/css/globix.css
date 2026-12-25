@@ -566,3 +566,13 @@ a.wa{text-decoration:none;margin-bottom:10px}#chtext{width:100%;margin-top:10px;
 @media(max-width:379px){:lang(en),:lang(de),:lang(es),:lang(fr){& #tskip{font-size:14px;padding-inline:4px}& .sheet.win .row .sec{font-size:13px;letter-spacing:-.03em;padding-inline:3px;gap:3px}& #rival small{letter-spacing:-.03em}& .ob b{font-size:13.5px;letter-spacing:-.03em}& .ob small{font-size:12px}}}
 @media(max-width:359px){:lang(de) .sheet h2,:lang(fr) .sheet h2{font-size:22px}}
 @media(min-width:380px) and (max-width:429px){:lang(es) .duelp #mycode,:lang(fr) .duelp #mycode{font-size:16px;letter-spacing:-.01em}:lang(es) .duelp .mecard .cta,:lang(fr) .duelp .mecard .cta{padding-inline:11px;font-size:14.5px}}
+/* Sade menü: açık mod sayısı kadar eşit düğme. İki ya da üç düğmede simge ve yazı büyür. */
+.gsub{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.gsub:not(:has(>:nth-child(4))) .gs b{font-size:clamp(15px,4.4cqw,20px)}
+.gsub:not(:has(>:nth-child(3))) .gs{flex-direction:row;gap:8px;min-height:clamp(60px,8.6dvh,80px)}
+.gsub:not(:has(>:nth-child(3))) .gs b{font-size:clamp(17px,5cqw,23px)}
+.gmenu .more6{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.more6.n4:not(.gmenu *){grid-template-columns:repeat(4,1fr)}
+.strip>:only-child{grid-column:1/-1}
+.ways>:only-child{grid-column:1/-1}
+@media(max-width:379px){.more6.n4:not(.gmenu *){grid-template-columns:1fr 1fr}}

@@ -92,7 +92,7 @@ const store = {
     if (isRecord && !first) gold += G.record; gold = Math.round(gold * CFG.zorluk[z].gold);
     S.levels[l.id] = { ...rec, ...news.rec, [key]: Math.max(rec[key], r.total), stars: Math.max(rec.stars, r.stars), plays: rec.plays + 1 };
     S.gold += gold; S.runs.level = null; const c = COUNTRIES.find(c => c.code === l.country), full = first && store.countryDone(c); if (full) Meta.cheer({ k: 'stamp', code: c.code });
-    const m = Meta.done({ mode: 'level', id: l.id, title: l.title, score: r.total, stars: r.stars, spent: r.spent, used: r.used, assisted: r.assisted, combo: r.maxCombo, record: isRecord && rec[key] > 0, recText: overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru' });
+    const m = Meta.done({ mode: 'level', first, id: l.id, title: l.title, score: r.total, stars: r.stars, spent: r.spent, used: r.used, assisted: r.assisted, combo: r.maxCombo, record: isRecord && rec[key] > 0, recText: overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru' });
     return { ...m, gold, first, full, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
   },
   // Yardımsız oyunlarda bölümün kişisel rekorları: mv en az hamle, tm en kısa süre, cb en uzun kombo
@@ -104,6 +104,11 @@ const store = {
     if (r.spent > 0 && (!o.tm || r.spent < o.tm)) { rec.tm = r.spent; if (o.tm) list.push(`En hızlı: ${mmss(r.spent)}`); }
     if (r.maxCombo > (o.cb || 0)) { rec.cb = r.maxCombo; if (o.cb) list.push(`En uzun kombo: ${r.maxCombo}`); }
     return { rec, list };
+  },
+  // Bu mod oyuncuya gösterilsin mi? Lig puanı yalnızca yarış modlarından geldiği için lig onlarla birlikte açılır.
+  acik(id) {
+    if (id === 'league') return ['daily', 'tour', 'marathon'].some(store.acik); if (CFG.kapali.includes(id)) return false;
+    return id !== 'marathon' || LEVELS.filter(l => store.done(l.id)).length >= CFG.maratonAt || Object.keys(store.S.mar).some(k => Marathon.count(k));
   },
   // --- ödüller: her biri yalnızca bir kez alınır ---
   stopDone: s => LEVELS.filter(l => l.country === s.c && l.no >= s.from && l.no <= s.to && store.done(l.id)).length,

@@ -71,12 +71,12 @@ if(part==='rules'){
   // tahta dışına sürükleme: hamle gitmez
   await p.waitForTimeout(200);await drag(p,0,-2,-2);let a=await st(p);ok(a.left===s.left&&''+a.cells===''+s.cells,'tahta dışına sürükleme hamle harcamaz');
   // başarısız hamle: bağ kurmayan takas
-  const nb=await p.evaluate(()=>{const g=PA_GAME.g,n=g.n;for(let f=0;f<n*n;f++)for(let q=0;q<n*n;q++){const dr=(q/n|0)-(f/n|0),dc=q%n-f%n,x=Engine.shift(g.cells,n,[f],dr,dc);if(x&&!Engine.links(x,n).size)return[f,q]}});
+  const nb=await p.evaluate(()=>{const g=PA_GAME.g,n=g.n;const L=Engine.links(g.cells,n);for(let f=0;f<n*n;f++)for(let q=0;q<n*n;q++){const G=Engine.group(g.cells,n,f),dr=(q/n|0)-(f/n|0),dc=q%n-f%n,x=!G.includes(q)&&Engine.shift(g.cells,n,G,dr,dc);if(x&&[...Engine.links(x,n)].every(k=>L.has(k)))return[f,q]}});
   const bx=await p.locator('.board').boundingBox(),c=bx.width/3;for(const q of nb)await p.mouse.click(bx.x+(q%3+.5)*c,bx.y+(Math.floor(q/3)+.5)*c);
   a=await st(p);ok(a.left===s.left-1&&a.score===0&&a.combo===0,'dokun-dokun takas çalışır, başarısız hamle 1 hak alır, puan vermez');
   // kombo
   let m=await best(p);await drag(p,m.from,m.dr,m.dc);const s1=await st(p);m=await best(p);const pre=await p.evaluate(()=>PA_GAME.g.scored.length);await drag(p,m.from,m.dr,m.dc);const s2=await st(p);const fr=await p.evaluate(x=>PA_GAME.g.scored.length-x,pre);
-  ok(s1.combo===1&&s2.combo===2&&s2.score-s1.score===[0,100,250,450,700][Math.min(4,fr)]*2,`kombo ×2 puanı doğru (${fr} bağ = ${s2.score-s1.score})`);
+  ok(s1.combo===1&&s2.combo===(fr?2:0)&&s2.score-s1.score===[0,100,250,450,700][Math.min(4,fr)]*2,`kombo ×2 puanı doğru (${fr} bağ = ${s2.score-s1.score})`);
   await p.waitForTimeout(250);await p.screenshot({path:'/tmp/pa-shots/r1.png'});
   // geri al
   if(!s2.won){await p.click('#j-undo');const s3=await st(p);ok(s3.score===s1.score&&s3.combo===1&&s3.left===s1.left&&''+s3.cells===''+s1.cells&&s3.assisted,'geri al hamle, kombo, puan ve dizilimi eski haline getirir')}

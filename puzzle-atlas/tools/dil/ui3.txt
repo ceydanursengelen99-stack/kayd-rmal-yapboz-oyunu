@@ -17,7 +17,7 @@ $ etabın hepsi açık, istediğin sırayla oyna. Ay bitince maraton sıfırlan�
 Ödüller|Rewards|Belohnungen|Premios|Récompenses
 Yedi mekanik|Seven mechanics|Sieben Mechaniken|Siete mecánicas|Sept mécaniques
 $ görselde $ altın|$2 gold at $1 pictures|$2 Gold bei $1 Bildern|$2 de oro con $1 imágenes|$2 or à $1 images
-Yarım kalan Sonsuz oyunun|Your unfinished Endless game|Dein offenes Endlosspiel|Tu partida infinita a medias|Ta partie Infini en cours
+Yarım kalan eski Sonsuz oyunun|Your unfinished old Endless game|Dein offenes altes Endlosspiel|Tu partida antigua de Infinito a medias|Ton ancienne partie Infini en cours
 $. görselden devam et|Continue from picture $|Ab Bild $ weiter|Continuar desde la imagen $|Continuer à l’image $
 Yarım kalanlar|Unfinished|Angefangen|A medias|En cours
 Süre yok, hamle sınırı yok, kaybetmek yok. Bir görsel bitince yenisi gelir.|No timer, no move limit, no losing. When one picture is done, the next one comes.|Keine Zeit, kein Zuglimit, kein Verlieren. Nach jedem Bild kommt ein neues.|Sin tiempo, sin límite, sin perder. Al terminar una imagen llega otra.|Pas de chrono, pas de limite, pas d’échec. Une image finie, une autre arrive.
@@ -172,7 +172,7 @@ $ galibiyet|$ wins|$ Siege|$ victorias|$ victoires
 $ yenilgi, $ berabere|$ losses, $ ties|$ Niederlagen, $ Remis|$ derrotas, $ empates|$ défaites, $ égalités
 $ berabere|$ ties|$ Remis|$ empates|$ égalités
 berabere $|ties $|Remis $|empates $|égalités $
-Sonsuz Mod rekoru|Endless Mode record|Endlos-Rekord|Récord de Modo infinito|Record du Mode infini
+Eski Sonsuz rekoru|Old Endless record|Alter Endlos-Rekord|Récord del Infinito antiguo|Ancien record Infini
 3×3 ve rahat 5×5, sade fotoğraflar|3×3 and relaxed 5×5, simple photos|3×3 und lockeres 5×5, klare Fotos|3×3 y 5×5 relajado, fotos sencillas|3×3 et 5×5 tranquille, photos simples
 3×3, $, sade fotoğraflar|3×3, $, simple photos|3×3, $, klare Fotos|3×3, $, fotos sencillas|3×3, $, photos simples
 $ ($ yeni)|$ ($ new)|$ ($ neu)|$ ($ nuevos)|$ ($ nouveaux)
@@ -320,7 +320,7 @@ Yarın yeni bir ülke geliyor.|A new country arrives tomorrow.|Morgen kommt ein 
 Resim seç|Pictures|Bilder|Imágenes|Images
 parça|pieces|Teile|piezas|pièces
 Bir nefes al.|Take a breath.|Atme kurz durch.|Respira un momento.|Respire un peu.
-GLOBIX Serbest Oyun’da $ görselini tamamladım. Koleksiyonumda $ görsel var!|I completed $ in GLOBIX Free Play. I have $ pictures in my collection!|Ich habe $ im Freien Spiel von GLOBIX geschafft. $ Bilder in meiner Sammlung!|He completado $ en el Juego libre de GLOBIX. ¡Tengo $ imágenes en mi colección!|J’ai terminé $ en Jeu libre sur GLOBIX. J’ai $ images dans ma collection !
+GLOBIX Sonsuz’da $ görselini tamamladım. Koleksiyonumda $ görsel var!|I completed $ in GLOBIX Endless. I have $ pictures in my collection!|Ich habe $ in GLOBIX Endlos geschafft. $ Bilder in meiner Sammlung!|He completado $ en GLOBIX Infinito. ¡Tengo $ imágenes en mi colección!|J’ai terminé $ en GLOBIX Infini. J’ai $ images dans ma collection !
 $ önde|$ in the lead|$ liegt vorn|$ va delante|$ en tête
 Cevap bekleniyor|Waiting for a reply|Warten auf Antwort|Esperando respuesta|En attente de réponse
 Arkadaşın cevabını gönderince burada karşılaştırırsınız.|You can compare here once your friend replies.|Sobald dein Freund antwortet, könnt ihr hier vergleichen.|Cuando tu amigo responda, compararéis aquí.|Vous pourrez comparer ici quand ton ami répondra.
