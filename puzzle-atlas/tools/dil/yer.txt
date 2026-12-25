@@ -1,0 +1,116 @@
+İstanbul|Istanbul|Istanbul|Estambul|Istanbul
+İzmir|Izmir|Izmir|Esmirna|Izmir
+Şanlıurfa|Şanlıurfa|Şanlıurfa|Şanlıurfa|Şanlıurfa
+Muğla ve Aydın|Muğla and Aydın|Muğla und Aydın|Muğla y Aydın|Muğla et Aydın
+İç Anadolu|Central Anatolia|Zentralanatolien|Anatolia Central|Anatolie centrale
+Anadolu|Anatolia|Anatolien|Anatolia|Anatolie
+Naksos|Naxos|Naxos|Naxos|Naxos
+Santorini|Santorini|Santorin|Santorini|Santorin
+Atina|Athens|Athen|Atenas|Athènes
+Selanik|Thessaloniki|Thessaloniki|Tesalónica|Thessalonique
+Meteora|Meteora|Meteora|Meteora|Météores
+Girit|Crete|Kreta|Creta|Crète
+Rodos|Rhodes|Rhodos|Rodas|Rhodes
+Lakonya|Laconia|Lakonien|Laconia|Laconie
+Korfu|Corfu|Korfu|Corfú|Corfou
+Tesalya|Thessaly|Thessalien|Tesalia|Thessalie
+Epir|Epirus|Epirus|Epiro|Épire
+Kefalonya|Kefalonia|Kefalonia|Cefalonia|Céphalonie
+Fokida|Phocis|Phokis|Fócida|Phocide
+Mikonos|Mykonos|Mykonos|Miconos|Mykonos
+Miken|Mycenae|Mykene|Micenas|Mycènes
+Delfi|Delphi|Delphi|Delfos|Delphes
+Saronik Adaları|Saronic Islands|Saronische Inseln|Islas Sarónicas|Îles Saroniques
+Doğu Makedonya|Eastern Macedonia|Ostmakedonien|Macedonia Oriental|Macédoine orientale
+Oniki Ada|Dodecanese|Dodekanes|Dodecaneso|Dodécanèse
+Sporad Adaları|Sporades|Sporaden|Espóradas|Sporades
+Kyoto|Kyoto|Kyoto|Kioto|Kyoto
+Venedik|Venice|Venedig|Venecia|Venise
+Marakeş|Marrakesh|Marrakesch|Marrakech|Marrakech
+Kahire|Cairo|Kairo|El Cairo|Le Caire
+Paris|Paris|Paris|París|Paris
+Amsterdam|Amsterdam|Amsterdam|Ámsterdam|Amsterdam
+Rio de Janeiro|Rio de Janeiro|Rio de Janeiro|Río de Janeiro|Rio de Janeiro
+Sevilla|Seville|Sevilla|Sevilla|Séville
+Porto|Porto|Porto|Oporto|Porto
+Bavyera|Bavaria|Bayern|Baviera|Bavière
+Seul|Seoul|Seoul|Seúl|Séoul
+İzlanda kıyıları|Coast of Iceland|Küste Islands|Costa de Islandia|Côtes d’Islande
+Viyana|Vienna|Wien|Viena|Vienne
+Prag|Prague|Prag|Praga|Prague
+Cape Town|Cape Town|Kapstadt|Ciudad del Cabo|Le Cap
+Pekin|Beijing|Peking|Pekín|Pékin
+Londra|London|London|Londres|Londres
+Roma|Rome|Rom|Roma|Rome
+Barselona|Barcelona|Barcelona|Barcelona|Barcelone
+New York|New York|New York|Nueva York|New York
+Sidney|Sydney|Sydney|Sídney|Sydney
+Kuzey Bölgesi|Northern Territory|Northern Territory|Territorio del Norte|Territoire du Nord
+Paskalya Adası|Easter Island|Osterinsel|Isla de Pascua|Île de Pâques
+Luksor|Luxor|Luxor|Lúxor|Louxor
+Edinburgh|Edinburgh|Edinburgh|Edimburgo|Édimbourg
+Brugge|Bruges|Brügge|Brujas|Bruges
+Kopenhag|Copenhagen|Kopenhagen|Copenhague|Copenhague
+Stockholm|Stockholm|Stockholm|Estocolmo|Stockholm
+Tallinn|Tallinn|Tallinn|Tallin|Tallinn
+Moskova|Moscow|Moskau|Moscú|Moscou
+Budapeşte|Budapest|Budapest|Budapest|Budapest
+Yukarı Avusturya|Upper Austria|Oberösterreich|Alta Austria|Haute-Autriche
+Floransa|Florence|Florenz|Florencia|Florence
+Pisa|Pisa|Pisa|Pisa|Pise
+Normandiya|Normandy|Normandie|Normandía|Normandie
+Granada|Granada|Granada|Granada|Grenade
+Lizbon|Lisbon|Lissabon|Lisboa|Lisbonne
+İskoçya|Scotland|Schottland|Escocia|Écosse
+Lhasa|Lhasa|Lhasa|Lhasa|Lhassa
+Utah ve Arizona|Utah and Arizona|Utah und Arizona|Utah y Arizona|Utah et Arizona
+Kuzey İrlanda|Northern Ireland|Nordirland|Irlanda del Norte|Irlande du Nord
+Britanya Kütüphanesi|British Library|British Library|Biblioteca Británica|British Library
+Zürih|Zurich|Zürich|Zúrich|Zurich
+Peterborough Katedrali|Peterborough Cathedral|Kathedrale von Peterborough|Catedral de Peterborough|Cathédrale de Peterborough
+Yüksek Mahkeme|Supreme Court|Oberster Gerichtshof|Corte Suprema|Cour suprême
+Pensilvanya|Pennsylvania|Pennsylvania|Pensilvania|Pennsylvanie
+Laponya|Lapland|Lappland|Laponia|Laponie
+Honşu|Honshu|Honshu|Honshu|Honshu
+Ligurya|Liguria|Ligurien|Liguria|Ligurie
+Fransız Rivierası|French Riviera|Côte d’Azur|Costa Azul|Côte d’Azur
+Provence|Provence|Provence|Provenza|Provence
+Loire Vadisi|Loire Valley|Loiretal|Valle del Loira|Vallée de la Loire
+Kaliforniya|California|Kalifornien|California|Californie
+Tokyo|Tokyo|Tokio|Tokio|Tokyo
+Şanghay|Shanghai|Shanghai|Shanghái|Shanghai
+Şikago|Chicago|Chicago|Chicago|Chicago
+Dublin|Dublin|Dublin|Dublín|Dublin
+Alsas|Alsace|Elsass|Alsacia|Alsace
+17. yüzyıl|17th century|17. Jahrhundert|Siglo XVII|XVIIe siècle
+Versay|Versailles|Versailles|Versalles|Versailles
+Berlin|Berlin|Berlin|Berlín|Berlin
+Köln|Cologne|Köln|Colonia|Cologne
+Hamburg|Hamburg|Hamburg|Hamburgo|Hambourg
+Mosel|Moselle|Mosel|Mosela|Moselle
+Milano|Milan|Mailand|Milán|Milan
+Siena|Siena|Siena|Siena|Sienne
+Campania|Campania|Kampanien|Campania|Campanie
+Dolomitler|Dolomites|Dolomiten|Dolomitas|Dolomites
+Güney Hollanda|South Holland|Südholland|Holanda Meridional|Hollande-Méridionale
+Rotterdam|Rotterdam|Rotterdam|Róterdam|Rotterdam
+Brüksel|Brussels|Brüssel|Bruselas|Bruxelles
+Güney Bohemya|South Bohemia|Südböhmen|Bohemia Meridional|Bohême-du-Sud
+Luzern|Lucerne|Luzern|Lucerna|Lucerne
+Montrö|Montreux|Montreux|Montreux|Montreux
+Ljubljana|Ljubljana|Ljubljana|Liubliana|Ljubljana
+Kotor Körfezi|Bay of Kotor|Bucht von Kotor|Bahía de Kotor|Bouches de Kotor
+Transilvanya|Transylvania|Siebenbürgen|Transilvania|Transylvanie
+Rila Dağları|Rila Mountains|Rila-Gebirge|Montañas de Rila|Monts Rila
+Sankt-Peterburg|Saint Petersburg|Sankt Petersburg|San Petersburgo|Saint-Pétersbourg
+Reykjavik|Reykjavik|Reykjavík|Reikiavik|Reykjavik
+Hive|Khiva|Chiwa|Jiva|Khiva
+Buhara|Bukhara|Buchara|Bujará|Boukhara
+Varzazat|Ouarzazate|Ouarzazate|Uarzazat|Ouarzazate
+Sahra|Sahara|Sahara|Sáhara|Sahara
+Gize|Giza|Gizeh|Guiza|Gizeh
+Philae|Philae|Philae|File|Philæ
+Patagonya|Patagonia|Patagonien|Patagonia|Patagonie
+Beagle Kanalı|Beagle Channel|Beagle-Kanal|Canal Beagle|Canal Beagle
+Mavi Dağlar|Blue Mountains|Blue Mountains|Montañas Azules|Montagnes Bleues
+Tenerife|Tenerife|Teneriffa|Tenerife|Tenerife

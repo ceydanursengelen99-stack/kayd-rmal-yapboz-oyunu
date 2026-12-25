@@ -36,8 +36,8 @@ if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sıray
   else ok(await p.evaluate(()=>!store.countryOpen(COUNTRIES[1])),'50 bitmeden Yunanistan kilitli');
 }
 if(part==='time'){
-  const p=await mk(),T=()=>p.evaluate(()=>PA_GAME.g.time);await p.click('#play');await p.waitForFunction(()=>window.PA_GAME?.phase==='preview');await p.waitForTimeout(600);ok(await T()===180,'önizlemede süre akmıyor');
-  await ready(p);await p.waitForTimeout(1500);const a=await T();ok(a<=180&&a>177,'oyunda süre akıyor '+a.toFixed(1));
+  const p=await mk(),T=()=>p.evaluate(()=>PA_GAME.g.time);await p.click('#play');await p.waitForFunction(()=>window.PA_GAME?.phase==='preview');const T0=await T();await p.waitForTimeout(600);ok(T0>=180&&await T()===T0,'önizlemede süre akmıyor');
+  await ready(p);await p.waitForTimeout(1500);const a=await T();ok(a<=T0&&a>T0-3,'oyunda süre akıyor '+a.toFixed(1));
   await p.evaluate(()=>{store.S.jok.hint=0;store.save()});await p.click('#j-hint');await p.waitForSelector('#buy');const b1=await T();await p.waitForTimeout(1200);ok(await T()===b1,'pencere açıkken süre duruyor');await p.click('#close');
   await p.click('#j-peek');await p.waitForTimeout(150);const c=await T();await p.waitForTimeout(1200);ok(await T()===c,'resme bakarken süre duruyor');await p.waitForTimeout(4000);
   const c2=await T();await p.click('#back');await p.waitForTimeout(300);await p.evaluate(()=>{store.S.runs.level.game.used=1;store.save()});await p.reload();await p.waitForSelector('#play');await p.click('#play');await ready(p);const d=await T();ok(Math.abs(d-c2)<1.5,'çıkıp dönünce süre kaldığı yerden '+d.toFixed(1)+' / '+c2.toFixed(1));

@@ -70,11 +70,14 @@ const Season = {
 // Dünya Keşfi'nin özel bölümleri. Her kural önce tek başına, kolay bir bölümde tanıtılır; aralarda düz bölümler dinlendirir.
 const Special = {
   MAP: {
-    tr: { 8: ['rot'], 10: ['rot'], 12: ['lock'], 14: ['lock'], 17: ['miss'], 19: ['rot'], 21: ['mem'], 23: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
-    gr: { 8: ['rot'], 10: ['miss'], 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'lock'], 22: ['miss'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] },
+    tr: { 13: ['lock'], 16: ['miss'], 19: ['mem'], 22: ['rot'], 24: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
+    gr: { 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['miss'], 22: ['rot'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] },
   },
   of: l => Special.MAP[l.country]?.[l.no] || [],
-  WAS: { 'tr-7': ['rot'], 'tr-8': [], 'gr-6': ['rot'], 'gr-8': [], 'gr-9': ['miss'], 'gr-10': [] }, was: l => Special.WAS[l.id] || Special.of(l),      // V5.1 öncesi kurallar
+  // Eski sürümlerin kuralları, o sürümde gönderilmiş meydan okuma bağlantıları için: o51 V5.1, was daha öncesi
+  O51: { tr: { 8: ['rot'], 10: ['rot'], 12: ['lock'], 14: ['lock'], 17: ['miss'], 19: ['rot'], 21: ['mem'], 23: ['lock'], 26: ['mem'] }, gr: { 8: ['rot'], 10: ['miss'], 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'lock'], 22: ['miss'], 25: ['mem'] } },
+  o51: l => l.no < 27 ? Special.O51[l.country]?.[l.no] || [] : Special.of(l),
+  WAS: { 'tr-7': ['rot'], 'tr-8': [], 'gr-6': ['rot'], 'gr-8': [], 'gr-9': ['miss'], 'gr-10': [] }, was: l => Special.WAS[l.id] || Special.o51(l),
   // Fazladan düşünme payı: süre bu kadar uzar
   slow: { rot: 1.2, lock: 1.15, miss: 1.1, mem: 1.2, blind: 1.25 },
   time: (l, n) => Math.round(CFG.time(l.no, n) * Special.of(l).reduce((s, k) => s * Special.slow[k], 1)),

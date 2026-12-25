@@ -16,13 +16,13 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - Yeni maraton teması, etkinlik tarihi ya da mekanik: `js/modes.js` başındaki listeler. Yeni görsel: `js/content.js`
 - `js/gizlilik.js` gizlilik metni ve iletişim adresi; değişince `node tools/gizlilik.js` ile `gizlilik.html` yenilenir
 - `js/tabs.js` aynı oyunun iki sekmede açılması ve ödüllerin bir kez verilmesi; kayıt birleştirme `js/store.js` içinde (`join`)
-- `js/i18n.js` sayı biçimi, `js/store.js` kayıt
+- Dil: kodda bütün yazılar Türkçedir. `js/i18n.js` başka dil seçiliyse yazıyı ekrana çıkarken çevirir. Bu dosya üretilir: çeviriler `tools/dil/*.txt` (`Türkçe|İngilizce|Almanca|İspanyolca|Fransızca`; `$` değişen parça, `<>` araya giren öğe, `tekil~çoğul`), üreten `node tools/dil.js`. Yeni bir yazı ekleyince satırını da ekle; eksikleri `node tools/test-dil.js kural|ilk|ekran|oyun` bulur. Kayıt: `js/store.js`
 - `js/daily.js` günlük yarış sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `26` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `27` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.

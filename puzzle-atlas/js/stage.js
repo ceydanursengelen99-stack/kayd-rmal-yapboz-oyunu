@@ -1,7 +1,7 @@
 // Tarifli modların ortak parçaları: sonuç penceresi, öğretici, sıralama tablosu, fotoğraf kaynağı.
 const stageName = d => d.mode === 'daily' ? 'Günlük yarış' : d.mode === 'marathon' ? `Maraton, ${d.no}. etap` : d.mode === 'tour' ? `Turnuva ${d.no}/4` : d.mode === 'event' ? `${EVENTS.find(e => e.id === d.ev).name} ${d.no}/6` : d.mode === 'zen' ? 'Serbest oyun' : d.mode === 'meydan' ? 'Meydan okuma' : 'Düello';
 const stageBest = d => (d.mode === 'daily' ? store.S.drace[d.day]?.s : d.mode === 'marathon' ? store.S.mar[d.ym]?.st[d.no]?.s : d.mode === 'tour' ? Tour.rec(d.k).st[d.no]?.s : d.mode === 'event' ? store.S.ev[d.k]?.st[d.no]?.s : 0) || 0;
-const Credit = ({ l, b = BY[l.pic || l.id] }) => b ? html`<p class="credit">Fotoğraf: <a href=${'https://www.flickr.com/photos/' + b[1]} target="_blank" rel="noopener">${b[0]}</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.tr" target="_blank" rel="noopener">CC BY 2.0</a>. Kırpıldı, rengi düzenlendi.</p>` : html`<p class="credit">Yapay zekâ ile üretilmiş temsili görsel.</p>`;
+const Credit = ({ l, b = BY[l.pic || l.id] }) => b ? html`<p class="credit">Fotoğraf: <a href=${'https://www.flickr.com/photos/' + b[1]} target="_blank" rel="noopener" translate="no">${b[0]}</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.tr" target="_blank" rel="noopener">CC BY 2.0</a>. Kırpıldı, rengi düzenlendi.</p>` : html`<p class="credit">Yapay zekâ ile üretilmiş temsili görsel.</p>`;
 const stageCard = (d, r) => ({ mode: d.mode, level: d.level, head: stageName(d), title: d.level.title, big: num(r.s), unit: 'puan', stars: r.stars, facts: [[r.m, 'hamle'], [mmss(r.t), 'süre'], r.cb === undefined ? ['%' + r.p, 'tamamlandı'] : [r.cb, 'en yüksek kombo']], ask: d.mode === 'daily' ? 'Bugün sen de dene!' : 'Rekorumu geçebilir misin?', text: `GLOBIX, ${stageName(d)}: ${d.level.title} görselini ${r.m} hamlede, ${mmss(r.t)} sürede ${r.p === 100 ? 'tamamladım' : 'yüzde ' + r.p + ' tamamladım'}. ${num(r.s)} puan!` });
 
 function StageSheet({ r, out, up, d, url, go, open, again, back }) {
@@ -55,18 +55,12 @@ function ChalSheet({ r, out, d, url, go, open, again }) {
     <div class="row"><button class=${won ? 'sec' : 'cta'} id="again" onClick=${again}><${Icon} k="retry"/> Yeniden dene</button><button class="sec" id="tohome" onClick=${home}>${neu ? 'Dünya turuna başla' : 'Ana menü'}</button></div></div></div>`;
 }
 
-// ---------- Bölüm başında zorluk ----------
-const playLevel = (l, open) => open({ k: 'zor', level: l });
+const playLevel = (l, open, go) => (go || App.go)('game', { mode: 'level', levelId: l.id });
 const Pick3 = ({ list, now, pre, on }) => html`<div class="pick3">${list.map(([id, n, d], i) => html`<button key=${id} id=${pre + id} class=${'p3 p3' + i} aria-pressed=${now === undefined ? null : now === id} onClick=${() => on(id)}><b>${n}</b><span>${d}</span></button>`)}</div>`;
-function ZorModal({ m, go, W }) {
-  const l = m.level, hide = Special.of(l).includes('blind') && !store.done(l.id), r = store.S.runs.level, half = r?.level === l.id && r.game && CFG.zorluk[r.z ?? 1];
-  return W('Zorluğunu seç', html`<div class="zlv">${hide ? html`<${I3} k="compass" s=${64}/>` : html`<img src=${BLANK} style=${mini(l)} alt=""/>`}<span><b>Bölüm ${l.no}</b><small>${hide ? 'Gizli görsel' : l.title}, ${l.n}×${l.n}</small></span></div>${half && html`<button class="cta" id="zo-go" onClick=${() => go('game', { mode: 'level', levelId: l.id })}><${Icon} k="play"/> Devam et (${half.name})</button><p class="zre">ya da yeniden başla:</p>`}
-    <${Pick3} pre="zo-" now=${store.S.set.zor} list=${CFG.zorluk.map((z, i) => [i, z.name, z.d])} on=${i => { store.S.set.zor = i; store.S.runs.level = null; store.quiet(); go('game', { mode: 'level', levelId: l.id }); }}/>${!half && html`<p class="muted">Sonraki bölümler de böyle başlar. Haritadan ya da ana menüden girince değiştirebilirsin.</p>`}`);
-}
 // ---------- Kısa kodla düello ----------
-function RoomNew({ open, W }) { return W('Düello zorluğu', html`<p>Seçimin iki tarafta da aynı olur.</p><${Pick3} pre="rn-" list=${Object.entries(SIZES).map(([n, [a, b]]) => [+n, a, `${b}, ${mmss(CFG.duel[n].time)}`])} on=${n => CANLI ? open({ k: 'oda', code: Room.make(n), host: true }) : open({ k: 'room', id: Room.open(Room.make(n)).id })}/>`); }
-function RoomSend({ text, id }) {
-  const box = useRef(), [cp, set] = useState('');
+function RoomNew({ open, W }) { return W('Düello zorluğu', html`<p>Seçimin iki tarafta da aynı olur.</p><${Pick3} pre="rn-" list=${LEV.map(n => [n, SIZES[n][0], n === 3 ? CANLI ? '3×3 ve rahat 5×5, sade fotoğraflar' : `3×3, ${mmss(CFG.duel[3].time)}, sade fotoğraflar` : `${n}×${n}, ${mmss(CFG.duel[n].time)}`])} on=${n => CANLI ? open({ k: 'oda', code: Room.make(n), host: true }) : open({ k: 'room', id: Room.open(Room.make(n)).id })}/>`); }
+function RoomSend({ text: t0, id }) {
+  const text = T(t0), box = useRef(), [cp, set] = useState('');
   return html`<div class="row"><a class="cta wa" id=${id} href=${'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener"><${Icon} k="share"/> WhatsApp</a><button class="sec" id=${id + 'c'} onClick=${async () => set(await copyText(box.current, text))}>Kopyala</button></div><textarea class="rtext" ref=${box} readonly rows="2" aria-label="Gönderilecek mesaj" value=${text}/>${cp && html`<p class="muted" role="status">${cp === 'no' ? 'Kopyalanamadı. Kutudaki metne basılı tutup kopyala.' : 'Kopyalandı, mesaja yapıştır.'}</p>`}`;
 }
 function RoomModal({ m, open, go, W }) {
@@ -148,8 +142,8 @@ async function copyText(box, text) {
   return sent ? 'maybe' : 'no';
 }
 const COPY = { yes: 'Kopyalandı. Panodan okunup doğrulandı.', maybe: 'Kopyalama isteği gönderildi, ama bu tarayıcı panoyu denetletmiyor. Yapıştırınca metin çıkmazsa yukarıdan seçip elle kopyala.', no: 'Tarayıcı kopyalamaya izin vermedi. Metin seçili: üstüne basılı tutup “Kopyala”yı seç ya da Ctrl+C (Mac’te ⌘C) kullan.' };
-function CopyBox({ text }) {
-  const box = useRef(), [st, setSt] = useState(''), send = async () => { try { await navigator.share({ text }); } catch (e) { if (e.name !== 'AbortError') setSt('Paylaşım menüsü açılamadı. Metni kopyalayıp gönderebilirsin.'); } };
+function CopyBox({ text: t0 }) {
+  const text = T(t0), box = useRef(), [st, setSt] = useState(''), send = async () => { try { await navigator.share({ text }); } catch (e) { if (e.name !== 'AbortError') setSt('Paylaşım menüsü açılamadı. Metni kopyalayıp gönderebilirsin.'); } };
   return html`<textarea id="sharetext" ref=${box} readonly rows="7" aria-label="Gönderilecek metin" value=${text} onFocus=${e => e.target.select()}/>
     <button class="cta" id="docopy" onClick=${async () => { setSt(''); setSt(COPY[await copyText(box.current, text)]); }}><${Icon} k="check"/> Kopyala</button>
     ${navigator.share && html`<button class="sec" id="dosend" onClick=${send}><${Icon} k="share"/> Uygulama seçip gönder</button>`}

@@ -1,0 +1,483 @@
+Ana gezinme|Main navigation|Hauptnavigation|Navegación principal|Navigation principale
+Diğer bölümler|Other sections|Weitere Bereiche|Otras secciones|Autres sections
+$. seviye|Rank $|Stufe $|Rango $|Rang $
+Sv. $|Lv. $|St. $|Rg. $|Rg. $
+İlkini kır!|Set your first!|Hol den ersten!|¡Haz el primero!|Fais le premier !
+$. etabı oyna|Play stage $|Etappe $ spielen|Jugar etapa $|Jouer l’étape $
+Bu ayın bütün etapları tamam! Yeni ay yeni yerlerle başlayacak. Puanını yükseltmek için etapları tekrar oynayabilirsin.|All stages of this month are done! The new month brings new places. Replay stages to raise your score.|Alle Etappen des Monats geschafft! Der neue Monat bringt neue Orte. Spiel Etappen erneut für mehr Punkte.|¡Todas las etapas del mes completadas! El nuevo mes traerá lugares nuevos. Repite etapas para mejorar tu puntuación.|Toutes les étapes du mois sont finies ! Le mois prochain apporte de nouveaux lieux. Rejoue pour améliorer ton score.
+Sezon sıralaması|Season ranking|Saison-Rangliste|Clasificación de temporada|Classement de la saison
+Dene|Try|Testen|Probar|Essayer
+Önceki sezonlar|Past seasons|Frühere Saisons|Temporadas anteriores|Saisons passées
+Aylık Maraton|Monthly Marathon|Monats-Marathon|Maratón mensual|Marathon mensuel
+$ ayının teması|Theme of $|Thema im $|Tema de $|Thème de $
+Sezonun bitmesine $ var.|$ until the season ends.|Noch $ bis Saisonende.|Quedan $ de temporada.|Fin de la saison dans $.
+Sezonun bitmesine <> var.|<> until the season ends.|Noch <> bis Saisonende.|Quedan <> de temporada.|Fin de la saison dans <>.
+Etaplar|Stages|Etappen|Etapas|Étapes
+$ etabın hepsi açık, istediğin sırayla oyna. Ay bitince maraton sıfırlanır ve yeni yerler gelir.|All $ stages are open, play them in any order. When the month ends, the marathon resets with new places.|Alle $ Etappen sind offen, spiel in beliebiger Reihenfolge. Am Monatsende startet der Marathon mit neuen Orten neu.|Las $ etapas están abiertas, juega en el orden que quieras. Al acabar el mes, el maratón se reinicia con lugares nuevos.|Les $ étapes sont ouvertes, joue dans l’ordre que tu veux. À la fin du mois, le marathon repart avec de nouveaux lieux.
+Ödüller|Rewards|Belohnungen|Premios|Récompenses
+Yedi mekanik|Seven mechanics|Sieben Mechaniken|Siete mecánicas|Sept mécaniques
+$ görselde $ altın|$2 gold at $1 pictures|$2 Gold bei $1 Bildern|$2 de oro con $1 imágenes|$2 or à $1 images
+Yarım kalan Sonsuz oyunun|Your unfinished Endless game|Dein offenes Endlosspiel|Tu partida infinita a medias|Ta partie Infini en cours
+$. görselden devam et|Continue from picture $|Ab Bild $ weiter|Continuar desde la imagen $|Continuer à l’image $
+Yarım kalanlar|Unfinished|Angefangen|A medias|En cours
+Süre yok, hamle sınırı yok, kaybetmek yok. Bir görsel bitince yenisi gelir.|No timer, no move limit, no losing. When one picture is done, the next one comes.|Keine Zeit, kein Zuglimit, kein Verlieren. Nach jedem Bild kommt ein neues.|Sin tiempo, sin límite, sin perder. Al terminar una imagen llega otra.|Pas de chrono, pas de limite, pas d’échec. Une image finie, une autre arrive.
+En iyi serin|Your best streak|Deine beste Serie|Tu mejor racha|Ta meilleure série
+Hemen oyna, $×$|Play now, $×$|Sofort spielen, $×$|Jugar ya, $×$|Jouer, $×$
+Kaç parça?|How many pieces?|Wie viele Teile?|¿Cuántas piezas?|Combien de pièces ?
+Resmini seç|Choose your picture|Wähle dein Bild|Elige tu imagen|Choisis ton image
+$. bulmaca|Puzzle $|Puzzle $|Puzle $|Puzzle $
+Turnuva sıralaması|Tournament ranking|Turnier-Rangliste|Clasificación del torneo|Classement du tournoi
+Önceki turnuvalar|Past tournaments|Frühere Turniere|Torneos anteriores|Tournois passés
+Hafta Sonu Turnuvası|Weekend Tournament|Wochenendturnier|Torneo del fin de semana|Tournoi du week-end
+Dört bulmaca, tek kupa|Four puzzles, one cup|Vier Puzzles, ein Pokal|Cuatro puzles, una copa|Quatre puzzles, une coupe
+Puan: bitirme 5.000, kalan her hamle $, kalan her saniye $. Joker yok. En iyi denemen sayılır.|Score: 5,000 for finishing, $ per move left, $ per second left. No boosters. Your best try counts.|Punkte: 5.000 fürs Ziel, $ pro übrigem Zug, $ pro übriger Sekunde. Keine Joker. Dein bester Versuch zählt.|Puntos: 5.000 por terminar, $ por movimiento restante, $ por segundo restante. Sin comodines. Cuenta tu mejor intento.|Score : 5 000 pour finir, $ par coup restant, $ par seconde restante. Sans joker. Ton meilleur essai compte.
+$/$ bulmaca|$/$ puzzles|$/$ Puzzles|$/$ puzles|$/$ puzzles
+$/$ etap|$/$ stages|$/$ Etappen|$/$ etapas|$/$ étapes
+Şimdi açık|Open now|Jetzt offen|Abierto ahora|Ouvert
+Bitmesine $ var.|Ends in $.|Endet in $.|Acaba en $.|Fin dans $.
+Bitmesine <> var.|Ends in <>.|Endet in <>.|Acaba en <>.|Fin dans <>.
+Koleksiyon ödülleri|Collection rewards|Sammelbelohnungen|Premios de colección|Récompenses de collection
+Şu an etkinlik yok|No event right now|Gerade kein Event|Ahora no hay evento|Pas d’événement en ce moment
+$, <> sonra başlıyor.|$ starts in <>.|$ beginnt in <>.|$ empieza en <>.|$ commence dans <>.
+Etkinlikler|Events|Events|Eventos|Événements
+Yılın takvimi|Calendar of the year|Jahreskalender|Calendario del año|Calendrier de l’année
+Haftalık $ altın$|$ gold a week$|$ Gold pro Woche$|$ de oro por semana$|$ or par semaine$
+$ Lig|$ League|$-Liga|Liga $|Ligue $
+Geçmiş haftalar|Past weeks|Vergangene Wochen|Semanas anteriores|Semaines passées
+Haftalık Lig|Weekly League|Wochenliga|Liga semanal|Ligue de la semaine
+bu haftaki lig puanın|your league points this week|deine Ligapunkte dieser Woche|tus puntos de liga esta semana|tes points de ligue cette semaine
+Yükselme sınırı|To move up|Zum Aufsteigen|Para subir|Pour monter
+Ligde kalma|To stay|Zum Bleiben|Para quedarte|Pour rester
+Hafta ödülü|Weekly reward|Wochenpreis|Premio semanal|Prix de la semaine
+Puan nasıl kazanılır?|How do you earn points?|Wie bekommt man Punkte?|¿Cómo se ganan puntos?|Comment gagner des points ?
+Aynı bulmacayı tekrar oynarsan yalnızca geliştirdiğin kadar lig puanı alırsın.|If you replay a puzzle, you only earn league points for your improvement.|Beim Wiederholen gibt es nur Ligapunkte für die Verbesserung.|Si repites un puzle, solo ganas puntos de liga por lo que mejores.|En rejouant, tu ne gagnes que les points de ton amélioration.
+Lig ödülleri|League rewards|Liga-Belohnungen|Premios de liga|Récompenses de ligue
+$ altın, $ deneyim|$ gold, $ XP|$ Gold, $ EP|$ de oro, $ EXP|$ or, $ XP
+Aç|Open|Öffnen|Abrir|Ouvrir
+Görevler|Quests|Aufgaben|Misiones|Quêtes
+Her gün üç yeni görev gelir. Üçünü de bitirince nadir bir mühür kazanırsın.|Three new quests arrive every day. Finish all three to earn a rare seal.|Jeden Tag kommen drei neue Aufgaben. Schaffst du alle, gibt es ein seltenes Siegel.|Cada día llegan tres misiones nuevas. Termina las tres y ganas un sello raro.|Trois nouvelles quêtes chaque jour. Finis les trois pour gagner un sceau rare.
+Bu hafta $ puan|$ points this week|$ Punkte diese Woche|$ puntos esta semana|$ points cette semaine
+Mühür koleksiyonu|Seal collection|Siegelsammlung|Colección de sellos|Collection de sceaux
+Oyuncu adı|Player name|Spielername|Nombre de jugador|Nom du joueur
+Hafta sonu turnuvasından ve maratonun son etabından kupa kazanırsın.|You win trophies in the weekend tournament and at the last marathon stage.|Pokale gibt es im Wochenendturnier und auf der letzten Marathon-Etappe.|Ganas copas en el torneo del fin de semana y en la última etapa del maratón.|Tu gagnes des coupes au tournoi du week-end et à la dernière étape du marathon.
+İlk bulmacanı bitirince burada görünür.|It will show here after your first puzzle.|Erscheint hier nach deinem ersten Puzzle.|Aparecerá aquí tras tu primer puzle.|S’affichera ici après ton premier puzzle.
+Profil|Profile|Profil|Perfil|Profil
+Avatar|Avatar|Avatar|Avatar|Avatar
+Taş görünümü|Tile style|Steindesign|Estilo de piezas|Style des pièces
+$, Taş Atölyesi’ni aç|$, open the Tile Workshop|$, Steinwerkstatt öffnen|$, abrir el Taller de piezas|$, ouvrir l’Atelier des pièces
+Unvan|Title|Titel|Título|Titre
+Avatar çerçevesi|Avatar frame|Avatar-Rahmen|Marco del avatar|Cadre d’avatar
+İstatistikler|Statistics|Statistik|Estadísticas|Statistiques
+Kupalar|Trophies|Pokale|Copas|Coupes
+Oyun geçmişi|Game history|Spielverlauf|Historial|Historique
+Bilgisayara karşı: $ galibiyet, $ yenilgi$|Against the computer: $ wins, $ losses$|Gegen den Computer: $ Siege, $ Niederlagen$|Contra el ordenador: $ victorias, $ derrotas$|Contre l’ordinateur : $ victoires, $ défaites$
+Bir bölümü bitirince “Meydan oku”ya dokun. Arkadaşın bağlantıyı açınca aynı tahtayı oynar, kod yapıştırması gerekmez.|Finish a level and tap “Challenge”. Your friend opens the link and plays the same board, no code needed.|Schaffe ein Level und tippe auf „Herausfordern“. Dein Freund öffnet den Link und spielt dasselbe Brett, ganz ohne Code.|Termina un nivel y toca «Retar». Tu amigo abre el enlace y juega el mismo tablero, sin pegar códigos.|Termine un niveau et touche « Défier ». Ton ami ouvre le lien et joue le même plateau, sans code à coller.
+Kodu yeniden gönder|Send code again|Code erneut senden|Reenviar código|Renvoyer le code
+Kodla ekle ya da ilk düellonu oyna; rakibin kendiliğinden listeye girer.|Add by code or play your first duel; your opponent joins the list automatically.|Per Code hinzufügen oder das erste Duell spielen; dein Gegner erscheint dann hier.|Añade con un código o juega tu primer duelo; tu rival entra solo en la lista.|Ajoute par code ou joue ton premier duel ; ton adversaire s’ajoute tout seul.
+Bilgisayara karşı|Against the computer|Gegen den Computer|Contra el ordenador|Contre l’ordinateur
+Hemen oyna. Aynı tahtayı bilgisayar da çözer, önce bitiren kazanır.|Play right away. The computer solves the same board; first to finish wins.|Spiel sofort. Der Computer löst dasselbe Brett, wer zuerst fertig ist, gewinnt.|Juega ya. El ordenador resuelve el mismo tablero; gana quien termine antes.|Joue tout de suite. L’ordinateur résout le même plateau ; le premier gagne.
+Arkadaşına karşı|Against a friend|Gegen einen Freund|Contra un amigo|Contre un ami
+Bir kod oluştur, arkadaşın aynı kodu girsin. İkinizde de aynı tahta açılır.|Create a code and have your friend enter it. You both get the same board.|Erstelle einen Code, den dein Freund eingibt. Ihr bekommt dasselbe Brett.|Crea un código y que tu amigo lo introduzca. Los dos tendréis el mismo tablero.|Crée un code et donne-le à ton ami. Vous aurez le même plateau.
+Düello kodu oluştur|Create duel code|Duellcode erstellen|Crear código de duelo|Créer un code de duel
+Kodun mu var?|Got a code?|Hast du einen Code?|¿Tienes un código?|Tu as un code ?
+Düello kodu|Duel code|Duellcode|Código de duelo|Code de duel
+Kodu yaz (ABC-234) ya da mesajı yapıştır|Type the code (ABC-234) or paste the message|Code (ABC-234) oder Nachricht einfügen|Escribe el código (ABC-234) o pega el mensaje|Tape le code (ABC-234) ou colle le message
+Kodu aç|Open code|Code öffnen|Abrir código|Ouvrir le code
+Sırayla oyna|Take turns|Nacheinander spielen|Jugar por turnos|Jouer chacun son tour
+Önce sen oyna, sonra sonucunu taşıyan uzun kodu mesajla gönder. Arkadaşın aynı tahtayı ne zaman isterse çözer.|You play first, then send the long code with your result. Your friend solves the same board whenever they like.|Du spielst zuerst und schickst dann den langen Code mit deinem Ergebnis. Dein Freund löst dasselbe Brett, wann er mag.|Juegas tú primero y envías el código largo con tu resultado. Tu amigo resuelve el mismo tablero cuando quiera.|Tu joues d’abord, puis tu envoies le long code avec ton résultat. Ton ami résout le même plateau quand il veut.
+Bağlantıyla meydan okumalar|Link challenges|Herausforderungen per Link|Retos por enlace|Défis par lien
+Düelloların|Your duels|Deine Duelle|Tus duelos|Tes duels
+Düello listeleri|Duel lists|Duell-Listen|Listas de duelos|Listes de duels
+Arkadaşların|Your friends|Deine Freunde|Tus amigos|Tes amis
+Oyuncu kodun|Your player code|Dein Spielercode|Tu código de jugador|Ton code joueur
+Oyuncu kodu|Player code|Spielercode|Código de jugador|Code joueur
+Adı|Name|Name|Nombre|Nom
+Ekle|Add|Hinzufügen|Añadir|Ajouter
+PASAPORT|PASSPORT|REISEPASS|PASAPORTE|PASSEPORT
+Pasaport|Passport|Reisepass|Pasaporte|Passeport
+Pasaportum|My Passport|Mein Pass|Mi pasaporte|Mon passeport
+$/$ yıldız$|$/$ stars$|$/$ Sterne$|$/$ estrellas$|$/$ étoiles$
+$ durakları|Stops: $|Stationen: $|Paradas: $|Étapes : $
+Maratonda 5 etap, turnuvada 2 bulmaca ya da bir etkinlikte 2 bulmaca bitirince özel damga gelir.|Finish 5 marathon stages, 2 tournament puzzles or 2 event puzzles to get a special stamp.|Für 5 Marathon-Etappen, 2 Turnier- oder 2 Event-Puzzles gibt es einen Sonderstempel.|Termina 5 etapas del maratón, 2 puzles del torneo o 2 de un evento y ganas un sello especial.|Termine 5 étapes du marathon, 2 puzzles du tournoi ou 2 d’un événement pour un tampon spécial.
+Koleksiyon|Collection|Sammlung|Colección|Collection
+Pasaportu aç|Open passport|Pass öffnen|Abrir pasaporte|Ouvrir le passeport
+Pasaportun kapağını kapat|Close passport cover|Pass zuklappen|Cerrar el pasaporte|Fermer le passeport
+Ülke damgaları|Country stamps|Länderstempel|Sellos de países|Tampons des pays
+Özel damgalar|Special stamps|Sonderstempel|Sellos especiales|Tampons spéciaux
+Pasaport kapakları|Passport covers|Pass-Einbände|Portadas de pasaporte|Couvertures de passeport
+Nadir mühürler|Rare seals|Seltene Siegel|Sellos raros|Sceaux rares
+Günlük yarışta tamamladığın her ülke bir vize kazandırır.|Every country you complete in the daily race earns a visa.|Jedes im Tagesrennen geschaffte Land bringt ein Visum.|Cada país que completas en la carrera diaria da un visado.|Chaque pays terminé dans la course du jour rapporte un visa.
+Damgan pasaportuna işlendi.|Your stamp is in your passport.|Dein Stempel ist im Pass.|Tu sello está en el pasaporte.|Ton tampon est dans le passeport.
+Geçen hafta $ puan topladın$.|You earned $ points last week$.|Letzte Woche hast du $ Punkte geholt$.|La semana pasada lograste $ puntos$.|La semaine dernière, tu as gagné $ points$.
+Harita|Map|Karte|Mapa|Carte
+Rekorlar|Records|Rekorde|Récords|Records
+Ligler|Leagues|Ligen|Ligas|Ligues
+Açık|Open|Offen|Abierto|Ouvert
+Kişisel rekorun $, $|Your personal best $, $|Dein Rekord $, $|Tu récord $, $|Ton record $, $
+Henüz rekorun yok|You have no record yet|Du hast noch keinen Rekord|Aún no tienes récord|Tu n’as pas encore de record
+Profil: $, $. seviye, sonraki seviyeye $ deneyim|Profile: $, rank $, $ XP to the next|Profil: $, Stufe $, $ EP bis zur nächsten|Perfil: $, rango $, $ EXP para el siguiente|Profil : $, rang $, $ XP jusqu’au suivant
+Oyna|Play|Spielen|Jugar|Jouer
+Rekorlarını geliştir|Beat your records|Rekorde verbessern|Mejora tus récords|Améliore tes records
+Sezon puanı|Season score|Saisonpunkte|Puntos de temporada|Score de saison
+Etap|Stage|Etappe|Etapa|Étape
+Etap $|Stage $|Etappe $|Etapa $|Étape $
+$ etap tamam|$ stages done|$ Etappen geschafft|$ etapas listas|$ étapes finies
+$ kaydını sil|Delete record: $|Eintrag löschen: $|Borrar registro: $|Supprimer : $
+Turnuva açık|Tournament open|Turnier offen|Torneo abierto|Tournoi ouvert
+Cumartesi 00.00’da başlıyor|Starts Saturday at midnight|Beginnt Samstag um Mitternacht|Empieza el sábado a medianoche|Commence samedi à minuit
+Toplam puan|Total score|Gesamtpunkte|Puntuación total|Score total
+Bulmaca|Puzzles|Puzzles|Puzles|Puzzles
+Kupa|Cup|Pokal|Copa|Coupe
+$ puan|$ point~$ points|$ Punkt~$ Punkte|$ punto~$ puntos|$ point~$ points
+Kapalı|Closed|Geschlossen|Cerrado|Fermé
+$ bulmaca bitir|Finish $ puzzles|$ Puzzles schaffen|Termina $ puzles|Termine $ puzzles
+Bronz kupa, turnuva damgası, 60 altın|Bronze cup, tournament stamp, 60 gold|Bronzepokal, Turnierstempel, 60 Gold|Copa de bronce, sello del torneo, 60 de oro|Coupe de bronze, tampon du tournoi, 60 or
+Gümüş kupa, Turnuva Tacı çerçevesi, 120 altın|Silver cup, Tournament Crown frame, 120 gold|Silberpokal, Rahmen Turnierkrone, 120 Gold|Copa de plata, marco Corona del torneo, 120 de oro|Coupe d’argent, cadre Couronne du tournoi, 120 or
+4 bulmacada $ puan topla|Score $ points in 4 puzzles|$ Punkte in 4 Puzzles sammeln|Suma $ puntos en 4 puzles|Cumule $ points en 4 puzzles
+Altın kupa, Şampiyon unvanı, özel pasaport kapağı, 250 altın|Gold cup, Champion title, special passport cover, 250 gold|Goldpokal, Champion-Titel, besonderer Pass-Einband, 250 Gold|Copa de oro, título Campeón, portada especial, 250 de oro|Coupe d’or, titre Champion, couverture spéciale, 250 or
+Önce $. bulmacayı bitir.|Finish puzzle $ first.|Schaffe zuerst Puzzle $.|Termina antes el puzle $.|Termine d’abord le puzzle $.
+Mevsim Çelengi çerçevesi|Season Wreath frame|Rahmen Jahreszeitenkranz|Marco Corona de temporada|Cadre Couronne des saisons
+“$” pasaport kapağı, Mevsim Yolcusu unvanı, 300 altın|“$” passport cover, Season Traveller title, 300 gold|Pass-Einband „$“, Titel Jahreszeiten-Reisender, 300 Gold|Portada «$», título Viajero de temporada, 300 de oro|Couverture « $ », titre Voyageur des saisons, 300 or
+Bekliyor|Waiting|Wartet|En espera|En attente
+Hafta sonunda ilk %20 üst lige çıkar, son %20 bir lig düşer. Beş oyuncudan az ligde puan hedefi geçerlidir.|At the end of the week the top 20% move up and the bottom 20% move down. In leagues with fewer than five players, the score target applies.|Am Wochenende steigen die besten 20 % auf und die letzten 20 % ab. Bei weniger als fünf Spielern gilt das Punkteziel.|Al final de la semana sube el 20 % mejor y baja el 20 % último. Con menos de cinco jugadores vale la meta de puntos.|En fin de semaine, les 20 % premiers montent et les 20 % derniers descendent. À moins de cinq joueurs, c’est l’objectif de points qui compte.
+Yükselme puanına ulaştın. Hafta bitince üst ligdesin!|You’ve reached the score to move up. You’ll be promoted when the week ends!|Du hast genug Punkte. Am Wochenende steigst du auf!|Ya tienes los puntos para subir. ¡Subirás al acabar la semana!|Tu as assez de points. Tu montes à la fin de la semaine !
+$ Lig için $ puan daha topla.|$2 more points for the $1 League.|Noch $2 Punkte bis zur $1-Liga.|Faltan $2 puntos para la Liga $1.|Encore $2 points pour la Ligue $1.
+En üst ligdesin ve yerin sağlam.|You’re in the top league and your place is safe.|Du bist in der höchsten Liga und dein Platz ist sicher.|Estás en la liga más alta y tu puesto está seguro.|Tu es dans la plus haute ligue et ta place est assurée.
+En üst ligdesin. Kalmak için $ puan daha topla.|You’re in the top league. Score $ more points to stay.|Du bist in der höchsten Liga. Hol $ Punkte, um zu bleiben.|Estás en la liga más alta. Suma $ puntos más para seguir.|Tu es dans la plus haute ligue. Encore $ points pour y rester.
+Puanının onda biri|One tenth of your score|Ein Zehntel deiner Punkte|Una décima parte de tu puntuación|Un dixième de ton score
+Maraton etabı|Marathon stage|Marathon-Etappe|Etapa del maratón|Étape du marathon
+Etap puanının onda biri|One tenth of the stage score|Ein Zehntel der Etappenpunkte|Una décima parte de la etapa|Un dixième du score d’étape
+ilk çıkışta $ çerçevesi|$ frame the first time|beim ersten Aufstieg Rahmen $|marco $ la primera vez|cadre $ la première fois
+ve $ unvanı|and title $|und Titel $|y título $|et titre $
+Yükseldin|Moved up|Aufgestiegen|Subiste|Montée
+Düştün|Moved down|Abgestiegen|Bajaste|Descente
+Ligde kaldın|Stayed|Geblieben|Te quedaste|Maintien
+$. gün: $ altın seni bekliyor|Day $: $ gold is waiting for you|Tag $: $ Gold warten auf dich|Día $: te esperan $ de oro|Jour $ : $ or t’attendent
+Bugünkü ödülünü aldın. Yarın yenisi gelecek.|Today’s reward claimed. A new one comes tomorrow.|Heutige Belohnung geholt. Morgen kommt eine neue.|Premio de hoy recogido. Mañana llega otro.|Récompense du jour prise. Une autre demain.
+Git|Go|Los|Ir|Aller
+Bugünkü mührün koleksiyonunda|Today’s seal is in your collection|Das heutige Siegel ist in deiner Sammlung|El sello de hoy está en tu colección|Le sceau du jour est dans ta collection
+Nadir mühür|Rare seal|Seltenes Siegel|Sello raro|Sceau rare
+Yarın yeni görevler geliyor.|New quests arrive tomorrow.|Morgen kommen neue Aufgaben.|Mañana llegan misiones nuevas.|De nouvelles quêtes arrivent demain.
+Üç görevin ödülünü alınca açılır. Kalan mühür: $|Opens when you claim all three rewards. Seals left: $|Öffnet, wenn alle drei Belohnungen geholt sind. Übrige Siegel: $|Se abre al recoger los tres premios. Sellos restantes: $|S’ouvre quand les trois récompenses sont prises. Sceaux restants : $
+Bütün mühürler sende. Bugün 150 altın kazanabilirsin.|You have all the seals. You can earn 150 gold today.|Du hast alle Siegel. Heute gibt es 150 Gold.|Tienes todos los sellos. Hoy puedes ganar 150 de oro.|Tu as tous les sceaux. Tu peux gagner 150 or aujourd’hui.
+Sıradaki: $|Next: $|Als Nächstes: $|Siguiente: $|Ensuite : $
+Sıradaki:|Next:|Als Nächstes:|Siguiente:|Ensuite :
+Tamamlanan bulmaca|Puzzles completed|Geschaffte Puzzles|Puzles completados|Puzzles terminés
+Keşfedilen ülke|Countries discovered|Entdeckte Länder|Países descubiertos|Pays découverts
+Mevcut lig|Current league|Aktuelle Liga|Liga actual|Ligue actuelle
+Kazanılan kupa|Trophies won|Gewonnene Pokale|Copas ganadas|Coupes gagnées
+En hızlı bulmaca|Fastest puzzle|Schnellstes Puzzle|Puzle más rápido|Puzzle le plus rapide
+Arkadaş düellosu|Friend duels|Duelle mit Freunden|Duelos con amigos|Duels entre amis
+$ galibiyet|$ wins|$ Siege|$ victorias|$ victoires
+$ yenilgi, $ berabere|$ losses, $ ties|$ Niederlagen, $ Remis|$ derrotas, $ empates|$ défaites, $ égalités
+$ berabere|$ ties|$ Remis|$ empates|$ égalités
+berabere $|ties $|Remis $|empates $|égalités $
+Sonsuz Mod rekoru|Endless Mode record|Endlos-Rekord|Récord de Modo infinito|Record du Mode infini
+3×3 ve rahat 5×5, sade fotoğraflar|3×3 and relaxed 5×5, simple photos|3×3 und lockeres 5×5, klare Fotos|3×3 y 5×5 relajado, fotos sencillas|3×3 et 5×5 tranquille, photos simples
+3×3, $, sade fotoğraflar|3×3, $, simple photos|3×3, $, klare Fotos|3×3, $, fotos sencillas|3×3, $, photos simples
+$ ($ yeni)|$ ($ new)|$ ($ neu)|$ ($ nuevos)|$ ($ nouveaux)
+($ yeni)|($ new)|($ neu)|($ nuevos)|($ nouveaux)
+$ seni bekliyor|$ is waiting for you|$ wartet auf dich|$ te espera|$ t’attend
+sen $|you $|du $|tú $|toi $
+Galibiyet|Win|Sieg|Victoria|Victoire
+Yenilgi|Loss|Niederlage|Derrota|Défaite
+Berabere|Tie|Remis|Empate|Égalité
+Bekleyen davetler|Pending invites|Offene Einladungen|Invitaciones pendientes|Invitations en attente
+Kabul edilenler|Accepted|Angenommen|Aceptados|Acceptés
+Sonuç bekleyenler|Awaiting result|Warten auf Ergebnis|Esperando resultado|En attente de résultat
+Tamamlananlar|Finished|Beendet|Terminados|Terminés
+$ rövanş istiyor|$ wants a rematch|$ will eine Revanche|$ quiere la revancha|$ veut sa revanche
+$ seni davet etti|$ invited you|$ hat dich eingeladen|$ te ha invitado|$ t’a invité
+$ için rövanş|rematch for $|Revanche für $|revancha para $|revanche pour $
+$ için meydan okuman|your challenge for $|deine Herausforderung für $|tu reto para $|ton défi pour $
+rövanş|rematch|Revanche|revancha|revanche
+Arkadaşının sonucu|Your friend’s result|Ergebnis deines Freundes|Resultado de tu amigo|Résultat de ton ami
+Yanıt kodu|Reply code|Antwortcode|Código de respuesta|Code réponse
+Sen: $. $ bekleniyor.|You: $. Waiting for $.|Du: $. Warten auf $.|Tú: $. Esperando a $.|Toi : $. En attente de $.
+Henüz oynamadın.|You haven’t played yet.|Du hast noch nicht gespielt.|Aún no has jugado.|Tu n’as pas encore joué.
+Önce sen oynamalısın.|You have to play first.|Du musst zuerst spielen.|Primero tienes que jugar tú.|Tu dois jouer d’abord.
+Sonuç kodunu gir|Enter result code|Ergebniscode eingeben|Introducir código de resultado|Entrer le code résultat
+Meydan okuma kodun|Your challenge code|Dein Herausforderungscode|Tu código de reto|Ton code de défi
+Devam et (süre akıyor)|Continue (clock is running)|Weiter (Zeit läuft)|Continuar (el tiempo corre)|Continuer (le temps court)
+Kabul et ve oyna|Accept and play|Annehmen und spielen|Aceptar y jugar|Accepter et jouer
+Reddet|Decline|Ablehnen|Rechazar|Refuser
+Bekleyen davet yok. Arkadaşının kodunu yukarıya yapıştırınca davet burada görünür.|No pending invites. Paste your friend’s code above and the invite shows here.|Keine offenen Einladungen. Füge oben den Code deines Freundes ein.|No hay invitaciones. Pega arriba el código de tu amigo y aparecerá aquí.|Aucune invitation. Colle le code de ton ami ci-dessus et elle apparaîtra ici.
+Kabul ettiğin, henüz bitirmediğin düello yok.|No accepted duels left to finish.|Keine angenommenen Duelle offen.|No tienes duelos aceptados sin terminar.|Aucun duel accepté à finir.
+Yanıt beklediğin düello yok.|No duels awaiting a reply.|Keine Duelle, die auf Antwort warten.|No hay duelos esperando respuesta.|Aucun duel en attente de réponse.
+Henüz tamamlanan düello yok.|No finished duels yet.|Noch keine beendeten Duelle.|Aún no hay duelos terminados.|Aucun duel terminé.
+GLOBIX’te düello yapalım! Oyuncu kodum: $ ($)|Let’s duel in GLOBIX! My player code: $ ($)|Duell in GLOBIX! Mein Spielercode: $ ($)|¡Duelo en GLOBIX! Mi código de jugador: $ ($)|Un duel sur GLOBIX ! Mon code joueur : $ ($)
+Sen $, $ $|You $, $ $|Du $, $ $|Tú $, $ $|Toi $, $ $
+Henüz düello yok|No duels yet|Noch kein Duell|Aún sin duelos|Pas encore de duel
+$ listeden çıkar|Remove $ from list|$ aus der Liste entfernen|Quitar a $ de la lista|Retirer $ de la liste
+Başkenti Ankara. Toprakları Asya ve Avrupa’dadır.|The capital is Ankara. Its land lies in both Asia and Europe.|Die Hauptstadt ist Ankara. Das Land liegt in Asien und Europa.|La capital es Ankara. Su territorio está en Asia y Europa.|La capitale est Ankara. Le pays s’étend en Asie et en Europe.
+Başkenti Atina. Altı bine yakın adası ve adacığı vardır.|The capital is Athens. It has almost six thousand islands and islets.|Die Hauptstadt ist Athen. Es gibt fast sechstausend Inseln und Inselchen.|La capital es Atenas. Tiene casi seis mil islas e islotes.|La capitale est Athènes. Il compte près de six mille îles et îlots.
+Tamamlanan bölüm|Levels completed|Geschaffte Level|Niveles completados|Niveaux terminés
+Tamamlanan ülke|Countries completed|Geschaffte Länder|Países completados|Pays terminés
+Vize|Visas|Visa|Visados|Visas
+Toplam yıldız|Total stars|Sterne gesamt|Estrellas totales|Total d’étoiles
+Keşfe başlama|Exploring since|Unterwegs seit|Explorando desde|En voyage depuis
+Belgeyi aç|Open certificate|Urkunde öffnen|Abrir diploma|Ouvrir le diplôme
+Ödülün bekliyor|Your reward is waiting|Deine Belohnung wartet|Tu premio te espera|Ta récompense t’attend
+henüz yok|not yet|noch nicht|todavía no|pas encore
+$ Lig’e yükseldin!|You moved up to the $ League!|Aufstieg in die $-Liga!|¡Subiste a la Liga $!|Tu montes en Ligue $ !
+$ Lig’e düştün|You moved down to the $ League|Abstieg in die $-Liga|Bajaste a la Liga $|Tu descends en Ligue $
+$ Lig’de kaldın|You stayed in the $ League|Du bleibst in der $-Liga|Te quedas en la Liga $|Tu restes en Ligue $
+Ödülün $ altın.|Your reward: $ gold.|Deine Belohnung: $ Gold.|Tu premio: $ de oro.|Ta récompense : $ or.
+$ altın kazandın|You earned $ gold|$ Gold erhalten|Ganaste $ de oro|Tu gagnes $ or
+unvan|title|Titel|título|titre
+avatar çerçevesi|avatar frame|Avatar-Rahmen|marco de avatar|cadre d’avatar
+pasaport kapağı|passport cover|Pass-Einband|portada de pasaporte|couverture de passeport
+nadir mühür|rare seal|seltenes Siegel|sello raro|sceau rare
+taş görünümü|tile style|Steindesign|estilo de piezas|style des pièces
+kupa|trophy|Pokal|copa|coupe
+damga|stamp|Stempel|sello|tampon
+Yeni $|New $|Neu: $|Nuevo: $|Nouveau : $
+Kart hazırlanıyor|Preparing card|Karte wird erstellt|Preparando tarjeta|Préparation de la carte
+Seni hangi adla görsün?|What name should they see?|Welchen Namen soll dein Freund sehen?|¿Con qué nombre te verá?|Sous quel nom te verra-t-il ?
+Resimli gönder|Send with picture|Mit Bild senden|Enviar con imagen|Envoyer avec image
+Başka uygulama|Other app|Andere App|Otra aplicación|Autre application
+Resmi kaydet|Save picture|Bild speichern|Guardar imagen|Enregistrer l’image
+aynı tahta|the same board|dasselbe Brett|el mismo tablero|le même plateau
+Arkadaşın bağlantıya dokununca <> açılır. Az hamlede bitiren kazanır.|When your friend taps the link, <> opens. Fewest moves wins.|Tippt dein Freund auf den Link, öffnet sich <>. Weniger Züge gewinnen.|Cuando tu amigo toque el enlace se abre <>. Gana quien use menos movimientos.|Quand ton ami touche le lien, <> s’ouvre. Le moins de coups gagne.
+WhatsApp’tan gönder|Send on WhatsApp|Per WhatsApp senden|Enviar por WhatsApp|Envoyer par WhatsApp
+Kopyala|Copy|Kopieren|Copiar|Copier
+Gönderilecek metin|Text to send|Zu sendender Text|Texto para enviar|Texte à envoyer
+Kartı gönder|Send card|Karte senden|Enviar tarjeta|Envoyer la carte
+Resmi kaydetmek için üstüne basılı tut.|Press and hold the picture to save it.|Zum Speichern das Bild gedrückt halten.|Mantén pulsada la imagen para guardarla.|Appuie longuement sur l’image pour l’enregistrer.
+Metni kopyala|Copy text|Text kopieren|Copiar texto|Copier le texte
+Rekorumu geçebilir misin?|Can you beat my record?|Schlägst du meinen Rekord?|¿Puedes superar mi récord?|Peux-tu battre mon record ?
+GLOBIX’te $ görselini $ hamlede, $ komboyla tamamladım: $ puan. Rekorumu geçebilir misin?|I completed $ in GLOBIX in $ moves with a combo of $: $ points. Can you beat my record?|Ich habe $ in GLOBIX in $ Zügen mit Kombo $ geschafft: $ Punkte. Schlägst du meinen Rekord?|He completado $ en GLOBIX en $ movimientos con combo $: $ puntos. ¿Puedes superar mi récord?|J’ai terminé $ sur GLOBIX en $ coups avec un combo de $ : $ points. Peux-tu battre mon record ?
+$ fotoğraf tamamlandı|$ photos completed|$ Fotos geschafft|$ fotos completadas|$ photos terminées
+GLOBIX Sonsuz Mod’da $ puan yaptım: $ fotoğraf, en yüksek kombom $. Rekorumu geçebilir misin?|I scored $ in GLOBIX Endless Mode: $ photos, best combo $. Can you beat my record?|$ Punkte im GLOBIX-Endlosmodus: $ Fotos, beste Kombo $. Schlägst du meinen Rekord?|Hice $ puntos en el Modo infinito de GLOBIX: $ fotos, mejor combo $. ¿Puedes superarme?|J’ai fait $ points en Mode infini sur GLOBIX : $ photos, meilleur combo $. Peux-tu faire mieux ?
+Başarı belgesi|Certificate of achievement|Erfolgsurkunde|Diploma de logro|Diplôme de réussite
+GLOBIX’te $ yolculuğunu tamamladım: $ bölüm, $ yıldız.|I finished the $ journey in GLOBIX: $ levels, $ stars.|Ich habe die Reise $ in GLOBIX geschafft: $ Level, $ Sterne.|He completado el viaje de $ en GLOBIX: $ niveles, $ estrellas.|J’ai terminé le voyage $ sur GLOBIX : $ niveaux, $ étoiles.
+Paylaşım açılamadı. Resmi kaydedip gönderebilirsin.|Sharing didn’t open. You can save the picture and send it.|Teilen ging nicht. Du kannst das Bild speichern und senden.|No se pudo compartir. Puedes guardar la imagen y enviarla.|Partage impossible. Enregistre l’image et envoie-la.
+Paylaşım metni|Share text|Text zum Teilen|Texto para compartir|Texte à partager
+Kopyalanamadı. Kutudaki metne basılı tutup kopyala.|Couldn’t copy. Press and hold the text in the box to copy it.|Kopieren ging nicht. Halte den Text im Feld gedrückt.|No se pudo copiar. Mantén pulsado el texto del cuadro.|Copie impossible. Appuie longuement sur le texte du cadre.
+Kopyalandı, mesaja yapıştır.|Copied, paste it into a message.|Kopiert, füge es in eine Nachricht ein.|Copiado, pégalo en un mensaje.|Copié, colle-le dans un message.
+Fotoğraf: <>, <>. Kırpıldı, rengi düzenlendi.|Photo: <>, <>. Cropped, colours adjusted.|Foto: <>, <>. Zugeschnitten, Farben angepasst.|Foto: <>, <>. Recortada, color ajustado.|Photo : <>, <>. Recadrée, couleurs ajustées.
+Yapay zekâ ile üretilmiş temsili görsel.|Representative picture made with AI.|Mit KI erstelltes Symbolbild.|Imagen representativa creada con IA.|Image représentative créée par IA.
+$ görsel koleksiyonunda|$ pictures in your collection|$ Bilder in deiner Sammlung|$ imágenes en tu colección|$ images dans ta collection
+görsel koleksiyonunda|pictures in your collection|Bilder in deiner Sammlung|imágenes en tu colección|images dans ta collection
+Tamamladın!|Completed!|Geschafft!|¡Completado!|Terminé !
+%$ tamamladın. Bu etabı istediğin kadar deneyebilirsin.|$% complete. You can try this stage as often as you like.|$ % geschafft. Du kannst die Etappe beliebig oft versuchen.|$ % completado. Puedes repetir esta etapa cuanto quieras.|$ % terminé. Tu peux réessayer cette étape autant que tu veux.
+Bitiremediğin için tamamlanan yüzde puan oldu.|You didn’t finish, so the completed percentage became your score.|Nicht fertig geworden: Der geschaffte Anteil zählt als Punkte.|Como no terminaste, el porcentaje completado cuenta como puntos.|Partie inachevée : le pourcentage terminé compte comme score.
+Bu düello daha önce sonuçlandı. Geçerli olan ilk sonucun gösteriliyor.|This duel was already decided. Your first, valid result is shown.|Dieses Duell war schon entschieden. Dein erstes, gültiges Ergebnis wird gezeigt.|Este duelo ya estaba decidido. Se muestra tu primer resultado válido.|Ce duel était déjà joué. Ton premier résultat, valable, est affiché.
+Sıradaki|Next|Weiter|Siguiente|Suivant
+Sıradaki görsel|Next picture|Nächstes Bild|Siguiente imagen|Image suivante
+Düello sayfası|Duel page|Duell-Seite|Página Duelo|Page Duel
+Bu meydan okuma artık kayıtlı değil.|This challenge is no longer saved.|Diese Herausforderung ist nicht mehr gespeichert.|Este reto ya no está guardado.|Ce défi n’est plus enregistré.
+Aynı tahtayı yeniden oyna|Play the same board again|Dasselbe Brett noch mal|Repetir el mismo tablero|Rejouer le même plateau
+$ hamlede bitirdi$. Aynı tahta seni bekliyor!|finished in $ moves$. The same board is waiting for you!|hat $ Züge gebraucht$. Dasselbe Brett wartet auf dich!|terminó en $ movimientos$. ¡El mismo tablero te espera!|a fini en $ coups$. Le même plateau t’attend !
+Parçaları sürükleyip resmi tamamla. Az hamlede bitiren kazanır. $ hamle hakkın var, süre sınırı yok.|Drag the pieces to complete the picture. Fewest moves wins. You have $ moves and no time limit.|Zieh die Teile und vollende das Bild. Weniger Züge gewinnen. Du hast $ Züge, keine Zeitgrenze.|Arrastra las piezas y completa la imagen. Gana quien use menos movimientos. Tienes $ y sin límite de tiempo.|Glisse les pièces pour finir l’image. Le moins de coups gagne. Tu as $ coups, sans limite de temps.
+Meydan okuma silinmiş|Challenge deleted|Herausforderung gelöscht|Reto eliminado|Défi supprimé
+Seçimin iki tarafta da aynı olur.|Your choice applies to both sides.|Deine Wahl gilt für beide.|Tu elección vale para los dos.|Ton choix vaut pour les deux.
+Gönderilecek mesaj|Message to send|Zu sendende Nachricht|Mensaje para enviar|Message à envoyer
+Bu düello artık kayıtlı değil.|This duel is no longer saved.|Dieses Duell ist nicht mehr gespeichert.|Este duelo ya no está guardado.|Ce duel n’est plus enregistré.
+Arkadaşın bu kodu Düello sayfasına girsin.|Your friend enters this code on the Duel page.|Dein Freund gibt diesen Code auf der Duell-Seite ein.|Tu amigo introduce este código en la página Duelo.|Ton ami entre ce code sur la page Duel.
+“3, 2, 1” deyip birlikte başlayın.|Say “3, 2, 1” and start together.|Zählt „3, 2, 1“ und startet zusammen.|Decid «3, 2, 1» y empezad a la vez.|Dites « 3, 2, 1 » et commencez ensemble.
+Bitince sonuç kodlarınızı karşılaştırın.|Compare your result codes when you’re done.|Vergleicht am Ende eure Ergebniscodes.|Al terminar, comparad vuestros códigos.|À la fin, comparez vos codes résultat.
+Sonuç kodun|Your result code|Dein Ergebniscode|Tu código de resultado|Ton code résultat
+Arkadaşın da görsün: sonuç kodun|Show your friend: your result code|Für deinen Freund: dein Ergebniscode|Para tu amigo: tu código de resultado|Pour ton ami : ton code résultat
+Arkadaşının sonuç kodu|Your friend’s result code|Ergebniscode deines Freundes|Código de resultado de tu amigo|Code résultat de ton ami
+Karşılaştır|Compare|Vergleichen|Comparar|Comparer
+Yeni kodla rövanş|Rematch with a new code|Revanche mit neuem Code|Revancha con código nuevo|Revanche avec un nouveau code
+<>, $×$, $. İlk bitiren kazanır.|<>, $×$, $. First to finish wins.|<>, $×$, $. Wer zuerst fertig ist, gewinnt.|<>, $×$, $. Gana quien termine antes.|<>, $×$, $. Le premier à finir gagne.
+Düello sunucusuna ulaşılamadı. İnternetini kontrol et, bağlanınca oda kendiliğinden açılır.|Couldn’t reach the duel server. Check your internet; the room opens once you’re connected.|Duell-Server nicht erreichbar. Prüfe dein Internet; der Raum öffnet sich dann von selbst.|No se pudo llegar al servidor. Revisa tu internet; la sala se abrirá sola al conectar.|Serveur de duel injoignable. Vérifie ton internet ; la salle s’ouvrira dès la connexion.
+Bağlantısız oyna, sonuç kodlarını karşılaştır|Play offline and compare result codes|Offline spielen und Ergebniscodes vergleichen|Jugar sin conexión y comparar códigos|Jouer hors ligne et comparer les codes
+Bu odada zaten iki kişi var. Yeni bir kod oluştur.|This room already has two players. Create a new code.|In diesem Raum sind schon zwei Spieler. Erstelle einen neuen Code.|Ya hay dos jugadores en esta sala. Crea un código nuevo.|Il y a déjà deux joueurs dans cette salle. Crée un nouveau code.
+Yeni kod|New code|Neuer Code|Código nuevo|Nouveau code
+Kaç oyun oynansın?|How many games?|Wie viele Spiele?|¿Cuántas partidas?|Combien de parties ?
+Oyunu başlat|Start game|Spiel starten|Empezar partida|Lancer la partie
+$ odadan ayrıldı.|$ left the room.|$ hat den Raum verlassen.|$ salió de la sala.|$ a quitté la salle.
+%$, $ hamle|$%, $ moves|$ %, $ Züge|$ %, $ movimientos|$ %, $ coups
+Çık|Leave|Verlassen|Salir|Quitter
+Uygulama seçip gönder|Choose an app to send|App zum Senden wählen|Elegir aplicación|Choisir une application
+Yeni düello|New duel|Neues Duell|Nuevo duelo|Nouveau duel
+$, $×$. İkiniz de aynı görseli, aynı dizilimi, aynı hamle hakkını ve aynı süreyi kullandınız.|$, $×$. You both had the same picture, layout, moves and time.|$, $×$. Ihr hattet beide dasselbe Bild, dieselbe Anordnung, gleiche Züge und Zeit.|$, $×$. Los dos tuvisteis la misma imagen, tablero, movimientos y tiempo.|$, $×$. Vous aviez tous deux la même image, disposition, coups et temps.
+Sonucun kaydedildi. Şimdi kodu arkadaşına gönder, o da aynı tahtayı çözsün.|Your result is saved. Now send the code so your friend can solve the same board.|Ergebnis gespeichert. Schick deinem Freund den Code, damit er dasselbe Brett löst.|Resultado guardado. Envía el código a tu amigo para que resuelva el mismo tablero.|Résultat enregistré. Envoie le code à ton ami pour qu’il résolve le même plateau.
+$ sonucu görsün diye yanıt kodunu gönder.|Send the reply code so $ can see the result.|Schick den Antwortcode, damit $ das Ergebnis sieht.|Envía el código de respuesta para que $ vea el resultado.|Envoie le code réponse pour que $ voie le résultat.
+saniye|seconds|Sekunden|segundos|secondes
+hamlen var|moves available|Züge übrig|movimientos|coups possibles
+Öğreticiyi geç|Skip tutorial|Einführung überspringen|Saltar tutorial|Passer le tutoriel
+Bugün sen de dene!|Try it yourself today!|Versuch es heute selbst!|¡Pruébalo tú hoy!|Essaie toi aussi aujourd’hui !
+yüzde|percent|Prozent|por ciento|pour cent
+GLOBIX, $: $ görselini $ hamlede, $ sürede $. $ puan!|GLOBIX, $: $ in $ moves, $: $. $ points!|GLOBIX, $: $ in $ Zügen, $: $. $ Punkte!|GLOBIX, $: $ en $ movimientos, $: $. ¡$ puntos!|GLOBIX, $ : $ en $ coups, $ : $. $ points !
+Kalan hamle|Moves left|Übrige Züge|Movimientos restantes|Coups restants
+Hamle verimi|Move efficiency|Zug-Effizienz|Eficiencia|Efficacité
+Hız|Speed|Tempo|Velocidad|Vitesse
+yeni en iyi serin!|your new best streak!|deine neue beste Serie!|¡tu nueva mejor racha!|ta nouvelle meilleure série !
+üst üste, en iyin $|in a row, your best $|in Folge, dein Bestwert $|seguidas, tu mejor $|d’affilée, ton record $
+Bugünkü rekorun|Your best today|Dein heutiger Rekord|Tu récord de hoy|Ton record du jour
+Yeni etap rekoru|New stage record|Neuer Etappenrekord|Nuevo récord de etapa|Nouveau record d’étape
+Yeni turnuva rekoru|New tournament record|Neuer Turnierrekord|Nuevo récord del torneo|Nouveau record du tournoi
+Yeni etkinlik rekoru|New event record|Neuer Event-Rekord|Nuevo récord del evento|Nouveau record de l’événement
+Yeni rekor|New record|Neuer Rekord|Nuevo récord|Nouveau record
++$ lig puanı|+$ league points|+$ Ligapunkte|+$ puntos de liga|+$ points de ligue
+$ vizesi pasaportuna eklendi.|Visa added to your passport: $.|Visum im Pass eingetragen: $.|Visado añadido a tu pasaporte: $.|Visa ajouté à ton passeport : $.
+$ gündür üst üste oynuyorsun!|You’ve played $ days in a row!|Du spielst schon $ Tage in Folge!|¡Llevas $ días seguidos jugando!|Tu joues depuis $ jours d’affilée !
+Yarın yeni bir ülke geliyor.|A new country arrives tomorrow.|Morgen kommt ein neues Land.|Mañana llega un país nuevo.|Un nouveau pays arrive demain.
+Resim seç|Pictures|Bilder|Imágenes|Images
+parça|pieces|Teile|piezas|pièces
+Bir nefes al.|Take a breath.|Atme kurz durch.|Respira un momento.|Respire un peu.
+GLOBIX Serbest Oyun’da $ görselini tamamladım. Koleksiyonumda $ görsel var!|I completed $ in GLOBIX Free Play. I have $ pictures in my collection!|Ich habe $ im Freien Spiel von GLOBIX geschafft. $ Bilder in meiner Sammlung!|He completado $ en el Juego libre de GLOBIX. ¡Tengo $ imágenes en mi colección!|J’ai terminé $ en Jeu libre sur GLOBIX. J’ai $ images dans ma collection !
+$ önde|$ in the lead|$ liegt vorn|$ va delante|$ en tête
+Cevap bekleniyor|Waiting for a reply|Warten auf Antwort|Esperando respuesta|En attente de réponse
+Arkadaşın cevabını gönderince burada karşılaştırırsınız.|You can compare here once your friend replies.|Sobald dein Freund antwortet, könnt ihr hier vergleichen.|Cuando tu amigo responda, compararéis aquí.|Vous pourrez comparer ici quand ton ami répondra.
+Hamle ve süre aynı.|Same moves and time.|Gleiche Züge und Zeit.|Mismos movimientos y tiempo.|Mêmes coups, même temps.
+$ hamle farkla.|By $ moves.|Mit $ Zügen Unterschied.|Por $ movimientos.|Avec $ coups d’écart.
+Hamleler eşit, daha hızlı bitiren önde.|Equal moves, the faster one leads.|Gleich viele Züge, der Schnellere liegt vorn.|Mismos movimientos, va delante el más rápido.|Même nombre de coups, le plus rapide mène.
+Cevabını gönder|Send your reply|Antwort senden|Enviar respuesta|Envoyer ta réponse
+Bağlantıyı gönder|Send link|Link senden|Enviar enlace|Envoyer le lien
+$ sana meydan okuyor!|$ challenges you!|$ fordert dich heraus!|¡$ te reta!|$ te défie !
+Gizli görseli|the secret picture|das geheime Bild|la imagen secreta|l’image secrète
+$ önde kaldı|$ stays in the lead|$ bleibt vorn|$ sigue delante|$ reste en tête
+$ hamlede bitti!|Done in $ moves!|In $ Zügen geschafft!|¡Terminado en $ movimientos!|Fini en $ coups !
+Sen $, $ $ hamlede bitirdi.|You needed $, $ needed $ moves.|Du $, $ $ Züge.|Tú $, $ $ movimientos.|Toi $, $ $ coups.
+Sonucun kaydedildi.|Your result is saved.|Dein Ergebnis ist gespeichert.|Tu resultado está guardado.|Ton résultat est enregistré.
+%$ tamamladın. İstediğin kadar yeniden deneyebilirsin.|$% complete. Try again as often as you like.|$ % geschafft. Versuch es so oft du willst.|$ % completado. Inténtalo cuantas veces quieras.|$ % terminé. Réessaie autant que tu veux.
+Dünya turuna başla|Start your world tour|Weltreise starten|Empieza la vuelta al mundo|Commence ton tour du monde
+Düello zorluğu|Duel difficulty|Schwierigkeit des Duells|Dificultad del duelo|Difficulté du duel
+Kodla düello|Duel by code|Duell per Code|Duelo por código|Duel par code
+$ oyundan ayrıldı.|$ left the game.|$ hat das Spiel verlassen.|$ abandonó la partida.|$ a quitté la partie.
+Oyundan ayrıldın.|You left the game.|Du hast das Spiel verlassen.|Abandonaste la partida.|Tu as quitté la partie.
+Süre doldu, ikiniz de aynı yerdeydiniz.|Time’s up, you were both at the same point.|Zeit abgelaufen, ihr wart gleichauf.|Se acabó el tiempo, estabais igualados.|Temps écoulé, vous étiez à égalité.
+Süre doldu, sen daha öndeydin.|Time’s up, you were ahead.|Zeit abgelaufen, du lagst vorn.|Se acabó el tiempo, ibas delante.|Temps écoulé, tu étais devant.
+Süre doldu, $ daha öndeydi.|Time’s up, $ was ahead.|Zeit abgelaufen, $ lag vorn.|Se acabó el tiempo, $ iba delante.|Temps écoulé, $ était devant.
+Bulmacayı önce sen tamamladın.|You finished the puzzle first.|Du warst zuerst fertig.|Terminaste el puzle antes.|Tu as fini le puzzle en premier.
+$ bulmacayı senden önce tamamladı.|$ finished the puzzle before you.|$ war vor dir fertig.|$ terminó el puzle antes que tú.|$ a fini le puzzle avant toi.
+Bekleniyor|Waiting|Wird erwartet|Esperando|En attente
+Seviye $|Rank $|Stufe $|Rango $|Rang $
+Kodu gönder|Send code|Code senden|Enviar código|Envoyer le code
+Hazır ol!|Get ready!|Mach dich bereit!|¡Prepárate!|Prépare-toi !
+Bağlantı yok|No connection|Keine Verbindung|Sin conexión|Pas de connexion
+Oda dolu|Room full|Raum voll|Sala llena|Salle pleine
+Düello odası|Duel room|Duellraum|Sala de duelo|Salle de duel
+Rakibin bilgisayar. Hazır olunca başlat!|You’re playing the computer. Start when you’re ready!|Dein Gegner ist der Computer. Starte, wenn du bereit bist!|Tu rival es el ordenador. ¡Empieza cuando quieras!|Ton adversaire est l’ordinateur. Lance quand tu es prêt !
+Bağlanıyor…|Connecting…|Verbinde …|Conectando…|Connexion…
+bağlanıyor…|connecting…|verbinde …|conectando…|connexion…
+Oda henüz açık değil. Kodu kontrol et ya da arkadaşının odayı açmasını iste.|The room isn’t open yet. Check the code or ask your friend to open it.|Der Raum ist noch nicht offen. Prüfe den Code oder bitte deinen Freund, ihn zu öffnen.|La sala aún no está abierta. Revisa el código o pide a tu amigo que la abra.|La salle n’est pas encore ouverte. Vérifie le code ou demande à ton ami de l’ouvrir.
+$ geldi! Oyunu başlatabilirsin.|$ is here! You can start the game.|$ ist da! Du kannst starten.|¡$ ha llegado! Puedes empezar.|$ est là ! Tu peux lancer.
+Hazırsın. $ oyunu başlatınca birlikte oynayacaksınız.|You’re ready. The game begins when $ starts it.|Du bist bereit. Es geht los, sobald $ startet.|Todo listo. Jugaréis cuando $ empiece la partida.|C’est prêt. Vous jouerez dès que $ lancera.
+$ şu an oyun ekranında değil.|$ isn’t on the game screen right now.|$ ist gerade nicht im Spiel.|$ no está ahora en el juego.|$ n’est pas sur l’écran du jeu.
+Arkadaşın bekleniyor…|Waiting for your friend…|Warten auf deinen Freund …|Esperando a tu amigo…|En attente de ton ami…
+tek oyun|single game|ein Spiel|una partida|une partie
+Tek oyun|Single game|Ein Spiel|Una partida|Une partie
+$ oyun|$ games|$ Spiele|$ partidas|$ parties
+$ alan kazanır|first to $ wins|wer $ holt, gewinnt|gana quien logre $|le premier à $ gagne
+Başlatılamadı. İnternetini kontrol et.|Couldn’t start. Check your internet.|Start nicht möglich. Prüfe dein Internet.|No se pudo empezar. Revisa tu internet.|Impossible de lancer. Vérifie ton internet.
+$ oyunluk maç, $ alan kazanır|Match of $, first to $ wins|$ Spiele, wer $ holt, gewinnt|A $ partidas, gana quien logre $|Match en $ parties, le premier à $ gagne
+ayrıldı|left|weg|se fue|parti
+bağlantısı koptu|disconnected|getrennt|desconectado|déconnecté
+Maç berabere!|The match is a tie!|Das Match endet unentschieden!|¡Empate en el encuentro!|Match nul !
+Maçı kazandın!|You won the match!|Match gewonnen!|¡Ganaste el encuentro!|Tu gagnes le match !
+Maçı $ kazandı|$ won the match|$ hat das Match gewonnen|$ ganó el encuentro|$ gagne le match
+Rövanş ister misin?|Want a rematch?|Willst du eine Revanche?|¿Quieres la revancha?|Une revanche ?
+$. oyuna hazır mısın?|Ready for game $?|Bereit für Spiel $?|¿Listo para la partida $?|Prêt pour la partie $ ?
+Başlıyor…|Starting…|Es geht los …|Empezando…|C’est parti…
+$ bekleniyor…|Waiting for $…|Warten auf $ …|Esperando a $…|En attente de $…
+$ rövanş istiyor!|$ wants a rematch!|$ will eine Revanche!|¡$ quiere la revancha!|$ veut une revanche !
+$ hazır!|$ is ready!|$ ist bereit!|¡$ está listo!|$ est prêt !
+Evet, rövanş!|Yes, rematch!|Ja, Revanche!|¡Sí, revancha!|Oui, revanche !
+Hazırım|I’m ready|Bereit|¡Listo!|Je suis prêt
+Maçtan çık|Leave match|Match verlassen|Salir del encuentro|Quitter le match
+Oyundan çık|Leave game|Spiel verlassen|Salir de la partida|Quitter la partie
+Oyundan çık?|Leave game?|Spiel verlassen?|¿Salir de la partida?|Quitter la partie ?
+Şimdi çıkarsan maç yarıda kalır.|If you leave now, the match stops here.|Wenn du jetzt gehst, endet das Match hier.|Si sales ahora, el encuentro queda a medias.|Si tu pars maintenant, le match s’arrête.
+Şimdi çıkarsan bu oyunu arkadaşın kazanır.|If you leave now, your friend wins this game.|Wenn du jetzt gehst, gewinnt dein Freund dieses Spiel.|Si sales ahora, tu amigo gana esta partida.|Si tu pars maintenant, ton ami gagne cette partie.
+Kazandın!|You won!|Gewonnen!|¡Ganaste!|Gagné !
+Kazandın|You won|Gewonnen|Ganaste|Gagné
+Kaybettin|You lost|Verloren|Perdiste|Perdu
+$ kazandı|$ won|$ hat gewonnen|$ ganó|$ a gagné
+$ puan, $ hamle$|$ points, $ moves$|$ Punkte, $ Züge$|$ puntos, $ movimientos$|$ points, $ coups$
+%$ tamamladı|$% complete|$ % geschafft|$ % completado|$ % terminé
+Kopyalandı. Panodan okunup doğrulandı.|Copied and checked.|Kopiert und geprüft.|Copiado y comprobado.|Copié et vérifié.
+Kopyalama isteği gönderildi, ama bu tarayıcı panoyu denetletmiyor. Yapıştırınca metin çıkmazsa yukarıdan seçip elle kopyala.|Copy requested, but this browser doesn’t let us check. If nothing appears when you paste, select the text above and copy it by hand.|Kopieren angefordert, der Browser lässt keine Prüfung zu. Falls beim Einfügen nichts kommt, markiere den Text oben und kopiere ihn von Hand.|Se pidió copiar, pero este navegador no deja comprobarlo. Si al pegar no sale nada, selecciona el texto de arriba y cópialo a mano.|Copie demandée, mais ce navigateur ne permet pas de vérifier. Si rien n’apparaît au collage, sélectionne le texte ci-dessus et copie-le à la main.
+Tarayıcı kopyalamaya izin vermedi. Metin seçili: üstüne basılı tutup “Kopyala”yı seç ya da Ctrl+C (Mac’te ⌘C) kullan.|The browser blocked copying. The text is selected: press and hold it and choose Copy, or use Ctrl+C (⌘C on Mac).|Der Browser hat das Kopieren blockiert. Der Text ist markiert: gedrückt halten und „Kopieren“ wählen oder Strg+C (Mac ⌘C).|El navegador no permitió copiar. El texto está seleccionado: mantenlo pulsado y elige Copiar, o usa Ctrl+C (⌘C en Mac).|Le navigateur a bloqué la copie. Le texte est sélectionné : appuie longuement et choisis Copier, ou Ctrl+C (⌘C sur Mac).
+Paylaşım menüsü açılamadı. Metni kopyalayıp gönderebilirsin.|The share menu didn’t open. You can copy the text and send it.|Das Teilen-Menü ging nicht auf. Kopiere den Text und sende ihn.|No se abrió el menú de compartir. Copia el texto y envíalo.|Le menu de partage ne s’est pas ouvert. Copie le texte et envoie-le.
+Metni kopyalayıp arkadaşına mesajla gönder.|Copy the text and send it to your friend.|Kopiere den Text und schick ihn deinem Freund.|Copia el texto y envíaselo a tu amigo.|Copie le texte et envoie-le à ton ami.
+Puanlarınız ve süreleriniz eşit.|Your scores and times are equal.|Punkte und Zeiten sind gleich.|Puntos y tiempos iguales.|Scores et temps égaux.
+Puanlar eşit, daha hızlı bitiren kazandı.|Equal scores, the faster one won.|Gleiche Punkte, der Schnellere gewinnt.|Mismos puntos, ganó el más rápido.|Scores égaux, le plus rapide gagne.
+Puan farkı $.|Point difference: $.|Punkteunterschied: $.|Diferencia de puntos: $.|Écart de points : $.
+Yanıt kodun|Your reply code|Dein Antwortcode|Tu código de respuesta|Ton code réponse
+Yanıt kodunu gönder|Send reply code|Antwortcode senden|Enviar código de respuesta|Envoyer le code réponse
+Meydan okuma kodunu gönder|Send challenge code|Herausforderungscode senden|Enviar código de reto|Envoyer le code de défi
+Anladım, sıradaki|Got it, next|Verstanden, weiter|Entendido, siguiente|Compris, suite
+Anladım, başla|Got it, start|Verstanden, los|Entendido, empezar|Compris, commencer
+En az hamle: $|Fewest moves: $|Wenigste Züge: $|Menos movimientos: $|Moins de coups : $
+En hızlı: $|Fastest: $|Schnellste: $|Más rápido: $|Plus rapide : $
+En uzun kombo: $|Longest combo: $|Längste Kombo: $|Combo más largo: $|Plus long combo : $
+Sonsuz mod rekoru|Endless mode record|Endlos-Rekord|Récord de modo infinito|Record du mode infini
+$×$, oyna|$×$, play|$×$, spielen|$×$, jugar|$×$, jouer
+Şehir geliri|City income|Stadteinnahmen|Ingresos de ciudades|Revenus des villes
+$ altın birikti|$ gold saved up|$ Gold gesammelt|$ de oro acumulado|$ or accumulés
+Topla|Collect|Einsammeln|Recoger|Récolter
+$. bölge: $|Region $: $|Region $: $|Región $: $|Région $ : $
+Bölgeler|Regions|Regionen|Regiones|Régions
+Tarih ve şehirler|History and cities|Geschichte und Städte|Historia y ciudades|Histoire et villes
+Doğa ve manzaralar|Nature and views|Natur und Aussichten|Naturaleza y paisajes|Nature et paysages
+Kültür ve gelenekler|Culture and traditions|Kultur und Bräuche|Cultura y tradiciones|Culture et traditions
+Mutfak ve el sanatları|Food and crafts|Küche und Handwerk|Cocina y artesanía|Cuisine et artisanat
+Türkiye’nin simgeleri|Icons of Türkiye|Wahrzeichen der Türkei|Símbolos de Turquía|Emblèmes de la Turquie
+Beyaz adalar|White islands|Weiße Inseln|Islas blancas|Îles blanches
+Antik kentler|Ancient cities|Antike Städte|Ciudades antiguas|Cités antiques
+Mavi koylar|Blue bays|Blaue Buchten|Calas azules|Baies bleues
+Bağlar ve zeytinlikler|Vineyards and olive groves|Weinberge und Olivenhaine|Viñedos y olivares|Vignes et oliveraies
+Efsaneler ülkesi|Land of legends|Land der Legenden|Tierra de leyendas|Terre de légendes
+Peri bacaları|Fairy chimneys|Feenkamine|Chimeneas de hadas|Cheminées de fées
+Saat Kulesi|Clock Tower|Uhrturm|Torre del Reloj|Tour de l’Horloge
+Ulu Cami|Grand Mosque|Große Moschee|Gran Mezquita|Grande Mosquée
+Taş evler|Stone houses|Steinhäuser|Casas de piedra|Maisons en pierre
+Sümela|Sümela|Sümela|Sümela|Sümela
+Boğaz|Bosphorus|Bosporus|Bósforo|Bosphore
+Hadrian Kapısı|Hadrian’s Gate|Hadrianstor|Puerta de Adriano|Porte d’Hadrien
+Bodrum Kalesi|Bodrum Castle|Burg von Bodrum|Castillo de Bodrum|Château de Bodrum
+Yalıboyu evleri|Riverside houses|Uferhäuser|Casas del río|Maisons du fleuve
+Çay bahçeleri|Tea gardens|Teegärten|Campos de té|Jardins de thé
+Balıklıgöl|Pool of Abraham|Abrahams Teich|Estanque de Abraham|Bassin d’Abraham
+Mevlana Müzesi|Mevlana Museum|Mevlana-Museum|Museo Mevlana|Musée Mevlana
+Çanakkale|Çanakkale|Çanakkale|Çanakkale|Çanakkale
+Truva Atı|Trojan Horse|Trojanisches Pferd|Caballo de Troya|Cheval de Troie
+Hanya|Chania|Chania|La Canea|La Canée
+Eski liman|Old harbour|Alter Hafen|Puerto viejo|Vieux port
+Yel değirmenleri|Windmills|Windmühlen|Molinos de viento|Moulins à vent
+Akropolis|Acropolis|Akropolis|Acrópolis|Acropole
+Tholos|Tholos|Tholos|Tholos|Tholos
+Şövalyeler Kalesi|Knights’ Castle|Ritterburg|Castillo de los Caballeros|Château des Chevaliers
+Kandiye|Heraklion|Heraklion|Heraclión|Héraklion
+Knossos|Knossos|Knossos|Cnosos|Cnossos
+Çan kulesi|Bell tower|Glockenturm|Campanario|Clocher
+Yanya|Ioannina|Ioannina|Ioánina|Ioannina
+Göl kıyısı|Lakeside|Seeufer|Orilla del lago|Bord du lac
+Su kemeri|Aqueduct|Aquädukt|Acueducto|Aqueduc
+Olimpia|Olympia|Olympia|Olimpia|Olympie
+Zeus Tapınağı|Temple of Zeus|Zeustempel|Templo de Zeus|Temple de Zeus
+Kalambaka|Kalambaka|Kalambaka|Kalambaka|Kalambaka
+Nafplio|Nafplio|Nafplio|Nauplia|Nauplie
+Bourtzi Kalesi|Bourtzi Castle|Festung Bourtzi|Castillo Bourtzi|Fort Bourtzi
+Liman|Harbour|Hafen|Puerto|Port
+sıradaki bölüm|next level|nächstes Level|siguiente nivel|niveau suivant
+özel bölüm: $|special level: $|Spezial-Level: $|nivel especial: $|niveau spécial : $
+alındı|claimed|geholt|recogido|pris
+hazır, aç|ready, open|bereit, öffnen|listo, abrir|prêt, ouvrir
+$ sandığı: $|$ chest: $|Truhe $: $|Cofre de $: $|Coffre $ : $
+Bu sandığı açtın.|You’ve opened this chest.|Diese Truhe hast du geöffnet.|Ya abriste este cofre.|Tu as ouvert ce coffre.
+Sandık bölgenin $ bölümü bitince açılır: $/$|The chest opens after $ levels of the region: $/$|Die Truhe öffnet nach $ Leveln der Region: $/$|El cofre se abre tras $ niveles de la región: $/$|Le coffre s’ouvre après $ niveaux de la région : $/$
+Önce $. bölümü tamamla.|Finish level $ first.|Schaffe zuerst Level $.|Completa antes el nivel $.|Termine d’abord le niveau $.
+$ bölümün $ tanesi tamamlandı|$2 of $1 levels completed|$2 von $1 Leveln geschafft|$2 de $1 niveles completados|$2 niveaux terminés sur $1
+$ altın eklendi.|$ gold added.|$ Gold erhalten.|Recibes $ de oro.|$ or ajoutés.
+Sandık açıldı|Chest opened|Truhe geöffnet|Cofre abierto|Coffre ouvert
+Sıradaki bölüme git: $|Go to the next level: $|Zum nächsten Level: $|Ir al siguiente nivel: $|Aller au niveau suivant : $
+Zirveye git|Go to the top|Zum Gipfel|Ir a la cima|Aller au sommet
+canlandırılabilir|can be brought to life|kann belebt werden|se puede animar|peut s’animer
+$, $. bölümü bitirince canlandırılabilir.|$ can be brought to life after level $.|$ lässt sich nach Level $ beleben.|$ se puede animar tras el nivel $.|$ s’anime après le niveau $.
+Altın şehir|Golden city|Goldene Stadt|Ciudad dorada|Ville dorée
+Hoş geldin!|Welcome!|Willkommen!|¡Te damos la bienvenida!|Bienvenue !
+Dünya turuna çıkmadan önce seni tanıyalım.|Tell us who’s travelling before the world tour begins.|Bevor die Weltreise losgeht: Wer bist du?|Antes de dar la vuelta al mundo, cuéntanos quién eres.|Avant le tour du monde, dis-nous qui tu es.
+Adın ya da takma adın|Your name or nickname|Name oder Spitzname|Tu nombre o apodo|Ton nom ou pseudo
+Adını istediğin zaman Profil’den değiştirebilirsin.|You can change your name any time in Profile.|Den Namen kannst du jederzeit im Profil ändern.|Puedes cambiar tu nombre cuando quieras en Perfil.|Tu peux changer ton nom quand tu veux dans Profil.
+Avatarını seç|Choose your avatar|Wähle deinen Avatar|Elige tu avatar|Choisis ton avatar
+Oyna, başlayalım!|Let’s play!|Los geht’s!|¡A jugar!|C’est parti !
+Şimdilik geç|Skip for now|Erst mal überspringen|Saltar por ahora|Plus tard
+Dil|Language|Sprache|Idioma|Langue
+Oyunun dili|Game language|Spielsprache|Idioma del juego|Langue du jeu

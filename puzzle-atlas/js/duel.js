@@ -60,12 +60,14 @@ const Duel = {
 // Kısa kodla düello: 6 haneli kod tahtanın kendisidir (boyut + tohum + sağlama). Kodu giren herkes aynı tahtayı açar, sunucu gerekmez.
 // Bitince 8 haneli sonuç kodu (hamle, yüzde, kalan saniye, oyuncu izi, sağlama) karşılaştırılır. Kayıt Duel ile ortaktır.
 const Room = {
-  A: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', SZ: [4, 5, 6], LV: { 4: [1, 20], 5: [15, 40], 6: [31, 50] },     // görselin zorluğu da seçimle artar
+  A: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', SZ: [4, 5, 6, 3],     // SZ sırası kodun parçasıdır: 4 eski Kolay, 3 yenisi.
+  // Düello fotoğrafları dünyanın her yerinden gelir; Kolay'da yalnızca sade olanlar
+  P: {}, pics(n) { return Room.P[n] ||= n === 3 ? SADE.map(k => LEVELS.find(l => l.pic === k) || PIC(k)) : n === 4 ? LEVELS.filter(l => l.no <= 20) : (r => [...LEVELS.filter(l => n > 5 || ZOR[l.id] < 8), ...DAILY, ...PICS.filter(p => p.set !== 't' && !p.set.startsWith('ev'))].map(l => [r(), l]).sort((a, b) => a[0] - b[0]).map(x => x[1]))(Engine.rng(n)); },
   enc(v, n) { let s = ''; for (; n--; v = Math.floor(v / 32)) s = Room.A[v % 32] + s; return s; }, dec: s => [...s].reduce((v, c) => v * 32 + Room.A.indexOf(c), 0),
   hash: (s, m) => Engine.hash('oda ' + s) % m,
   make(n, seed = Math.random() * 2 ** 23 | 0) { const v = Room.SZ.indexOf(+n) * 2 ** 23 + seed; return Room.enc(v * 32 + Room.hash(v, 32), 6); },
   show: c => c.slice(0, 3) + '-' + c.slice(3),
-  parse(c) { const x = Room.dec(c), v = Math.floor(x / 32), n = Room.SZ[Math.floor(v / 2 ** 23)]; if (!n || Room.hash(v, 32) !== x % 32) return null; const [a, b] = Room.LV[n], L = LEVELS.filter(l => l.no >= a && l.no <= b); return { n, seed: v % 2 ** 23, lv: L[Room.hash('foto ' + c, L.length)].id }; },
+  parse(c) { const x = Room.dec(c), v = Math.floor(x / 32), n = Room.SZ[Math.floor(v / 2 ** 23)]; if (!n || Room.hash(v, 32) !== x % 32) return null; const L = Room.pics(n); return { n, seed: v % 2 ** 23, lv: L[Room.hash('foto ' + c, L.length)].id }; },
   // Mesajın içinden düello kodunu bulur
   find(t) { const s = String(t).toUpperCase(), K = '([A-HJ-NP-Z2-9]{3})', m = s.match(/#D-([A-HJ-NP-Z2-9]{6})(?![A-Z0-9])/) || s.match(new RegExp('^\\s*' + K + '[-\\s]?' + K + '\\s*$')) || s.match(new RegExp('(?:^|[\\s:])' + K + '-' + K + '(?![-A-Z0-9])')); return m ? m.slice(1).join('') : ''; },
   open(c) { const D = store.S.duels, id = 'oda' + c; if (D.open[id]) return D.open[id]; if (D.fin[id]) return null; const p = Room.parse(c); if (!p) return null; const e = D.open[id] = { id, rk: c, ...p, at: store.today(), from: 'me', to: '', me: null, them: null }; e.k = Duel.rules(e); store.save(); return e; },
@@ -135,8 +137,9 @@ const Live = {
   // Maçın durumu: a ve b'nin aldığı oyunlar; over: maç bitti, kazanan a, b ya da t
   score(upto = Live.next()) { const G = Live.games(); let s = { a: 0, b: 0, n: 0, over: '' }; for (let i = 0; i < upto; i++) { if (s.over) s = { a: 0, b: 0, n: 0, over: '' }; const w = Live.r(i)?.win; if (!w) break; if (w.s !== 't') s[w.s]++; s.n++; if (Math.max(s.a, s.b) > G / 2 || s.n >= G) s.over = s.a > s.b ? 'a' : s.b > s.a ? 'b' : 't'; } return s; },
   // Kod yalnızca ilk oyunu değil bütün maçı belirler: her oyunda başka görsel ve dizilim
-  def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const ez = Live.bot === 0; if (ez) p.n = Bot.size(i); const [a, b] = ez ? [1, 14] : Room.LV[p.n], L = LEVELS.filter(l => l.no >= a && l.no <= b); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, mech: [], seed: p.seed + i * 7919, factor: 2, warm: ez ? p.n === 3 ? 4 : 6 : 0, limit: ez ? CFG.botEasy[p.n] : CFG.duel[p.n].time }); },
-  lim: i => Live.bot === 0 ? CFG.botEasy[Bot.size(i)] : CFG.duel[Room.parse(Live.c).n].time,
+  def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const L = Room.pics(p.n), ez = p.n === 3; if (ez) p.n = Live.size(i); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, ez, mech: [], seed: p.seed + i * 7919, factor: 2, warm: ez ? CFG.duelEasy[p.n].warm : 0, limit: ez ? CFG.duelEasy[p.n].time : CFG.duel[p.n].time }); },
+  size: i => Live.bot === 0 ? Bot.size(i) : [3, 3, 5, 3, 5][i % 5],      // Kolay düellonun boyları
+  lim: i => Live.def(Live.c, i)?.limit || 0,
   endAt: i => { const go = Live.r(i)?.go; return go ? go - Live.off + Live.WAIT + Live.LOOK + Live.lim(i) * 1000 : 0; },
   body: o => JSON.stringify({ u: Duel.me(), n: String(store.S.name || 'Gezgin').slice(0, 20), av: store.S.prof.av || 0, lv: Meta.level(), ...Live.me, ...o, t: { '.sv': 'timestamp' } }),
   // En son durumu yollar; arka arkaya hamlelerde saniyede bir istekle yetinir
@@ -163,9 +166,9 @@ const Live = {
 };
 // Bilgisayar rakip: canlı odanın ikinci koltuğuna oturur, sunucu gerekmez. Bir insan gibi adım adım ilerler; ne zaman biteceği oyunun başında bellidir, oyuncuya göre değişmez.
 const Bot = {
-  N: { 4: 0, 5: 1, 6: 2 }, NAME: ['Kolay', 'Orta', 'Zor'], PACE: [.95, .8, .72], GOLD: [3, 6, 10],      // PACE: sürenin ortalama ne kadarında bitirir
-  // Kolay rakibe karşı ilk 3 oyun 3×3, sonraki 4 oyun 4×4, sonra karışık. Boy oyun başlarken yazılır, yenilenince değişmez.
-  size(i) { const k = (store.S.duels.bot?.k || 0) + Math.max(0, i - Live.next()); return Live.r(i)?.n || (k < 3 ? 3 : k < 7 ? 4 : [4, 3, 4][k % 3]); },
+  N: { 3: 0, 5: 1, 6: 2 }, NAME: ['Kolay', 'Orta', 'Zor'], PACE: [.95, .8, .72], GOLD: [3, 6, 10],      // PACE: sürenin ortalama ne kadarında bitirir
+  // Kolay rakibe karşı ilk 3 oyun 3×3, sonra sade fotoğraflı 5×5 ile dönüşümlü. Boy oyun başlarken yazılır, yenilenince değişmez.
+  size(i) { const k = (store.S.duels.bot?.k || 0) + Math.max(0, i - Live.next()); return Live.r(i)?.n || (k < 3 || k % 2 ? 3 : 5); },
   sit(v, d) {
     Object.assign(Live, { bot: v, seat: 'a', ok: true, off: 0 }); Live.d = d || { a: { g: 3 }, b: { u: 'BOT', n: 'Bilgisayar', bot: v, av: 0, lv: 0, s: 0, k: 0, m: 0, i: 0, rd: 0 }, r: {} };
     if (d) { Live.me.g = d.a.g; Live.me.rd = d.a.rd || 0; } Bot.say({}); Live.beat = setInterval(Bot.think, 250); Live.draw();
@@ -196,10 +199,10 @@ const Chal = {
   level: k => LEVELS.find(l => l.id === String(k).split('-').slice(0, 2).join('-')),
   key: (l, seed) => l.id + '-' + (seed >>> 0).toString(36),
   // Tohumun 2^32 üstü tahtayı anlatır: boy × 16 + hazır pay. Eski bağlantılarda boştur, onlar eski boy ve kurallarla açılır.
-  pack: (seed, n, w) => (seed >>> 0) + (n * 16 + w) * 2 ** 32,
-  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32); return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 : CFG.was(l.no), warm: c % 16, mech: c ? Special.of(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(l.no, ZOR[l.id], c >> 4) : 1.68, budget: b, limit: null }); },
+  pack: (seed, n, w) => (seed >>> 0) + (128 + n * 16 + w) * 2 ** 32,      // 128: V5.2 kuralları
+  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32); return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 & 7 : CFG.was(l.no), warm: c % 16, mech: c > 127 ? Special.of(l) : c ? Special.o51(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(l.no, ZOR[l.id], c >> 4 & 7) * (c > 127 ? 1 : .8) : 1.68, budget: b, limit: null }); },
   def(k) { const e = store.S.ch[k], l = Chal.level(k); return e && l ? Chal.tile(l, e.seed, e.b) : null; },
-  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4; return Number.isSafeInteger(s) && (!c || n > 2 && n < 7 && c % 16 <= 10); },
+  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4 & 7; return Number.isSafeInteger(s) && c < 256 && (!c || n > 2 && n < 7 && c % 16 <= 10); },
   sign: g => (Engine.hash([g.cells, g.rot, g.miss?.ok, g.locks?.map(x => x.v)].join('|')) % 46656).toString(36),
   sum: s => (Engine.hash('meydan ' + s) % 1679616).toString(36).padStart(4, '0'),
   name: { to: s => BigInt('0x' + [...new TextEncoder().encode(s)].map(x => x.toString(16).padStart(2, '0')).join('')).toString(36), from: s => { let v = 0n; for (const c of s) v = v * 36n + BigInt(parseInt(c, 36)); let h = v.toString(16); if (h.length % 2) h = '0' + h; return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } },
@@ -214,7 +217,7 @@ const Chal = {
       const [sd, b, mv, tm, fl, sg, u, nm] = m[4].slice(1).split('-'), n = s => parseInt(s, 36), l = LEVELS.find(l => l.id === m[2] + '-' + m[3]), x = { l, seed: n(sd), b: n(b), u: u.toUpperCase(), n: Chal.name.from(nm).replace(/[\u0000-\u001f\u007f\ufffd]/g, '').trim().slice(0, 20) || 'Arkadaşın', r: { mv: n(mv), tm: n(tm), a: Math.max(1, n(fl) >> 1), j: n(fl) & 1 } };
       if (!l || !Chal.okSeed(x.seed) || !/^[A-Z2-9]{6}$/.test(x.u) || x.r.mv < 1 || x.r.mv > 500 || x.r.tm > 86400 || x.r.a > 999) return { err: 'Bu meydan okuma açılamadı.' };
       const low = Modes.game({ ...Chal.tile(l, x.seed), budget: 0 }); if (Chal.sign(low) !== sg) return { err: 'Oyunun sürümleri farklı. İkiniz de sayfayı yenileyip yeni bir meydan okuma başlatın.' };
-      if (x.b < low.budget || x.b > low.budget * 2.4 + CFG.help.least) return { err: 'Bu meydan okuma açılamadı.' }; return x;
+      if (x.b < low.budget || x.b > low.budget * 2.6 + CFG.help.least) return { err: 'Bu meydan okuma açılamadı.' }; return x;
     } catch { return { err: 'Bu meydan okuma açılamadı.' }; }
   },
   // Kazanılan bölümü meydan okumaya çevirir

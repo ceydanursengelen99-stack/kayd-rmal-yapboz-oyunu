@@ -28,7 +28,7 @@ const mixc = (h, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.slice(i, 
 // 3B avatarlar tek sayfada durur (4×4, img/ui/avatar.webp): tools/3b/avatar.py bu listeden üretir
 const Face = ({ i = 0, s = 44 }) => { const k = AV[i] ? i : 0; return html`<s class="face" aria-hidden="true" style=${{ width: s + 'px', height: s + 'px', backgroundPosition: `${k % 4 / 3 * 100}% ${(k / 4 | 0) / 3 * 100}%` }}/>`; };
 // Avatarı bilinmeyen rakip: uydurma yüz yerine adının ilk harfi
-const Initial = ({ n, s = 64 }) => html`<span class="initial" style=${{ width: s + 'px', height: s + 'px', fontSize: s * .5 + 'px' }} aria-hidden="true">${(n || '?').trim()[0]?.toLocaleUpperCase('tr-TR')}</span>`;
+const Initial = ({ n, s = 64 }) => html`<span class="initial" style=${{ width: s + 'px', height: s + 'px', fontSize: s * .5 + 'px' }} aria-hidden="true">${(n || '?').trim()[0]?.toLocaleUpperCase(LOC())}</span>`;
 
 // Logo: 3B yazı img/ui/logo.webp (tools/3b/logo.py), alt başlığı da resmin içinde; bütün ekranlarda aynı dosya kullanılır
 const Logo = () => html`<div class="logo"><h1 class="vh">GLOBIX — World Puzzle</h1><img src="img/ui/logo.webp" width="960" height="396" alt=""/></div>`;

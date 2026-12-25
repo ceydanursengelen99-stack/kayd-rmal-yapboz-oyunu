@@ -1,0 +1,352 @@
+resim|peek|Bildblick|ver imagen|aperçu
+GLOBIX’te $ görselini $ hamlede bitirdim$.|I finished $ in GLOBIX in $ moves$.|Ich habe $ in GLOBIX in $ Zügen geschafft$.|He terminado $ en GLOBIX en $ movimientos$.|J’ai fini $ sur GLOBIX en $ coups$.
+GLOBIX’te gizli görseli $ hamlede bitirdim$.|I finished the secret picture in GLOBIX in $ moves$.|Ich habe das geheime Bild in GLOBIX in $ Zügen geschafft$.|He terminado la imagen secreta en GLOBIX en $ movimientos$.|J’ai fini l’image secrète sur GLOBIX en $ coups$.
+$ $ hamlede kalmıştı. Beni geçebilir misin?|$ needed $ moves. Can you beat me?|$ brauchte $ Züge. Schlägst du mich?|$ necesitó $ movimientos. ¿Puedes superarme?|$ a mis $ coups. Peux-tu me battre ?
+Rövanş için aynı tahtayı yeniden dene:|Try the same board again for a rematch:|Spiel dasselbe Brett noch einmal für die Revanche:|Prueba otra vez el mismo tablero para la revancha:|Rejoue le même plateau pour la revanche :
+Dokun, aynı tahta açılsın:|Tap to open the same board:|Tippen öffnet dasselbe Brett:|Toca para abrir el mismo tablero:|Touche pour ouvrir le même plateau :
+geçen|elapsed|vergangen|pasado|écoulé
+süresiz|no timer|ohne Zeit|sin tiempo|sans chrono
+Süresiz oynuyorsun. Süreyi açmak için dokun|You’re playing without a timer. Tap to turn it on|Du spielst ohne Zeitlimit. Zum Einschalten tippen|Juegas sin tiempo. Toca para activarlo|Tu joues sans chrono. Touche pour l’activer
+hamle|moves|Züge|movimientos|coups
+Hamle|Moves|Züge|Movim.|Coups
+Tamamlanan|Completed|Geschafft|Completado|Terminé
+×$ puan|×$ points|×$ Punkte|×$ puntos|×$ points
+Puan|Score|Punkte|Puntos|Score
+puan|points|Punkte|puntos|points
+Kombo|Combo|Kombo|Combo|Combo
+Görsel yükleniyor|Loading picture|Bild wird geladen|Cargando imagen|Chargement de l’image
+Görsel yüklenemedi|Picture couldn’t load|Bild nicht geladen|No se pudo cargar la imagen|Image non chargée
+Bağlantını kontrol edip yeniden dene. Süren ve hamlen harcanmadı.|Check your connection and try again. No time or moves were used.|Prüfe deine Verbindung und versuch es noch mal. Zeit und Züge sind nicht verbraucht.|Revisa tu conexión e inténtalo de nuevo. No has gastado tiempo ni movimientos.|Vérifie ta connexion et réessaie. Ni temps ni coups n’ont été utilisés.
+Tekrar dene|Try again|Noch mal versuchen|Reintentar|Réessayer
++$ puan$|+$ points$|+$ Punkte$|+$ puntos$|+$ points$
+Sıradaki: $ hamle, $|Next: $ moves, $|Als Nächstes: $ Züge, $|Siguiente: $ movimientos, $|Ensuite : $ coups, $
+Kişisel rekorunu geçtin!|New personal best!|Neuer persönlicher Rekord!|¡Nueva marca personal!|Record personnel battu !
+Atla|Skip|Auslassen|Saltar|Passer
+İpucu|Hint|Tipp|Pista|Indice
+Geri al|Undo|Zurück|Deshacer|Annuler
+Resim|Picture|Bild|Imagen|Image
+Mıknatıs|Magnet|Magnet|Imán|Aimant
+Resme bak|Look at picture|Bild ansehen|Ver la imagen|Voir l’image
+Ek hamle|Extra moves|Mehr Züge|Más movim.|Coups bonus
+Orijinal resmi göster|Show the original picture|Originalbild zeigen|Mostrar la imagen original|Montrer l’image originale
+$ ek hamle|$ extra moves|$ Extrazüge|$ movimientos extra|$ coups bonus
+süre akar|clock keeps running|Zeit läuft weiter|el tiempo corre|le temps court
+Yeni denemede ek hamle$ bizden!|Extra moves$ on us for your next try!|Extrazüge$ schenken wir dir beim nächsten Versuch!|¡En el próximo intento te regalamos movimientos extra$!|On t’offre des coups bonus$ au prochain essai !
+ve ek süre|and extra time|und Extrazeit|y tiempo extra|et du temps bonus
+Oyunu bitir, puanı kaydet|End game and save score|Spiel beenden, Punkte speichern|Terminar y guardar puntos|Finir et enregistrer le score
+Yeniden dene|Try again|Noch mal versuchen|Reintentar|Réessayer
+$ altınla $ al|Buy $2 for $1 gold|$2 für $1 Gold kaufen|Comprar $2 por $1 de oro|Acheter $2 pour $1 or
+Ek hamle jokeri kullan ($)|Use an extra moves booster ($)|Extrazüge-Joker nutzen ($)|Usar comodín de movimientos ($)|Utiliser un joker de coups ($)
+Bölüm haritası|Level map|Level-Karte|Mapa de niveles|Carte des niveaux
+Oyun başka sekmede açık|Game is open in another tab|Spiel ist in einem anderen Tab offen|El juego está abierto en otra pestaña|Jeu ouvert dans un autre onglet
+$ başka bir sekmede sürüyor. Sonuçlar karışmasın diye burada durduruldu; ilerlemen kayıtlı.|$ is running in another tab. It was paused here to avoid mixing results; your progress is saved.|$ läuft in einem anderen Tab. Hier wurde angehalten, damit nichts durcheinandergerät; dein Fortschritt ist gespeichert.|$ sigue en otra pestaña. Aquí se detuvo para no mezclar resultados; tu progreso está guardado.|$ continue dans un autre onglet. Mis en pause ici pour ne pas mélanger les résultats ; ta progression est enregistrée.
+Burada devam et|Continue here|Hier weiterspielen|Continuar aquí|Continuer ici
+Ana sayfa|Home|Startseite|Inicio|Accueil
+Ana Sayfa|Home|Start|Inicio|Accueil
+Ana menü|Main menu|Hauptmenü|Menú principal|Menu principal
+$ $rekorun|$: your $record|$: dein $Rekord|$: tu $récord|$ : ton $record
+Bu kez ilk fotoğraf tamamlanmadı. Köşe parçalarından başlamak işini kolaylaştırır.|The first photo wasn’t finished this time. Starting with the corners makes it easier.|Das erste Foto wurde diesmal nicht fertig. Mit den Ecken anzufangen macht es leichter.|Esta vez no terminaste la primera foto. Empezar por las esquinas lo hace más fácil.|La première photo n’est pas finie cette fois. Commencer par les coins aide beaucoup.
+Paylaş|Share|Teilen|Compartir|Partager
+Fotoğraf|Photo|Foto|Foto|Photo
+En yüksek kombo|Best combo|Beste Kombo|Mejor combo|Meilleur combo
+en yüksek kombo|best combo|beste Kombo|mejor combo|meilleur combo
+Süre|Time|Zeit|Tiempo|Temps
+Altın|Gold|Gold|Oro|Or
+Deneyim|XP|EP|EXP|XP
+Serbest Oyun’a geç|Go to Free Play|Zum Freien Spiel|Ir a Juego libre|Aller au Jeu libre
+canlanmayı bekliyor|is waiting to come to life|wartet auf Leben|espera cobrar vida|attend de s’animer
+Sonraki bölüm|Next level|Nächstes Level|Siguiente nivel|Niveau suivant
+$ yolculuğu|Journey: $|Reise: $|Viaje: $|Voyage : $
+Bağlantılar|Connections|Verbindungen|Conexiones|Liaisons
+Tamamlama|Completion|Abschluss|Finalización|Complétion
+Kalan $ hamle|$ moves left|$ Züge übrig|$ movimientos restantes|$ coups restants
+Kalan $ süre|$ time left|$ Restzeit|$ de tiempo restante|$ restant
++$ deneyim|+$ XP|+$ EP|+$ EXP|+$ XP
+$ deneyim|$ XP|$ EP|$ EXP|$ XP
+$/$ deneyim|$/$ XP|$/$ EP|$/$ EXP|$/$ XP
+Tekrar|Again|Nochmal|Repetir|Rejouer
+Biliyor muydun?|Did you know?|Schon gewusst?|¿Sabías que…?|Le savais-tu ?
+$ hamle|$ move~$ moves|$ Zug~$ Züge|$ movimiento~$ movimientos|$ coup~$ coups
+Kalan her saniye|Each second left|Jede übrige Sekunde|Cada segundo restante|Chaque seconde restante
+Kalan her hamle|Each move left|Jeder übrige Zug|Cada movimiento restante|Chaque coup restant
+Yıldız hedefi|Star goal|Sternziel|Meta de estrellas|Objectif étoiles
+Bonuslar|Bonuses|Boni|Bonus|Bonus
+Yardımsız çözüm|Solved without help|Ohne Hilfe gelöst|Resuelto sin ayuda|Résolu sans aide
+Yardımlı çözüm|Solved with help|Mit Hilfe gelöst|Resuelto con ayuda|Résolu avec aide
+yıldız|stars|Sterne|estrellas|étoiles
+$ yıldız|$ star~$ stars|$ Stern~$ Sterne|$ estrella~$ estrellas|$ étoile~$ étoiles
+Kalan süre|Time left|Restzeit|Tiempo restante|Temps restant
+Parıldayan parçayı tut, çerçeveli yere sürükle ve bırak.|Hold the glowing piece, drag it to the framed spot and drop it.|Halte das leuchtende Teil, zieh es auf das umrahmte Feld und lass los.|Mantén la pieza que brilla, arrástrala al hueco marcado y suéltala.|Tiens la pièce brillante, glisse-la dans le cadre et lâche.
+Güzel! Birleşen parçalar artık birlikte hareket eder. Bir eşleşme daha yap.|Nice! Joined pieces now move together. Make one more match.|Gut! Verbundene Teile bewegen sich jetzt zusammen. Noch eine Verbindung.|¡Bien! Las piezas unidas ahora se mueven juntas. Haz otra unión.|Bien ! Les pièces unies bougent ensemble. Fais encore une liaison.
+Üst üste eşleştirdikçe kombo büyür, puanın katlanır. Boşa giden hamle komboyu sıfırlar.|Matches in a row grow your combo and multiply your score. A wasted move resets it.|Verbindungen in Folge steigern die Kombo und deine Punkte. Ein vergeblicher Zug setzt sie zurück.|Unir seguido aumenta el combo y multiplica los puntos. Un movimiento perdido lo reinicia.|Des liaisons d’affilée augmentent le combo et le score. Un coup raté le remet à zéro.
+Anladım|Got it|Verstanden|Entendido|Compris
+Her taşıma bir hamle harcar. Hamlelerin bitmeden resmi tamamla.|Every drag uses a move. Complete the picture before you run out.|Jedes Ziehen kostet einen Zug. Vollende das Bild, bevor sie aufgebraucht sind.|Cada arrastre gasta un movimiento. Completa la imagen antes de quedarte sin ellos.|Chaque déplacement coûte un coup. Termine l’image avant de ne plus en avoir.
+Takılırsan İpucu’na dokun, sana doğru eşleşmeyi gösterir.|If you’re stuck, tap Hint to see a correct match.|Wenn du feststeckst, zeigt dir Tipp eine richtige Verbindung.|Si te atascas, toca Pista y verás una unión correcta.|Si tu bloques, touche Indice pour voir une bonne liaison.
+Sıra sende, resmi tamamla!|Your turn, complete the picture!|Du bist dran, vollende das Bild!|¡Te toca, completa la imagen!|À toi, termine l’image !
+Süre doldu, sonuç geliyor…|Time’s up, result coming…|Zeit abgelaufen, Ergebnis kommt …|Se acabó el tiempo, llega el resultado…|Temps écoulé, résultat en cours…
+Süre, ilk hamleden önce açılıp kapatılabilir.|The timer can only be changed before the first move.|Die Zeit lässt sich nur vor dem ersten Zug umschalten.|El tiempo solo se cambia antes del primer movimiento.|Le chrono se règle avant le premier coup.
+Süre açık. Kalan her saniye puan kazandırır.|Timer on. Every second left earns points.|Zeit an. Jede übrige Sekunde bringt Punkte.|Tiempo activado. Cada segundo restante da puntos.|Chrono activé. Chaque seconde restante rapporte des points.
+Süre kapalı. Rahatça oyna.|Timer off. Play at your own pace.|Zeit aus. Spiel ganz entspannt.|Tiempo desactivado. Juega con calma.|Chrono désactivé. Joue tranquillement.
+Bu denemede $ ek hamlen var. Bu sefer olacak!|You have $ extra moves this time. You’ve got this!|Diesmal hast du $ Extrazüge. Jetzt klappt es!|Esta vez tienes $ movimientos extra. ¡Ahora sí!|Tu as $ coups bonus. Cette fois, c’est la bonne !
+Üst üste birleştir, kombo çarpanın büyüsün. Boşa giden hamle komboyu sıfırlar.|Join pieces in a row to grow your combo. A wasted move resets it.|Verbinde Teile in Folge für mehr Kombo. Ein vergeblicher Zug setzt sie zurück.|Une piezas seguidas para subir el combo. Un movimiento perdido lo reinicia.|Enchaîne les liaisons pour monter le combo. Un coup raté le remet à zéro.
+Takılırsan alttaki jokerleri kullan. Jokerli rekorlar ayrı tutulur.|Stuck? Use the boosters below. Records with boosters are kept separately.|Fest? Nutze die Joker unten. Rekorde mit Jokern zählen getrennt.|¿Atascado? Usa los comodines de abajo. Sus récords se guardan aparte.|Bloqué ? Utilise les jokers en bas. Leurs records sont séparés.
+Boşluğa parlayan parça uyuyor. Ona dokun.|The glowing piece fits the gap. Tap it.|Das leuchtende Teil passt in die Lücke. Tippe es an.|La pieza que brilla encaja en el hueco. Tócala.|La pièce brillante va dans le trou. Touche-la.
+Parlayan parça ters duruyor. Düzelene kadar ona dokun.|The glowing piece is turned. Tap it until it’s upright.|Das leuchtende Teil ist verdreht. Tippe, bis es richtig steht.|La pieza que brilla está girada. Tócala hasta que quede bien.|La pièce brillante est tournée. Touche-la jusqu’à ce qu’elle soit droite.
+Parlayan parçayı çerçeveli yere sürükle.|Drag the glowing piece to the framed spot.|Zieh das leuchtende Teil auf das umrahmte Feld.|Arrastra la pieza que brilla al hueco marcado.|Glisse la pièce brillante dans le cadre.
+Bu değil. 5 saniye gitti.|Not this one. 5 seconds lost.|Das ist es nicht. 5 Sekunden weg.|Esa no es. Pierdes 5 segundos.|Pas celle-là. 5 secondes perdues.
+Bu değil. Bir hamle gitti.|Not this one. One move lost.|Das ist es nicht. Ein Zug weg.|Esa no es. Pierdes un movimiento.|Pas celle-là. Un coup perdu.
+Geri alınacak hamle yok.|There’s no move to undo.|Es gibt keinen Zug zum Zurücknehmen.|No hay movimiento que deshacer.|Aucun coup à annuler.
+Boşluğa hangisi uyuyor?|Which one fits the gap?|Welches passt in die Lücke?|¿Cuál encaja en el hueco?|Laquelle va dans le trou ?
+$. seçenek|Option $|Auswahl $|Opción $|Choix $
+Yarış|Race|Rennen|Carrera|Course
+Sonsuz, $. görsel|Endless, picture $|Endlos, Bild $|Infinito, imagen $|Infini, image $
+nasıl oynanır?|how to play|Anleitung|cómo se juega|comment jouer
+Oyun|Game|Spiel|Partida|Partie
+Boyut|Size|Größe|Tamaño|Taille
+boyut|size|Größe|tamaño|taille
+Kombo $, puan çarpanı $|Combo $, score multiplier $|Kombo $, Punktefaktor $|Combo $, multiplicador $|Combo $, multiplicateur $
+Yüzde $ tamamlandı|$ percent complete|$ Prozent geschafft|$ por ciento completado|$ pour cent terminé
+Aklında tut! Sonra sise gömülecek.|Remember it! It will soon vanish into fog.|Merk es dir! Gleich verschwindet es im Nebel.|¡Recuérdala! Pronto se cubrirá de niebla.|Retiens-la ! Elle va disparaître dans la brume.
+Resme iyi bak, birazdan başlıyor!|Look closely, it’s about to start!|Schau genau hin, gleich geht es los!|¡Fíjate bien, está a punto de empezar!|Regarde bien, ça va commencer !
+Resme iyi bak. Başlamak için dokun.|Look closely. Tap to start.|Schau genau hin. Zum Starten tippen.|Fíjate bien. Toca para empezar.|Regarde bien. Touche pour commencer.
+$ (hamle $, süre $)|$ (moves $, time $)|$ (Züge $, Zeit $)|$ (movimientos $, tiempo $)|$ (coups $, temps $)
+Müzik: $|Music: $|Musik: $|Música: $|Musique : $
+Müzik kapalı. Ayarlardan açabilirsin.|Music is off. You can turn it on in Settings.|Musik ist aus. Du kannst sie in den Einstellungen einschalten.|La música está desactivada. Actívala en Ajustes.|La musique est coupée. Active-la dans les réglages.
+Resmi kapat|Close picture|Bild schließen|Cerrar imagen|Fermer l’image
+Herkeste aynı dizilim. Joker yok, süre hiç durmaz.|Everyone gets the same layout. No boosters, the clock never stops.|Alle haben dieselbe Anordnung. Keine Joker, die Zeit läuft immer.|Todos tienen el mismo tablero. Sin comodines, el tiempo no para.|Même disposition pour tous. Pas de joker, le temps ne s’arrête pas.
+Süre hiç durmaz. Arkadaşın da aynı tahtayı çözer.|The clock never stops. Your friend solves the same board.|Die Zeit läuft immer. Dein Freund löst dasselbe Brett.|El tiempo no para. Tu amigo resuelve el mismo tablero.|Le temps ne s’arrête pas. Ton ami résout le même plateau.
+Aynı tahta, joker yok. Az hamlede bitiren kazanır.|Same board, no boosters. Fewest moves wins.|Gleiches Brett, keine Joker. Wer weniger Züge braucht, gewinnt.|Mismo tablero, sin comodines. Gana quien use menos movimientos.|Même plateau, sans joker. Le moins de coups gagne.
+Turnuvada joker yok, süre hiç durmaz.|No boosters in the tournament, the clock never stops.|Im Turnier gibt es keine Joker, die Zeit läuft immer.|En el torneo no hay comodines y el tiempo no para.|Pas de joker en tournoi, le temps ne s’arrête pas.
+Resim, bulmaca bitince ortaya çıkar.|The picture is revealed when you finish.|Das Bild siehst du erst am Ende.|La imagen aparece al terminar.|L’image apparaît à la fin.
+Doğru birleşen parçaların sisi kalkar.|The fog lifts from pieces joined correctly.|Bei richtig verbundenen Teilen verschwindet der Nebel.|La niebla se va de las piezas bien unidas.|La brume quitte les pièces bien unies.
+Süre bitti|Time’s up|Zeit abgelaufen|Se acabó el tiempo|Temps écoulé
+Hamleler bitti|Out of moves|Keine Züge mehr|Sin movimientos|Plus de coups
+Çok yaklaşmıştın!|So close!|Ganz knapp!|¡Casi lo logras!|Tu y étais presque !
+Resmin yüzde $ kadarını birleştirdin.|You put together $ percent of the picture.|Du hast $ Prozent des Bildes zusammengesetzt.|Uniste el $ por ciento de la imagen.|Tu as assemblé $ pour cent de l’image.
+Henüz birleşen parça yoktu.|No pieces were joined yet.|Es waren noch keine Teile verbunden.|Aún no había piezas unidas.|Aucune pièce n’était encore unie.
+Komşu renkleri önce gözünle eşleştirmek zaman kazandırır.|Matching nearby colours by eye first saves time.|Vergleiche Farben erst mit den Augen, das spart Zeit.|Busca primero con la vista los colores vecinos: ahorra tiempo.|Repère d’abord les couleurs voisines, tu gagneras du temps.
+Büyük bir grubu taşımak da tek hamle sayılır.|Moving a big group also counts as one move.|Auch eine große Gruppe zu bewegen ist nur ein Zug.|Mover un grupo grande también cuenta como un movimiento.|Déplacer un grand groupe compte aussi pour un seul coup.
+Bu oyunda yardım kullandın, puanın yardımlı rekorlara yazılır.|You used help in this game, so your score goes to the records with help.|Du hast Hilfe genutzt, deine Punkte zählen bei den Rekorden mit Hilfe.|Usaste ayuda, así que tu puntuación va a los récords con ayuda.|Tu as utilisé de l’aide : ton score va aux records avec aide.
+Ek süre ya da hamle alırsan puanın yardımlı rekorlara yazılır.|If you take extra time or moves, your score goes to the records with help.|Mit Extrazeit oder Extrazügen zählen deine Punkte bei den Rekorden mit Hilfe.|Si tomas tiempo o movimientos extra, la puntuación va a los récords con ayuda.|Avec du temps ou des coups bonus, ton score va aux records avec aide.
+Bu düello|This duel|Dieses Duell|Este duelo|Ce duel
+Bu oyun|This game|Dieses Spiel|Esta partida|Cette partie
+Yeni|New|Neu|Nuevo|Nouveau
+İlk|First|Erster|Primer|Premier
+kişisel|personal|persönlicher|personal|personnel
+Yardımlı rekorun|Your record with help|Dein Rekord mit Hilfe|Tu récord con ayuda|Ton record avec aide
+Kişisel rekorun|Your personal best|Dein persönlicher Rekord|Tu marca personal|Ton record personnel
+$ fotoğraf çözüldü|$ photos solved|$ Fotos gelöst|$ fotos resueltas|$ photos résolues
+fotoğraf çözüldü|photos solved|Fotos gelöst|fotos resueltas|photos résolues
+Yeni genel rekor|New overall record|Neuer Gesamtrekord|Nuevo récord general|Nouveau record général
+Yeni yardımlı rekor|New record with help|Neuer Rekord mit Hilfe|Nuevo récord con ayuda|Nouveau record avec aide
+Yeni bölüm rekoru|New level record|Neuer Level-Rekord|Nuevo récord del nivel|Nouveau record du niveau
+Süresiz oyun|No timer|Ohne Zeitlimit|Sin tiempo|Sans chrono
+$ kilidi açıldı.|$ unlocked.|$ freigeschaltet.|$ desbloqueado.|$ débloqué.
+Sıradaki durak $, bölümleri hazırlanıyor.|Next stop: $. Its levels are on the way.|Nächster Halt: $. Die Level sind in Arbeit.|Próxima parada: $. Sus niveles están en preparación.|Prochaine étape : $. Ses niveaux sont en préparation.
+$: 50 bölümünü tamamladın! Damgan pasaportunda.|$: you finished all 50 levels! Your stamp is in your passport.|$: alle 50 Level geschafft! Dein Stempel ist im Pass.|$: ¡has completado los 50 niveles! Tu sello está en el pasaporte.|$ : les 50 niveaux sont finis ! Ton tampon est dans le passeport.
+Bu, ülkenin son bölümü. Eksik kalan bölümleri haritadan tamamlayabilirsin.|This is the country’s last level. You can finish the missing ones from the map.|Das ist das letzte Level des Landes. Fehlende Level findest du auf der Karte.|Es el último nivel del país. Puedes completar los que faltan desde el mapa.|C’est le dernier niveau du pays. Termine ceux qui manquent depuis la carte.
+Meydan oku|Challenge|Herausfordern|Retar|Défier
+Süre ve hamle|Time and moves|Zeit und Züge|Tiempo y movimientos|Temps et coups
+sınırsız|unlimited|unbegrenzt|sin límite|illimités
+Yardımlar|Help|Hilfen|Ayudas|Aides
+serbest|free|frei|libre|libre
+Kazanan|Winner|Sieger|Gana|Gagnant
+ilk bitiren|first to finish|wer zuerst fertig ist|quien termine antes|le premier à finir
+Süre dolarsa|If time runs out|Wenn die Zeit abläuft|Si se acaba el tiempo|Si le temps est écoulé
+önde olan|whoever is ahead|wer vorne liegt|quien vaya delante|celui qui est devant
+az hamle|fewest moves|wenigste Züge|menos movimientos|moins de coups
+Eşitlikte|If tied|Bei Gleichstand|En empate|En cas d’égalité
+az süre|less time|kürzere Zeit|menos tiempo|moins de temps
+Her görsel|Each picture|Jedes Bild|Cada imagen|Chaque image
+Yeni bağlantı|New connection|Neue Verbindung|Nueva conexión|Nouvelle liaison
+en çok ×$|up to ×$|bis ×$|hasta ×$|jusqu’à ×$
+Kalan hamle ve süre|Moves and time left|Übrige Züge und Zeit|Movimientos y tiempo restantes|Coups et temps restants
+yıldızı belirler|decide your stars|bestimmen die Sterne|deciden las estrellas|décident des étoiles
+yok|none|keine|no hay|aucun
+var|yes|ja|sí|oui
+Serbest oyun|Free play|Freies Spiel|Juego libre|Jeu libre
+Serbest Oyun|Free Play|Freies Spiel|Juego libre|Jeu libre
+Kurallar|Rules|Regeln|Reglas|Règles
+Puanlama|Scoring|Wertung|Puntuación|Barème
+23 Aralık 2026|23 December 2026|23. Dezember 2026|23 de diciembre de 2026|23 décembre 2026
+24 Aralık 2026|24 December 2026|24. Dezember 2026|24 de diciembre de 2026|24 décembre 2026
+25 Aralık 2026|25 December 2026|25. Dezember 2026|25 de diciembre de 2026|25 décembre 2026
+GLOBIX üyelik, e-posta ya da telefon istemez. Reklam ve kullanım takibi yoktur. İlerlemen kendi cihazında durur. Yalnızca kodla düello yaparken oyundaki adın ve o oyunun durumu sunucu üzerinden arkadaşına gider.|GLOBIX doesn’t ask for an account, e-mail or phone number. There are no ads and no usage tracking. Your progress stays on your own device. Only when you play a duel with a code do your in-game name and the state of that game reach your friend through a server.|GLOBIX verlangt kein Konto, keine E-Mail und keine Telefonnummer. Es gibt keine Werbung und kein Tracking. Dein Fortschritt bleibt auf deinem Gerät. Nur beim Duell per Code gehen dein Spielname und der Spielstand über einen Server an deinen Freund.|GLOBIX no pide cuenta, correo ni teléfono. No hay anuncios ni seguimiento. Tu progreso queda en tu dispositivo. Solo en un duelo con código tu nombre de juego y el estado de esa partida llegan a tu amigo por un servidor.|GLOBIX ne demande ni compte, ni e-mail, ni téléphone. Pas de publicité ni de suivi. Ta progression reste sur ton appareil. Seulement lors d’un duel par code, ton nom de jeu et l’état de la partie passent par un serveur vers ton ami.
+Cihazında saklananlar|Kept on your device|Auf deinem Gerät gespeichert|Lo que se guarda en tu dispositivo|Conservé sur ton appareil
+Oyuna yazdığın ad ve seçtiğin görünüm, bölüm ilerlemen, puanların, altın ve jokerlerin, ayarların, düello ve meydan okuma geçmişin, eklediğin arkadaşların adı ile oyuncu kodu. Bunlar tarayıcının kayıt alanında tutulur, bize gönderilmez. Adın yerine takma ad kullanabilirsin.|Your in-game name and chosen look, level progress, scores, gold and boosters, settings, duel and challenge history, and the names and player codes of friends you added. They are kept in the browser’s storage and, apart from duels, are not sent to a server. You can use a nickname instead of your name.|Dein Spielname und Aussehen, Level-Fortschritt, Punkte, Gold und Joker, Einstellungen, Duell- und Herausforderungsverlauf sowie Namen und Spielercodes hinzugefügter Freunde. Das liegt im Speicher des Browsers und wird außer bei Duellen nicht an einen Server gesendet. Du kannst einen Spitznamen verwenden.|Tu nombre de juego y aspecto, progreso, puntos, oro y comodines, ajustes, historial de duelos y retos, y los nombres y códigos de los amigos que añadiste. Se guardan en el navegador y, salvo en los duelos, no se envían a un servidor. Puedes usar un apodo.|Ton nom de jeu et ton apparence, ta progression, tes scores, l’or et les jokers, les réglages, l’historique des duels et défis, ainsi que les noms et codes des amis ajoutés. Tout reste dans le stockage du navigateur et, hors duels, rien n’est envoyé à un serveur. Tu peux utiliser un pseudo.
+Paylaştığında|When you share|Wenn du teilst|Cuando compartes|Quand tu partages
+Düello kodunda ve meydan okuma bağlantısında oyundaki adın, oyuncu kodun ve o oyunun sonucu bulunur. Kod, bağlantı ya da paylaşım kartı yalnızca sen gönderirsen ve yalnızca seçtiğin kişiye gider. Bağlantıyı alan herkes içindeki adı ve sonucu görebilir. Göndermek için kullandığın uygulamanın kendi kuralları geçerlidir.|A duel code or challenge link contains your in-game name, your player code and that game’s result. A code, link or share card is sent only if you send it, and only to the person you choose. Anyone who gets the link can see the name and result in it. The app you send it with has its own rules.|Duellcode und Herausforderungslink enthalten deinen Spielnamen, deinen Spielercode und das Ergebnis dieses Spiels. Code, Link oder Karte gehen nur raus, wenn du sie sendest, und nur an die gewählte Person. Wer den Link hat, sieht Namen und Ergebnis. Für die App, mit der du sendest, gelten deren Regeln.|El código de duelo y el enlace de reto llevan tu nombre de juego, tu código de jugador y el resultado de esa partida. Solo se envían si tú los envías y solo a quien elijas. Quien reciba el enlace puede ver el nombre y el resultado. La aplicación que uses para enviarlo tiene sus propias reglas.|Le code de duel et le lien de défi contiennent ton nom de jeu, ton code joueur et le résultat de la partie. Ils ne partent que si tu les envoies, et seulement à la personne choisie. Quiconque a le lien peut voir le nom et le résultat. L’application utilisée pour l’envoi a ses propres règles.
+Oyunun yayınlandığı site|The website that hosts the game|Die Website des Spiels|El sitio que aloja el juego|Le site qui héberge le jeu
+Oyunun dosyaları bir internet sitesinden yüklenir. Her sitede olduğu gibi, barındırma hizmeti IP adresi ve tarayıcı türü gibi bağlantı bilgilerini kendi kurallarına göre işleyebilir.|The game’s files load from a website. As with any site, the hosting service may process connection details such as IP address and browser type under its own rules.|Die Spieldateien werden von einer Website geladen. Wie überall kann der Hosting-Dienst Verbindungsdaten wie IP-Adresse und Browsertyp nach eigenen Regeln verarbeiten.|Los archivos del juego se cargan desde un sitio web. Como en cualquier sitio, el servicio de alojamiento puede tratar datos de conexión, como la IP y el tipo de navegador, según sus reglas.|Les fichiers du jeu viennent d’un site web. Comme partout, l’hébergeur peut traiter des données de connexion comme l’adresse IP et le type de navigateur selon ses règles.
+Dış bağlantılar|External links|Externe Links|Enlaces externos|Liens externes
+Fotoğraf kaynakları Flickr ve Creative Commons sayfalarına bağlantı verir. Bu siteler yalnızca bağlantıya dokunursan açılır ve kendi gizlilik kurallarını uygular.|Photo credits link to Flickr and Creative Commons pages. These sites open only if you tap the link, and they apply their own privacy rules.|Die Bildnachweise verlinken auf Flickr und Creative Commons. Diese Seiten öffnen sich nur, wenn du den Link antippst, und haben eigene Datenschutzregeln.|Los créditos de las fotos enlazan a páginas de Flickr y Creative Commons. Solo se abren si tocas el enlace y aplican sus propias reglas de privacidad.|Les crédits photo mènent à Flickr et Creative Commons. Ces sites ne s’ouvrent que si tu touches le lien et appliquent leurs propres règles.
+Çocuklar|Children|Kinder|Niños|Enfants
+Oyun çocuklardan da kişisel bilgi istemez. Oyun içinde sohbet, gerçek parayla satın alma ve reklam yoktur.|The game doesn’t ask children for personal information either. There is no chat, no real-money purchase and no advertising in the game.|Das Spiel fragt auch Kinder nicht nach persönlichen Daten. Es gibt keinen Chat, keine Käufe mit echtem Geld und keine Werbung.|El juego tampoco pide datos personales a los niños. No hay chat, ni compras con dinero real, ni publicidad.|Le jeu ne demande pas non plus de données personnelles aux enfants. Il n’y a ni chat, ni achat avec de l’argent réel, ni publicité.
+Kayıtlarını silmek|Deleting your data|Deine Daten löschen|Borrar tus datos|Supprimer tes données
+Ayarlar bölümündeki “Bütün ilerlemeyi sil” düğmesi cihazındaki oyun kayıtlarını siler ve oyunu baştan başlatır. Tarayıcının site verilerini temizlemek de aynı işi görür. Silinen ilerleme geri getirilemez.|The “Delete all progress” button in Settings removes the game data from your device and restarts the game. Clearing the browser’s site data does the same. Deleted progress can’t be restored.|Die Schaltfläche „Gesamten Fortschritt löschen“ in den Einstellungen löscht die Spieldaten auf deinem Gerät und startet das Spiel neu. Das Löschen der Websitedaten im Browser bewirkt dasselbe. Gelöschter Fortschritt ist nicht wiederherstellbar.|El botón «Borrar todo el progreso» de Ajustes elimina los datos del juego de tu dispositivo y lo reinicia. Borrar los datos del sitio en el navegador hace lo mismo. El progreso borrado no se puede recuperar.|Le bouton « Supprimer toute la progression » des réglages efface les données du jeu sur ton appareil et le redémarre. Effacer les données du site dans le navigateur fait pareil. La progression supprimée ne peut pas être récupérée.
+Değişiklikler|Changes|Änderungen|Cambios|Modifications
+Oyuna hesap, sıralama ya da reklam gibi veri kullanan bir özellik eklenirse bu metin önce güncellenir ve tarihi değişir.|If a feature that uses data, such as accounts, rankings or ads, is added, this text is updated first and its date changes.|Kommt eine Funktion hinzu, die Daten nutzt (Konten, Ranglisten, Werbung), wird zuerst dieser Text samt Datum aktualisiert.|Si se añade una función que use datos, como cuentas, clasificaciones o anuncios, primero se actualiza este texto y su fecha.|Si une fonction utilisant des données est ajoutée (comptes, classements, publicité), ce texte et sa date sont d’abord mis à jour.
+Kodla düelloda sunucuya gidenler|Sent to the server in a code duel|Was beim Code-Duell an den Server geht|Lo que va al servidor en un duelo con código|Envoyé au serveur lors d’un duel par code
+Düello kodu oluşturduğunda ya da girdiğinde oyundaki adın, avatarın, seviyen, oyuncu kodun, yüzde kaç tamamladığın, hamle sayın, sonuçların ve saat Google’ın Firebase hizmetine yazılır. Bunları düello kodunu bilen herkes görebilir. Google, bağlantı sırasında IP adresini de işler. Ad olarak takma ad kullanmanı öneririz.|When you create or enter a duel code, your in-game name, avatar, level, player code, completion percentage, move count, results and the time are written to Google’s Firebase service. Anyone who knows the duel code can see them. Google also processes your IP address during the connection. We suggest using a nickname.|Wenn du einen Duellcode erstellst oder eingibst, werden Spielname, Avatar, Stufe, Spielercode, Fortschritt in Prozent, Züge, Ergebnisse und Uhrzeit in Googles Dienst Firebase geschrieben. Wer den Code kennt, kann sie sehen. Google verarbeitet beim Verbinden auch deine IP-Adresse. Wir empfehlen einen Spitznamen.|Al crear o introducir un código de duelo, tu nombre de juego, avatar, nivel, código de jugador, porcentaje completado, movimientos, resultados y la hora se escriben en el servicio Firebase de Google. Quien conozca el código puede verlos. Google también trata tu IP durante la conexión. Te recomendamos usar un apodo.|Quand tu crées ou entres un code de duel, ton nom de jeu, avatar, niveau, code joueur, pourcentage, nombre de coups, résultats et l’heure sont écrits dans le service Firebase de Google. Quiconque connaît le code peut les voir. Google traite aussi ton adresse IP pendant la connexion. Nous conseillons un pseudo.
+Dünya haritasını aç|Open the world map|Weltkarte öffnen|Abrir el mapa del mundo|Ouvrir la carte du monde
+Başlangıç unvanı|Starting title|Anfangstitel|Título inicial|Titre de départ
+Kaşif|Explorer|Entdecker|Explorador|Explorateur
+$ bölüm tamamla|Complete $ levels|$ Level schaffen|Completa $ niveles|Termine $ niveaux
+Dünya Gezgini|Globetrotter|Weltenbummler|Trotamundos|Globe-trotteur
+$ farklı ülkeyi keşfet|Discover $ different countries|$ verschiedene Länder entdecken|Descubre $ países distintos|Découvre $ pays différents
+Globix Ustası|Globix Master|Globix-Meister|Maestro Globix|Maître Globix
+Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş|Finish a country’s 50 levels and reach player level 20|50 Level eines Landes schaffen und Stufe 20 erreichen|Termina los 50 niveles de un país y llega al rango 20|Termine les 50 niveaux d’un pays et atteins le rang 20
+Maratoncu|Marathoner|Marathonläufer|Maratonista|Marathonien
+Bir maratonda $ etap tamamla|Complete $ stages in one marathon|$ Etappen in einem Marathon schaffen|Completa $ etapas en un maratón|Termine $ étapes d’un marathon
+Hafta Sonu Şampiyonu|Weekend Champion|Wochenend-Champion|Campeón del fin de semana|Champion du week-end
+Bir turnuvada altın kupa kazan|Win a gold cup in a tournament|Goldpokal in einem Turnier gewinnen|Gana la copa de oro en un torneo|Gagne une coupe d’or en tournoi
+Mevsim Yolcusu|Season Traveller|Jahreszeiten-Reisender|Viajero de temporada|Voyageur des saisons
+Bir mevsim etkinliğini bitir|Finish a seasonal event|Ein Saison-Event abschließen|Termina un evento de temporada|Termine un événement saisonnier
+Düellocu|Duellist|Duellant|Duelista|Duelliste
+$ düello kazan|Win $ duels|$ Duelle gewinnen|Gana $ duelos|Gagne $ duels
+Elmas Yıldız|Diamond Star|Diamantstern|Estrella de diamante|Étoile de diamant
+$ Lig’e çık|Reach the $ League|$-Liga erreichen|Sube a la Liga $|Atteins la Ligue $
+Şehir Mimarı|City Architect|Stadtarchitekt|Arquitecto de ciudades|Architecte des villes
+Bir ülkenin 15 şehrini de canlandır|Bring all 15 cities of a country to life|Alle 15 Städte eines Landes beleben|Da vida a las 15 ciudades de un país|Anime les 15 villes d’un pays
+Başlangıç|Starter|Anfang|Inicial|Départ
+Defne|Laurel|Lorbeer|Laurel|Laurier
+$. seviyeye ulaş|Reach player level $|Stufe $ erreichen|Llega al rango $|Atteins le rang $
+Gümüş Halka|Silver Ring|Silberring|Anillo de plata|Anneau d’argent
+Altın Halka|Gold Ring|Goldring|Anillo de oro|Anneau d’or
+Platin Halka|Platinum Ring|Platinring|Anillo de platino|Anneau de platine
+Elmas Halka|Diamond Ring|Diamantring|Anillo de diamante|Anneau de diamant
+Maraton Kordonu|Marathon Ribbon|Marathonband|Cinta de maratón|Ruban du marathon
+Turnuva Tacı|Tournament Crown|Turnierkrone|Corona del torneo|Couronne du tournoi
+Turnuvada dört bulmacayı da bitir|Finish all four tournament puzzles|Alle vier Turnierpuzzles schaffen|Termina los cuatro puzles del torneo|Termine les quatre puzzles du tournoi
+Mevsim Çelengi|Season Wreath|Jahreszeitenkranz|Corona de temporada|Couronne des saisons
+Bir mevsim etkinliğinde $ bulmaca bitir|Finish $ puzzles in a seasonal event|$ Puzzles in einem Saison-Event schaffen|Termina $ puzles en un evento de temporada|Termine $ puzzles d’un événement saisonnier
+Lacivert Deri|Navy Leather|Marineblaues Leder|Cuero azul marino|Cuir bleu marine
+Başlangıç kapağı|Starting cover|Anfangseinband|Portada inicial|Couverture de départ
+Türkiye’yi tamamla|Complete Türkiye|Türkei abschließen|Completa Turquía|Termine la Turquie
+Ege Mavisi|Aegean Blue|Ägäisblau|Azul Egeo|Bleu égéen
+Yunanistan’ı tamamla|Complete Greece|Griechenland abschließen|Completa Grecia|Termine la Grèce
+Mühürdar|Seal Keeper|Siegelhüter|Guardián de sellos|Garde des sceaux
+12 nadir mührün hepsini topla|Collect all 12 rare seals|Alle 12 seltenen Siegel sammeln|Reúne los 12 sellos raros|Réunis les 12 sceaux rares
+Pusula Gülü|Compass Rose|Kompassrose|Rosa de los vientos|Rose des vents
+Kervan|Caravan|Karawane|Caravana|Caravane
+Fener|Lantern|Laterne|Farol|Lanterne
+Göçmen Kuş|Migrating Bird|Zugvogel|Ave migratoria|Oiseau migrateur
+Kutup Yıldızı|North Star|Polarstern|Estrella polar|Étoile polaire
+Eski Harita|Old Map|Alte Karte|Mapa antiguo|Vieille carte
+Sonsuzluk|Infinity|Unendlichkeit|Infinito|Infini
+Mıknatıs Taşı|Lodestone|Magnetstein|Piedra imán|Pierre d’aimant
+Göz|Eye|Auge|Ojo|Œil
+Şafak|Dawn|Morgenröte|Alba|Aube
+Hazine|Treasure|Schatz|Tesoro|Trésor
+Fildişi|Ivory|Elfenbein|Marfil|Ivoire
+Ceviz|Walnut|Nussbaum|Nogal|Noyer
+Mermer|Marble|Marmor|Mármol|Marbre
+Turkuaz Çini|Turquoise Tile|Türkise Kachel|Azulejo turquesa|Faïence turquoise
+Yeşim|Jade|Jade|Jade|Jade
+Lav Taşı|Lava Stone|Lavastein|Piedra de lava|Pierre de lave
+Gece Taşı|Night Stone|Nachtstein|Piedra nocturna|Pierre de nuit
+Bir ülkenin 15 şehrini de altın şehir yap|Turn all 15 cities of a country golden|Alle 15 Städte eines Landes vergolden|Convierte en doradas las 15 ciudades de un país|Rends dorées les 15 villes d’un pays
+Bronz|Bronze|Bronze|Bronce|Bronze
+Gümüş|Silver|Silber|Plata|Argent
+Platin|Platinum|Platin|Platino|Platine
+Elmas|Diamond|Diamant|Diamante|Diamant
+Üç bulmaca tamamla|Complete three puzzles|Drei Puzzles schaffen|Completa tres puzles|Termine trois puzzles
+Yardım almadan bir bölüm bitir|Finish a level without help|Ein Level ohne Hilfe schaffen|Termina un nivel sin ayuda|Termine un niveau sans aide
+Bir bölümden üç yıldız kazan|Earn three stars in a level|Drei Sterne in einem Level holen|Gana tres estrellas en un nivel|Gagne trois étoiles sur un niveau
+Günlük yarışı bitir|Finish the daily race|Das Tagesrennen beenden|Termina la carrera diaria|Termine la course du jour
+Serbest Oyun’da bir görsel tamamla|Complete a picture in Free Play|Ein Bild im Freien Spiel schaffen|Completa una imagen en Juego libre|Termine une image en Jeu libre
+Bir maraton etabı bitir|Finish a marathon stage|Eine Marathon-Etappe schaffen|Termina una etapa del maratón|Termine une étape du marathon
+Kişisel rekorunu geliştir|Beat a personal best|Einen persönlichen Rekord verbessern|Mejora tu marca personal|Améliore un record personnel
+Bir bölümde $’lü kombo yap|Make a $-hit combo in a level|Eine $er-Kombo in einem Level|Haz un combo de $ en un nivel|Fais un combo de $ dans un niveau
+Bir bulmacayı $ dakikanın altında bitir|Finish a puzzle in under $ minutes|Ein Puzzle in unter $ Minuten schaffen|Termina un puzle en menos de $ minutos|Termine un puzzle en moins de $ minutes
+Düello|Duel|Duell|Duelo|Duel
+Canlı düello|Live duel|Live-Duell|Duelo en vivo|Duel en direct
+Bilgisayarla düello|Duel with the computer|Duell gegen den Computer|Duelo con el ordenador|Duel contre l’ordinateur
+Etkinlik|Event|Event|Evento|Événement
+Maratonun 30 etabını bitir|Finish 30 marathon stages|30 Marathon-Etappen schaffen|Termina 30 etapas del maratón|Termine 30 étapes du marathon
+Etkinliği tamamla|Complete the event|Event abschließen|Completa el evento|Termine l’événement
+Yeni kişisel rekor|New personal best|Neuer persönlicher Rekord|Nueva marca personal|Nouveau record personnel
+Işıkları yak|Light it up|Lichter an|Enciende las luces|Allumer les lumières
+Sokaklar ve pencereler ışıldar.|Streets and windows glow.|Straßen und Fenster leuchten.|Calles y ventanas brillan.|Rues et fenêtres s’illuminent.
+Şenlik kur|Throw a festival|Fest feiern|Monta una fiesta|Lancer la fête
+Bayraklar asılır, balonlar havalanır.|Flags go up and balloons take off.|Flaggen wehen, Ballons steigen auf.|Se cuelgan banderas y vuelan globos.|Drapeaux hissés, ballons envolés.
+Altın şehir yap|Make it golden|Vergolden|Hazla dorada|En faire une ville dorée
+Altın kuşak ve havai fişekler gelir.|A golden band and fireworks appear.|Goldenes Band und Feuerwerk kommen dazu.|Llegan un aro dorado y fuegos artificiales.|Un ruban doré et des feux d’artifice.
+Rotasyon|Rotation|Drehung|Rotación|Rotation
+Bazı parçalar yan ya da ters duruyor.|Some pieces are turned.|Einige Teile sind verdreht.|Algunas piezas están giradas.|Certaines pièces sont tournées.
+Ters duran parçaya dokun, düzelene kadar dönsün. Döndürmek hamle harcamaz.|Tap a turned piece until it’s upright. Turning doesn’t use moves.|Tippe auf ein verdrehtes Teil, bis es richtig steht. Drehen kostet keinen Zug.|Toca la pieza girada hasta que quede bien. Girar no gasta movimientos.|Touche la pièce tournée jusqu’à ce qu’elle soit droite. Tourner ne coûte pas de coup.
+Kayıp Parça|Missing Piece|Fehlendes Teil|Pieza perdida|Pièce manquante
+Eksik|Missing|Fehlt|Falta|Manque
+Bir parça eksik.|One piece is missing.|Ein Teil fehlt.|Falta una pieza.|Il manque une pièce.
+Tahtadaki boşluğa hangi parça uyuyor? Aşağıdaki seçeneklerden birine dokun.|Which piece fits the gap? Tap one of the options below.|Welches Teil passt in die Lücke? Tippe unten auf eine Auswahl.|¿Qué pieza encaja en el hueco? Toca una de las opciones.|Quelle pièce va dans le trou ? Touche un des choix ci-dessous.
+Hafıza|Memory|Gedächtnis|Memoria|Mémoire
+Resmi birkaç saniye görürsün, sonra parçalar sise gömülür.|You see the picture for a few seconds, then the pieces vanish into fog.|Du siehst das Bild kurz, dann verschwinden die Teile im Nebel.|Ves la imagen unos segundos y luego las piezas se cubren de niebla.|Tu vois l’image quelques secondes, puis les pièces disparaissent dans la brume.
+Resmi aklında tut. Tuttuğun ve doğru birleşen parçaların sisi kalkar.|Remember the picture. Fog lifts from the piece you hold and from pieces joined correctly.|Merk dir das Bild. Gehaltene und richtig verbundene Teile werden sichtbar.|Recuerda la imagen. La niebla se va de la pieza que sujetas y de las bien unidas.|Retiens l’image. La brume quitte la pièce tenue et celles bien unies.
+Kör Keşif|Blind Discovery|Blinde Entdeckung|Descubrimiento a ciegas|Découverte à l’aveugle
+Gizli|Hidden|Geheim|Oculto|Caché
+Referans resim gösterilmez.|No reference picture is shown.|Es gibt kein Vorlagebild.|No se muestra la imagen de referencia.|L’image modèle n’est pas montrée.
+Ne olduğunu bilmiyorsun. Renkleri ve çizgileri izleyerek parçaları birleştir.|You don’t know what it is. Follow the colours and lines to join the pieces.|Du weißt nicht, was es ist. Folge Farben und Linien.|No sabes qué es. Sigue los colores y las líneas para unir las piezas.|Tu ne sais pas ce que c’est. Suis les couleurs et les lignes.
+Kilitli Parçalar|Locked Pieces|Gesperrte Teile|Piezas bloqueadas|Pièces verrouillées
+Kilit|Lock|Schloss|Candado|Cadenas
+Kilitli parçalar yerinden oynamaz.|Locked pieces don’t move.|Gesperrte Teile bewegen sich nicht.|Las piezas bloqueadas no se mueven.|Les pièces verrouillées ne bougent pas.
+Kilidin üstündeki sayı kadar bağlantı kur, kilit açılsın.|Make as many connections as the number on the lock to open it.|Schaffe so viele Verbindungen, wie auf dem Schloss steht.|Haz tantas conexiones como indica el candado para abrirlo.|Fais autant de liaisons que le chiffre du cadenas pour l’ouvrir.
+Zaman Yarışı|Time Trial|Zeitrennen|Contrarreloj|Contre-la-montre
+Hamle serbest, süre kısa.|Unlimited moves, short time.|Freie Züge, wenig Zeit.|Movimientos libres, poco tiempo.|Coups libres, temps court.
+Süre bitmeden resmi tamamla. İstediğin kadar hamle yapabilirsin.|Finish the picture before time runs out. Use as many moves as you like.|Vollende das Bild, bevor die Zeit abläuft. Züge sind unbegrenzt.|Completa la imagen antes de que acabe el tiempo. Mueve cuanto quieras.|Termine l’image avant la fin du temps. Coups illimités.
+Kusursuz Çözüm|Perfect Solution|Perfekte Lösung|Solución perfecta|Solution parfaite
+Çok az hamlen var.|You have very few moves.|Du hast sehr wenige Züge.|Tienes muy pocos movimientos.|Tu as très peu de coups.
+Her hamleyi düşünerek yap. Boşa harcayacak hamlen yok.|Think before each move. You have none to waste.|Überlege jeden Zug. Du hast keinen übrig.|Piensa cada movimiento. No te sobra ninguno.|Réfléchis à chaque coup. Tu n’en as aucun à gâcher.
+Buz ve Işık|Ice and Light|Eis und Licht|Hielo y luz|Glace et lumière
+Köprüler ve Kanallar|Bridges and Canals|Brücken und Kanäle|Puentes y canales|Ponts et canaux
+Kadim Taşlar|Ancient Stones|Uralte Steine|Piedras antiguas|Pierres anciennes
+Renk Mevsimi|Season of Colour|Zeit der Farben|Temporada de color|Saison des couleurs
+Kaleler ve Saraylar|Castles and Palaces|Burgen und Paläste|Castillos y palacios|Châteaux et palais
+Büyük Doğa|Great Nature|Große Natur|Gran naturaleza|Grande nature
+Deniz Kıyıları|Seashores|Meeresküsten|Costas|Bords de mer
+Uzak Ufuklar|Far Horizons|Ferne Horizonte|Horizontes lejanos|Horizons lointains
+Şehir Işıkları|City Lights|Lichter der Stadt|Luces de la ciudad|Lumières de la ville
+Kadim Yollar|Ancient Roads|Alte Wege|Caminos antiguos|Routes anciennes
+Kutsal Yapılar|Sacred Places|Heilige Bauten|Lugares sagrados|Lieux sacrés
+Işıklı Geceler|Nights of Light|Lichternächte|Noches de luz|Nuits de lumière
+150 altın ve maraton damgası|150 gold and the marathon stamp|150 Gold und Marathon-Stempel|150 de oro y sello de maratón|150 or et tampon du marathon
+$ altın ve $ ipucu|$ gold and $ hints|$ Gold und $ Tipps|$ de oro y $ pistas|$ or et $ indices
+$ çerçevesi|frame: $|Rahmen: $|marco: $|cadre : $
+$ unvanı|title: $|Titel: $|título: $|titre : $
+Ayın pasaport kapağı|Passport cover of the month|Pass-Einband des Monats|Portada de pasaporte del mes|Couverture de passeport du mois
+800 altın ve ayın kupası|800 gold and the monthly trophy|800 Gold und Monatspokal|800 de oro y la copa del mes|800 or et la coupe du mois
+Kış Masalı|Winter Tale|Wintermärchen|Cuento de invierno|Conte d’hiver
+Karın altında sessizleşen köyler, donmuş göller ve kızak izleri.|Villages hushed by snow, frozen lakes and sledge tracks.|Stille Dörfer im Schnee, gefrorene Seen und Schlittenspuren.|Pueblos en silencio bajo la nieve, lagos helados y huellas de trineo.|Villages silencieux sous la neige, lacs gelés et traces de traîneau.
+Japonya’da Bahar|Spring in Japan|Frühling in Japan|Primavera en Japón|Printemps au Japon
+Kiraz ağaçları çiçek açınca bütün ülke parklara koşar.|When the cherry trees bloom, the whole country heads for the parks.|Wenn die Kirschbäume blühen, strömt das ganze Land in die Parks.|Cuando florecen los cerezos, todo el país corre a los parques.|Quand les cerisiers fleurissent, tout le pays file dans les parcs.
+Dünyanın Festivalleri|Festivals of the World|Feste der Welt|Festivales del mundo|Fêtes du monde
+Maskeler, balonlar, fenerler ve sokağa taşan müzik.|Masks, balloons, lanterns and music spilling into the streets.|Masken, Ballons, Laternen und Musik auf den Straßen.|Máscaras, globos, faroles y música por las calles.|Masques, ballons, lanternes et musique dans les rues.
+Akdeniz Yazı|Mediterranean Summer|Mittelmeersommer|Verano mediterráneo|Été méditerranéen
+Tuzlu rüzgâr, begonviller ve denize inen basamaklar.|Salty wind, bougainvillea and steps down to the sea.|Salziger Wind, Bougainvilleen und Stufen zum Meer.|Viento salado, buganvillas y escalones hasta el mar.|Vent salé, bougainvilliers et marches vers la mer.
+Avrupa’nın Sonbaharı|Autumn in Europe|Herbst in Europa|Otoño en Europa|Automne en Europe
+Bakır renkli ormanlar, sisli göller, bağbozumu.|Copper forests, misty lakes, grape harvest.|Kupferne Wälder, neblige Seen, Weinlese.|Bosques cobrizos, lagos con niebla, vendimia.|Forêts cuivrées, lacs brumeux, vendanges.
+Kuzey Işıkları|Northern Lights|Nordlichter|Auroras boreales|Aurores boréales
+Kutup gecesinde gökyüzü yeşile boyanır.|The sky turns green in the polar night.|In der Polarnacht färbt sich der Himmel grün.|En la noche polar el cielo se tiñe de verde.|Dans la nuit polaire, le ciel devient vert.
+Yılbaşı Şehirleri|New Year Cities|Städte zum Jahreswechsel|Ciudades de Año Nuevo|Villes du Nouvel An
+Işıklı meydanlar, pazar kulübeleri ve gece yarısı havai fişekleri.|Glowing squares, market stalls and midnight fireworks.|Leuchtende Plätze, Marktbuden und Feuerwerk um Mitternacht.|Plazas iluminadas, puestos de mercado y fuegos a medianoche.|Places illuminées, chalets de marché et feux d’artifice de minuit.
+Doğa|Nature|Natur|Naturaleza|Nature
+Şehir|City|Stadt|Ciudad|Ville
+Şehirler|Cities|Städte|Ciudades|Villes
+Mimari|Architecture|Architektur|Arquitectura|Architecture
+Hayvanlar|Animals|Tiere|Animales|Animaux
+Çiçekler|Flowers|Blumen|Flores|Fleurs
+Sanat|Art|Kunst|Arte|Art
+Tarih|History|Geschichte|Historia|Histoire
+Mutfak|Food|Küche|Cocina|Cuisine
+Kültür|Culture|Kultur|Cultura|Culture
+$ görsellik koleksiyon: $ altın|Collection of $ pictures: $ gold|Sammlung mit $ Bildern: $ Gold|Colección de $ imágenes: $ de oro|Collection de $ images : $ or
+En iyi sezonun|Your best season|Deine beste Saison|Tu mejor temporada|Ta meilleure saison
+Etkinlik damgası|Event stamp|Event-Stempel|Sello de evento|Tampon d’événement
+turnuva kupası|tournament trophy|Turnierpokal|copa del torneo|coupe du tournoi
+Tüm günlerin en yüksek puanı|Highest score of all days|Beste Punktzahl aller Tage|Mejor puntuación de todos los días|Meilleur score tous jours confondus
+Etap rekoru|Stage record|Etappenrekord|Récord de etapa|Record d’étape
+Günün yeni rekoru|New record of the day|Neuer Tagesrekord|Nuevo récord del día|Nouveau record du jour
+Turnuva rekoru|Tournament record|Turnierrekord|Récord del torneo|Record du tournoi
+Etkinlik rekoru|Event record|Event-Rekord|Récord del evento|Record de l’événement
+Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.|Couldn’t connect. Check your internet and try again.|Keine Verbindung. Prüfe dein Internet und versuch es erneut.|No se pudo conectar. Revisa tu internet e inténtalo de nuevo.|Connexion impossible. Vérifie ton internet et réessaie.
+Bir sorun oldu. Biraz sonra yeniden dene.|Something went wrong. Try again in a moment.|Es gab ein Problem. Versuch es gleich noch mal.|Hubo un problema. Inténtalo en un momento.|Un problème est survenu. Réessaie dans un instant.
+Oyuncu|Player|Spieler|Jugador|Joueur

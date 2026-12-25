@@ -304,3 +304,12 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - **Kolay bilgisayar rakip:** ilk 3 oyun 3×3 (2:00), sonraki 4 oyun 4×4 (3:30), sonra karışık; ortanca bitişi 115 ve 199 sn. İki taraf da aynı hazır yüzdeyle başlar.
 - Boyu değişen bölümde yıldız ve en iyi puan durur; eski hamle ve süre rekoru `eski` altında saklanır, yeni boy baştan sayar. Yarım oyunlar ve eski meydan okuma bağlantıları eski boylarıyla açılır.
 - `tools/test-boy.js` (26. grup). 26 grup, altı oyuncu ve canlı düello (yerel sunucu) çalıştırıldı; yük altında zaman aşımına uğrayanlar tek başına geçti. Bölüm 1-50 gerçek sürüklemeyle bitirildi. Grup 4'teki bilinen ölçüm uyarısı 1 parçada sürüyor. Gerçek oyuncu ve telefonla denenmedi.
+
+## Diller, ilk giriş ve gerçekten kolay başlangıç (V5.2)
+- **Bölümler:** zorluk sorusu kalktı. Türkiye ve Yunanistan'da 1-3. bölümler 3×3, 11. bölüme kadar en çok 4×4, ilk 5×5 12. bölümde; 6×6 yok. İlk 10 bölümde süre ve özel kural yok, fotoğraflar tek ve belirgin konulu olanlardan elle seçildi. Dokunup döndürme ilk kez 22. bölümde.
+- **Düello:** Kolay, Orta, Zor sorulmaya devam ediyor. Kolay: ilk 3 oyun 3×3, sonra 3×3 ve sade fotoğraflı 5×5 (240 sn, ortalama yarıya yakını hazır). Görseller dünyanın her yerinden: Kolay'da 41 görsel ve 24 ülke, Orta ve Zor'da 74 ülke; Türkiye payı %10-13.
+- **İlk giriş:** yeni oyuncuya dil, ad ve avatar sorulur, geçilebilir. Eski kaydı olana sorulmaz. Düello bağlantısıyla gelen önce bu pencereyi görür, ardından düello açılır.
+- **Diller:** Türkçe, İngilizce, Almanca, İspanyolca, Fransızca; ilk girişte tarayıcının dili, bilinmeyen dilde İngilizce. 2.200'den fazla yazı ve 436 fotoğrafın adı ile bilgisi çevrildi.
+- `tools/test-dil.js` (27. grup): dört dilde bütün sayfa ve pencereleri iki telefon boyunda gezer, taşan ve çevrilmemiş yazı arar; ayrıca gerçek sürüklemeyle bölüm, Serbest Oyun ve bilgisayar düellosu oynar.
+- Bulunan hatalar: 11-20. bölümlerde sayfa yenilenince süre çubuğunun tam boyu yanlıştı; oyun başlığındaki bölüm adı ve kalan süre yazıları çevrilmiyordu.
+- **Eksikler:** çevirileri anadili o dil olan biri okumadı. `gizlilik.html` sayfası ve kapalı duran hesap ekranları yalnızca Türkçe. Oyunun içindeki gizlilik metni beş dilde. Arapça yok: sağdan sola yazıldığı için bütün ekranların ayrıca düzenlenmesi gerekir. Gerçek telefon, Safari ve Firefox denenmedi.

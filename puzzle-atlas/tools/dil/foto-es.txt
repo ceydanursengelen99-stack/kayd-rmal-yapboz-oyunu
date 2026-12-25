@@ -1,0 +1,436 @@
+tr-1|Capadocia|Las chimeneas de hadas de Capadocia se formaron al desgastarse la roca volcánica durante muchos años.
+tr-15|Ölüdeniz|El Babadağ, de 1.969 metros, justo detrás de Ölüdeniz, es un lugar famoso para el parapente.
+tr-7|Café turco y lokum|La cultura del café turco es Patrimonio Cultural Inmaterial de la UNESCO desde 2013.
+tr-50|Santa Sofía|Terminada en 537, Santa Sofía fue la mayor catedral del mundo durante casi mil años.
+tr-3|Baklava de Gaziantep|En 2013 fue el primer producto turco con indicación geográfica protegida en la Unión Europea.
+tr-6|El Bósforo|El Bósforo une el mar Negro con el de Mármara y mide unos 30 km. Su punto más estrecho ronda los 700 metros.
+tr-31|Expreso del Este|El Expreso del Este tarda más de un día en recorrer los 1.300 km entre Ankara y Kars.
+tr-18|Arte ebru|En el ebru los colores flotan sobre agua espesada. Cada dibujo pasa al papel una sola vez.
+tr-26|Künefe de Hatay|El künefe se hace con queso fresco sin sal entre fideos de masa y se come caliente.
+tr-36|Valle de las Mariposas|Este valle cerca de Fethiye debe su nombre a la mariposa tigre que vive aquí. A la playa se suele llegar en barco.
+tr-49|Sığacık|La amurallada Sığacık pertenece a Seferihisar, primera «ciudad lenta» de Turquía desde 2009.
+tr-13|Kebab de Adana|En el kebab de Adana tradicional la carne se pica a mano con una hoja curva llamada zırh.
+tr-33|Balat|Balat, en el Cuerno de Oro, fue durante siglos uno de los barrios principales de la comunidad judía de Estambul.
+tr-39|Meseta de Ayder|Ayder está a unos 1.350 metros, al pie de los montes Kaçkar, y es conocida por sus aguas termales.
+tr-2|Torre de Gálata|Los genoveses levantaron la torre actual en 1348 como puesto de vigilancia de su colonia amurallada.
+tr-44|Alaçatı|Alaçatı es famosa por su viento tanto como por sus casas de piedra. Su bahía es ideal para el windsurf.
+tr-12|Casas de Safranbolu|Su nombre viene del azafrán que crece cerca. Sus casas otomanas son Patrimonio Mundial desde 1994.
+tr-37|Desayuno turco|La palabra «kahvaltı» viene de «bajo el café»: la comida que se toma antes del café.
+tr-34|Casas del río en Amasya|Detrás de las casas junto al Yeşilırmak están las tumbas de los reyes del Ponto, talladas en la roca.
+tr-17|Monasterio de Sümela|El monasterio se aferra a un acantilado unos 300 metros por encima del valle de Altındere.
+tr-21|Gran Bazar|Uno de los mercados cubiertos más antiguos y grandes del mundo, con más de 60 calles y miles de tiendas.
+tr-29|Isla de Cunda|Cunda, frente a Ayvalık, se llama oficialmente isla Alibey. Un puente la une a tierra.
+tr-35|Lavanda de Isparta|El pueblo de Kuyucak se visita en verano, cuando florece la lavanda, como «pueblo de la lavanda».
+tr-8|Antigua Éfeso|Se cree que la Biblioteca de Celso guardaba unos 12.000 rollos.
+tr-47|Danzas folclóricas turcas|Halay, horon, zeybek y bar: cada región tiene su baile y su traje.
+tr-14|Casas de piedra de Mardin|La caliza amarilla de Mardin sale blanda de la cantera, se talla bien y se endurece con el aire.
+tr-27|Mesetas de Trabzon|Muchas familias del mar Negro pasan el verano en las frescas mesetas, entre rododendros morados.
+tr-38|Beypazarı|Es conocida por sus casas de madera restauradas, sus galletas secas y su baklava casero de muchas capas.
+tr-4|Pamukkale|Sus terrazas blancas se forman cuando se endurece el carbonato cálcico que deja el agua termal.
+tr-42|Halfeti|En 2000 el embalse de Birecik cubrió parte de la vieja Halfeti. El minarete asoma del agua.
+tr-41|Yedigöller|Los «Siete Lagos» se formaron cuando los corrimientos de tierra cerraron el valle. Es parque nacional desde 1965.
+tr-19|Lago Van y Akdamar|El lago Van es el mayor lago de sosa del mundo. La iglesia de la isla es de 915–921.
+tr-40|Sagalassos|La Fuente Antonina de Sagalassos se volvió a levantar y hoy vuelve a correr el agua.
+tr-22|Uzungöl|Uzungöl se formó cuando unas rocas caídas cerraron el arroyo Haldizen.
+tr-48|Lago Bafa|Antes era un golfo del Egeo. La tierra que arrastró el Menderes lo separó del mar.
+tr-9|Campos de té de Rize|Turquía está entre los países que más té beben por persona. Gran parte crece cerca de Rize.
+tr-30|Ruinas de Ani|Ani, la «ciudad de las 1001 iglesias», es Patrimonio Mundial desde 2016.
+tr-20|Torre de la Doncella|En su islote frente a Salacak, la torre también sirvió de faro y de estación de cuarentena.
+tr-45|Hattusa|La capital de los hititas es Patrimonio Mundial desde 1986. La Puerta de los Leones es una de sus entradas.
+tr-10|Alfombras turcas|El nudo doble de las alfombras turcas debe su nombre a Gördes, en Manisa: el nudo ghiordes.
+tr-24|Lago Salda|Se estudian sus rocas blancas porque se parecen a minerales del cráter Jezero de Marte.
+tr-25|Aspendos|Del siglo II, es uno de los teatros romanos con el escenario mejor conservado.
+tr-43|Artesanía del cobre|El interior de las ollas de cobre se cubre de estaño para cocinar sin riesgo. Lo hace el kalaycı.
+tr-16|Göbeklitepe|Sus monumentos más antiguos son de hacia 9600 a. C., unos 6.000 años anteriores a Stonehenge.
+tr-28|Derviches giróvagos|La ceremonia Sema de los mevleví es Patrimonio Cultural Inmaterial de la Humanidad.
+tr-23|Anıtkabir|La construcción del mausoleo de Atatürk empezó en 1944 y terminó en 1953.
+tr-11|Monte Nemrut|El rey Antíoco I de Comagene mandó hacer las estatuas en el siglo I a. C. La cima supera los 2.100 metros.
+tr-46|Lago Tuz|Es el segundo lago más grande de Turquía. Unos seres diminutos amantes de la sal lo tiñen de rosa en verano.
+tr-32|Palacio de Ishak Pasha|El palacio sobre Doğubayazıt tardó casi un siglo en construirse y se terminó en 1784.
+tr-5|Azulejos de Iznik|Su famoso rojo coral nació en el siglo XVI. El color queda un poco en relieve.
+gr-3|Ensalada griega|La «horiatiki» no lleva lechuga: tomate, pepino, cebolla, aceitunas y una buena loncha de feta.
+gr-4|Cúpulas azules|Naxos es la mayor de las Cícladas.
+gr-2|Molino de Oia|Las casas de la isla se encalan de blanco: refleja el sol y mantiene fresco el interior.
+gr-44|Mula del puerto|Más de 500 escalones suben del puerto viejo a Fira. Antes del teleférico, las mulas llevaban la carga.
+gr-25|Iglesia de los Santos Apóstoles|Esta iglesia bizantina del Ágora Antigua tiene unos mil años.
+gr-13|Barca de pesca|El fino mármol de Paros, que deja pasar la luz, era muy apreciado. De él es la Venus de Milo.
+gr-10|Torre Blanca|Se construyó en el siglo XV, en época otomana, como parte de la muralla. Hoy es museo y símbolo de Tesalónica.
+gr-6|Monasterio de Rousanou|Meteora significa «suspendido en el aire». Sus seis monasterios siguen en uso.
+gr-14|Elafonisi|El tono rosado de la playa viene de las conchas trituradas en la arena.
+gr-9|Gato de isla|Los gatos de puertos y tabernas son parte de la vida diaria en las islas griegas.
+gr-1|Partenón|Sus columnas no son rectas del todo. Un ligero abombamiento las hace parecer perfectas de lejos.
+gr-23|Murallas de Rodas|Los Caballeros de San Juan las reforzaron. La ciudad medieval es Patrimonio Mundial desde 1988.
+gr-19|Calles de Monemvasia|Su nombre significa «única entrada». Solo una carretera llega desde tierra.
+gr-28|Liston|Sus arcadas son de principios del siglo XIX, cuando los franceses gobernaban la isla.
+gr-32|Mezquita Tzistarakis|En la plaza Monastiraki, es una mezquita otomana de 1759 que después fue museo.
+gr-33|Monasterio de Arkadi|La fachada de la iglesia se terminó en 1587, con rasgos renacentistas y barrocos.
+gr-35|Rocas de Meteora|Antes se subía a los monasterios por escalas de cuerda o en redes izadas con poleas.
+gr-29|Garganta de Vikos|Por su anchura, se considera una de las gargantas más profundas del mundo.
+gr-15|Templo de Poseidón|En una de las piedras de este templo frente al mar está grabado el nombre de lord Byron.
+gr-16|Cala de Cefalonia|Cefalonia es la mayor de las islas Jónicas. Sus laderas de pinos bajan a calas claras.
+gr-50|Iglesia de Cefalonia|El panel de iconos de las iglesias ortodoxas se llama iconostasio.
+gr-17|Delfos|Para los antiguos griegos era el centro del mundo. Tres columnas del Tholos se levantaron de nuevo en el siglo XX.
+gr-20|Evzones|Los zapatos con pompón de la guardia se llaman tsaruchia. Sus suelas llevan clavos de metal.
+gr-7|Pequeña Venecia|Los balcones cuelgan sobre el mar, y de ahí viene el nombre del barrio.
+gr-41|Salón del Trono|El trono de piedra de Cnosos se considera el más antiguo de Europa aún en su sitio.
+gr-49|Tejados de Monemvasia|El pueblo se esconde al lado del mar de una roca enorme, unida a tierra por un paso estrecho.
+gr-8|Cariátides|Seis estatuas de mujer sostienen el pórtico del Erecteion. Son copias: las originales están en museos.
+gr-47|Nauplia|Fue la primera capital de la Grecia moderna. En 1834 pasó a ser Atenas.
+gr-18|Teatro de Epidauro|Caben unas 14.000 personas. Su acústica es famosa: la voz llega hasta la última fila.
+gr-27|Máscara funeraria de oro|Las máscaras de oro halladas en las tumbas de Micenas tienen unos 3.500 años.
+gr-21|Palacio de Cnosos|Fue el mayor palacio minoico. Las columnas rojas son de la restauración de principios del siglo XX.
+gr-34|Museo de la Acrópolis|Por el suelo de cristal del museo, abierto en 2009, se ven restos de un barrio antiguo.
+gr-11|Atardecer en Oia|Oia está en la punta norte de la isla. Cada tarde la gente se reúne para ver ponerse el sol.
+gr-45|Arco de Galerio|Con unos 1.700 años, cuenta la victoria del emperador Galerio sobre los persas.
+gr-24|Hidra|En Hidra no hay coches particulares. Mulas y taxis acuáticos llevan la carga.
+gr-39|Palacio Achilleion|Se construyó en la década de 1890 para la emperatriz Isabel de Austria. Lleva el nombre de Aquiles.
+gr-31|León de Delos|Los naxios dedicaron los leones a Apolo en el siglo VII a. C. Fuera hay copias; los originales, en el museo.
+gr-26|Kavala|Aquí nació Mehmet Alí, fundador de su propia dinastía en Egipto.
+gr-37|Mistra|Constantino XI, último emperador bizantino, fue proclamado en Mistra en 1449.
+gr-43|Escaleras de Plaka|Al pie de la Acrópolis, Plaka es uno de los barrios más viejos de Atenas, el «barrio de los dioses».
+gr-40|Olimpia|Aquí se celebraban los Juegos antiguos. La llama olímpica todavía se enciende aquí con luz solar.
+gr-30|Puerto de Simi|La isla se enriqueció con las esponjas y los barcos. Sus casas de colores son sobre todo del siglo XIX.
+gr-48|Molino de Miconos|El viento constante de las Cícladas movió estos molinos de trigo durante siglos.
+gr-22|Disco de Festo|Aún no se sabe con certeza qué dicen los signos estampados en la arcilla.
+gr-46|Estoa de Átalo|El rey Átalo II de Pérgamo regaló esta galería a Atenas. Se reconstruyó en los años 50.
+gr-36|Skopelos|Muchas escenas de «Mamma Mia!» se rodaron en Skopelos.
+gr-5|Faro de La Canea|El primer faro lo hicieron los venecianos. Su forma actual es del siglo XIX.
+gr-38|Monte Licabeto|Con unos 277 metros, es el punto más alto del centro de Atenas. Un funicular sube a la cima.
+gr-42|Puerto de Adamas|La famosa Venus de Milo del Louvre se encontró en esta isla en 1820.
+gr-12|Templo de Hefesto|En el Ágora Antigua, es uno de los templos mejor conservados de Grecia.
+d-1|Faroles de Kioto|Kioto fue la capital de Japón durante más de mil años.
+d-2|Canales de Venecia|Venecia se levanta sobre más de cien islotes unidos por más de 400 puentes.
+d-3|Santorini|Su forma de media luna es lo que quedó de un cráter hundido tras una gran erupción.
+d-4|Mosaicos de Marrakech|En los mosaicos «zellige» cada pieza se talla a mano con cincel.
+d-5|Jaipur|Las cientos de ventanitas del Hawa Mahal dejaban a las damas ver la calle sin ser vistas.
+d-6|Lofoten|Está al norte del Círculo Polar: auroras en invierno y sol de medianoche en verano.
+d-7|Mercado de especias|El famoso bazar Jan el-Jalili de El Cairo se remonta al siglo XIV.
+d-8|París|La Torre Eiffel, abierta en 1889, solo iba a durar 20 años.
+d-9|Lauterbrunnen|El valle tiene 72 cascadas. La Staubbach, junto al pueblo, cae casi 300 metros.
+d-10|Ámsterdam|El anillo de canales del siglo XVII es Patrimonio Mundial desde 2010.
+d-11|Hoi An|Este antiguo puerto se ilumina con faroles las noches de luna llena.
+d-12|Escalera Selarón|El artista Jorge Selarón la cubrió con azulejos de más de 60 países.
+d-13|Pueblo de agua|En el delta del Yangtsé los canales hacen de calles y los puentes de piedra, de esquinas.
+d-14|Sevilla|La Plaza de España se construyó para la Exposición Iberoamericana de 1929.
+d-15|Oporto|Los barcos «rabelo» llevaban barriles de vino del valle del Duero a Oporto.
+d-16|Mercado navideño|Los mercados navideños alemanes vienen de la Edad Media. El de Dresde existe desde 1434.
+d-17|Oaxaca|Los alebrijes, animales fantásticos de colores, se tallan en madera en Oaxaca.
+d-18|Bali|Las puertas «candi bentar», como partidas en dos, marcan la entrada de los templos balineses.
+d-19|Machu Picchu|Esta ciudad inca del siglo XV está a unos 2.430 metros.
+d-20|Seúl|El palacio Gyeongbokgung se construyó en 1395, al inicio de la dinastía Joseon.
+d-21|Frailecillos|Más de la mitad de los frailecillos atlánticos del mundo cría en Islandia.
+d-22|Manada de cebras|Las rayas de cada cebra son únicas, como una huella dactilar.
+d-23|Mercado flotante|Los vendedores ofrecen fruta, flores y comida desde sus barcas.
+d-24|Viena|La cultura de los cafés vieneses es patrimonio inmaterial de Austria.
+d-25|Praga|Su reloj astronómico es de 1410 y uno de los más antiguos que aún funcionan.
+d-26|Petra|Los nabateos tallaron la fachada del Tesoro en la roca hace unos dos mil años.
+d-27|Arrecife de coral|La Gran Barrera de Coral mide más de 2.300 km: es la mayor del mundo.
+d-28|Lago Moraine|El turquesa viene del finísimo polvo de roca de los glaciares, que dispersa la luz.
+d-29|La Boca|Se cuenta que sus casas se pintaron con la pintura que sobraba de los barcos.
+d-30|Bo-Kaap|Al pie de la Montaña de la Mesa, es conocido por sus casas de colores y calles empedradas.
+taj-10|Taj Mahal|Sha Jahan lo mandó construir para su esposa Mumtaz Mahal. Se terminó en el siglo XVII.
+angkor-6|Templo Bayon|Más de doscientos rostros de piedra miran desde las torres del Bayon.
+wall-10|Gran Muralla China|No es un solo muro, sino muchos, construidos en épocas distintas.
+tower-10|Puente de la Torre|Abierto en 1894, su calzada se levanta para dejar pasar los barcos grandes.
+bigben-0|Big Ben|En realidad, Big Ben es el nombre de la gran campana, no de la torre.
+bigben-2|Palacio de Westminster|El Parlamento británico se reúne en este palacio junto al Támesis.
+neus-2|Castillo de Neuschwanstein|El castillo de Luis II, del siglo XIX, inspiró los castillos de Disney.
+colos-0|Coliseo|El gran anfiteatro de Roma se abrió en el año 80 y acogía a decenas de miles de personas.
+sagr-2|Sagrada Família|Las obras de la basílica de Gaudí empezaron en 1882.
+golden-3|Puente Golden Gate|Su color se llama «naranja internacional» y se ve bien entre la niebla.
+nyc-1|Puente de Brooklyn|Cuando se abrió en 1883 era el puente colgante más largo del mundo.
+canyon-5|Gran Cañón|El río Colorado lo excavó en millones de años, hasta 1.800 metros de profundidad.
+niagara-9|Cataratas del Niágara|Entre Canadá y Estados Unidos, son tres cascadas distintas.
+sydney-5|Ópera de Sídney|Más de un millón de azulejos cubren el techo y la lluvia los limpia.
+sydney-4|Puerto de Sídney|Uno de los mayores puertos naturales del mundo, con cientos de kilómetros de orilla.
+uluru-3|Uluru|Es sagrado para el pueblo anangu. Desde 2019 está prohibido escalarlo.
+milford-2|Milford Sound|Uno de los lugares más lluviosos de la Tierra. Con la lluvia brotan cientos de cascadas.
+fushimi-9|Fushimi Inari|Miles de puertas rojas cubren el camino al monte. Cada una es regalo de un donante.
+fushimi-5|Torii flotante|Con la marea alta la puerta parece flotar en el mar.
+chichen-1|Pirámide de Kukulcán|Los escalones de sus cuatro lados y la plataforma suman 365, los días del año.
+chichen-4|Relieves mayas|Los mayas adornaban fachadas con máscaras narigudas del dios de la lluvia, Chaac.
+moai-0|Moáis|Hay casi 900 moáis en la isla, la mayoría tallados con la roca de un mismo cráter.
+iguazu-5|Cataratas del Iguazú|Entre Brasil y Argentina caen unas 275 cascadas, una junto a otra.
+iguazu-1|Tucán|Su enorme pico es ligero y también le sirve para regular el calor.
+cristo-6|Cristo Redentor|Terminada en 1931, la estatua mide 30 metros sin la base.
+table-10|Montaña de la Mesa|Las nubes suelen cubrir su cima plana. La gente lo llama «el mantel».
+vicfalls-9|Cataratas Victoria|Su nombre local, Mosi-oa-Tunya, significa «el humo que truena».
+masai-6|Jirafa|Tiene siete vértebras en el cuello, como nosotros, pero muy largas.
+giza-7|Esfinges con cabeza de carnero|Filas de esfinges guardan los dos lados del camino al templo de Karnak.
+stone-3|Stonehenge|El círculo tiene unos 4.500 años y se alinea con el amanecer del solsticio de verano.
+edin-8|Castillo de Edimburgo|Se alza sobre la roca dura de un volcán extinto.
+moher-6|Acantilados de Moher|Caen en picado al Atlántico y superan los 200 metros.
+brugge-1|Canales de Brujas|Fue un gran puerto comercial medieval. Su centro es Patrimonio Mundial.
+nyhavn-6|Nyhavn|El cuentista Andersen vivió en varias casas de este canal.
+sthlm-1|Estocolmo helado|La ciudad ocupa catorce islas unidas por más de cincuenta puentes.
+sthlm-4|Prästgatan|La «calle de los sacerdotes» seguía la muralla de Gamla Stan, el casco viejo.
+tallinn-2|Viejo Tallin|Su casco antiguo es de los medievales mejor conservados del norte de Europa.
+basil-2|Catedral de San Basilio|No hay dos cúpulas iguales en esta catedral del siglo XVI.
+buda-2|Parlamento de Hungría|El edificio junto al Danubio tiene 691 salas y unos 20 km de escaleras.
+dubro-0|Tejados de Dubrovnik|Se puede caminar unos dos kilómetros sobre sus murallas.
+dubro-8|Puerto de Dubrovnik|La «perla del Adriático» fue una república marítima independiente en la Edad Media.
+bled-2|Lago Bled|A la isla se llega en barcas de remos llamadas pletna.
+hall-0|Hallstatt|La mina de sal junto al pueblo se usa desde hace más de 3.000 años.
+cinque-8|Vernazza|Cinque Terre significa «cinco tierras»: cinco pueblos pesqueros en la ladera.
+cinque-5|Casas de Vernazza|Dicen que los pescadores pintaban sus casas de colores para verlas desde el mar.
+firenze-2|Ponte Vecchio|Hay orfebres en este puente desde el siglo XVI.
+pisa-2|Torre de Pisa|Empezó a inclinarse durante la obra por el suelo blando.
+mont-7|Mont-Saint-Michel|Con la marea alta, el monte de la abadía vuelve a ser una isla.
+alham-2|Jardín del Generalife|En los jardines andalusíes el agua corría por canales para refrescar y por su sonido.
+alham-1|Alhambra|Alhambra significa «la roja» en árabe. Fue el palacio de los sultanes nazaríes.
+lisbon-5|Tranvía 28|Los tranvías amarillos suben por las cuestas de Lisboa desde los años 30.
+sintra-0|Palacio da Pena|Este palacio del siglo XIX parece un castillo de cuento sobre una colina con niebla.
+matter-7|Cervino|Su cima de 4.478 metros se alcanzó por primera vez en 1865.
+geir-2|Fiordo de Geiranger|Tallado por glaciares, es Patrimonio Mundial por sus laderas y cascadas.
+skoga-5|Gullfoss|Significa «cascada dorada». El agua cae en dos saltos a una grieta estrecha.
+skoga-6|Seljalandsfoss|Un sendero pasa por detrás de esta cascada de 60 metros.
+lofot-1|Lofoten|Las islas están al norte del Círculo Polar. En verano el sol no se pone durante semanas.
+isle-11|Castillo Eilean Donan|Destruido en 1719, se reconstruyó a principios del siglo XX.
+marina-2|Superárboles|Estos gigantes de 25 a 50 metros están cubiertos de plantas. Algunos dan energía solar.
+petronas-8|Torres Petronas|Un puente de dos pisos une las torres gemelas en las plantas 41 y 42.
+bagan-6|Templos de Bagan|En la llanura siguen en pie más de 2.000 templos y pagodas.
+nepal-3|Puerta Dorada|Esta puerta del siglo XVIII muestra a la diosa Taleju.
+potala-5|Palacio de Potala|A más de 3.600 metros, es uno de los palacios más altos del mundo.
+halong-8|Bahía de Ha Long|Significa «dragón que desciende». Tiene más de 1.600 islas de caliza.
+halong-4|Pueblo pesquero flotante|En la bahía hubo pueblos con casas, escuela y tienda flotantes.
+watarun-8|Wat Arun|La torre del «Templo del Amanecer» está cubierta de porcelana y conchas.
+watarun-5|Guardián del templo|Las figuras doradas del Gran Palacio son seres medio humanos, medio animales de la leyenda tailandesa.
+amritsar-10|Templo Dorado|El templo más sagrado de los sijs da comida gratis a decenas de miles de personas al día.
+hk-2|Puerto Victoria|Hong Kong es la ciudad con más rascacielos del mundo.
+fcity-2|Ciudad Prohibida|En unos quinientos años vivieron aquí 24 emperadores. Tiene 980 edificios.
+guilin-10|Yangshuo|Sus colinas de caliza junto al río son un motivo famoso de la pintura china.
+havana-3|Coche clásico|Por las calles de Cuba aún circulan coches estadounidenses de los años 50.
+carta-4|Cartagena|Esta ciudad amurallada del Caribe, de balcones de colores, es Patrimonio Mundial.
+yosem-3|El Capitán|Esta pared de granito de 900 metros es el sueño de los escaladores.
+yosem-8|Cascada de Yosemite|Cae 739 metros en tres saltos y puede secarse a finales de verano.
+monval-2|Monument Valley|Sus torres de roca roja en tierra navajo salen en muchas películas del Oeste.
+yellow-2|Gran Fuente Prismática|Los anillos de color son microbios que viven a distintas temperaturas.
+plitv-9|Lagos de Plitvice|Dieciséis lagos caen unos en otros por diques naturales de travertino.
+plitv-4|Cascadas de Plitvice|La cal del agua se posa en el musgo y eleva los diques un poco cada año.
+tulip-1|Keukenhof|Cada otoño se plantan unos siete millones de bulbos en el parque.
+seh6-10|Plaza de San Pedro|El Vaticano es el país más pequeño del mundo.
+baobab-8|Baobabs|Guardan miles de litros de agua en sus gruesos troncos.
+cappa-4|Calzada del Gigante|Unas 40.000 columnas de basalto nacieron al agrietarse la lava que se enfriaba.
+tur1-9|Arcos pintados|Estrellas doradas y colores vivos decoran esta capilla del siglo XIII.
+tur18-9|Torre de libros|La torre de cristal en el centro de la biblioteca guarda los libros de Jorge III.
+tur7-9|Medusas|Las medusas no tienen cerebro, corazón ni huesos.
+tur17-3|Noria|La primera gran noria se hizo para la feria mundial de Chicago de 1893.
+tur3-8|Techo de la torre|Estas bóvedas de abanico son la firma del gótico inglés.
+tur5-1|Macarons|Se hacen con harina de almendra y claras montadas.
+tur8-4|Pavo real|Su brillo no es pigmento: son estructuras diminutas que dividen la luz.
+tur6-5|Carrusel|El carrusel nació de los ejercicios a caballo de los caballeros.
+tur4-2|Escalera de caracol|Esta escalera de mármol de cinco pisos no tiene poste central. Los peldaños salen de la pared.
+tur12-1|Peces payaso|Una capa protege al pez de las picaduras de la anémona.
+tur15-5|Lápices de colores|El lápiz no lleva plomo: su mina es de grafito y arcilla.
+tur14-3|Mariposa monarca|Viaja miles de kilómetros para pasar el invierno.
+lofot-0|Anémona de mar|Parece una flor, pero es un animal que caza con sus tentáculos.
+tur4-4|Peldaños de piedra|Desde arriba dibujan una espiral que recuerda a la proporción áurea.
+tur13-4|Tienda de dulces|Durante siglos los dulces se vendieron en farmacias, como medicina.
+tur16-9|Locomotora de vapor|Se clasifican por la disposición de sus ruedas. Esta es una 2-8-0.
+winA0-5|Chalé nevado|El pueblo es conocido por su festival invernal de globos.
+winA2-3|Zermatt|Aquí están prohibidos los coches de gasolina. Circulan vehículos eléctricos.
+winA2-5|Trineo de perros|A los perros de trineo les encanta correr incluso a treinta bajo cero.
+winB1-8|Pinos nevados|Su forma de cono ayuda a que la nieve resbale.
+winB0-9|Búho nival|A diferencia de muchos búhos, también caza de día.
+win4-5|Bosque de invierno|Tres cuartas partes de Finlandia son bosque.
+jap1-8|Cerezos en Gion|Florecen solo una o dos semanas. Contemplarlos se llama hanami.
+jap1-7|Cerezo de noche|Ver los cerezos iluminados de noche también tiene nombre: yozakura.
+jap3-8|Monte Fuji|Con 3.776 metros, es la montaña más alta de Japón. Delante pasa el tren bala.
+jap5-6|Pabellón Dorado|Los dos pisos altos del Kinkaku-ji están cubiertos de pan de oro.
+jap4-5|Camino de bambú|Algunos bambúes crecen casi un metro al día.
+jap2-5|Castillo de Osaka|El parque que lo rodea tiene unos 3.000 cerezos.
+med1-0|Catedral de Amalfi|Se llega por una gran escalinata de 62 peldaños.
+med2-6|Portofino|Este pequeño puerto toma su nombre del latín «puerto del delfín».
+med3-0|Villefranche|La bahía es uno de los puertos naturales más profundos del Mediterráneo.
+med6-5|Campos de lavanda|En Provenza la lavanda florece de finales de junio a agosto.
+med4-1|La Valeta|Es la capital más pequeña de la Unión Europea.
+med8-8|Calanques|Una calanque es una cala estrecha y profunda tallada en la caliza.
+autA0-1|Lluvia de hojas|Las hojas ya llevan su amarillo. Al irse el verde, aparece.
+autA0-2|Árbol rojo|El parque lleva el nombre de un gran palacio de cristal que ardió en 1936.
+autA0-9|Otoño en el parque|Cerca de la mitad de Londres es verde y agua.
+autB1-8|Parque Sanssouci|El nombre del palacio de verano de Federico II significa «sin preocupaciones».
+aut1-4|Prado con niebla|La niebla de otoño nace en el aire húmedo sobre el suelo que se enfría.
+autA1-4|Bosque de Chenonceau|El castillo de Chenonceau cruza el río Cher como un puente.
+fes2-0|Carnaval de Venecia|Las máscaras permitían que ricos y pobres se divirtieran juntos.
+fes6-2|Festival de globos|En Bristol despegan más de cien globos a la vez.
+fes7-4|Festival de cometas|En China hay cometas desde hace más de 2.000 años.
+fes5-3|Día de Muertos|A principios de noviembre las familias recuerdan a los suyos con colores, flores y dulces.
+fes9-3|Gion Matsuri|Esta fiesta de todo julio se remonta al siglo IX.
+fes8-2|Diwali|En la fiesta de las luces se decoran las casas con dibujos rangoli de flores y polvos de colores.
+aurX0-3|Remolino de luz|Las luces nacen cuando partículas del sol chocan con gases de la atmósfera.
+aurX0-10|Aurora en Höfn|El verde viene del oxígeno, a unos 100 kilómetros de altura.
+aurX0-6|Bajo las estrellas|En verano también hay auroras, pero el cielo está demasiado claro.
+aurX1-0|Noche de invierno en Trysil|Trysil es la mayor estación de esquí de Noruega.
+aurX2-7|Noches de Alaska|La zona de Fairbanks es de los mejores lugares del mundo para ver auroras.
+aurX1-5|Noche en la orilla|En el polo sur ocurre lo mismo: allí se llama aurora austral.
+new3-7|Mercado navideño de Tallin|Se cuenta que en 1441 hubo un árbol de Navidad en la plaza de Tallin.
+new1-9|Árbol de Rockefeller|Cada año lo adornan decenas de miles de luces de colores.
+new2-8|Arcos de luz|Las luces navideñas de Londres empezaron en Regent Street en 1954.
+new4-8|Taipei 101|En Año Nuevo los fuegos salen directamente de las plantas de la torre.
+new3-9|Mercado navideño de Goslar|Es famoso por el bosque de abetos de verdad que montan dentro.
+new7-8|Regent Street|Su elegante curva se diseñó en el siglo XIX.
+doga4-9|Lago Esmeralda|Su color viene del polvo de roca finísimo de los glaciares.
+doga1-7|Bosque de secuoyas|Las secuoyas costeras son los árboles más altos del mundo: pasan de 100 metros.
+doga2-1|Cascada de invernadero|El agua parece seda porque la foto es de larga exposición.
+doga4-4|Reflejo en el lago|Cuando cesa el viento, el lago es un espejo del cielo.
+doga5-1|Dunas rosadas|Su color viene de la arenisca navajo gastada por el viento.
+doga6-8|Vía Láctea|Todas las estrellas que ves a simple vista están en la Vía Láctea.
+doga7-7|Camino rural|Las flores silvestres alimentan a las abejas toda la temporada.
+doga9-0|Aguas turquesa|Maldivas es el país con menor altitud media.
+seh1-6|Noches de Tokio|El Gran Tokio es una de las zonas urbanas más pobladas del mundo.
+seh2-5|Pudong|Antes de 1990 era casi todo campo.
+seh3-1|Chicago|El considerado primer rascacielos del mundo se levantó aquí en 1885.
+seh4-9|Junto al canal|En Ámsterdam hay más bicicletas que habitantes.
+seh5-9|Toronto|La Torre CN, de 553 metros, fue muchos años la más alta del mundo.
+seh7-6|Damas Pintadas|Estas casas de madera de estilo victoriano son de la década de 1890.
+seh9-3|Marina Bay|Singapur es a la vez ciudad, isla y país.
+seh9-6|Casas-tienda|Tienda abajo y vivienda arriba: son un símbolo del viejo Singapur.
+mim1-1|Biblioteca Trinity|La Sala Larga, de 65 metros, guarda casi 200.000 libros antiguos.
+mim1-0|Biblioteca del Congreso|Es una de las mayores bibliotecas del mundo.
+mim3-4|Museo de Arte de Milwaukee|Las alas del techo de Calatrava se abren y se cierran durante el día.
+mim4-6|Notre-Dame|Tras el incendio de 2019, la catedral reabrió en diciembre de 2024.
+pantheon-6|Panteón|Su cúpula es la mayor del mundo de hormigón sin armar.
+bath-0|Abadía de Bath|En su fachada hay ángeles que suben al cielo por escaleras.
+mim9-7|Molinos de viento|Además de moler grano, serraban madera y hacían pintura y aceite.
+mim10-7|Colmar|Por sus casas de entramado, este barrio se llama «Pequeña Venecia».
+hay1-10|Zorro rojo|Puede oír un ratón bajo la nieve y saltar sobre él.
+hay2-4|Búho nival|Los búhos no mueven los ojos, por eso giran tanto la cabeza.
+hay3-6|Tigre de Sumatra|Es el tigre más pequeño que existe. Quedan unos pocos cientos en libertad.
+hay7-3|Elefantes africanos|Se llaman a kilómetros con sonidos que no podemos oír.
+hay8-3|Tortuga marina|Las hembras vuelven a la playa donde nacieron para poner huevos.
+hay9-4|Perico rey|Los machos tienen la cabeza roja y las hembras, verde.
+hay10-4|Flamencos|Su rosa viene de los pequeños crustáceos que comen.
+hay11-1|Panda rojo|No es pariente cercano del panda gigante: es el único de su familia.
+cic1-3|Girasol|Los girasoles jóvenes siguen al sol todo el día.
+cic2-4|Campo de tulipanes|Los tulipanes llegaron a Holanda desde tierras otomanas en el siglo XVI.
+cic3-5|Rosa con rocío|Los fósiles de rosa más antiguos tienen millones de años.
+cic4-3|Nenúfares|Monet pintó unos 250 cuadros de nenúfares en sus últimos treinta años.
+cic5-9|Dalia|La dalia es la flor nacional de México.
+cic7-1|Orquídea morada|Con más de veinte mil especies, es una de las mayores familias de plantas con flor.
+cic8-3|Hortensia|Algunas cambian con el suelo: azules si es ácido, rosas si es calizo.
+cic10-10|Peonía|Bien cuidada, vive más de cincuenta años en el mismo sitio.
+san2-2|Salamandra de mosaico|Gaudí hizo famoso el mosaico de azulejos rotos: el trencadís.
+san3-7|Bodegón con tulipanes|Entonces un bulbo raro podía costar lo mismo que una casa.
+san5-9|Kilim|Cada motivo significa algo: el cuerno de carnero, fuerza; el ojo, protección.
+san9-7|Matrioskas|El primer juego se hizo en la década de 1890 y tenía ocho muñecas.
+san9-6|Origami|Esta esfera se hace con piezas iguales que encajan, sin pegamento.
+san10-3|Mandala de arena|Los monjes trabajan días con arena de colores y al acabar barren el dibujo.
+san6-7|Pinceles|El tubo de pintura facilitó pintar al aire libre.
+autB2-7|Faroles de seda|Los de Hoi An son de seda sobre un armazón de bambú.
+eiffel-2|Torre Eiffel|El hierro se dilata con el calor: en verano crece unos centímetros.
+notred-9|Notre-Dame|Perdió el tejado y la aguja en 2019 y reabrió restaurada a finales de 2024.
+sacre-0|Sacré-Cœur|Con la lluvia su piedra suelta una capa blanca, por eso sigue tan clara.
+arcde-0|Arco del Triunfo|En la plaza que lo rodea se unen doce avenidas.
+versai-8|Galería de los Espejos|En Versalles, 357 espejos reflejan la luz de las ventanas.
+orsay-4|Reloj de Orsay|El Museo de Orsay fue una estación de tren. El gran reloj es de entonces.
+chenon-9|Castillo de Chambord|En su escalera de doble hélice, quienes suben nunca se cruzan con quienes bajan.
+carcas-9|Murallas de Carcasona|Dos anillos de muralla con 52 torres rodean la ciudad.
+colmar-5|Pequeña Venecia|El canal entre casas de entramado dio nombre al barrio.
+annecy-4|Canales de Annecy|Su lago se considera uno de los más limpios de Europa.
+brand-0|Puerta de Brandeburgo|En los años del Muro estuvo cerrada entre dos Berlines. Hoy es símbolo de unidad.
+koln-4|Catedral de Colonia|Se empezó en 1248 y no se terminó hasta 1880.
+rothen-0|Rothenburg|Su muralla medieval sigue en pie y se puede recorrer por arriba.
+hamburg-5|Speicherstadt|El mayor barrio histórico de almacenes del mundo se apoya en pilotes sobre el agua.
+eltz-0|Castillo de Eltz|Es de la misma familia desde hace más de 800 años y nunca fue destruido.
+trevi-7|Fontana de Trevi|Cada día caen miles de euros al agua. El dinero va a obras benéficas.
+burano-9|Burano|Los colores no son al azar: el ayuntamiento dice cuáles se pueden usar.
+duomo-7|Catedral de Milán|Más de tres mil estatuas adornan el exterior.
+fduomo-2|Cúpula de Brunelleschi|Es la mayor cúpula de ladrillo del mundo. Se terminó en 1436.
+matera-2|Matera|Los «Sassi» son casas excavadas en la roca, habitadas desde hace milenios.
+siena-10|Piazza del Campo|Dos veces cada verano se corre aquí el Palio, a caballo y sin silla.
+pompei-5|Pompeya|El Vesubio la cubrió de ceniza en el año 79. Aún se ven las huellas de los carros.
+dolom-5|Tres Cimas|La roca de los Dolomitas viene de arrecifes de coral de un mar antiquísimo.
+guell-4|Park Güell|Iba a ser una urbanización de lujo. Como no se vendían las casas, se abrió a todos.
+toledo-6|Alcázar de Segovia|Se alza como la proa de un barco sobre la roca donde se unen dos ríos.
+valenc-6|L’Hemisfèric|Con forma de ojo gigante, es el cine y planetario de la Ciudad de las Artes y las Ciencias.
+belem-7|Torre de Belém|Se construyó en el siglo XVI para proteger la desembocadura del Tajo.
+belem-3|Monasterio de los Jerónimos|Su piedra tallada muestra cuerdas, anclas y seres del mar.
+algarve-6|Ponta da Piedade|Las olas tallaron arcos, cuevas y columnas en las rocas doradas.
+kinder-5|Kinderdijk|Durante siglos, 19 molinos bombearon agua para secar tierras bajo el nivel del mar.
+rotter-0|Casas Cubo|Cada casa es un cubo inclinado sobre una esquina. Dentro vive gente.
+grandpl-2|Alfombra de flores|Cada dos años, en agosto, cientos de miles de begonias cubren la Grand-Place.
+etretat-3|Étretat|Claude Monet pintó muchas veces esta playa y sus acantilados blancos.
+prag-1|Castillo de Praga|Es uno de los mayores castillos antiguos del mundo.
+krumlov-5|Český Krumlov|El río Moldava rodea casi por completo el casco antiguo.
+luzern-4|Puente de la Capilla|Del siglo XIV, es el puente de madera cubierto más antiguo de Europa.
+genev-2|Castillo de Chillon|Está sobre una roca del lago Lemán. Lord Byron le dedicó un poema.
+wroc-2|Ayuntamiento de Wrocław|Por sus calles hay cientos de pequeños enanos de bronce.
+vien-10|Palacio de Schönbrunn|En sus jardines está el zoo más antiguo del mundo, de 1752.
+vilni-6|Castillo de Trakai|Está en una isla en medio de un lago, unida por puentes de madera.
+fisher-3|Bastión de los Pescadores|Sus siete torres representan a las siete tribus húngaras que llegaron en el siglo IX.
+ljub-8|Liubliana|Su símbolo es el dragón. Cuatro dragones vigilan uno de sus puentes.
+kotor-6|Kotor|Sus murallas trepan por la montaña. Más de mil trescientos escalones llevan arriba.
+kotor-8|Sveti Stefan|Una estrecha franja de arena une este viejo pueblo pesquero con tierra.
+bran-0|Castillo de Bran|Lo llaman «castillo de Drácula», pero el autor de Drácula nunca lo vio.
+bran-2|Castillo de Peleș|Fue de los primeros castillos de Europa con electricidad desde el principio.
+sofia-7|Monasterio de Rila|El mayor monasterio de Bulgaria, con origen en el siglo X.
+sheik-3|Fuentes de Peterhof|Ninguna usa bombas: el agua baja de estanques más altos.
+bergen-2|Bryggen|Estas casas de mercaderes ardieron muchas veces y siempre se reconstruyeron igual.
+trolt-9|Preikestolen|Significa «roca del púlpito». Su cima plana está a 604 metros sobre el fiordo.
+jokul-2|Hallgrímskirkja|Su fachada escalonada imita las columnas de basalto de la lava al enfriarse.
+jokul-5|Strokkur|Cada pocos minutos el géiser lanza agua caliente a 15–20 metros.
+oxford-3|Radcliffe Camera|«Camera» significa «sala» en latín. Hoy es una sala de lectura.
+durdle-3|Durdle Door|Las rocas de esta costa cuentan 185 millones de años de historia.
+petra-2|Ad Deir|Unos 800 escalones en la roca llevan a esta enorme fachada, «el Monasterio».
+heidel-3|Castillo de Heidelberg|El barril gigante de su bodega admite unos 220.000 litros de vino.
+bath-11|Termas romanas|Del manantial brota más de un millón de litros de agua caliente al día.
+samark-2|Kalta Minor|El minarete quedó sin acabar en 1855. Habría sido el más alto de la región.
+samark-4|Cúpula azul|Bujará, en la Ruta de la Seda, lleva más de dos mil años habitada.
+fesm-4|Aït Ben Hadu|Este pueblo de adobe sale en muchas películas, como «Gladiator».
+cordob-1|Mezquita Kutubía|Su minarete del siglo XII fue modelo de la Giralda de Sevilla.
+sahara-10|Caravana del desierto|El Sáhara es el mayor desierto cálido del mundo, casi como China.
+tunis-1|Sidi Bou Said|Paredes blancas, puertas y ventanas azules: la norma rige desde 1915.
+sphinx-4|Pirámide de Kefrén|La parte lisa de arriba queda de la caliza que cubría toda la pirámide.
+abusim-0|Quiosco de Trajano|Para salvarlo de la presa, se trasladó piedra a piedra a la isla vecina.
+maurit-9|Isla de granito|Las islas principales de Seychelles son de granito, algo raro en pleno océano.
+hawam-8|Fuerte Amber|En su Palacio de los Espejos, una sola vela brilla en miles de espejitos.
+udaip-10|Ciudad azul|Cientos de casas del casco viejo son azules: por eso Jodhpur es la «Ciudad Azul».
+sigir-0|Sigiriya|Sobre la roca hubo un palacio del siglo V. Se entraba entre garras de león gigantes.
+gatewa-3|Fuerte de Agra|Desde aquí se ve el Taj Mahal. Sha Jahan pasó en él sus últimos años.
+kathm-7|Barcas del lago Phewa|En días claros las cumbres del Annapurna se reflejan en el lago.
+bhutan-9|Nido del Tigre|El monasterio se aferra a un precipicio unos 900 metros sobre el valle.
+bangk-4|Ayutthaya|Durante cuatrocientos años fue la capital del reino de Siam.
+phiphi-3|Phi Phi Leh|El motor de las barcas «de cola larga» mueve una hélice al final de un eje largo.
+phiphi-7|Playa Railay|Los acantilados cierran el paso por tierra: solo se llega en barco.
+borob-6|Borobudur|El mayor templo budista del mundo tiene casi dos millones de bloques de piedra.
+manil-7|Boracay|En 2018 la isla cerró seis meses para que se recuperara la naturaleza.
+batu-3|Cuevas de Batu|272 escalones suben al templo. La estatua dorada mide 42 metros.
+shang-4|Noche de Shanghái|La Torre Perla Oriental mide 468 metros. El río Huangpu divide la ciudad.
+zhang-8|Zhangjiajie|Sus miles de pilares de arenisca recuerdan a las montañas de «Avatar».
+temph-1|Templo del Cielo|La sala de oración es de madera y se construyó sin un solo clavo.
+seoul-8|Pabellón Gyeonghoeru|En este pabellón en medio del estanque los reyes daban banquetes.
+kinka-2|Kiyomizu-dera|Significa «agua clara» y viene de una pequeña cascada.
+osaka-3|Castillo de Himeji|Por sus muros blancos lo llaman «castillo de la garza blanca».
+osaka-10|Castillo de Matsumoto|Por sus muros negros lo llaman «castillo del cuervo». Su torre es de finales del siglo XVI.
+nara-6|Ciervos de Nara|Más de mil ciervos andan sueltos. Algunos se inclinan para pedir galletas.
+tokyo-3|Tokyo Skytree|Con 634 metros, es la torre más alta del mundo.
+sevil-5|Alcázar de Sevilla|Es uno de los palacios reales más antiguos de Europa aún en uso.
+vegas-9|Letrero de Las Vegas|Su diseñadora vio el letrero de 1959 como un regalo y nunca registró los derechos.
+antelo-6|Curva de la Herradura|El Colorado da aquí una vuelta casi completa en la roca.
+liberty-4|Estatua de la Libertad|Es de cobre. Al principio era marrón y con el tiempo se volvió verde.
+bryce-9|Cañón Bryce|Sus pilares, los hoodoos, los forma el agua que se hiela y deshiela en las grietas.
+seattl-0|Aguja Espacial|Se construyó en unos 400 días para la Exposición Universal de 1962.
+alcat-9|Damas Pintadas|Estas casas victorianas de la década de 1890 resistieron el terremoto de 1906.
+griff-10|Muelle de Santa Mónica|La famosa Ruta 66 termina simbólicamente en este muelle.
+crater-3|Lago del Cráter|El más profundo de Estados Unidos: lluvia y nieve llenaron un volcán hundido.
+quebec-9|Château Frontenac|Parece un castillo, pero siempre ha sido hotel. Abrió en 1893.
+toront-9|Torre CN|Con 553 metros fue más de treinta años la torre más alta del mundo.
+peggy-5|Faro de Peggy’s Cove|Se alza sobre enormes rocas de granito pulidas por los glaciares.
+guana-3|Guanajuato|Parte del tráfico va por túneles en el antiguo cauce del río.
+tulum-9|Tulum|Es una de las pocas ciudades amuralladas que los mayas hicieron junto al mar.
+tulum-5|Palacio de Palenque|Gran parte de esta ciudad maya de la selva sigue bajo tierra.
+costar-4|Volcán Arenal|Es un cono casi perfecto que lanzó lava a menudo hasta 2010.
+uyuni-0|Cactus de Uyuni|Una isla en el mayor salar del mundo está cubierta de cactus gigantes.
+galap-3|Tortuga gigante|Vive más de cien años y puede pasar casi uno sin comer.
+galap-2|Iguana terrestre|Come hasta cactus con espinas, y de ellos saca casi toda su agua.
+antig-4|Lago de Atitlán|Llena el hueco de una gran erupción. Lo rodean tres volcanes.
+salvad-7|Pelourinho|Salvador fue la primera capital de Brasil.
+peritm-5|Glaciar Perito Moreno|Su frente se alza unos 70 metros sobre el agua y suelta grandes bloques.
+ushuai-9|Faro Les Éclaireurs|Este faro del extremo sur suele estar rodeado de cormoranes y leones marinos.
+ushuai-10|Icebergs|Unas nueve décimas partes de un iceberg están bajo el agua.
+angelf-3|Monte Roraima|Esta montaña plana está donde se juntan Venezuela, Brasil y Guyana.
+bluemt-6|Tres Hermanas|Las gotitas de aceite de los eucaliptos dan a las montañas una bruma azul.
+isle-4|Viaducto de Glenfinnan|Tiene 21 arcos, es de hormigón y mide 380 metros.
+canary-4|Teide|Este volcán de 3.715 metros es el punto más alto de España.
+capri-0|Corricella|Los pescadores pintaban sus casas de colores distintos para verlas desde el mar.
+faroe-5|Suðuroy|En las islas Feroe hay más ovejas que personas.

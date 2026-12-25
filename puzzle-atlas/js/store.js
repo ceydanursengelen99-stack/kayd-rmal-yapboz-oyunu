@@ -3,7 +3,7 @@ const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
   fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: Object.fromEntries(Object.entries(CFG.jokers).map(([k, j]) => [k, j.start])),
     levels: {}, endless: { best: 0, assisted: 0, cb: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
-    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false, zor: 1 } }),
+    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false, zor: 1, lang: Lang.guess() }, hos: 0 }),
   today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
   // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
   mend(f, o) {
@@ -15,7 +15,7 @@ const store = {
     const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
     r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
     if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
-    if (r.set && ![0, 1, 2].includes(r.set.zor)) r.set.zor = 1;
+    if (r.set && ![0, 1, 2].includes(r.set.zor)) r.set.zor = 1; if (r.set && !Lang.ALL[r.set.lang]) r.set.lang = 'tr'; r.hos ??= 1;      // eski kayıtlar Türkçe sürer, tanışma ekranı onlara çıkmaz
     if (r.ch) r.ch = keep(r.ch, Chal.clean);
     if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
@@ -25,6 +25,7 @@ const store = {
     try { store.last = localStorage.getItem(store.KEY); o = JSON.parse((store.last || 'null').replace(/"(x-[\w]+-\d+)(?=["|:])/g, (m, id) => SWAP[id] ? '"' + SWAP[id] : m)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
     o ??= raw; if (o && o.v === 1) o = store.clean(o);
     store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, jok: { ...F.jok, ...o.jok }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
+    Lang.set(store.S.set.lang);
     // Süresi geçmiş yarım oyunlar
     const R = store.S.runs, live = { marathon: Cal.month(), tour: Cal.saturday(), event: Season.current() && Season.key(Season.current()) }; for (const k in R) { const [m, id] = k.split(':'); if (m in live && id !== live[m]) delete R[k]; }
     store.base = JSON.stringify(store.S); League.roll();
@@ -62,7 +63,7 @@ const store = {
   },
   // Oyun iki sekmede açıksa: öteki sekmenin kaydını al, üstüne eski hâli yazma
   listen() { addEventListener('storage', e => { if (e.key === store.KEY && e.newValue) store.sync(); }); addEventListener('pageshow', store.sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) store.sync(); }); },
-  reset() { try { localStorage.removeItem(store.KEY + '-yedek'); } catch {} try { localStorage.removeItem('pa-sekme'); } catch {} store.S = store.fresh(); store.quiet(true); store.save(); },
+  reset() { try { localStorage.removeItem(store.KEY + '-yedek'); } catch {} try { localStorage.removeItem('pa-sekme'); } catch {} const lang = Lang.now; store.S = store.fresh(); store.S.set.lang = lang; store.S.hos = 1; store.quiet(true); store.save(); },
 
   // --- ilerleme ---
   done: id => !!store.S.levels[id],
@@ -144,7 +145,7 @@ const store = {
   },
   week() { // bu haftanın (Pzt-Paz) günlük puanları
     const d = Cal.now(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7);
-    return [...Array(7)].map((_, i) => { const x = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i); return { key: store.today(x), day: x.toLocaleDateString('tr-TR', { weekday: 'long' }), score: store.S.daily[store.today(x)] || 0 }; });
+    return [...Array(7)].map((_, i) => { const x = new Date(m.getFullYear(), m.getMonth(), m.getDate() + i); return { key: store.today(x), day: x.toLocaleDateString(LOC(), { weekday: 'long' }), score: store.S.daily[store.today(x)] || 0 }; });
   },
   // --- giriş ödülü ---
   loginState() {

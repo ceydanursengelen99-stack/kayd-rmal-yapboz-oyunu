@@ -760,9 +760,11 @@ const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":8,"tr-6":5,"tr-7":1,"tr-
 // Bölümlerin fotoğraf sırası: kolaydan zora (parçaların birbirine benzerliği, ayrıntı azlığı ve tekrar eden desen; tools/zorluk-foto.py).
 // Bölüm kimliği (tr-5) yerinde kalır, yalnızca hangi fotoğrafın geldiği değişir; böylece yıldızlar ve ilerleme korunur. l.pic: fotoğrafın kimliği.
 const SIRA = {
-  tr: '1 7 49 15 13 33 39 37 2 36 12 44 34 17 21 29 35 3 18 31 8 47 14 27 38 4 42 41 6 19 40 22 26 48 50 9 30 20 45 10 24 25 43 16 28 23 11 46 32 5',
-  gr: '3 10 2 1 6 23 14 19 28 32 50 33 35 25 29 15 16 44 17 20 7 41 49 8 47 18 27 21 34 11 45 24 13 39 9 31 26 37 4 43 40 30 48 22 46 36 5 38 42 12',
+  tr: '1 15 7 50 3 6 31 2 49 36 26 13 33 39 18 44 12 37 34 17 21 29 35 8 47 14 27 38 4 42 41 19 40 22 48 9 30 20 45 10 24 25 43 16 28 23 11 46 32 5',
+  gr: '3 4 2 44 25 13 10 6 14 9 1 23 19 28 32 33 35 29 15 16 50 17 20 7 41 49 8 47 18 27 21 34 11 45 24 39 31 26 37 43 40 30 48 22 46 36 5 38 42 12',
 };
 { const P = Object.fromEntries(LEVELS.map(l => [l.id, { img: l.img, title: l.title, place: l.place, cats: l.cats, fact: l.fact, pic: l.id, z: ZOR[l.id] }]));
   for (const c in SIRA) SIRA[c].split(' ').forEach((k, i) => { const { z, ...p } = P[c + '-' + k], l = LEVELS.find(l => l.id === `${c}-${i + 1}`); Object.assign(l, p); ZOR[l.id] = z; }); }
+// Kolay düellonun fotoğrafları: tek konulu, parçaları kolay ayırt edilen, farklı ülkelerden (gözle seçildi)
+const SADE = 'x-cic7-1 x-golden-3 tr-1 x-hay11-1 x-mim9-7 daily-26 x-bigben-0 gr-3 x-havana-3 x-hay9-4 daily-22 x-brand-0 x-cic1-3 x-isle-11 tr-7 x-nyc-1 x-hay10-4 daily-28 x-samark-2 x-toledo-6 gr-2 x-galap-2 x-colos-0 daily-30 x-doga9-0 x-vegas-9 tr-15 x-carcas-9 x-san9-6 daily-3 x-abusim-0 x-tallinn-2 daily-19 x-rothen-0 gr-44 x-durdle-3 x-oxford-3 tr-50 x-nara-6 daily-10 x-luzern-4'.split(' ');
 LEVELS.forEach(l => { l.n = CFG.size(l.no); });       // tahta boyu yalnızca CFG.sizes'tan gelir

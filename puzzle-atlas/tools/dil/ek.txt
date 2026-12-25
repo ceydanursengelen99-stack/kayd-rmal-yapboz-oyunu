@@ -1,0 +1,83 @@
+$ ve $|$ and $|$ und $|$ y $|$ et $
+$. durak|stop $|Station $|parada $|étape $
+$. durak, $|Stop $, $|Station $, $|Parada $, $|Étape $, $
+kilitli|locked|gesperrt|bloqueado|verrouillé
+$. etap, $|Stage $, $|Etappe $, $|Etapa $, $|Étape $, $
+$ gün sonra|in $ day~in $ days|in $ Tag~in $ Tagen|en $ día~en $ días|dans $ jour~dans $ jours
+Zen: $|Zen: $|Zen: $|Zen: $|Zen : $
+$ $/50|$ $/50|$ $/50|$ $/50|$ $/50
+Işıklı Geceler $|Nights of Light $|Lichternächte $|Noches de luz $|Nuits de lumière $
+Karadeniz|Black Sea|Schwarzes Meer|Mar Negro|Mer Noire
+Akdeniz|Mediterranean Sea|Mittelmeer|Mar Mediterráneo|Mer Méditerranée
+Atlas Okyanusu|Atlantic Ocean|Atlantischer Ozean|Océano Atlántico|Océan Atlantique
+Hint Okyanusu|Indian Ocean|Indischer Ozean|Océano Índico|Océan Indien
+Büyük Okyanus|Pacific Ocean|Pazifischer Ozean|Océano Pacífico|Océan Pacifique
+Kuzey Denizi|North Sea|Nordsee|Mar del Norte|Mer du Nord
+Büyük Klasikler|Great Classics|Große Klassiker|Grandes clásicos|Grands classiques
+Taş ve Efsane|Stone and Legend|Stein und Sage|Piedra y leyenda|Pierre et légende
+Çarşıdan Yaylaya|From Bazaar to Highlands|Vom Basar zur Alm|Del bazar a la montaña|Du bazar aux alpages
+Renkli Duraklar|Colourful Stops|Bunte Stationen|Paradas de colores|Étapes colorées
+Saklı Hazineler|Hidden Treasures|Verborgene Schätze|Tesoros ocultos|Trésors cachés
+Beyaz ve Mavi|White and Blue|Weiß und Blau|Blanco y azul|Blanc et bleu
+Tapınaklar ve Kumsallar|Temples and Beaches|Tempel und Strände|Templos y playas|Temples et plages
+Efsaneler|Legends|Legenden|Leyendas|Légendes
+Adalardan Kayalara|From Islands to Cliffs|Von Inseln zu Felsen|De islas a acantilados|Des îles aux falaises
+Son Liman|The Last Harbour|Der letzte Hafen|El último puerto|Le dernier port
+Tarihî yerler|Historic places|Historische Orte|Lugares históricos|Lieux historiques
+Doğal güzellikler|Natural wonders|Naturwunder|Maravillas naturales|Merveilles naturelles
+Gastronomi|Food|Kulinarisches|Gastronomía|Gastronomie
+Güzel!|Nice!|Schön!|¡Bien!|Bien !
+Harika!|Great!|Klasse!|¡Genial!|Super !
+Muhteşem!|Amazing!|Großartig!|¡Increíble!|Magnifique !
+Globix Ustası!|Globix Master!|Globix-Meister!|¡Maestría Globix!|As de Globix !
+Efsanevi Seri!|Legendary Streak!|Legendäre Serie!|¡Racha legendaria!|Série légendaire !
+$ görselini|$|$|$|$
+<> görselini|<>|<>|<>|<>
+Gizli görseli $ hamlede bitirdi$.|Finished the secret picture in $ moves$.|Hat das geheime Bild in $ Zügen geschafft$.|Terminó la imagen secreta en $ movimientos$.|A fini l’image secrète en $ coups$.
+Müzik: $|Music: $|Musik: $|Música: $|Musique : $
+$ kaydını sil|Delete save: $|Spielstand löschen: $|Borrar partida: $|Supprimer la partie : $
+Son %20 dışı|Not in the last 20%|Nicht in den letzten 20 %|Fuera del último 20 %|Hors des 20 % derniers
+$ oyuncu arasında $. oldun|place $2 of $1 players|Platz $2 von $1 Spielern|puesto $2 de $1 jugadores|$2e sur $1 joueurs
+$ oyuncuda $. sıra|place $2 of $1 players|Platz $2 von $1 Spielern|puesto $2 de $1 jugadores|$2e sur $1 joueurs
+$ rövanş istiyor|$ wants a rematch|$ will Revanche|$ quiere la revancha|$ veut une revanche
+$ seni davet etti|$ invited you|$ lädt dich ein|$ te ha invitado|$ t’a invité
+$ listeden çıkar|Remove $ from the list|$ von der Liste entfernen|Quitar a $ de la lista|Retirer $ de la liste
+$ için rövanş|Rematch for $|Revanche für $|Revancha para $|Revanche pour $
+$ için meydan okuman|Your challenge for $|Deine Herausforderung für $|Tu reto para $|Ton défi pour $
+meydan okuman|your challenge|deine Herausforderung|tu reto|ton défi
+rövanş|rematch|Revanche|revancha|revanche
+Turnuva $/4|Tournament $/4|Turnier $/4|Torneo $/4|Tournoi $/4
+<>+$ deneyim|<>+$ XP|<>+$ EP|<>+$ XP|<>+$ XP
++$ deneyim|+$ XP|+$ EP|+$ XP|+$ XP
+(hamle $, süre $)|(moves $, time $)|(Züge $, Zeit $)|(movimientos $, tiempo $)|(coups $, temps $)
+WhatsApp|WhatsApp|WhatsApp|WhatsApp|WhatsApp
+özel bölüm: $|special level: $|Spezial-Level: $|nivel especial: $|niveau spécial : $
+GLOBIX|GLOBIX|GLOBIX|GLOBIX|GLOBIX
+$ + $|$ + $|$ + $|$ + $|$ + $
+Haftalık $ altın|$ gold a week|$ Gold pro Woche|$ de oro por semana|$ pièces d’or par semaine
+Kıyı|Shore|Küste|Orilla|Rivage
+GLOBIX kişisel bilgi toplamaz. Üyelik, reklam ve kullanım takibi yoktur. İlerlemen yalnızca kendi cihazında durur.|GLOBIX doesn’t collect personal information. There are no accounts, ads or usage tracking. Your progress stays only on your own device.|GLOBIX sammelt keine persönlichen Daten. Es gibt keine Konten, keine Werbung und kein Nutzungs-Tracking. Dein Fortschritt bleibt nur auf deinem Gerät.|GLOBIX no recoge información personal. No hay cuentas, anuncios ni seguimiento de uso. Tu progreso se queda solo en tu dispositivo.|GLOBIX ne collecte aucune information personnelle. Pas de compte, de publicité ni de suivi d’utilisation. Ta progression reste uniquement sur ton appareil.
+$ süre|$ min|$ Min.|$ min|$ min
+(jokerle)|(with a booster)|(mit Joker)|(con comodín)|(avec un joker)
+(jokerle).|(with a booster).|(mit Joker).|(con comodín).|(avec un joker).
+$.|$.|$.|$.|$.
+Efsanevi!|Legendary!|Legendär!|¡Legendario!|Légendaire !
+Kalan süre $|Time left $|Restzeit $|Tiempo restante $|Temps restant $
+$ rakip|$ opponent|Gegner: $|Rival: $|Adversaire : $
+$ ·|$ ·|$ ·|$ ·|$ ·
+Dizilim herkeste aynı, joker yok|Same board for everyone, no boosters|Für alle gleich, keine Joker|Igual para todos, sin comodines|Pareil pour tous, sans joker
+Dizilim herkeste aynı|Same board for everyone|Für alle gleich|Igual para todos|Pareil pour tous
+joker yok|no boosters|keine Joker|sin comodines|sans joker
+$/6, <> kaldı|$/6, <> left|$/6, noch <>|$/6, quedan <>|$/6, reste <>
+Açık, <> kaldı|Open, <> left|Offen, noch <>|Abierto, quedan <>|Ouvert, reste <>
+<> sonra|in <>|in <>|en <>|dans <>
+<> kaldı|<> left|noch <>|quedan <>|reste <>
+Başlamasına <> var.|Starts in <>.|Start in <>.|Empieza en <>.|Début dans <>.
+Bu kademe günde <> getirir.|This tier earns <> a day.|Diese Stufe bringt <> pro Tag.|Este nivel da <> al día.|Ce palier rapporte <> par jour.
+Bu şehir günde <> getiriyor.|This city earns <> a day.|Diese Stadt bringt <> pro Tag.|Esta ciudad da <> al día.|Cette ville rapporte <> par jour.
+$ ipucu|$ hint~$ hints|$ Tipp~$ Tipps|$ pista~$ pistas|$ indice~$ indices
+Ödül|Bonus|Bonus|Extra|Bonus
+Ödül: $|Reward: $|Belohnung: $|Premio: $|Récompense : $
+etap|stages|Etappen|etapas|étapes
+jokerle|with a booster|mit Joker|con comodín|avec un joker
+tarih|date|Datum|fecha|date
