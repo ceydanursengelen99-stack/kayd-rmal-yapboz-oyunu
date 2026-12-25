@@ -62,7 +62,7 @@ function Friends({ go, open }) {
 function RaceModal({ m, close, go, W }) {
   const [busy, setBusy] = useState(0), [err, setErr] = useState(''), w = Net.who(m.pair.o);
   const start = async n => { setBusy(n); try { await Net.challenge(m.pair, n); close(); go('game', { mode: 'duel', pairId: m.pair.id }); } catch (e) { await Net.refresh(); setErr(e.code === 'PERMISSION_DENIED' ? `${w.name} az önce bir yarış açtı. Arkadaş listesine bak.` : Net.say(e)); setBusy(0); } };
-  return W('Yarış', html`<p>İkiniz de aynı görseli aynı karışıklıkla çözersiniz. Yüksek puan kazanır. Joker yok, süre durmaz.</p>
+  return W('Yarış', html`<p>İkiniz de aynı görseli aynı karışıklıkla çözersiniz. Yüksek puan kazanır. Süre durmaz.</p>
     ${LEV.map(n => [n, SIZES[n]]).map(([n, [a, b]]) => html`<button class="sec diff" key=${n} id=${'d' + n} disabled=${!!busy} onClick=${() => start(+n)}><b>${a}</b><span>${b}, ${mmss(CFG.duel[n].time)}</span></button>`)}<p class="err" role="alert">${err}</p>`);
 }
 function UnfriendModal({ m, close, W }) {

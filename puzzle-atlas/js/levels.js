@@ -68,11 +68,11 @@ const LEVELS = [
 ];
 // Bölüm yolunun on bölümlük durakları. Bitince ödül bir kez alınır.
 const STOPS = [
-  { id: 'tr-d1', c: 'tr', from: 1, to: 10, name: 'Büyük Klasikler', gold: 100, jok: 'hint' },
-  { id: 'tr-d2', c: 'tr', from: 11, to: 20, name: 'Taş ve Efsane', gold: 150, jok: 'peek' },
-  { id: 'tr-d3', c: 'tr', from: 21, to: 30, name: 'Çarşıdan Yaylaya', gold: 200, jok: 'undo' },
-  { id: 'tr-d4', c: 'tr', from: 31, to: 40, name: 'Renkli Duraklar', gold: 250, jok: 'magnet' },
-  { id: 'tr-d5', c: 'tr', from: 41, to: 50, name: 'Saklı Hazineler', gold: 300, jok: 'extra' },
+  { id: 'tr-d1', c: 'tr', from: 1, to: 10, name: 'Büyük Klasikler', gold: 140 },
+  { id: 'tr-d2', c: 'tr', from: 11, to: 20, name: 'Taş ve Efsane', gold: 170 },
+  { id: 'tr-d3', c: 'tr', from: 21, to: 30, name: 'Çarşıdan Yaylaya', gold: 230 },
+  { id: 'tr-d4', c: 'tr', from: 31, to: 40, name: 'Renkli Duraklar', gold: 330 },
+  { id: 'tr-d5', c: 'tr', from: 41, to: 50, name: 'Saklı Hazineler', gold: 360 },
 ];
 // Günlük yarışın kendi havuzu: bu görseller bölümlerde kullanılmaz. Her gün sıradaki gelir; liste bitmeden tekrar etmez. at: haritadaki yeri
 const D = (no, country, title, city, land, at, fact) => ({ ...pic('daily-' + no), country, land, no: 0, n: CFG.daily.size, title, place: `${city}, ${land}`, at, cats: [], fact });

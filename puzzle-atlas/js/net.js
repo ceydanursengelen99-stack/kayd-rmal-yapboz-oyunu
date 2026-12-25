@@ -75,7 +75,7 @@ const Net = {
     for (const [k, v] of Object.entries(S.daily)) daily[k] = M(daily[k] || 0, v);
     const world = { ...c.world }, dlog = { ...S.dlog, ...c.dlog }; for (const [k, v] of Object.entries(S.world)) world[k] = M(world[k] || 0, v);
     for (const [k, v] of Object.entries(S.dlog)) { const o = c.dlog?.[k]; if (o) dlog[k] = { f: o.f, m: Math.min(o.m, v.m), t: Math.min(o.t, v.t), n: M(o.n, v.n) }; }
-    Object.assign(S, { claims: { ...S.claims, ...c.claims }, world, dlog, levels: L, daily, endless: { best: M(c.endless.best, S.endless.best), assisted: M(c.endless.assisted, S.endless.assisted), runs }, gold: empty ? c.gold : M(c.gold, S.gold), jok: empty ? { ...S.jok, ...c.jok } : S.jok, login: c.login.last > S.login.last ? c.login : S.login, since: c.since < S.since ? c.since : S.since });
+    Object.assign(S, { claims: { ...S.claims, ...c.claims }, world, dlog, levels: L, daily, endless: { best: M(c.endless.best, S.endless.best), assisted: M(c.endless.assisted, S.endless.assisted), runs }, gold: empty ? c.gold + store.jokGold(c.jok) : M(c.gold + store.jokGold(c.jok), S.gold), jok: {}, login: c.login.last > S.login.last ? c.login : S.login, since: c.since < S.since ? c.since : S.since });
     Net.mergeMeta(c, empty);
   },
   // Yeni alanların birleştirilmesi: her kayıtta iyi olan kalır

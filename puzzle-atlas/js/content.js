@@ -53,11 +53,11 @@ LEVELS.push(
   G(50, 6, "Kefalonya kilisesi", "Kefalonya", ["sanat", "kultur"], "Ortodoks kiliselerinde ikonların dizildiği bölmeye ikonostasis denir."),
 );
 STOPS.push(
-  { id: 'gr-d1', c: 'gr', from: 1, to: 10, name: 'Beyaz ve Mavi', gold: 120, jok: 'hint' },
-  { id: 'gr-d2', c: 'gr', from: 11, to: 20, name: 'Tapınaklar ve Kumsallar', gold: 170, jok: 'peek' },
-  { id: 'gr-d3', c: 'gr', from: 21, to: 30, name: 'Efsaneler', gold: 220, jok: 'undo' },
-  { id: 'gr-d4', c: 'gr', from: 31, to: 40, name: 'Adalardan Kayalara', gold: 270, jok: 'magnet' },
-  { id: 'gr-d5', c: 'gr', from: 41, to: 50, name: 'Son Liman', gold: 320, jok: 'extra' },
+  { id: 'gr-d1', c: 'gr', from: 1, to: 10, name: 'Beyaz ve Mavi', gold: 160 },
+  { id: 'gr-d2', c: 'gr', from: 11, to: 20, name: 'Tapınaklar ve Kumsallar', gold: 190 },
+  { id: 'gr-d3', c: 'gr', from: 21, to: 30, name: 'Efsaneler', gold: 250 },
+  { id: 'gr-d4', c: 'gr', from: 31, to: 40, name: 'Adalardan Kayalara', gold: 350 },
+  { id: 'gr-d5', c: 'gr', from: 41, to: 50, name: 'Son Liman', gold: 380 },
 );
 // Bölümlerde bulunmayan özel görseller. set: m = maraton, t = turnuva, ev:… = etkinlik, z:… = Zen
 const X = (set, id, country, land, title, city, tags, fact) => ({ ...pic(id), set, country, land, title, place: [city, land].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), tags, fact, no: 0, n: 4, cats: [] });

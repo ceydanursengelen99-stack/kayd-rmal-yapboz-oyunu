@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, yirmi sekiz grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-28>
+# Bütün testler, yirmi dokuz grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-29>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
@@ -9,7 +9,7 @@ case "$2" in
 1) r engine node tools/test-engine.js; r hints node tools/test-hints.js; ui time time; ui world world; ui rules rules;;
 2) ui modes modes; ui l1 levels 1 17; ui l2 levels 18 31; ui l3 levels 32 41; ui l4 levels 42 50;;
 3) ui touch touch; ui extras extras; ui b1 buttons menu daily settings gift gold photo credits;;
-5) ui b2 buttons world album; ui b3 buttons passport country; ui b11 buttons dunya ranks; ui b4 buttons game joker lost endless; ui b5 buttons win share stage;;
+5) ui b2 buttons world album; ui b3 buttons passport country; ui b11 buttons dunya ranks; ui b4 buttons game lost endless; ui b5 buttons win share stage;;
 4) for k in 0 1 2 3 4; do ui cut$k cut "$L" $k 5; done; wait; python3 tools/check-cut.py "$L" > "$L/kesim";;
 6) for k in 0 1 2 3 karma mantik; do r mod$k node tools/test-modes.js $k; done;;
 7) for k in mekanik zen gunluk duello; do r y-$k node tools/test-new.js $k; done;;
@@ -26,7 +26,7 @@ case "$2" in
 11) for k in sekme kayit pano liste mod; do r k-$k node tools/test-kararli.js $k; done;;
 19) r sim node tools/sim-zorluk.js; r destek node tools/test-zorluk.js;;
 20) r ipucu node tools/test-ipucu.js; r dokunus node tools/test-dokunus.js;;
-21) for k in 0 1 2 3; do r oz$k node tools/test-ozel.js $k; done; wait; for k in oyna joker ekran; do r u-$k node tools/test-ozelui.js $k; done;;
+21) for k in 0 1 2 3; do r oz$k node tools/test-ozel.js $k; done; wait; for k in oyna kural ekran; do r u-$k node tools/test-ozelui.js $k; done;;
 22) for k in kural akis ekran; do r s-$k node tools/test-sehir.js $k; done;;
 23) for k in kural akis ekran; do r m-$k node tools/test-meydan.js $k; done;;
 24) for k in kural akis zor ekran; do r o-$k node tools/test-oda.js $k; done;;
@@ -34,5 +34,6 @@ case "$2" in
 26) r boy node tools/test-boy.js;;
 27) for k in kural ilk ekran\ en ekran\ de; do r d-${k/ /} node tools/test-dil.js $k; done; wait; for k in ekran\ es ekran\ fr oyun\ en\ 320 oyun\ de\ 320; do r "d-${k// /}" node tools/test-dil.js $k; done; wait; for k in oyun\ es\ 320 oyun\ fr\ 320 oyun\ de oyun\ fr; do r "d-${k// /}" node tools/test-dil.js $k; done;;
 28) for k in yeni gorev yirmi eski sigma; do r z-$k node tools/test-sade.js $k; done;;
+29) for k in kayit pencere bak odul ekran; do r v-$k node tools/test-devam.js $k; done;;
 esac
 wait; grep -IE 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/*; echo "geçen: $(cat $(grep -Il '' "$L"/*) | grep -c GEÇTİ)"

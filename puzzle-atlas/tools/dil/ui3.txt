@@ -30,7 +30,7 @@ Turnuva sıralaması|Tournament ranking|Turnier-Rangliste|Clasificación del tor
 Önceki turnuvalar|Past tournaments|Frühere Turniere|Torneos anteriores|Tournois passés
 Hafta Sonu Turnuvası|Weekend Tournament|Wochenendturnier|Torneo del fin de semana|Tournoi du week-end
 Dört bulmaca, tek kupa|Four puzzles, one cup|Vier Puzzles, ein Pokal|Cuatro puzles, una copa|Quatre puzzles, une coupe
-Puan: bitirme 5.000, kalan her hamle $, kalan her saniye $. Joker yok. En iyi denemen sayılır.|Score: 5,000 for finishing, $ per move left, $ per second left. No boosters. Your best try counts.|Punkte: 5.000 fürs Ziel, $ pro übrigem Zug, $ pro übriger Sekunde. Keine Joker. Dein bester Versuch zählt.|Puntos: 5.000 por terminar, $ por movimiento restante, $ por segundo restante. Sin comodines. Cuenta tu mejor intento.|Score : 5 000 pour finir, $ par coup restant, $ par seconde restante. Sans joker. Ton meilleur essai compte.
+Puan: bitirme 5.000, kalan her hamle $, kalan her saniye $. En iyi denemen sayılır.|Score: 5,000 for finishing, $ per move left, $ per second left. Your best try counts.|Punkte: 5.000 fürs Ziel, $ pro übrigem Zug, $ pro übriger Sekunde. Dein bester Versuch zählt.|Puntos: 5.000 por terminar, $ por movimiento restante, $ por segundo restante. Cuenta tu mejor intento.|Score : 5 000 pour finir, $ par coup restant, $ par seconde restante. Ton meilleur essai compte.
 $/$ bulmaca|$/$ puzzles|$/$ Puzzles|$/$ puzles|$/$ puzzles
 $/$ etap|$/$ stages|$/$ Etappen|$/$ etapas|$/$ étapes
 Şimdi açık|Open now|Jetzt offen|Abierto ahora|Ouvert

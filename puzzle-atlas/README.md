@@ -1,7 +1,7 @@
 # GLOBIX — World Puzzle
 Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) eski oyuncuların ilerlemesi kaybolmasın diye değişmedi.
 Çalıştırma: `python3 -m http.server 8123` ve http://localhost:8123
-- `js/config.js` puan, hamle, altın, joker ve sonsuz mod sayıları
+- `js/config.js` puan, hamle, altın, elenince altınla devam (`goOn`) ve sonsuz mod sayıları
 - `js/levels.js` ülkeler ve bölümler (yeni içerik yalnızca buraya eklenir)
 - `js/engine.js` saf oyun kuralları, `js/board.js` tahta ve sürükleme, `js/game-screen.js` oyun ekranı, `js/app.js` diğer ekranlar
 - `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
@@ -22,7 +22,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `28` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `29` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.

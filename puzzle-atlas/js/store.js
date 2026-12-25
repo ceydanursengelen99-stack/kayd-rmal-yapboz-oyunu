@@ -1,7 +1,7 @@
 // Kalıcı oyuncu verisi (localStorage) ve ilerleme kuralları.
 const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
-  fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: Object.fromEntries(Object.entries(CFG.jokers).map(([k, j]) => [k, j.start])),
+  fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: {},
     levels: {}, endless: { best: 0, assisted: 0, cb: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
     claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false, zor: 1, lang: Lang.guess() }, hos: 0 }),
   today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
@@ -11,10 +11,12 @@ const store = {
     if (T(f) !== T(o) || T(f) === 'number' && !Number.isFinite(o)) return f; if (T(f) !== 'object') return o;
     const r = { ...o }; for (const k in f) if (k in o) r[k] = store.mend(f[k], o[k]); return r;
   },
+  jokGold: j => Object.entries(CFG.jokerGold).reduce((s, [k, p]) => s + (Number.isFinite(j?.[k]) && j[k] > 0 ? Math.floor(j[k]) * p : 0), 0),
   clean(o) {
     const r = store.mend(store.fresh(), o), obj = x => x && typeof x === 'object' && !Array.isArray(x), keep = (m, f) => m && Object.fromEntries(Object.entries(m).filter(([k, v]) => f(v, k)));
     r.levels = keep(r.levels, (v, k) => obj(v) && PIC(k)) || {}; for (const k of ['daily', 'world']) r[k] = keep(r[k], (v, id) => Number.isFinite(v) && (k === 'daily' || PIC(id))) || {}; r.dlog = keep(r.dlog, obj) || {}; if (r.pics) r.pics = keep(r.pics, (v, k) => PIC(k));
     if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
+    const jg = store.jokGold(r.jok); if (jg) { r.gold += jg; r.cev = (r.cev || 0) + jg; } r.jok = {};      // jokerler V5.4'te kalktı: elde kalanlar altın olur, yalnızca bir kez
     if (r.set && ![0, 1, 2].includes(r.set.zor)) r.set.zor = 1; if (r.set && !Lang.ALL[r.set.lang]) r.set.lang = 'tr'; r.hos ??= 1;      // eski kayıtlar Türkçe sürer, tanışma ekranı onlara çıkmaz
     if (r.ch) r.ch = keep(r.ch, Chal.clean);
     if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
@@ -24,7 +26,7 @@ const store = {
     const F = store.fresh(); let o = null;      // raw yalnızca tarayıcı kaydı yoksa kullanılır: diskteki daha yenidir
     try { store.last = localStorage.getItem(store.KEY); o = JSON.parse((store.last || 'null').replace(/"(x-[\w]+-\d+)(?=["|:])/g, (m, id) => SWAP[id] ? '"' + SWAP[id] : m)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
     o ??= raw; if (o && o.v === 1) o = store.clean(o);
-    store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, jok: { ...F.jok, ...o.jok }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
+    store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
     Lang.set(store.S.set.lang);
     // Süresi geçmiş yarım oyunlar
     const R = store.S.runs, live = { marathon: Cal.month(), tour: Cal.saturday(), event: Season.current() && Season.key(Season.current()) }; for (const k in R) { const [m, id] = k.split(':'); if (m in live && id !== live[m]) delete R[k]; }
@@ -46,7 +48,7 @@ const store = {
     if (raw === null || raw === store.last) return false; store.load(); store.subs.forEach(f => f()); return true;
   },
   // Üç yönlü birleştirme: m bizim, b ortak eski, d diskteki. m yerinde değişir.
-  SUM: ['gold', 'xp', 'solved', 'w', 'l', 'hint', 'peek', 'undo', 'magnet', 'extra', 'pts'], LOW: ['fast', 'mv', 'tm'],
+  SUM: ['gold', 'xp', 'solved', 'w', 'l', 'pts', 'cev'], LOW: ['fast', 'mv', 'tm'],
   join(m, b, d, path = '') {
     const obj = x => x && typeof x === 'object' && !Array.isArray(x), J = JSON.stringify; if (!obj(b)) b = {};
     for (const k of new Set([...Object.keys(m), ...Object.keys(d)])) {
@@ -113,9 +115,9 @@ const store = {
   // --- ödüller: her biri yalnızca bir kez alınır ---
   stopDone: s => LEVELS.filter(l => l.country === s.c && l.no >= s.from && l.no <= s.to && store.done(l.id)).length,
   stopReady: s => store.stopDone(s) === s.to - s.from + 1 && !store.S.claims[s.id],
-  claimStop(s) { if (!store.stopReady(s)) return false; const S = store.S; S.claims[s.id] = store.today(); S.gold += s.gold; S.jok[s.jok]++; store.save(); return true; },
+  claimStop(s) { if (!store.stopReady(s)) return false; const S = store.S; S.claims[s.id] = store.today(); S.gold += s.gold; store.save(); return true; },
   countryReady: c => store.countryDone(c) && !store.S.claims[c.code],
-  claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold; for (const k in S.jok) S.jok[k] += CFG.countryJokers; store.save(); return true; },
+  claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold; store.save(); return true; },
   rewards: () => STOPS.filter(store.stopReady).length + COUNTRIES.filter(store.countryReady).length,
   // r: Game.result({ score, stage }) — bitmiş oyunun değişmez sonucu
   endEndless(r) {
@@ -161,5 +163,4 @@ const store = {
   // Saati ileri kalmış bir cihazın yazdığı tarihleri, sunucu saati bilinince bugüne çeker
   unskew() { const S = store.S, k = store.today(); let c = 0; if (S.login.last > k) { S.login.last = k; c = 1; } if (S.quest.day > k) { S.quest.day = k; c = 1; } if (S.rent > k) { S.rent = k; c = 1; } if (S.lig.week > Cal.monday()) { S.lig.week = Cal.monday(); c = 1; } if (c) store.save(); },
   claimLogin() { const s = store.loginState(); if (!s.ready) return 0; const g = CFG.login[s.day - 1]; store.S.login = { last: store.today(), day: s.day }; store.S.gold += g; store.save(); return g; },
-  buy(k) { const p = CFG.jokers[k].price; if (store.S.gold < p) return false; store.S.gold -= p; store.S.jok[k]++; store.save(); return true; },
 };

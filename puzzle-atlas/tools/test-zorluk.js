@@ -9,7 +9,7 @@ const lose=async()=>{await V(()=>{PA_GAME.g.used=PA_GAME.g.budget+PA_GAME.g.extr
 try{await p.goto('http://localhost:8123/');await p.waitForSelector('#play');await V(()=>{for(let i=1;i<21;i++)store.S.levels['tr-'+i]={best:9000,assisted:0,stars:3,plays:1,date:'2026-12-01'};store.save();App.go('game',{mode:'level',levelId:'tr-21'})});
 await start();let g=await G();ok(g.e===0&&!g.z,'ilk denemede destek yok, '+g.b+' hamle (çözüm '+g.par+')');
 await lose();ok((await G()).f===1&&!await p.locator('#helpn').count(),'ilk kayıpta destek sözü yok');
-await p.click('#useextra');ok((await G()).left===5,'ek hamle jokeri çalışıyor');await lose();ok((await G()).f===1,'aynı oyunda ikinci kez kaybetmek bir kayıp sayılır');
+await p.click('#goon');ok((await G()).left===5,'altınla devam 5 hamle veriyor');await lose();ok((await G()).f===1,'aynı oyunda ikinci kez kaybetmek bir kayıp sayılır');
 await p.reload();await p.waitForSelector('#play');await V(()=>App.go('game',{mode:'level',levelId:'tr-21'}));await p.waitForSelector('#again');ok((await G()).f===1,'sayfa yenilenince kayıp yeniden sayılmıyor');
 await p.click('#again');await p.waitForFunction(()=>!PA_GAME.g.fell);await start();await lose();ok(await p.locator('#helpn').count()===1,'ikinci kayıpta destek yazıyor: '+(await p.textContent('#helpn')).trim());await p.waitForTimeout(500);await p.screenshot({path:'/tmp/pa-shots/destek1.png'});
 await p.click('#again');await p.waitForFunction(()=>!PA_GAME.g.fell);await start();g=await G();ok(g.z===Math.max(3,Math.ceil(g.par*.1))&&g.left===g.b+g.z&&g.x>0,`yeni denemede +${g.z} hamle, +${g.x} sn`);ok(!g.as,'destek “yardımlı” sayılmıyor');ok((await p.textContent('.tip')).includes('ek hamlen'),'tahtada bilgi yazıyor');await p.screenshot({path:'/tmp/pa-shots/destek2.png'});

@@ -22,15 +22,10 @@ $ altın|$ gold|$ Gold|$ de oro|$ or
 Tamamlandı|Completed|Geschafft|Completado|Terminé
 tamamlandı|completed|geschafft|completado|terminé
 $ altının eksik. Bölüm bitirerek ve görevlerle kazanabilirsin.|You need $ more gold. Earn it by finishing levels and quests.|Dir fehlen $ Gold. Du verdienst es mit Leveln und Aufgaben.|Te faltan $ de oro. Gánalo con niveles y misiones.|Il te manque $ or. Gagne-le avec les niveaux et les quêtes.
-$ altınla $|$2 for $1 gold|$2 für $1 Gold|$2 por $1 de oro|$2 pour $1 or
 Yalnızca görünüşü değiştirir, oyunu kolaylaştırmaz. Altın taş, bir ülkenin 15 şehrini de altın şehir yapınca gelir.|This only changes the look, it doesn’t make the game easier. The golden tile comes when you turn all 15 cities of a country golden.|Ändert nur das Aussehen, nicht die Schwierigkeit. Den goldenen Stein gibt es, wenn alle 15 Städte eines Landes golden sind.|Solo cambia el aspecto, no facilita el juego. La pieza dorada llega cuando conviertes en doradas las 15 ciudades de un país.|Change seulement l’apparence, pas la difficulté. La pièce dorée arrive quand les 15 villes d’un pays sont dorées.
 Rekorun <>. En az $ hamle, en hızlı $.|Your record: <>. Fewest moves $, fastest $.|Dein Rekord: <>. Wenigste Züge $, schnellste Zeit $.|Tu récord: <>. Mínimo $ movimientos, mejor tiempo $.|Ton record : <>. Minimum $ coups, meilleur temps $.
 Rekorun|Your record|Dein Rekord|Tu récord|Ton record
 $ altının var.|You have $ gold.|Du hast $ Gold.|Tienes $ de oro.|Tu as $ or.
-Bu jokerden kalmadı. Altınla 1 tane alabilirsin.|You’re out of this booster. You can buy 1 with gold.|Dieser Joker ist aufgebraucht. Du kannst 1 mit Gold kaufen.|No te queda este comodín. Puedes comprar 1 con oro.|Tu n’as plus ce joker. Tu peux en acheter 1 avec de l’or.
-$ altınla al|Buy for $ gold|Für $ Gold kaufen|Comprar por $ de oro|Acheter pour $ or
-$ altınla saate $ saniye eklenir. Bu oyunun rekoru “yardımlı” sayılır.|$ gold adds $ seconds to the clock. This game’s record will count as “with help”.|Für $ Gold gibt es $ Sekunden mehr. Der Rekord zählt dann als „mit Hilfe“.|$ de oro añaden $ segundos. El récord de esta partida contará como “con ayuda”.|$ or ajoutent $ secondes. Le record comptera comme « avec aide ».
-$ altınla ekle|Add for $ gold|Für $ Gold hinzufügen|Añadir por $ de oro|Ajouter pour $ or
 Bugünkü hediyeni al|Claim today’s gift|Heutiges Geschenk holen|Recoge el regalo de hoy|Prends le cadeau du jour
 Görevlerle altın kazan|Earn gold with quests|Gold mit Aufgaben verdienen|Gana oro con misiones|Gagner de l’or avec les quêtes
 Bölüm bitirerek, görevlerle ve her gün girerek kazanırsın.|You earn gold by finishing levels, doing quests and coming back each day.|Gold gibt es für Level, Aufgaben und tägliche Besuche.|Ganas oro con niveles, misiones y entrando cada día.|Tu gagnes de l’or avec les niveaux, les quêtes et en revenant chaque jour.
@@ -57,7 +52,7 @@ Lisans: CC BY 2.0|Licence: CC BY 2.0|Lizenz: CC BY 2.0|Licencia: CC BY 2.0|Licen
 Lisans metinleri|Licence texts|Lizenztexte|Textos de licencia|Textes des licences
 Harita: Natural Earth (kamu malı). Renkli simgeler, logo, rozetler, minyatürler ve gezgin avatarları bu oyun için çizildi. Çizgi simgeler: Lucide (ISC). Bayraklar: country-flag-icons (MIT). Yazı tipleri: Baloo 2 ve Figtree (SIL OFL 1.1). Yazılım: React (MIT), htm (Apache 2.0). <>|Map: Natural Earth (public domain). Coloured icons, logo, badges, miniatures and traveller avatars were drawn for this game. Line icons: Lucide (ISC). Flags: country-flag-icons (MIT). Fonts: Baloo 2 and Figtree (SIL OFL 1.1). Software: React (MIT), htm (Apache 2.0). <>|Karte: Natural Earth (gemeinfrei). Farbige Symbole, Logo, Abzeichen, Miniaturen und Avatare wurden für dieses Spiel gezeichnet. Liniensymbole: Lucide (ISC). Flaggen: country-flag-icons (MIT). Schriften: Baloo 2 und Figtree (SIL OFL 1.1). Software: React (MIT), htm (Apache 2.0). <>|Mapa: Natural Earth (dominio público). Iconos de color, logo, insignias, miniaturas y avatares se dibujaron para este juego. Iconos de línea: Lucide (ISC). Banderas: country-flag-icons (MIT). Tipografías: Baloo 2 y Figtree (SIL OFL 1.1). Software: React (MIT), htm (Apache 2.0). <>|Carte : Natural Earth (domaine public). Icônes en couleur, logo, badges, miniatures et avatars ont été dessinés pour ce jeu. Icônes au trait : Lucide (ISC). Drapeaux : country-flag-icons (MIT). Polices : Baloo 2 et Figtree (SIL OFL 1.1). Logiciels : React (MIT), htm (Apache 2.0). <>
 $ yolculuğuna başla|Start your journey: $|Reise starten: $|Empezar el viaje: $|Commencer le voyage : $
-50 bölümün hepsini bitirdin. $ altın ve her jokerden $ tane eklendi; damgan pasaportunda.|You finished all 50 levels. $ gold and $ of each booster added; your stamp is in your passport.|Alle 50 Level geschafft. $ Gold und je $ Joker erhalten; dein Stempel ist im Pass.|Has terminado los 50 niveles. Recibes $ de oro y $ de cada comodín; tu sello está en el pasaporte.|Tu as fini les 50 niveaux. $ or et $ de chaque joker ajoutés ; ton tampon est dans le passeport.
+50 bölümün hepsini bitirdin. $ altın eklendi; damgan pasaportunda.|You finished all 50 levels. $ gold added; your stamp is in your passport.|Alle 50 Level geschafft. $ Gold erhalten; dein Stempel ist im Pass.|Has terminado los 50 niveles. Recibes $ de oro; tu sello está en el pasaporte.|Tu as fini les 50 niveaux. $ or ajoutés ; ton tampon est dans le passeport.
 Belgeyi paylaş|Share certificate|Urkunde teilen|Compartir diploma|Partager le diplôme
 Bir şey ters gitti|Something went wrong|Etwas ist schiefgelaufen|Algo salió mal|Un problème est survenu
 İlerlemen kayıtlı. Ana sayfaya dönüp devam edebilirsin.|Your progress is saved. Go back to the home page to continue.|Dein Fortschritt ist gespeichert. Geh zur Startseite, um weiterzuspielen.|Tu progreso está guardado. Vuelve al inicio para continuar.|Ta progression est enregistrée. Reviens à l’accueil pour continuer.
@@ -114,7 +109,6 @@ Seçili|Selected|Gewählt|Elegido|Choisi
 Kullan|Use|Verwenden|Usar|Utiliser
 Düello sonucu|Duel result|Duell-Ergebnis|Resultado del duelo|Résultat du duel
 Başla|Start|Start|Empezar|Commencer
-Ek süre|Extra time|Extrazeit|Tiempo extra|Temps bonus
 Altınların|Your gold|Dein Gold|Tu oro|Ton or
 Şehirlerin günde $ altın getiriyor.|Your cities earn $ gold a day.|Deine Städte bringen täglich $ Gold.|Tus ciudades dan $ de oro al día.|Tes villes rapportent $ or par jour.
 Canlandırdığın şehirler de her gün altın getirir.|Cities you bring to life also earn gold every day.|Belebte Städte bringen ebenfalls täglich Gold.|Las ciudades que animas también dan oro cada día.|Les villes animées rapportent aussi de l’or chaque jour.
@@ -164,7 +158,6 @@ Gözlemci|Stargazer|Sterngucker|Observador|Observateur
 Sörfçü|Surfer|Surfer|Surfista|Surfeur
 Al|Claim|Holen|Recoger|Prendre
 $ tamam!|$ done!|$ geschafft!|¡$ listo!|$ : bravo !
-$ altın ve her jokerden $ tane|$ gold and $ of each booster|$ Gold und je $ Joker|$ de oro y $ de cada comodín|$ or et $ de chaque joker
 $ parça|$ pieces|$ Teile|$ piezas|$ pièces
 Skor kartını paylaş|Share score card|Ergebnis teilen|Compartir resultado|Partager le score
 Bugünün sıralaması|Today’s ranking|Heutige Rangliste|Clasificación de hoy|Classement du jour
@@ -176,15 +169,8 @@ Puan nasıl hesaplanır?|How is the score worked out?|Wie werden die Punkte bere
 Bitirme $, kalan her hamle $, kalan her saniye $ puan. Bitiremezsen her yüzde 50 puandır. İstediğin kadar deneyebilirsin: lige o günün en iyi puanı girer, ilk denemen ayrıca saklanır. Süre başlayınca oyundan çıksan da akar.|Finishing gives $, each move left $ and each second left $ points. If you don’t finish, every percent is worth 50 points. Try as often as you like: your best score of the day counts for the league, and your first try is kept separately. Once the clock starts, it keeps running even if you leave.|Ziel: $, jeder übrige Zug $, jede übrige Sekunde $ Punkte. Ohne Ziel zählt jedes Prozent 50 Punkte. Beliebig viele Versuche: Für die Liga zählt dein bestes Ergebnis des Tages, der erste Versuch wird extra gespeichert. Läuft die Zeit einmal, läuft sie auch weiter, wenn du gehst.|Terminar da $, cada movimiento restante $ y cada segundo restante $ puntos. Si no terminas, cada uno por ciento vale 50 puntos. Inténtalo cuantas veces quieras: para la liga cuenta tu mejor resultado del día y el primer intento se guarda aparte. Cuando empieza el tiempo, sigue corriendo aunque salgas.|Terminer rapporte $, chaque coup restant $ et chaque seconde restante $ points. Sinon, chaque pour cent vaut 50 points. Essaie autant que tu veux : ton meilleur score du jour compte pour la ligue, le premier essai est gardé à part. Une fois lancé, le chrono continue même si tu quittes.
 Rekorların|Your records|Deine Rekorde|Tus récords|Tes records
 Son 4 hafta|Last 4 weeks|Letzte 4 Wochen|Últimas 4 semanas|4 dernières semaines
-Jokersiz oyunlardaki en iyi sonuçların|Your best results without boosters|Deine besten Ergebnisse ohne Joker|Tus mejores resultados sin comodines|Tes meilleurs résultats sans joker
-geri alma|undo|Rückgängig|deshacer|annulation
-mıknatıs|magnet|Magnet|imán|aimant
-ipucu|hint|Tipp|pista|indice
 resme bakma|peek|Bildblick|ver imagen|aperçu
-ek hamle|extra moves|Extrazüge|movimientos extra|coups bonus
 Ödülün eklendi|Reward added|Belohnung erhalten|Premio añadido|Récompense ajoutée
-$ altın ve 1 $ jokeri|$ gold and 1 $ booster|$ Gold und 1 Joker ($)|$ de oro y 1 comodín ($)|$ or et 1 joker ($)
-$ altın ve 1 $ jokeri eklendi.|$ gold and 1 $ booster added.|$ Gold und 1 Joker ($) erhalten.|Recibes $ de oro y 1 comodín ($).|$ or et 1 joker ($) ajoutés.
 $ sa $ dk|$ h $ min|$ Std. $ Min.|$ h $ min|$ h $ min
 $ gün $ sa|$ d $ h|$ T $ Std.|$ d $ h|$ j $ h
 Devam et|Continue|Weiter|Continuar|Continuer
@@ -255,8 +241,6 @@ Gizli görsel|Secret picture|Geheimes Bild|Imagen secreta|Image secrète
 Meydan okuma|Challenge|Herausforderung|Reto|Défi
 hamlede bitirdim|moves to finish|Züge bis zum Ziel|movimientos para terminar|coups pour finir
 süre|time|Zeit|tiempo|temps
-Jokerle|With boosters|Mit Jokern|Con comodines|Avec jokers
-Jokersiz|No boosters|Ohne Joker|Sin comodines|Sans joker
 çözüm|solution|Lösung|solución|solution
 Sen kaç hamlede bitirirsin?|How many moves will you need?|Wie viele Züge brauchst du?|¿Cuántos movimientos necesitas tú?|Et toi, en combien de coups ?
 Berabere kaldık!|It’s a tie!|Unentschieden!|¡Empate!|Égalité !

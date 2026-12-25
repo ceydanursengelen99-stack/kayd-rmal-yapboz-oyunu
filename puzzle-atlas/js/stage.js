@@ -28,7 +28,7 @@ function StageSheet({ r, out, up, d, url, go, open, again, back }) {
   </div></div>`;
 }
 // ---------- Bağlantıyla meydan okuma ----------
-const ChTable = ({ e }) => html`<ol class="cht" id="cht">${Chal.table(e).map((x, i) => html`<li key=${i} class=${(x.me ? 'me' : '') + (i ? '' : ' one')}>${x.me ? html`<${Face} i=${store.S.prof.av} s=${42}/>` : html`<${Initial} n=${x.n} s=${42}/>`}<span><b>${x.n}</b><small>${mmss(x.tm)}${x.a > 1 ? `, ${x.a}. deneme` : ''}${x.j ? ', jokerle' : ''}</small></span><strong>${x.mv}<small> hamle</small></strong></li>`)}</ol>`;
+const ChTable = ({ e }) => html`<ol class="cht" id="cht">${Chal.table(e).map((x, i) => html`<li key=${i} class=${(x.me ? 'me' : '') + (i ? '' : ' one')}>${x.me ? html`<${Face} i=${store.S.prof.av} s=${42}/>` : html`<${Initial} n=${x.n} s=${42}/>`}<span><b>${x.n}</b><small>${mmss(x.tm)}${x.a > 1 ? `, ${x.a}. deneme` : ''}${x.j ? ', ek hakla' : ''}</small></span><strong>${x.mv}<small> hamle</small></strong></li>`)}</ol>`;
 const chHead = e => { const v = Chal.verdict(e), t = Chal.top(e); return { w: 'Kazandın!', l: `${t?.n} önde`, t: 'Berabere!' }[v] || 'Cevap bekleniyor'; };
 const chWhy = e => { const t = Chal.top(e), d = t && Math.abs(t.mv - e.me.mv); return !t ? 'Arkadaşın cevabını gönderince burada karşılaştırırsınız.' : !Chal.cmp(e.me, t) ? 'Hamle ve süre aynı.' : d ? `${d} hamle farkla.` : 'Hamleler eşit, daha hızlı bitiren önde.'; };
 // Meydan okuma penceresi: oynanmadıysa davet, oynandıysa sonuç
@@ -36,7 +36,7 @@ function ChalModal({ m, open, go, W }) {
   const e = store.S.ch[m.key], l = Chal.level(m.key); if (!e) return W('Meydan okuma', html`<p>Bu meydan okuma artık kayıtlı değil.</p>`); const t = Chal.top(e), hide = Special.of(l).includes('blind'), run = store.S.runs['meydan:' + m.key], play = () => go('game', { mode: 'meydan', ch: m.key }), mech = Special.of(l);
   if (e.me) return W(chHead(e), html`<p>${l.title}. ${chWhy(e)}</p><${ChTable} e=${e}/><button class="cta" id="chsendback" onClick=${() => open({ k: 'share', card: Chal.card(m.key) })}><${Icon} k="share"/> ${t ? 'Cevabını gönder' : 'Bağlantıyı gönder'}</button><button class="sec" id="chagain" onClick=${play}><${Icon} k="retry"/> Aynı tahtayı yeniden oyna</button>`);
   return W(`${t.n} sana meydan okuyor!`, html`<div class="chpic">${hide ? html`<${I3} k="compass" s=${96}/>` : html`<img src=${BLANK} style=${mini(l)} alt=${l.title}/>`}<span><b>${t.mv}</b> hamle</span></div>
-    <p>${hide ? 'Gizli görseli' : html`<b>${l.title}</b> görselini`} ${t.mv} hamlede bitirdi${t.j ? ' (jokerle)' : ''}. Aynı tahta seni bekliyor!</p>
+    <p>${hide ? 'Gizli görseli' : html`<b>${l.title}</b> görselini`} ${t.mv} hamlede bitirdi${t.j ? ' (ek hakla)' : ''}. Aynı tahta seni bekliyor!</p>
     <p class="muted">Parçaları sürükleyip resmi tamamla. Az hamlede bitiren kazanır. ${e.b} hamle hakkın var, süre sınırı yok.${mech.length ? ` Kural: ${mech.map(k => MECH[k].name).join(' ve ')}.` : ''}</p>
     <button class="cta" id="chgo" onClick=${play}><${Icon} k="play"/> ${run ? 'Devam et' : 'Kabul et ve oyna'}</button>`);
 }

@@ -84,7 +84,7 @@ function TourPage({ go }) {
     <h2 class="sech">Ödüller</h2><ul class="prz">${[[1, '2 bulmaca bitir', 'Bronz kupa, turnuva damgası, 60 altın'], [2, '4 bulmaca bitir', 'Gümüş kupa, Turnuva Tacı çerçevesi, 120 altın'], [3, `4 bulmacada ${num(Tour.GOLD)} puan topla`, 'Altın kupa, Şampiyon unvanı, özel pasaport kapağı, 250 altın']].map(([i, a, b]) => html`<li key=${i} class=${c >= i ? 'got' : ''}><${Cup} c=${i} s=${40}/><span>${a}<small>${b}</small></span>${c >= i && html`<${Icon} k="check"/>`}</li>`)}</ul>
     ${Net.on && html`<h2 class="sech">Turnuva sıralaması</h2>`}<${Board} bid=${'t_' + k} mine=${tot} go=${go}/>
     ${past.length > 0 && html`<h2 class="sech">Önceki turnuvalar</h2><ol class="ranks">${past.slice(0, 8).map(x => html`<li key=${x}><${Cup} c=${Tour.cup(x)} s=${34}/><span>${gun(x)}</span><b>${num(Tour.total(x))}</b></li>`)}</ol>`}
-    <p class="foot">Puan: bitirme 5.000, kalan her hamle ${CFG.race.perMove}, kalan her saniye ${CFG.race.perSecond}. Joker yok. En iyi denemen sayılır.</p></section>`;
+    <p class="foot">Puan: bitirme 5.000, kalan her hamle ${CFG.race.perMove}, kalan her saniye ${CFG.race.perSecond}. En iyi denemen sayılır.</p></section>`;
 }
 
 // ---------- Mevsimsel etkinlikler ----------

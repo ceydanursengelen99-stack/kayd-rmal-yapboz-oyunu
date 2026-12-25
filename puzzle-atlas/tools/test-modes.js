@@ -36,7 +36,7 @@ if(part!=='mantik'){ // 24 ay × 50 etap, dört parçaya bölünür
 // ---- mantık ----
 const S=()=>store.S,play=(d,win=true,o={})=>{const g=Modes.game(d);if(win){g.cells=[...Array(g.n*g.n).keys()];g.rot=null;g.miss=null;g.locks=null;g.used=o.used??g.par;g.spent=o.spent??30;if(g.time)g.time=Math.max(1,g.time-g.spent)}else{g.locks=null;const m=g.hint();if(m)g.move(m.from,m.dr,m.dc,true);g.used=g.budget;g.time=g.time===null?null:0}return Modes.finish(d,g)};
 localStorage.d={'puzzle-atlas-v1':JSON.stringify({v:1,name:'Eski',gold:77,levels:Object.fromEntries([...Array(12)].map((_,i)=>['tr-'+(i+1),{best:3000,assisted:0,stars:2,plays:2,tm:40+i}])),daily:{'2026-12-01':4000},dlog:{},endless:{best:9,assisted:0,runs:[]},jok:{hint:1},set:{music:false}})};
-store.load();ok(S().gold===77&&S().solved===24&&S().fast===40&&S().own.title.kasif&&S().set.anim===true&&S().set.music===false&&Meta.fx.length===0&&store.done('tr-12'),'eski kayıt korunur, yeni alanlar eklenir, sessizce unvan verilir');
+store.load();ok(S().gold===117&&S().solved===24&&S().fast===40&&S().own.title.kasif&&S().set.anim===true&&S().set.music===false&&Meta.fx.length===0&&store.done('tr-12'),'eski kayıt korunur, yeni alanlar eklenir, sessizce unvan verilir');
 const next=(a,b)=>{const s=new Set(a.map(x=>x.id));return b.filter(x=>s.has(x.id)).length};ok(next(Marathon.pics('2026-12'),Marathon.pics('2027-01'))===0||next(Marathon.pics('2027-01'),Marathon.pics('2027-02'))===0,'aynı dönemdeki iki ayın görselleri farklı');
 ok(JSON.stringify(Marathon.plan('2026-12'))!==JSON.stringify(Marathon.plan('2027-01')),'her ay etaplar değişir');
 const used=new Set([...LEVELS,...DAILY].map(l=>l.img));ok(PICS.every(p=>!used.has(p.img)),'özel görseller bölümlerde ve günlük yarışta yok');

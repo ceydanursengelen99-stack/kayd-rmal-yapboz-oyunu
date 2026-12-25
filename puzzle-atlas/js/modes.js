@@ -33,10 +33,10 @@ const Marathon = {
   total: ym => Object.values(store.S.mar[ym]?.st || {}).reduce((s, r) => s + r.s, 0),
   count: ym => Object.keys(store.S.mar[ym]?.st || {}).length,
   best: () => Math.max(0, ...Object.keys(store.S.mar).map(Marathon.total)),
-  PRIZES: [[5, '150 altın ve maraton damgası'], [10, '250 altın ve 2 ipucu'], [15, 'Maraton Kordonu çerçevesi'], [20, 'Maratoncu unvanı'], [30, 'Ayın pasaport kapağı'], [40, '400 altın ve 3 ipucu'], [50, '800 altın ve ayın kupası']],
+  PRIZES: [[5, '150 altın ve maraton damgası'], [10, '330 altın'], [15, 'Maraton Kordonu çerçevesi'], [20, 'Maratoncu unvanı'], [30, 'Ayın pasaport kapağı'], [40, '520 altın'], [50, '800 altın ve ayın kupası']],
   claim(ym, k) {
     const R = Marathon.rec(ym), S = store.S; if (R.got.includes(k) || Marathon.count(ym) < k) return false; R.got.push(k);
-    if (k === 5) { S.gold += 150; Meta.give('stamp', 'mar:' + ym); } if (k === 10) { S.gold += 250; S.jok.hint += 2; } if (k === 15) { Meta.give('frame', 'maraton'); S.gold += 100; } if (k === 20) { Meta.give('title', 'maraton'); S.gold += 100; } if (k === 30) { Meta.give('cover', 'mar:' + ym); S.gold += 300; } if (k === 40) { S.gold += 400; S.jok.hint += 3; } if (k === 50) { Meta.give('trophy', 'mar:' + ym); S.gold += 800; }
+    if (k === 5) { S.gold += 150; Meta.give('stamp', 'mar:' + ym); } if (k === 10) { S.gold += 330; } if (k === 15) { Meta.give('frame', 'maraton'); S.gold += 100; } if (k === 20) { Meta.give('title', 'maraton'); S.gold += 100; } if (k === 30) { Meta.give('cover', 'mar:' + ym); S.gold += 300; } if (k === 40) { S.gold += 520; } if (k === 50) { Meta.give('trophy', 'mar:' + ym); S.gold += 800; }
     store.save(); return true;
   },
 };

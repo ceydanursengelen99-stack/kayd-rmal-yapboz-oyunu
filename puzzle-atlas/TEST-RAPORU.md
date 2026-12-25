@@ -319,3 +319,10 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Günlük Yarış, Hafta Sonu Turnuvası ve Etkinlikler silinmedi, gizlendi. Menü, profil, görevler, lig, rekorlar, pasaport, harita ve koleksiyondaki yolları ve ipuçları da kalktı. Kazanılmış kupa, unvan, çerçeve, vize ve rekorlar görünmeye devam eder.
 - Lig puanı yalnızca yarış modlarından geldiği için lig, Maraton ile birlikte açılır; gizliyken kimse lig düşmez. Bugünün görevlerinde gizli moda bağlı bir görev varsa, bitmediyse yapılabilir bir görevle değişir.
 - `tools/test-sade.js` (28. grup): yeni oyuncu, 120 günün görevleri, 20. bölümün gerçek sürüklemeyle bitirilmesi, eski kayıt, beş dilde sekiz ekran boyu. Gizli modların kendi testleri `ACIK=1` ile sürüyor.
+
+## Jokersiz bölümler, elenince altınla devam (V5.4)
+- Bölümde İpucu, Mıknatıs, Geri al, Ek hamle ve Ek süre düğmeleri kalktı. Tek düğme kaldı: Resme bak. Ücretsiz, hamle harcamaz, süreyi durdurur ve sonucu yardımlı saydırmaz. Gizli resimli bölümlerde (29, 36, 47) görünmez. Sonsuz’daki ücretsiz düğmeler aynen duruyor.
+- Elenince yalnızca biten şey teklif edilir: hamle bittiyse +5 hamle, süre bittiyse +30 saniye, ikisi de 60 altın (`CFG.goOn`). Altın yetmezse yalnızca ücretsiz “Yeniden başla” çıkar.
+- Eski kayıttaki jokerler eski satış fiyatıyla altına çevrilir (`CFG.jokerGold`, `store.clean`) ve oyuncuya bir kez haber verilir. Yenileme, iki sekme ve bozuk sayılar denendi. Joker veren sandık, ülke ve maraton ödülleri aynı değerde altın veriyor.
+- Yeni denetim: `node tools/test-devam.js` (29. grup). Düğme ve pencere 5 dilde, 8 ekran boyutunda taşmıyor.
+- Denenmeyen: gerçek telefon, Safari ve Firefox. Yeni çevirileri ana dili olan biri okumadı.

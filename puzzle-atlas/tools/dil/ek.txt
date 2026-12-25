@@ -58,16 +58,12 @@ Haftalık $ altın|$ gold a week|$ Gold pro Woche|$ de oro por semana|$ pièces 
 Kıyı|Shore|Küste|Orilla|Rivage
 GLOBIX kişisel bilgi toplamaz. Üyelik, reklam ve kullanım takibi yoktur. İlerlemen yalnızca kendi cihazında durur.|GLOBIX doesn’t collect personal information. There are no accounts, ads or usage tracking. Your progress stays only on your own device.|GLOBIX sammelt keine persönlichen Daten. Es gibt keine Konten, keine Werbung und kein Nutzungs-Tracking. Dein Fortschritt bleibt nur auf deinem Gerät.|GLOBIX no recoge información personal. No hay cuentas, anuncios ni seguimiento de uso. Tu progreso se queda solo en tu dispositivo.|GLOBIX ne collecte aucune information personnelle. Pas de compte, de publicité ni de suivi d’utilisation. Ta progression reste uniquement sur ton appareil.
 $ süre|$ min|$ Min.|$ min|$ min
-(jokerle)|(with a booster)|(mit Joker)|(con comodín)|(avec un joker)
-(jokerle).|(with a booster).|(mit Joker).|(con comodín).|(avec un joker).
 $.|$.|$.|$.|$.
 Efsanevi!|Legendary!|Legendär!|¡Legendario!|Légendaire !
 Kalan süre $|Time left $|Restzeit $|Tiempo restante $|Temps restant $
 $ rakip|$ opponent|Gegner: $|Rival: $|Adversaire : $
 $ ·|$ ·|$ ·|$ ·|$ ·
-Dizilim herkeste aynı, joker yok|Same board for everyone, no boosters|Für alle gleich, keine Joker|Igual para todos, sin comodines|Pareil pour tous, sans joker
 Dizilim herkeste aynı|Same board for everyone|Für alle gleich|Igual para todos|Pareil pour tous
-joker yok|no boosters|keine Joker|sin comodines|sans joker
 $/6, <> kaldı|$/6, <> left|$/6, noch <>|$/6, quedan <>|$/6, reste <>
 Açık, <> kaldı|Open, <> left|Offen, noch <>|Abierto, quedan <>|Ouvert, reste <>
 <> sonra|in <>|in <>|en <>|dans <>
@@ -75,11 +71,9 @@ Açık, <> kaldı|Open, <> left|Offen, noch <>|Abierto, quedan <>|Ouvert, reste 
 Başlamasına <> var.|Starts in <>.|Start in <>.|Empieza en <>.|Début dans <>.
 Bu kademe günde <> getirir.|This tier earns <> a day.|Diese Stufe bringt <> pro Tag.|Este nivel da <> al día.|Ce palier rapporte <> par jour.
 Bu şehir günde <> getiriyor.|This city earns <> a day.|Diese Stadt bringt <> pro Tag.|Esta ciudad da <> al día.|Cette ville rapporte <> par jour.
-$ ipucu|$ hint~$ hints|$ Tipp~$ Tipps|$ pista~$ pistas|$ indice~$ indices
 Ödül|Bonus|Bonus|Extra|Bonus
 Ödül: $|Reward: $|Belohnung: $|Premio: $|Récompense : $
 etap|stages|Etappen|etapas|étapes
-jokerle|with a booster|mit Joker|con comodín|avec un joker
 tarih|date|Datum|fecha|date
 Eski Sonsuz|Old Endless|Altes Endlos|Infinito antiguo|Ancien Infini
 $ vize|$ visa~$ visas|$ Visum~$ Visa|$ visado~$ visados|$ visa~$ visas
@@ -87,3 +81,22 @@ Maratonun son etabını bitirince kupa kazanırsın.|Finish the last marathon st
 Maratonda 5 etap bitirince özel damga gelir.|Finish 5 marathon stages to get a special stamp.|Für 5 Marathon-Etappen bekommst du einen Sonderstempel.|Termina 5 etapas del maratón para conseguir un sello especial.|Termine 5 étapes du marathon pour obtenir un tampon spécial.
 Aylık Maraton açıldı!|Monthly Marathon unlocked!|Monats-Marathon freigeschaltet!|¡Maratón mensual desbloqueado!|Marathon mensuel débloqué !
 Yeni özellik: ana sayfada seni bekliyor|New: it’s waiting on the home screen|Neu: Wartet auf der Startseite auf dich|Nuevo: te espera en la pantalla de inicio|Nouveau : il t’attend sur l’accueil
+Yeniden başla|Start over|Neu starten|Empezar de nuevo|Recommencer
+süre durur|clock pauses|Zeit steht still|el tiempo se detiene|le temps s’arrête
+Takılırsan “Resme bak” düğmesine dokun. Ücretsizdir.|If you’re stuck, tap “Look at picture”. It’s free.|Wenn du feststeckst, tippe auf „Bild ansehen“. Das ist kostenlos.|Si te atascas, toca «Ver la imagen». Es gratis.|Si tu bloques, touche « Voir l’image ». C’est gratuit.
+%$ tamam, az kaldı!|$% done, so close!|$ % geschafft, fast am Ziel!|¡$ % listo, casi lo tienes!|$ % terminé, tu y es presque !
+$ altınla devam et|Continue for $ gold|Für $ Gold weiterspielen|Continuar por $ de oro|Continuer pour $ or
++$ saniye|+$ seconds|+$ Sekunden|+$ segundos|+$ secondes
++$ hamle|+$ moves|+$ Züge|+$ movimientos|+$ coups
+$ altının var. Devam edersen puanın yardımlı rekorlara yazılır.|You have $ gold. If you continue, your score goes to the records with help.|Du hast $ Gold. Wenn du weiterspielst, zählen deine Punkte bei den Rekorden mit Hilfe.|Tienes $ de oro. Si continúas, tu puntuación va a los récords con ayuda.|Tu as $ or. Si tu continues, ton score va aux records avec aide.
+Altınla devam etmeden aldığın en iyi sonuçların|Your best results without continuing for gold|Deine besten Ergebnisse ohne Weiterspielen für Gold|Tus mejores resultados sin continuar con oro|Tes meilleurs résultats sans continuer avec de l’or
+Oyun sadeleşti|The game is simpler now|Das Spiel ist jetzt einfacher|El juego ahora es más sencillo|Le jeu est plus simple
+Jokerler kalktı. Elindekilerin yerine <> eklendi.|Boosters are gone. You received <> for the ones you had.|Es gibt keine Joker mehr. Für deine übrigen hast du <> erhalten.|Ya no hay comodines. Por los que tenías recibes <>.|Il n’y a plus de jokers. Pour les tiens, tu reçois <>.
+Hamlen ya da süren biterse $ altınla kaldığın yerden devam edebilirsin.|If you run out of moves or time, you can continue where you left off for $ gold.|Wenn dir Züge oder Zeit ausgehen, kannst du für $ Gold dort weiterspielen.|Si te quedas sin movimientos o tiempo, puedes seguir donde estabas por $ de oro.|Si tu n’as plus de coups ou de temps, tu peux reprendre où tu en étais pour $ or.
+(ek hakla)|(with a continue)|(mit Weiterspielen)|(con continuación)|(avec une reprise)
+(ek hakla).|(with a continue).|(mit Weiterspielen).|(con continuación).|(avec une reprise).
+ek hakla|with a continue|mit Weiterspielen|con continuación|avec une reprise
+Ek hakla|With a continue|Mit Weiterspielen|Con continuación|Avec une reprise
+Ek haksız|No continues|Ohne Weiterspielen|Sin continuar|Sans reprise
+$ altınla $|$2 for $1 gold|$2 für $1 Gold|$2 por $1 de oro|$2 pour $1 or
+Tamam|OK|OK|Vale|OK
