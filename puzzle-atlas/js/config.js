@@ -83,6 +83,7 @@ const CFG = {
   lockIdle: 4,                                  // kilitli bulmacada bu kadar sonuçsuz hamleden sonra bir kilit kendiliğinden açılır
   // Günlük yarış ve turnuva puanı: tamamlanma + kalan hamle + kalan süre
   race: { done: 5000, perMove: 100, perSecond: 10 },
+  cine3d: 4200, cineMax: 12000,                 // 3 boyutlu gösterim: süresi, oyuncu oynatırsa en uzun hâli
   cineMs: 2600,                                 // biten görselin sinematik gösterimi
   countryGold: 1700,          // ülke tamamlama ödülü
 };

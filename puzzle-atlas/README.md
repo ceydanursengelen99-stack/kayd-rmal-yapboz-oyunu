@@ -18,6 +18,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - `js/tabs.js` aynı oyunun iki sekmede açılması ve ödüllerin bir kez verilmesi; kayıt birleştirme `js/store.js` içinde (`join`)
 - Dil: kodda bütün yazılar Türkçedir. `js/i18n.js` başka dil seçiliyse yazıyı ekrana çıkarken çevirir. Bu dosya üretilir: çeviriler `tools/dil/*.txt` (`Türkçe|İngilizce|Almanca|İspanyolca|Fransızca`; `$` değişen parça, `<>` araya giren öğe, `tekil~çoğul`), üreten `node tools/dil.js`. Yeni bir yazı ekleyince satırını da ekle; eksikleri `node tools/test-dil.js kural|ilk|ekran|oyun` bulur. Kayıt: `js/store.js`
 - `js/daily.js` Günün Resmi sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
+- Derinlik: `img/d/tr-*.jpg`, bölüm sonundaki 3 boyutlu gösterim için (`js/kure.js` içinde `Derin`). Üretmek için: `python tools/derinlik.py <model.onnx>` (Depth Anything V2 Small, Apache 2.0).
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Hepsi 1440 px: `tools/buyut.py` Real-ESRGAN ile büyütür (ücretsiz, işlemcide). Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`

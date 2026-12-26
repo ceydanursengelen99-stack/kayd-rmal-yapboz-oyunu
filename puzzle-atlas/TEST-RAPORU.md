@@ -337,3 +337,11 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Bir oyuncu web’de görsellerin düşük kaliteli durduğunu söyledi. Ölçüm: tahta 1920×1080 ekranda 1038, retina dizüstünde 1716 gerçek piksel çiziliyor; görseller 900 ve 1080 px idi, yapay zekâ görsellerinin aslı 627 px.
 - 436 görselin hepsi 1440 px oldu, küçük görseller 240’tan 320 px’e çıktı. Kadraj ve renk aynı. Bir görsel ortalama 200 yerine yaklaşık 350 KB.
 - Büyütme olmayan ayrıntıyı geri getirmez: aslı zayıf fotoğraflar daha temiz görünür ama yeni çekilmiş gibi olmaz.
+
+## 3 boyutlu bölüm sonu (V5.7)
+- Türkiye bölümlerinde bulmaca bitince fotoğraf derinlik kazanır; parmak ya da fareyle sahne döner. Bulmaca sırasında resim sabittir. 4,2 saniye sürer, oyuncu oynatırken en çok 12 saniyeye uzar, dokununca geçer.
+- 48 bölümde var. İznik çinisi (5) ve ebru (18) düz desen olduğu için eski gösterimle biter.
+- Ayarlardan animasyonlar kapatılınca, cihazda azaltılmış hareket açıkken, WebGL yokken ya da derinlik dosyası inmezse düz fotoğraf görünür ve bölüm olağan biter.
+- `node tools/test-derin.js` (31. grup): dönme, uzama, sürükleme, atlama, bütün yedek durumlar, 5 ekran boyutu.
+- Bilinen kusur: martı kanadı, dal gibi ince kenarlarda dikkatli bakınca hafif bozulma olur. Oyun dosyadan (file://) açılırsa tarayıcı izin vermediği için düz fotoğraf görünür.
+- Denenmeyen: gerçek telefonda akıcılık, Safari, Firefox. Yavaş cihazda çizim çözünürlüğü kendiliğinden düşer.

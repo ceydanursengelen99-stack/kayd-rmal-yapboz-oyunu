@@ -81,3 +81,50 @@ function Globe({ go }) {
     <svg class="garc" viewBox="0 0 100 100" aria-hidden="true"><marker id="gtip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M1.2 1 7 4 1.2 7 2.6 4Z" fill="#fff"/></marker><path class="arc" marker-end="url(#gtip)" ref=${a[0]}/><path class="arc" marker-end="url(#gtip)" ref=${a[1]}/></svg>
     ${KURE.slots.map((s, i) => html`<i key=${i} class=${'gpart g' + i} ref=${p[i]} style=${i || !my ? tile(s.t) : { backgroundImage: `url("${my.img}")` }}/>`)}</button>`;
 }
+// Bölüm sonunda 3 boyutlu fotoğraf. img/d/ içindeki derinlik haritasıyla (tools/derinlik.py) her piksel bakış yönünde kaydırılır, öndekiler arkadakileri kapatır.
+// Kurulamazsa ya da harita gelmezse alttaki düz fotoğraf görünmeye devam eder.
+const Derin = {
+  DUZ: ['tr-5', 'tr-18'],                        // derinliği olmayan düz desenler
+  has: l => !!l && /^tr-\d+$/.test(l.id) && !Derin.DUZ.includes(l.id) && store.S.set.anim && !matchMedia('(prefers-reduced-motion:reduce)').matches,
+  src: l => 'img/d/' + l.id + '.jpg', cache: {},
+  load: s => Derin.cache[s] ||= new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { delete Derin.cache[s]; rej(Error(s)); }; i.src = s; }),
+  VS: 'attribute vec2 v;varying vec2 p;void main(){p=vec2(v.x*.5+.5,.5-v.y*.5);gl_Position=vec4(v,0.,1.);}',
+  FS: `precision highp float;varying vec2 p;uniform sampler2D f,d;uniform vec2 o;uniform float a;
+void main(){vec2 u=.5+(p-.5)*(1.-1.15*a);float z=1.,us=1.;
+for(int i=0;i<37;i++){if(texture2D(d,u-o*(z-.42)).r>=z)break;us=z;z-=1./36.;}
+float al=z;for(int i=0;i<5;i++){float m=(al+us)*.5;if(texture2D(d,u-o*(m-.42)).r>=m)al=m;else us=m;}
+gl_FragColor=vec4(texture2D(f,u-o*(al-.42)).rgb,1.);}`,
+};
+class DerinView {
+  constructor(cv, foto, harita) {
+    const gl = this.gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl) throw Error('webgl yok');
+    this.cv = cv; this.aim = [0, 0]; this.at = [0, 0]; this.k = 0; this.touch = -1e9; this.q = 1; this.slow = 0; this.U = {};
+    const P = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, Derin.VS], [gl.FRAGMENT_SHADER, Derin.FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(P, h); }
+    gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('derinlik gölgelendiricisi'); gl.useProgram(P);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const v = gl.getAttribLocation(P, 'v'); gl.enableVertexAttribArray(v); gl.vertexAttribPointer(v, 2, gl.FLOAT, false, 0, 0);
+    for (const n of 'fdoa') this.U[n] = gl.getUniformLocation(P, n); gl.uniform1i(this.U.f, 0); gl.uniform1i(this.U.d, 1);
+    [foto, harita].forEach((im, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); });
+    this.on = true; this.t0 = this.last = performance.now(); this.frame(this.t0);
+  }
+  look(x, y) { this.aim = [x, y].map(n => Math.max(-1, Math.min(1, n))); this.touch = performance.now(); }
+  frame = t => {
+    if (!this.on) return; this.raf = requestAnimationFrame(this.frame); const gl = this.gl, dt = Math.min(100, Math.max(0, t - this.last)), e = 1 - Math.exp(-dt / 260); this.last = t;
+    if (dt > 34 && ++this.slow > 8 && this.q > .4) { this.q *= .7; this.slow = 0; }       // yavaş cihazda çözünürlük düşer, akıcılık kalır
+    if (t - this.touch > 1500) this.aim = [Math.sin((t - this.t0) / 900), Math.sin((t - this.t0) / 1300) * .55];
+    this.k += (1 - this.k) * e; this.at = this.at.map((a, i) => a + (this.aim[i] - a) * e);
+    const b = Math.max(240, Math.round(Math.min(1440, this.cv.clientWidth * Math.min(devicePixelRatio || 1, 2)) * this.q)); if (this.cv.width !== b) { this.cv.width = this.cv.height = b; gl.viewport(0, 0, b, b); }
+    const A = .052 * this.k; gl.uniform2f(this.U.o, this.at[0] * A, this.at[1] * A); gl.uniform1f(this.U.a, A); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+}
+function DerinFoto({ l, url, touch }) {
+  const box = useRef(), cv = useRef(), [ok, setOk] = useState(true);
+  useEffect(() => {
+    let v, off = false; const c = cv.current, lost = () => { if (!off) setOk(false); };
+    const move = e => { const r = box.current?.getBoundingClientRect(); if (!r || !v) return; v.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); touch(); };
+    c.addEventListener('webglcontextlost', lost); window.addEventListener('pointermove', move);
+    Promise.all([Derin.load(url), Derin.load(Derin.src(l))]).then(([f, d]) => { if (off) return; v = new DerinView(c, f, d); window.PA_DERIN = v; c.classList.add('on'); }).catch(lost);
+    return () => { off = true; window.removeEventListener('pointermove', move); v?.destroy(); window.PA_DERIN = null; delete Derin.cache[url]; };
+  }, []);
+  return html`<div class="d3" ref=${box}><img src=${url} alt=${l.title}/>${ok && html`<canvas ref=${cv} aria-hidden="true"/>`}</div>`;
+}
