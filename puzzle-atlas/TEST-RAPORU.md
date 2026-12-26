@@ -345,3 +345,9 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - `node tools/test-derin.js` (31. grup): dönme, uzama, sürükleme, atlama, bütün yedek durumlar, 5 ekran boyutu.
 - Bilinen kusur: martı kanadı, dal gibi ince kenarlarda dikkatli bakınca hafif bozulma olur. Oyun dosyadan (file://) açılırsa tarayıcı izin vermediği için düz fotoğraf görünür.
 - Denenmeyen: gerçek telefonda akıcılık, Safari, Firefox. Yavaş cihazda çizim çözünürlüğü kendiliğinden düşer.
+
+## Bölüm sonu yenilendi (V5.8)
+- V5.7 hatası: bölüm sırası ile fotoğraf numarası farklı olduğu hâlde derinlik dosyası bölüm numarasıyla seçiliyordu; çoğu bölüm başka fotoğrafın derinliğiyle çiziliyordu. Artık fotoğrafın adıyla seçiliyor, test 50 bölümde eşleşmeyi denetliyor.
+- Yavaş cihazda çözünürlük 240 piksele kadar düşüp bulanıklaşıyordu. Artık en çok %70'e iner; yine yetişmezse net düz fotoğrafa döner, kart eğilmeye devam eder.
+- Siyah bantlı karanlık gösterim yerine parlak mavi zemin, ışık hüzmeleri, yıldızlar ve parmakla eğilen kart geldi. Kart bütün ülkelerde ve modlarda, fotoğrafın içindeki derinlik Türkiye'nin 48 bölümünde.
+- Bölüm sonunda artık 4,6 saniye (derinliği olmayan görsellerde 3 saniye), oynatırken en çok 12 saniye.

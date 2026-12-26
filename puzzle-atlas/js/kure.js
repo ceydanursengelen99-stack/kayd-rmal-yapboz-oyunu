@@ -85,46 +85,55 @@ function Globe({ go }) {
 // Kurulamazsa ya da harita gelmezse alttaki düz fotoğraf görünmeye devam eder.
 const Derin = {
   DUZ: ['tr-5', 'tr-18'],                        // derinliği olmayan düz desenler
-  has: l => !!l && /^tr-\d+$/.test(l.id) && !Derin.DUZ.includes(l.id) && store.S.set.anim && !matchMedia('(prefers-reduced-motion:reduce)').matches,
-  src: l => 'img/d/' + l.id + '.jpg', cache: {},
+  kart: () => store.S.set.anim && !matchMedia('(prefers-reduced-motion:reduce)').matches,      // eğilen kart: bütün görsellerde
+  ad: l => /img\/(tr-\d+)\.jpg/.exec(l?.img || '')?.[1],                                       // bölüm sırası değişti: numara değil, fotoğrafın adı esas
+  has: l => !!Derin.ad(l) && !Derin.DUZ.includes(Derin.ad(l)) && Derin.kart(),        // fotoğrafın içi de derin
+  src: l => 'img/d/' + Derin.ad(l) + '.jpg', cache: {},
   load: s => Derin.cache[s] ||= new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { delete Derin.cache[s]; rej(Error(s)); }; i.src = s; }),
   VS: 'attribute vec2 v;varying vec2 p;void main(){p=vec2(v.x*.5+.5,.5-v.y*.5);gl_Position=vec4(v,0.,1.);}',
-  FS: `precision highp float;varying vec2 p;uniform sampler2D f,d;uniform vec2 o;uniform float a;
-void main(){vec2 u=.5+(p-.5)*(1.-1.15*a);float z=1.,us=1.;
-for(int i=0;i<37;i++){if(texture2D(d,u-o*(z-.42)).r>=z)break;us=z;z-=1./36.;}
-float al=z;for(int i=0;i<5;i++){float m=(al+us)*.5;if(texture2D(d,u-o*(m-.42)).r>=m)al=m;else us=m;}
-gl_FragColor=vec4(texture2D(f,u-o*(al-.42)).rgb,1.);}`,
+  // o: yana kayma, s: öne çıkma (öndekiler merkezden dışa büyür)
+  FS: `precision highp float;varying vec2 p;uniform sampler2D f,d;uniform vec2 o;uniform float a,s;
+void main(){vec2 u=.5+(p-.5)*(1.-1.2*a),y=o+(u-.5)*s;float z=1.,us=1.;
+for(int i=0;i<27;i++){if(texture2D(d,u-y*(z-.35)).r>=z)break;us=z;z-=1./26.;}
+float al=z;for(int i=0;i<5;i++){float m=(al+us)*.5;if(texture2D(d,u-y*(m-.35)).r>=m)al=m;else us=m;}
+gl_FragColor=vec4(texture2D(f,u-y*(al-.35)).rgb,1.);}`,
 };
+// Kart her cihazda eğilir. Ekran kartı yetişiyorsa fotoğrafın içi de derinleşir; yetişmiyorsa bulanıklaştırmak yerine net düz fotoğrafa döner.
 class DerinView {
-  constructor(cv, foto, harita) {
-    const gl = this.gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl) throw Error('webgl yok');
-    this.cv = cv; this.aim = [0, 0]; this.at = [0, 0]; this.k = 0; this.touch = -1e9; this.q = 1; this.slow = 0; this.U = {};
+  constructor(box, card, cv) { this.box = box; this.card = card; this.cv = cv; this.aim = [0, 0]; this.at = [0, 0]; this.k = 0; this.touch = -1e9; this.q = 1; this.slow = 0; this.n = 0; this.U = {}; this.on = true; this.t0 = this.last = performance.now(); this.frame(this.t0); }
+  gpu(foto, harita) {
+    const cv = this.cv, gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl) throw Error('webgl yok');
     const P = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, Derin.VS], [gl.FRAGMENT_SHADER, Derin.FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(P, h); }
     gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw Error('derinlik gölgelendiricisi'); gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const v = gl.getAttribLocation(P, 'v'); gl.enableVertexAttribArray(v); gl.vertexAttribPointer(v, 2, gl.FLOAT, false, 0, 0);
-    for (const n of 'fdoa') this.U[n] = gl.getUniformLocation(P, n); gl.uniform1i(this.U.f, 0); gl.uniform1i(this.U.d, 1);
+    for (const n of 'fdoas') this.U[n] = gl.getUniformLocation(P, n); gl.uniform1i(this.U.f, 0); gl.uniform1i(this.U.d, 1);
     [foto, harita].forEach((im, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); });
-    this.on = true; this.t0 = this.last = performance.now(); this.frame(this.t0);
+    this.gl = gl; this.g0 = performance.now(); cv.classList.add('on');
   }
   look(x, y) { this.aim = [x, y].map(n => Math.max(-1, Math.min(1, n))); this.touch = performance.now(); }
   frame = t => {
-    if (!this.on) return; this.raf = requestAnimationFrame(this.frame); const gl = this.gl, dt = Math.min(100, Math.max(0, t - this.last)), e = 1 - Math.exp(-dt / 260); this.last = t;
-    if (dt > 34 && ++this.slow > 8 && this.q > .4) { this.q *= .7; this.slow = 0; }       // yavaş cihazda çözünürlük düşer, akıcılık kalır
-    if (t - this.touch > 1500) this.aim = [Math.sin((t - this.t0) / 900), Math.sin((t - this.t0) / 1300) * .55];
-    this.k += (1 - this.k) * e; this.at = this.at.map((a, i) => a + (this.aim[i] - a) * e);
-    const b = Math.max(240, Math.round(Math.min(1440, this.cv.clientWidth * Math.min(devicePixelRatio || 1, 2)) * this.q)); if (this.cv.width !== b) { this.cv.width = this.cv.height = b; gl.viewport(0, 0, b, b); }
-    const A = .052 * this.k; gl.uniform2f(this.U.o, this.at[0] * A, this.at[1] * A); gl.uniform1f(this.U.a, A); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!this.on) return; this.raf = requestAnimationFrame(this.frame); const dt = Math.min(100, Math.max(0, t - this.last)), e = 1 - Math.exp(-dt / 190), a = t - this.t0; this.last = t;
+    if (t - this.touch > 1500) this.aim = [Math.sin(a / 620), Math.sin(a / 930 + .6) * .7];
+    this.at = this.at.map((v, i) => v + (this.aim[i] - v) * e); const [x, y] = this.at, st = this.card.style;
+    st.transform = `rotateY(${(x * 15).toFixed(2)}deg) rotateX(${(-y * 11).toFixed(2)}deg)`; st.boxShadow = `${(-x * 26).toFixed(1)}px ${(24 - y * 16).toFixed(1)}px 46px #0a124099`; st.setProperty('--px', `${(50 + x * 42).toFixed(1)}%`); st.setProperty('--py', `${(50 + y * 42).toFixed(1)}%`);
+    if (this.gl && !this.flat) this.draw(t, dt, e);
   };
-  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  draw(t, dt, e) {
+    const gl = this.gl; this.n++;
+    if (this.n > 5 && !Derin.sabit) { this.slow = Math.max(0, this.slow + (dt > 40 ? 1 : -.5)); if (this.slow > 5) { this.slow = 0; if (this.q > .72) this.q = .7; else { this.flat = true; this.cv.classList.remove('on'); return; } } }
+    this.k += (1 - this.k) * e; const w = this.cv.clientWidth * Math.min(devicePixelRatio || 1, 2), b = Math.round(Math.min(1440, w) * this.q); if (this.cv.width !== b) { this.cv.width = this.cv.height = b; gl.viewport(0, 0, b, b); }
+    const A = .058 * this.k, one = .08 * this.k * (.55 + .45 * Math.sin((t - this.g0) / 1000)); gl.uniform2f(this.U.o, this.at[0] * A, this.at[1] * A * .8); gl.uniform1f(this.U.a, A); gl.uniform1f(this.U.s, one); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  destroy() { this.on = false; cancelAnimationFrame(this.raf); this.gl?.getExtension('WEBGL_lose_context')?.loseContext(); }
 }
 function DerinFoto({ l, url, touch }) {
-  const box = useRef(), cv = useRef(), [ok, setOk] = useState(true);
+  const box = useRef(), card = useRef(), cv = useRef(), [ok, setOk] = useState(true);
   useEffect(() => {
-    let v, off = false; const c = cv.current, lost = () => { if (!off) setOk(false); };
-    const move = e => { const r = box.current?.getBoundingClientRect(); if (!r || !v) return; v.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); touch(); };
+    let off = false; const c = cv.current, v = window.PA_DERIN = new DerinView(box.current, card.current, c), lost = () => { if (!off) { v.flat = true; setOk(false); } };
+    const move = e => { const r = box.current?.getBoundingClientRect(); if (!r) return; v.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); touch(); };
     c.addEventListener('webglcontextlost', lost); window.addEventListener('pointermove', move);
-    Promise.all([Derin.load(url), Derin.load(Derin.src(l))]).then(([f, d]) => { if (off) return; v = new DerinView(c, f, d); window.PA_DERIN = v; c.classList.add('on'); }).catch(lost);
-    return () => { off = true; window.removeEventListener('pointermove', move); v?.destroy(); window.PA_DERIN = null; delete Derin.cache[url]; };
+    if (!Derin.has(l)) lost(); else Promise.all([Derin.load(url), Derin.load(Derin.src(l))]).then(([f, d]) => { if (!off) v.gpu(f, d); }).catch(lost);
+    return () => { off = true; window.removeEventListener('pointermove', move); v.destroy(); window.PA_DERIN = null; delete Derin.cache[url]; };
   }, []);
-  return html`<div class="d3" ref=${box}><img src=${url} alt=${l.title}/>${ok && html`<canvas ref=${cv} aria-hidden="true"/>`}</div>`;
+  return html`<div class="d3" ref=${box}><div class="dk" ref=${card}><img src=${url} alt=${l.title}/>${ok && html`<canvas ref=${cv} aria-hidden="true"/>`}<u/><s/></div>${[...Array(12)].map((_, i) => html`<em key=${i} style=${{ '--a': i * 30 + 'deg', '--c': ['#ffd325', '#00e5f5', '#ff477e', '#f3faff'][i % 4], '--g': (i % 3) * 70 + 'ms' }}/>`)}</div>`;
 }
