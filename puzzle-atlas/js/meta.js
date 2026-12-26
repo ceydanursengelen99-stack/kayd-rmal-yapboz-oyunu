@@ -36,7 +36,7 @@ const QUESTS = {
   uc: { t: 'Üç bulmaca tamamla', need: 3, gold: 40, xp: 60, on: () => true, go: ['menu'] },
   temiz: { t: 'Yardım almadan bir bölüm bitir', need: 1, gold: 35, xp: 50, on: e => e.mode === 'level' && !e.assisted, go: ['world'] },
   yildiz: { t: 'Bir bölümden üç yıldız kazan', need: 1, gold: 40, xp: 50, on: e => e.mode === 'level' && e.stars === 3, go: ['world'] },
-  gunluk: { t: 'Günlük yarışı bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
+  gunluk: { t: 'Günün Resmi’ni bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
   zen: { t: 'Sonsuz’da bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
   etap: { t: 'Bir maraton etabı bitir', need: 1, gold: 40, xp: 60, on: e => e.mode === 'marathon', go: ['marathon'] },
   rekor: { t: 'Kişisel rekorunu geliştir', need: 1, gold: 45, xp: 60, on: e => e.record, go: ['ranks'] },
@@ -44,16 +44,16 @@ const QUESTS = {
   hizli: { t: 'Bir bulmacayı 2 dakikanın altında bitir', need: 1, gold: 40, xp: 50, on: e => e.spent > 0 && e.spent < 120 && !['zen', 'endless'].includes(e.mode), go: ['menu'] },
 };
 const QUEST_MODE = { gunluk: 'daily', etap: 'marathon' };   // bu görevler yalnızca modu açıkken çıkar
-const MODE_NAME = { level: 'Bölüm', daily: 'Günlük yarış', endless: 'Eski Sonsuz', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Sonsuz', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
+const MODE_NAME = { level: 'Bölüm', daily: 'Günün Resmi', endless: 'Eski Sonsuz', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Sonsuz', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
 
 const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
   fresh: () => ({ xp: 0, solved: 0, quest: { day: '', ids: [], p: {}, got: [] }, seals: {}, hist: [], fast: 0,
-    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '', ch: {},
+    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '', ch: {}, gvs: null, say: null,
     lig: { tier: 0, week: '', pts: 0, best: 0, log: [] }, mar: {}, tour: {}, ev: {}, drace: {}, tut: {}, pics: {}, bout: {}, zen: { done: {}, song: 0 }, duels: { uid: '', open: {}, friends: {}, log: [], fin: {}, w: 0, l: 0, t: 0 } }),
   // Eski kayıtlara yeni alanları ekler; var olan ilerleme seviyeye sayılır
   fill(S, o) {
-    const F = Meta.fresh(); for (const k in F) S[k] = o?.[k] === undefined ? F[k] : Array.isArray(F[k]) || typeof F[k] !== 'object' ? o[k] : { ...F[k], ...o[k] };
+    const F = Meta.fresh(); for (const k in F) S[k] = o?.[k] === undefined ? F[k] : F[k] === null || Array.isArray(F[k]) || typeof F[k] !== 'object' ? o[k] : { ...F[k], ...o[k] };
     S.own = { ...F.own, ...o?.own }; for (const k in F.own) S.own[k] = { ...F.own[k], ...S.own[k] };
     if (o && o.solved === undefined) { S.solved = Object.values(S.levels).reduce((s, r) => s + (r.plays || 1), 0) + Object.values(S.dlog).reduce((s, r) => s + r.n, 0); S.xp = Object.keys(S.levels).length * 60 + Object.keys(S.daily).length * 80; const t = Object.values(S.levels).map(r => r.tm).concat(Object.values(S.dlog).map(r => r.t)).filter(Boolean); S.fast = t.length ? Math.min(...t) : 0; store.S = S; Meta.quietly = true; Meta.unlock(); Meta.quietly = false; }
     return S;
@@ -64,7 +64,7 @@ const Meta = {
   addXp(k) { const S = store.S, a = Meta.level(); S.xp += k; const b = Meta.level(); if (b > a) { const g = (b - a) * 30; S.gold += g; Meta.cheer({ k: 'level', n: b, gold: g }); } return k; },
   // Süren kutlamalar oyun bitiş görüntüsünün üstüne binmesin diye bekletilir
   hold: false,
-  cheer(c) { if (Meta.quietly) return; c = { ...c, id: Math.random() }; ['stamp', 'league'].includes(c.k) ? Meta.fx.unshift(c) : Meta.fx.push(c); },   // tören, kısa bildirimlerin önüne geçer
+  cheer(c) { if (Meta.quietly) return; c = { ...c, id: Math.random() }; ['stamp', 'league', 'city'].includes(c.k) ? Meta.fx.unshift(c) : Meta.fx.push(c); },   // tören, kısa bildirimlerin önüne geçer
   give(kind, id, meta) { const O = store.S.own[kind]; if (O[id]) return false; O[id] = meta || store.today(); if (kind !== 'stamp') Meta.cheer({ k: 'item', kind, id, name: Meta.name(kind, id) }); return true; },
   name(kind, id) { return kind === 'title' ? TITLES[id][0] : kind === 'frame' ? FRAMES[id][0] : kind === 'cover' ? Meta.cover(id)[0] : kind === 'skin' ? SKINS[id][0] : id; },
   cover(id) { if (COVERS[id]) return COVERS[id]; const [t, k] = id.split(':'); if (t === 'mar') { const m = THEMES[+k.split('-')[1] - 1]; return [m.name + ' ' + k.split('-')[0], 'Maratonun 30 etabını bitir', m.col[1], m.col[0], 'flame']; } const e = EVENTS.find(e => e.id === k); return e ? [e.name, 'Etkinliği tamamla', e.col[1], e.col[0], 'star'] : COVERS.klasik; },
@@ -104,7 +104,7 @@ const Meta = {
     S.hist = [{ m: e.mode, n: e.title, s: Math.round(e.score || 0), t: Math.round(e.spent || 0), u: e.used, d: store.today(), ...(e.lost && { x: 1 }) }, ...S.hist].slice(0, 40);
     if (!e.lost) { S.solved += e.count ?? 1; if (e.spent > 0 && !e.assisted && e.mode !== 'endless' && (!S.fast || e.spent < S.fast)) S.fast = Math.round(e.spent); }
     Meta.quests(); if (!e.lost) for (const id of S.quest.ids) if (QUESTS[id].on(e)) S.quest.p[id] = (S.quest.p[id] || 0) + 1;
-    const lig = e.league > 0 ? League.add(e.league) : 0; Meta.addXp(xp); Meta.unlock(); if (e.first && !CFG.kapali.includes('marathon') && LEVELS.filter(l => store.done(l.id)).length === CFG.maratonAt && !Object.keys(S.mar).some(k => Marathon.count(k))) Meta.cheer({ k: 'mode', name: 'Aylık Maraton açıldı!' }); if (e.record) Meta.cheer({ k: 'record', text: e.recText || 'Yeni kişisel rekor', big: e.score }); store.save(); return { xp, lig };
+    const lig = e.league > 0 && store.acik('league') ? League.add(e.league) : 0; Meta.addXp(xp); Meta.unlock(); if (e.first && !CFG.kapali.includes('marathon') && LEVELS.filter(l => store.done(l.id)).length === CFG.maratonAt && !Object.keys(S.mar).some(k => Marathon.count(k))) Meta.cheer({ k: 'mode', name: 'Aylık Maraton açıldı!' }); if (e.record) Meta.cheer({ k: 'record', text: e.recText || 'Yeni kişisel rekor', big: e.score }); store.save(); return { xp, lig };
   },
 };
 
@@ -135,11 +135,20 @@ const City = {
   open: (c, i) => store.cleared(c) >= City.list(c)[i].no,
   price(c, i) { const k = City.at(c, i), F = CFG.city; return k > 2 ? 0 : Math.round((F.base + i * F.step + Math.max(0, COUNTRIES.findIndex(x => x.code === c)) * F.land) * F.mul[k] / 10) * 10; },
   // Bir kademe canlandırır. Verdiği ödülün adını da döndürür.
-  raise(c, i) {
-    const S = store.S, p = City.price(c, i); if (!p || !City.open(c, i) || S.gold < p) return false;
+  raise(c, i, free) {      // free: ilk şehir 3. bölümün sonunda armağan olarak canlanır
+    const S = store.S, p = free ? 0 : City.price(c, i); if (!free && !p || !City.open(c, i) || S.gold < p) return false;
     S.gold -= p; S.city[c + ':' + i] = City.at(c, i) + 1; S.rent ||= store.today();
     const all = City.list(c).map((_, k) => City.at(c, k)); if (all.every(k => k > 0)) Meta.give('title', 'mimar'); if (all.every(k => k > 2)) Meta.give('skin', 'altin');
-    store.save(); return true;
+    Meta.cheer({ k: 'city', c, i, t: City.at(c, i) }); store.save(); return true;
+  },
+  // Bölüm sonunda gösterilen hedef: hazır şehir, altını eksik şehir, sıradaki şehir ya da bir üst kademe
+  goal(c) {
+    const L = City.list(c), n = store.cleared(c), g = store.S.gold, of = i => ({ i, name: L[i].name, t: City.at(c, i), p: City.price(c, i), need: City.price(c, i) - g }), I = L.map((_, i) => i);
+    if (c === 'tr' && !City.at(c, 0) && !store.done(CFG.city.gift)) return { ...of(0), k: 'gift', left: +CFG.city.gift.split('-')[1] - n };
+    const sleep = I.filter(i => City.open(c, i) && !City.at(c, i)); if (sleep.length) { const x = of(sleep.at(-1)); return { ...x, k: x.need > 0 ? 'gold' : 'ready' }; }
+    const nx = I.find(i => !City.open(c, i)), left = nx === undefined ? 99 : L[nx].no - n; if (left < 2) return { ...of(nx), k: 'level', left };
+    const up = I.filter(i => City.open(c, i) && City.at(c, i) < 3).sort((a, b) => City.price(c, a) - City.price(c, b))[0]; if (up !== undefined) { const x = of(up); return { ...x, k: x.need > 0 ? 'gold' : 'ready' }; }
+    return nx === undefined ? null : { ...of(nx), k: 'level', left };
   },
   stars: () => Object.values(store.S.city).reduce((s, k) => s + k, 0),
   daily: () => City.stars() * CFG.city.rent,

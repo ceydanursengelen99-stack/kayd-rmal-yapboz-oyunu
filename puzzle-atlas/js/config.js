@@ -52,9 +52,9 @@ const CFG = {
   gold: { start: 250, base: 15, perStar: 15, firstClear: 25, replay: 0.4, record: 10 },
   jokerGold: { hint: 40, peek: 20, magnet: 80, undo: 30, extra: 60 },   // V5.4'te kalkan jokerler: eski kayıtta kalanlar bu altına çevrilir
   // Şehirleri canlandırma: fiyat = (base + sıra × step + ülke × land) × mul[kademe]. Her kademe günde rent altın getirir, en çok keep gün birikir.
-  city: { base: 80, step: 10, land: 60, mul: [1, 2, 3.5], rent: 2, keep: 3 },
+  city: { gift: 'tr-3', base: 80, step: 10, land: 60, mul: [1, 2, 3.5], rent: 2, keep: 3 },
   // Meydan okuma bağlantısının açılacağı adres. Oyun kendi sitende açıkken bu değil, sitenin adresi kullanılır.
-  page: 'https://claude.ai/artifact/3EPMcWXKxDHkAJa5r268wn',
+  page: 'https://ceydanursengelen99-stack.github.io/kayd-rmal-yapboz-oyunu/puzzle-atlas/',
   chal: { gold: 20, perDay: 5, keep: 40 },    // ilk kez biten meydan okumanın altını, günde en çok kaç kez, saklanan kayıt
   login: [25, 35, 50, 60, 75, 100, 200],        // 7 günlük giriş ödülü (altın)
   endless: {
@@ -74,10 +74,11 @@ const CFG = {
   // Kolay düello: 3×3 ve sade fotoğraflı, yarıya yakını hazır 5×5. time: saniye, warm: 5'lik yüzde
   duelEasy: { 3: { time: 120, warm: 4 }, 5: { time: 240, warm: 9 } },
   duel: { 3: { factor: 2.4, time: 120 }, 4: { factor: 1.9, time: 150 }, 5: { factor: 1.7, time: 240 }, 6: { factor: 1.6, time: 360 } }, duelPerSecond: 10,
-  daily: { size: 6, factor: 1.35, time: 240, previewMs: 1500, perSecond: 10, gold: 50, streakGold: 5, streakMax: 10 },
+  // Günün Resmi: 16 parça, herkeste aynı, rahat hamle payı. from: bağlantıyla açılabilen ilk gün
+  daily: { size: 4, factor: 2, time: 180, previewMs: 2200, from: '2026-12-26', perSecond: 10, gold: 50, streakGold: 5, streakMax: 10 },
   // Menüyü sade tutmak için şimdilik gizli modlar. Birini açmak için adını buradan silmek yeter: menü, görevler, lig,
-  // pasaport ve harita kendiliğinden uyar. Adlar: daily (Günlük Yarış), tour (Hafta Sonu Turnuvası), events (Etkinlikler), marathon
-  kapali: ['daily', 'tour', 'events'],
+  // pasaport ve harita kendiliğinden uyar. Adlar: daily (Günün Resmi), tour (Hafta Sonu Turnuvası), events (Etkinlikler), marathon
+  kapali: ['tour', 'events'],
   maratonAt: 20,                                // Aylık Maraton bu kadar bölüm bitince açılır
   lockIdle: 4,                                  // kilitli bulmacada bu kadar sonuçsuz hamleden sonra bir kilit kendiliğinden açılır
   // Günlük yarış ve turnuva puanı: tamamlanma + kalan hamle + kalan süre

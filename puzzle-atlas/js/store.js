@@ -19,6 +19,7 @@ const store = {
     const jg = store.jokGold(r.jok); if (jg) { r.gold += jg; r.cev = (r.cev || 0) + jg; } r.jok = {};      // jokerler V5.4'te kalktı: elde kalanlar altın olur, yalnızca bir kez
     if (r.set && ![0, 1, 2].includes(r.set.zor)) r.set.zor = 1; if (r.set && !Lang.ALL[r.set.lang]) r.set.lang = 'tr'; r.hos ??= 1;      // eski kayıtlar Türkçe sürer, tanışma ekranı onlara çıkmaz
     if (r.ch) r.ch = keep(r.ch, Chal.clean);
+    if (r.gvs && !(typeof r.gvs.d === 'string' && Number.isFinite(r.gvs.m) && Number.isFinite(r.gvs.t))) r.gvs = null; if (r.say && !(obj(r.say.k) && obj(r.say.s))) r.say = null;
     if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
   },
@@ -93,9 +94,10 @@ const store = {
     let gold = G.base + G.perStar * r.stars; gold = first ? gold + G.firstClear : Math.round(gold * G.replay);
     if (isRecord && !first) gold += G.record; gold = Math.round(gold * CFG.zorluk[z].gold);
     S.levels[l.id] = { ...rec, ...news.rec, [key]: Math.max(rec[key], r.total), stars: Math.max(rec.stars, r.stars), plays: rec.plays + 1 };
-    S.gold += gold; S.runs.level = null; const c = COUNTRIES.find(c => c.code === l.country), full = first && store.countryDone(c); if (full) Meta.cheer({ k: 'stamp', code: c.code });
+    S.gold += gold; S.runs.level = null; const c = COUNTRIES.find(c => c.code === l.country), full = first && store.countryDone(c); if (full) Meta.cheer({ k: 'stamp', code: c.code }); if (first) Sayac.add(l.id);
+    const gift = first && l.id === CFG.city.gift && !City.at('tr', 0) && City.raise('tr', 0, true);
     const m = Meta.done({ mode: 'level', first, id: l.id, title: l.title, score: r.total, stars: r.stars, spent: r.spent, used: r.used, assisted: r.assisted, combo: r.maxCombo, record: isRecord && rec[key] > 0, recText: overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru' });
-    return { ...m, gold, first, full, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
+    return { ...m, gold, first, full, gift, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
   },
   // Yardımsız oyunlarda bölümün kişisel rekorları: mv en az hamle, tm en kısa süre, cb en uzun kombo
   // Bölümün tahta boyu değiştiyse eski boyun rekorları `eski` altında kalır, yeni boy baştan sayar
@@ -107,9 +109,9 @@ const store = {
     if (r.maxCombo > (o.cb || 0)) { rec.cb = r.maxCombo; if (o.cb) list.push(`En uzun kombo: ${r.maxCombo}`); }
     return { rec, list };
   },
-  // Bu mod oyuncuya gösterilsin mi? Lig puanı yalnızca yarış modlarından geldiği için lig onlarla birlikte açılır.
+  // Bu mod oyuncuya gösterilsin mi? Lig, maraton ya da turnuva açılınca gelir; Günün Resmi tek başına ligi açmaz.
   acik(id) {
-    if (id === 'league') return ['daily', 'tour', 'marathon'].some(store.acik); if (CFG.kapali.includes(id)) return false;
+    if (id === 'league') return ['tour', 'marathon'].some(store.acik); if (CFG.kapali.includes(id)) return false;
     return id !== 'marathon' || LEVELS.filter(l => store.done(l.id)).length >= CFG.maratonAt || Object.keys(store.S.mar).some(k => Marathon.count(k));
   },
   // --- ödüller: her biri yalnızca bir kez alınır ---
@@ -145,8 +147,8 @@ const store = {
   },
   // Bu günlük görsel kaç gün sonra gelecek? (0 = bugün)
   dailyIn(l) { const i = DAILY.indexOf(store.daily().level); return (DAILY.indexOf(l) - i + DAILY.length) % DAILY.length; },
-  daily() {
-    const k = store.today(), h = Engine.hash('puzzle-atlas ' + k);
+  daily(k = store.today()) {
+    const h = Engine.hash('puzzle-atlas ' + k);
     const [y, m, g] = k.split('-').map(Number), no = Math.round(Date.UTC(y, m - 1, g) / 864e5);
     return { key: k, level: DAILY[no % DAILY.length], seed: h, n: CFG.daily.size };
   },
@@ -163,4 +165,19 @@ const store = {
   // Saati ileri kalmış bir cihazın yazdığı tarihleri, sunucu saati bilinince bugüne çeker
   unskew() { const S = store.S, k = store.today(); let c = 0; if (S.login.last > k) { S.login.last = k; c = 1; } if (S.quest.day > k) { S.quest.day = k; c = 1; } if (S.rent > k) { S.rent = k; c = 1; } if (S.lig.week > Cal.monday()) { S.lig.week = Cal.monday(); c = 1; } if (c) store.save(); },
   claimLogin() { const s = store.loginState(); if (!s.ready) return 0; const g = CFG.login[s.day - 1]; store.S.login = { last: store.today(), day: s.day }; store.S.gold += g; store.save(); return g; },
+};
+
+// Bölüm sayacı: oyuncuların kaçıncı bölümde kaldığını adsız sayar. Sunucuda bölüm başına tek bir sayı durur ve yalnızca bir artırılır;
+// ad, kod, puan, saat ya da cihaz bilgisi gönderilmez. Yalnızca bu sürümle oyuna yeni başlayanlar sayılır, her bölüm bir kez.
+// Kurallar server/canli-kurallar.json içinde. Sunucu almazsa oyun bunu göstermez, sıradaki denemede yeniden yollar.
+const Sayac = {
+  url: () => typeof CANLI === 'undefined' ? null : CANLI,
+  on: () => store.S.set.say !== false && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1',
+  start() { const S = store.S; if (S.say || Object.keys(S.levels).length || !Sayac.on()) return; S.say = { k: {}, s: {} }; Sayac.add('basla'); },
+  add(k) { const y = store.S.say; if (!y?.k || !Sayac.on() || y.k[k]) return; y.k[k] = 1; store.quiet(); Sayac.flush(); },
+  async flush() {
+    if (Sayac.busy || !store.S.say || !Sayac.url() || !Sayac.on()) return; Sayac.busy = true;
+    try { for (;;) { const y = store.S.say, k = y && Object.keys(y.k).find(k => !y.s[k]); if (!k) break;
+      const r = await fetch(`${Sayac.url()}/sayac/${k}.json?print=silent`, { method: 'PUT', body: '{".sv":{"increment":1}}', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }); if (!r.ok) break; if (store.S.say) { store.S.say.s[k] = 1; store.quiet(); } } } catch {} Sayac.busy = false;
+  },
 };

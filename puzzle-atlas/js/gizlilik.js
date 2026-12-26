@@ -7,7 +7,7 @@ const GIZLILIK = {
   ozet: 'GLOBIX kişisel bilgi toplamaz. Üyelik, reklam ve kullanım takibi yoktur. İlerlemen yalnızca kendi cihazında durur.',
   bolum: [
     ['Cihazında saklananlar', 'Oyuna yazdığın ad ve seçtiğin görünüm, bölüm ilerlemen, puanların, altınların, ayarların, düello ve meydan okuma geçmişin, eklediğin arkadaşların adı ile oyuncu kodu. Bunlar tarayıcının kayıt alanında tutulur, bize gönderilmez. Adın yerine takma ad kullanabilirsin.'],
-    ['Paylaştığında', 'Düello kodunda ve meydan okuma bağlantısında oyundaki adın, oyuncu kodun ve o oyunun sonucu bulunur. Kod, bağlantı ya da paylaşım kartı yalnızca sen gönderirsen ve yalnızca seçtiğin kişiye gider. Bağlantıyı alan herkes içindeki adı ve sonucu görebilir. Göndermek için kullandığın uygulamanın kendi kuralları geçerlidir.'],
+    ['Paylaştığında', 'Düello kodunda ve meydan okuma bağlantısında oyundaki adın, oyuncu kodun ve o oyunun sonucu bulunur. Günün Resmi bağlantısında ad ve kod yoktur; yalnızca gün, hamle ve süre vardır. Kod, bağlantı ya da paylaşım kartı yalnızca sen gönderirsen ve yalnızca seçtiğin kişiye gider. Bağlantıyı alan herkes içindeki adı ve sonucu görebilir. Göndermek için kullandığın uygulamanın kendi kuralları geçerlidir.'],
     ['Oyunun yayınlandığı site', 'Oyunun dosyaları bir internet sitesinden yüklenir. Her sitede olduğu gibi, barındırma hizmeti IP adresi ve tarayıcı türü gibi bağlantı bilgilerini kendi kurallarına göre işleyebilir.'],
     ['Dış bağlantılar', 'Fotoğraf kaynakları Flickr ve Creative Commons sayfalarına bağlantı verir. Bu siteler yalnızca bağlantıya dokunursan açılır ve kendi gizlilik kurallarını uygular.'],
     ['Çocuklar', 'Oyun çocuklardan da kişisel bilgi istemez. Oyun içinde sohbet, gerçek parayla satın alma ve reklam yoktur.'],
@@ -29,8 +29,9 @@ if (typeof ONLINE !== 'undefined' && ONLINE) {
 }
 // Canlı düello: yalnızca kodla düello sırasında veri gider
 if (typeof CANLI_ADRES !== 'undefined' && CANLI_ADRES) {
-  const B = GIZLILIK.bolum; if (!(typeof ONLINE !== 'undefined' && ONLINE)) { GIZLILIK.ozet = 'GLOBIX üyelik, e-posta ya da telefon istemez. Reklam ve kullanım takibi yoktur. İlerlemen kendi cihazında durur. Yalnızca kodla düello yaparken oyundaki adın ve o oyunun durumu sunucu üzerinden arkadaşına gider.'; B[0][1] = B[0][1].replace('bize gönderilmez.', 'düello dışında sunucuya gönderilmez.'); }
-  B.splice(1, 0, ['Kodla düelloda sunucuya gidenler', 'Düello kodu oluşturduğunda ya da girdiğinde oyundaki adın, avatarın, seviyen, oyuncu kodun, yüzde kaç tamamladığın, hamle sayın, sonuçların ve saat Google’ın Firebase hizmetine yazılır. Bunları düello kodunu bilen herkes görebilir. Google, bağlantı sırasında IP adresini de işler. Ad olarak takma ad kullanmanı öneririz.']);
-  GIZLILIK.tarih = '24 Aralık 2026';
+  const B = GIZLILIK.bolum; if (!(typeof ONLINE !== 'undefined' && ONLINE)) { GIZLILIK.ozet = 'GLOBIX üyelik, e-posta ya da telefon istemez. Reklam ve kişisel takip yoktur. İlerlemen kendi cihazında durur. Kodla düello yaparken oyundaki adın ve o oyunun durumu sunucu üzerinden arkadaşına gider. Bir de hangi bölümün kaç kez bitirildiği adsız olarak sayılır; istersen kapatabilirsin.'; B[0][1] = B[0][1].replace('bize gönderilmez.', 'düello ve adsız bölüm sayımı dışında sunucuya gönderilmez.'); }
+  B.splice(1, 0, ['Kodla düelloda sunucuya gidenler', 'Düello kodu oluşturduğunda ya da girdiğinde oyundaki adın, avatarın, seviyen, oyuncu kodun, yüzde kaç tamamladığın, hamle sayın, sonuçların ve saat Google’ın Firebase hizmetine yazılır. Bunları düello kodunu bilen herkes görebilir. Google, bağlantı sırasında IP adresini de işler. Ad olarak takma ad kullanmanı öneririz.'],
+    ['Adsız bölüm sayımı', 'Oyuna yeni başlayan biri ilk bölümü açtığında ve bir bölümü ilk kez bitirdiğinde o bölümün sayacı bir artar. Böylece oyuncuların en çok hangi bölümde bıraktığını görüp orayı düzeltiriz. Sayaca adın, oyuncu kodun, puanın ya da cihazını tanıtan bir bilgi yazılmaz ve sayılar kimseye bağlanamaz. Sayaç Google’ın Firebase hizmetinde durur; Google, bağlantı sırasında IP adresini de işler. Ayarlar, Gizlilik ekranındaki “Adsız bölüm sayımı” düğmesiyle kapatabilirsin.']);
+  GIZLILIK.tarih = '26 Aralık 2026';
 }
 

@@ -1,5 +1,10 @@
 {
   "rules": {
+    "sayac": {
+      "$b": {
+        ".write": "$b.matches(/^(basla|(tr|gr)-([1-9]|[1-4][0-9]|50))$/) && newData.isNumber() && ((!data.exists() && newData.val() == 1) || newData.val() == data.val() + 1)"
+      }
+    },
     "oda": {
       "$c": {
         ".read": "$c.matches(/^[A-HJ-NP-Z2-9]{6}$/)",

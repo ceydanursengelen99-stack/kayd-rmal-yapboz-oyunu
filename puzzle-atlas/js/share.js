@@ -31,12 +31,12 @@ async function cardImage(c) {
 }
 function ShareModal({ m, open, W }) {
   const ch = m.card.ch && store.S.ch[m.card.ch] ? m.card.ch : '', [noname] = useState(store.S.name === 'Gezgin' && !Net.A), [cp, setCp] = useState(''), box = useRef();
-  const [c, setC] = useState(null), url = ch ? Chal.link(ch) : APP_URL(), text = T(m.card.text) + (url ? '\n' + url : ''); useEffect(() => { let on = true; cardImage(m.card).then(x => on && setC(x), () => on && setC({})); return () => { on = false; }; }, []);
+  const [c, setC] = useState(null), url = ch ? Chal.link(ch) : m.card.link || APP_URL(), text = T(m.card.text) + (url ? '\n' + url : ''); useEffect(() => { let on = true; cardImage(m.card).then(x => on && setC(x), () => on && setC({})); return () => { on = false; }; }, []);
   const can = c?.file && navigator.canShare?.({ files: [c.file] }), top = window.self === window.top;
   const send = async () => { try { await navigator.share({ files: [c.file], text }); } catch (e) { if (e.name !== 'AbortError') open({ k: 'toast', text: 'Paylaşım açılamadı. Resmi kaydedip gönderebilirsin.' }); } };
   const copy = () => open({ k: 'text', title: 'Paylaşım metni', text });
-  if (ch) return W('Meydan oku', html`<div class="chs">${!c ? html`<div class="spin2" role="status" aria-label="Kart hazırlanıyor"/>` : c.url && html`<img class="scard" id="scard" src=${c.url} alt=${m.card.text}/>`}<p>Arkadaşın bağlantıya dokununca <b>aynı tahta</b> açılır. Az hamlede bitiren kazanır.</p></div>
-    ${noname && html`<div class="chn"><label for="chname">Seni hangi adla görsün?</label><${NameInput} id="chname"/></div>`}
+  if (ch || m.card.link) return W(ch ? 'Meydan oku' : 'Sonucunu paylaş', html`<div class="chs">${!c ? html`<div class="spin2" role="status" aria-label="Kart hazırlanıyor"/>` : c.url && html`<img class="scard" id="scard" src=${c.url} alt=${m.card.text}/>`}<p>${ch ? html`Arkadaşın bağlantıya dokununca <b>aynı tahta</b> açılır. Az hamlede bitiren kazanır.` : 'Arkadaşın dokununca aynı resim hemen açılır.'}</p></div>
+    ${ch && noname && html`<div class="chn"><label for="chname">Seni hangi adla görsün?</label><${NameInput} id="chname"/></div>`}
     <a class="cta wa" id="chwa" href=${'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener"><${Icon} k="share"/> WhatsApp’tan gönder</a>
     <div class="row"><button class="sec" id="chcopy" onClick=${async () => setCp(await copyText(box.current, text))}>Kopyala</button>${can ? html`<button class="sec" id="sendcard" onClick=${send}>Resimli gönder</button>` : top && navigator.share ? html`<button class="sec" id="chsend" onClick=${async () => { try { await navigator.share({ text }); } catch {} }}>Başka uygulama</button>` : top && c?.url ? html`<a class="sec" id="savecard" href=${c.url} download="globix.jpg">Resmi kaydet</a>` : ''}</div>
     <textarea id="chtext" ref=${box} readonly rows="2" aria-label="Gönderilecek metin" value=${text} onFocus=${e => e.target.select()}/><p class="muted" id="copied" role="status">${cp === 'no' ? 'Kopyalanamadı. Kutudaki metne basılı tutup kopyala.' : cp ? 'Kopyalandı, mesaja yapıştır.' : ''}</p>`);

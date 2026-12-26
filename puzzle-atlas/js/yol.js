@@ -50,6 +50,12 @@ const CityFx = React.memo(function CityFx({ k, at, neu }) {
     ${k > 2 && [[28, 10, '#ffd325'], [60, 8, '#ff7ba4']].map(([x, y, c], j) => html`<g key=${j} class=${'fw f' + j} style=${{ transformOrigin: `${x}px ${y}px` }}>${[...Array(10)].map((_, i) => { const a = i * Math.PI / 5; return html`<path key=${i} d=${`M${x + Math.cos(a) * 3} ${y + Math.sin(a) * 3}L${x + Math.cos(a) * 8} ${y + Math.sin(a) * 8}`} stroke=${i % 2 ? '#fff' : c} stroke-width="1.5" stroke-linecap="round"/>`; })}</g>`)}</svg>${neu && [...Array(10)].map((_, i) => html`<i key=${i} style=${{ '--a': i * 36 + 'deg' }}/>`)}</div>`;
 }, (a, b) => a.k === b.k && a.neu === b.neu);
 
+// Kutlamada ve bölüm sonunda şehrin haritadaki minyatürü: manzara resminden kesilir, üstüne canlanma süsleri gelir
+function CityPic({ c, i, k = 0, w = 280 }) {
+  const q = YOL.cities(c)[i], u = w / 96, y = q.y - 76, B = [4, 3, 2, 1, 0].map(r => [r, YOL.land(r)]).filter(([, L]) => L.top < y + 80 && L.top + L.h > y), css = f => B.map(f).join();      // iki bölgenin sınırındaki şehirde iki resim üst üste gelir
+  return html`<div class=${'cpic' + (k ? ' lit' : '')} aria-hidden="true" style=${{ width: w + 'px', height: 80 * u + 'px', '--u': u + 'px' }}><i style=${{ backgroundImage: css(([r]) => `url(img/ulke/${c + r}.webp)`), backgroundSize: css(([, L]) => `${200 * u}px ${L.h * u}px`), backgroundPosition: css(([, L]) => `${-(q.x - 48) * u}px ${-(y - L.top) * u}px`) }}/>${k > 0 && html`<${CityFx} k=${k} at=${{ left: 48 * u + 'px', top: 76 * u + 'px' }} neu=${true}/>`}</div>`;
+}
+
 function MapNode({ no, l, s, stars, pop, next, onClick }) {
   const n = l.n, M = Special.of(l), nm = s === 'locked' ? '' : s === 'open' && M.includes('blind') ? 'Gizli görsel' : l.title;
   return html`<button id=${'lv-' + no} class=${'node ' + s + (stars === 3 ? ' s3' : '') + (no < 50 && YOL.nx(no + 1) > YOL.nx(no) ? ' nl' : '') + (s === 'done' && next ? ' pv' : '') + (pop ? ' ' + pop : '')} style=${{ left: YOL.nx(no) / 2 + '%', top: `calc(${YOL.ny(no)} * var(--u))` }} onClick=${onClick}

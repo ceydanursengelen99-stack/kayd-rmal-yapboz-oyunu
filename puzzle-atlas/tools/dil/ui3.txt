@@ -106,7 +106,6 @@ Pasaportun kapağını kapat|Close passport cover|Pass zuklappen|Cerrar el pasap
 Özel damgalar|Special stamps|Sonderstempel|Sellos especiales|Tampons spéciaux
 Pasaport kapakları|Passport covers|Pass-Einbände|Portadas de pasaporte|Couvertures de passeport
 Nadir mühürler|Rare seals|Seltene Siegel|Sellos raros|Sceaux rares
-Günlük yarışta tamamladığın her ülke bir vize kazandırır.|Every country you complete in the daily race earns a visa.|Jedes im Tagesrennen geschaffte Land bringt ein Visum.|Cada país que completas en la carrera diaria da un visado.|Chaque pays terminé dans la course du jour rapporte un visa.
 Damgan pasaportuna işlendi.|Your stamp is in your passport.|Dein Stempel ist im Pass.|Tu sello está en el pasaporte.|Ton tampon est dans le passeport.
 Geçen hafta $ puan topladın$.|You earned $ points last week$.|Letzte Woche hast du $ Punkte geholt$.|La semana pasada lograste $ puntos$.|La semaine dernière, tu as gagné $ points$.
 Harita|Map|Karte|Mapa|Carte
@@ -308,15 +307,12 @@ Hamle verimi|Move efficiency|Zug-Effizienz|Eficiencia|Efficacité
 Hız|Speed|Tempo|Velocidad|Vitesse
 yeni en iyi serin!|your new best streak!|deine neue beste Serie!|¡tu nueva mejor racha!|ta nouvelle meilleure série !
 üst üste, en iyin $|in a row, your best $|in Folge, dein Bestwert $|seguidas, tu mejor $|d’affilée, ton record $
-Bugünkü rekorun|Your best today|Dein heutiger Rekord|Tu récord de hoy|Ton record du jour
 Yeni etap rekoru|New stage record|Neuer Etappenrekord|Nuevo récord de etapa|Nouveau record d’étape
 Yeni turnuva rekoru|New tournament record|Neuer Turnierrekord|Nuevo récord del torneo|Nouveau record du tournoi
 Yeni etkinlik rekoru|New event record|Neuer Event-Rekord|Nuevo récord del evento|Nouveau record de l’événement
 Yeni rekor|New record|Neuer Rekord|Nuevo récord|Nouveau record
 +$ lig puanı|+$ league points|+$ Ligapunkte|+$ puntos de liga|+$ points de ligue
-$ vizesi pasaportuna eklendi.|Visa added to your passport: $.|Visum im Pass eingetragen: $.|Visado añadido a tu pasaporte: $.|Visa ajouté à ton passeport : $.
 $ gündür üst üste oynuyorsun!|You’ve played $ days in a row!|Du spielst schon $ Tage in Folge!|¡Llevas $ días seguidos jugando!|Tu joues depuis $ jours d’affilée !
-Yarın yeni bir ülke geliyor.|A new country arrives tomorrow.|Morgen kommt ein neues Land.|Mañana llega un país nuevo.|Un nouveau pays arrive demain.
 Resim seç|Pictures|Bilder|Imágenes|Images
 parça|pieces|Teile|piezas|pièces
 Bir nefes al.|Take a breath.|Atme kurz durch.|Respira un momento.|Respire un peu.

@@ -46,7 +46,7 @@ Gizlilik|Privacy|Datenschutz|Privacidad|Confidentialité
 Tekrar oyna|Play again|Noch einmal|Jugar otra vez|Rejouer
 Görseli büyüt|Enlarge picture|Bild vergrößern|Ampliar imagen|Agrandir l’image
 Son güncelleme: $|Last updated: $|Letzte Änderung: $|Última actualización: $|Dernière mise à jour : $
-Türkiye’nin $ bölümündeki ve günlük yarıştaki $ görsel yapay zekâ ile üretildi. Yerleri temsil ederler; gerçek seyahat fotoğrafı değildirler.|The pictures in Türkiye’s $ levels and the $ pictures of the daily race were made with AI. They represent the places; they are not real travel photos.|Die Bilder der $ Türkei-Level und die $ Bilder des Tagesrennens wurden mit KI erstellt. Sie stellen die Orte dar und sind keine echten Reisefotos.|Las imágenes de los $ niveles de Turquía y las $ de la carrera diaria se crearon con IA. Representan los lugares; no son fotos reales.|Les images des $ niveaux de Turquie et les $ images de la course du jour ont été créées par IA. Elles représentent les lieux ; ce ne sont pas de vraies photos.
+Türkiye’nin $ bölümündeki ve Günün Resmi’ndeki $ görsel yapay zekâ ile üretildi. Yerleri temsil ederler; gerçek seyahat fotoğrafı değildirler.|The pictures in Türkiye’s $ levels and the $ pictures of the Picture of the Day were made with AI. They represent the places; they are not real travel photos.|Die Bilder der $ Türkei-Level und die $ Bilder vom Bild des Tages wurden mit KI erstellt. Sie stellen die Orte dar und sind keine echten Reisefotos.|Las imágenes de los $ niveles de Turquía y las $ de la Imagen del día se crearon con IA. Representan los lugares; no son fotos reales.|Les images des $ niveaux de Turquie et les $ images de l’Image du jour ont été créées par IA. Elles représentent les lieux ; ce ne sont pas de vraies photos.
 Yunanistan, maraton, turnuva, etkinlik ve Sonsuz görselleri gerçek fotoğraflardır. Creative Commons BY 2.0 lisansıyla kullanılır; kırpıldı ve renkleri düzenlendi.|Pictures for Greece, the marathon, tournaments, events and Endless are real photos, used under Creative Commons BY 2.0; they were cropped and their colours adjusted.|Die Bilder von Griechenland, Marathon, Turnier, Events und Endlos sind echte Fotos unter Creative Commons BY 2.0; sie wurden zugeschnitten und farblich angepasst.|Las imágenes de Grecia, maratón, torneo, eventos y Infinito son fotos reales con licencia Creative Commons BY 2.0; se recortaron y se ajustó el color.|Les images de Grèce, du marathon, du tournoi, des événements et d’Infini sont de vraies photos sous licence Creative Commons BY 2.0 ; elles ont été recadrées et leurs couleurs ajustées.
 Lisans: CC BY 2.0|Licence: CC BY 2.0|Lizenz: CC BY 2.0|Licencia: CC BY 2.0|Licence : CC BY 2.0
 Lisans metinleri|Licence texts|Lizenztexte|Textos de licencia|Textes des licences
@@ -62,8 +62,6 @@ $ kilitli. Önce $ için 50 bölümü tamamla.|$ is locked. First finish the 50 
 $ bölümleri hazırlanıyor.|Levels for $ are on the way.|Level für $ sind in Arbeit.|Los niveles de $ están en preparación.|Les niveaux de $ sont en préparation.
 Bu ülke henüz rotada değil.|This country isn’t on the route yet.|Dieses Land liegt noch nicht auf der Route.|Este país aún no está en la ruta.|Ce pays n’est pas encore sur le trajet.
 vizen var|visa earned|Visum erhalten|visado conseguido|visa obtenu
-bugünün yarışı|today’s race|Rennen von heute|carrera de hoy|course du jour
-$, $ gün sonra günlük yarışta.|$: in the daily race in $ days.|$: in $ Tagen im Tagesrennen.|$: en la carrera diaria dentro de $ días.|$ : dans la course du jour dans $ jours.
 $/$ bölüm|$/$ levels|$/$ Level|$/$ niveles|$/$ niveaux
 Hazırlanıyor|Coming soon|In Arbeit|En preparación|En préparation
 hazırlanıyor|coming soon|in Arbeit|en preparación|en préparation
@@ -73,7 +71,6 @@ Maraton|Marathon|Marathon|Maratón|Marathon
 Turnuva|Tournament|Turnier|Torneo|Tournoi
 Dünya|World|Welt|Mundo|Monde
 Özel|Special|Spezial|Especial|Spécial
-$ bugün günlük yarışta!|$ is in today’s daily race!|$ ist heute im Tagesrennen!|¡$ está hoy en la carrera diaria!|$ est dans la course du jour !
 $ oynarken açılır.|Unlocks while playing $.|Öffnet sich beim Spielen: $.|Se desbloquea al jugar $.|Se débloque en jouant : $.
 $, $. bölümü tamamlayınca açılır.|Unlocks after level $2 of $1.|Öffnet nach Level $2 in $1.|Se abre tras el nivel $2 de $1.|S’ouvre après le niveau $2 de $1.
 Keşfedilmedi|Undiscovered|Unentdeckt|Sin descubrir|À découvrir
@@ -92,7 +89,6 @@ Süreli eski Sonsuz oyunların|Your old timed Endless games|Deine alten Endlossp
 yardımlı|with help|mit Hilfe|con ayuda|avec aide
 $ görsel|$ picture~$ pictures|$ Bild~$ Bilder|$ imagen~$ imágenes|$ image~$ images
 Günlük|Daily|Täglich|Diario|Quotidien
-Günlük yarış puanların|Your daily race scores|Deine Punkte im Tagesrennen|Tus puntos de la carrera diaria|Tes scores de la course du jour
 $ (eski puanlama)|$ (old scoring)|$ (alte Wertung)|$ (puntuación antigua)|$ (ancien barème)
 Haftalık|Weekly|Wöchentlich|Semanal|Semaine
 Bu haftanın toplamı: $|This week’s total: $|Summe dieser Woche: $|Total de esta semana: $|Total de la semaine : $
@@ -128,7 +124,6 @@ Güçlü|Strong|Stark|Fuerte|Fort
 İlerlemen hesabına kaydedilir, başka cihazda giriş yapınca geri gelir.|Your progress is saved to your account and returns when you log in on another device.|Dein Fortschritt liegt im Konto und ist nach dem Anmelden auf anderen Geräten da.|Tu progreso se guarda en tu cuenta y vuelve al iniciar sesión en otro dispositivo.|Ta progression est liée à ton compte et revient quand tu te connectes ailleurs.
 İlerlemen bu tarayıcıda saklanır, başka cihaza taşınmaz.|Your progress is kept in this browser and doesn’t move to other devices.|Dein Fortschritt liegt nur in diesem Browser.|Tu progreso se guarda en este navegador, no pasa a otros dispositivos.|Ta progression reste dans ce navigateur, elle ne suit pas sur un autre appareil.
 Bu tarayıcı kayda izin vermiyor. Sayfayı kapatınca ilerlemen silinir.|This browser doesn’t allow saving. Your progress is lost when you close the page.|Dieser Browser erlaubt kein Speichern. Beim Schließen geht der Fortschritt verloren.|Este navegador no permite guardar. Tu progreso se borra al cerrar la página.|Ce navigateur interdit l’enregistrement. Ta progression sera perdue en fermant la page.
-Günlük yarış rekoru|Daily race record|Rekord im Tagesrennen|Récord de la carrera diaria|Record de la course du jour
 Rekor|Record|Rekord|Récord|Record
 Yardımlı rekor|Record with help|Rekord mit Hilfe|Récord con ayuda|Record avec aide
 En az hamle|Fewest moves|Wenigste Züge|Menos movimientos|Moins de coups
@@ -159,12 +154,8 @@ Sörfçü|Surfer|Surfer|Surfista|Surfeur
 Al|Claim|Holen|Recoger|Prendre
 $ tamam!|$ done!|$ geschafft!|¡$ listo!|$ : bravo !
 $ parça|$ pieces|$ Teile|$ piezas|$ pièces
-Skor kartını paylaş|Share score card|Ergebnis teilen|Compartir resultado|Partager le score
 Bugünün sıralaması|Today’s ranking|Heutige Rangliste|Clasificación de hoy|Classement du jour
 $ gün|$ day~$ days|$ Tag~$ Tage|$ día~$ días|$ jour~$ jours
-Günlük Yarış|Daily Race|Tagesrennen|Carrera diaria|Course du jour
-Yarışın bitmesine|Race ends in|Rennen endet in|La carrera acaba en|Fin de la course dans
-Yeni yarış her gün Türkiye saatiyle 00.00’da başlar.|A new race starts every day at midnight, Türkiye time.|Jeden Tag um Mitternacht (türkische Zeit) beginnt ein neues Rennen.|Cada día empieza una carrera nueva a medianoche, hora de Turquía.|Une nouvelle course commence chaque jour à minuit, heure de Turquie.
 Puan nasıl hesaplanır?|How is the score worked out?|Wie werden die Punkte berechnet?|¿Cómo se calcula la puntuación?|Comment le score est-il calculé ?
 Bitirme $, kalan her hamle $, kalan her saniye $ puan. Bitiremezsen her yüzde 50 puandır. İstediğin kadar deneyebilirsin: lige o günün en iyi puanı girer, ilk denemen ayrıca saklanır. Süre başlayınca oyundan çıksan da akar.|Finishing gives $, each move left $ and each second left $ points. If you don’t finish, every percent is worth 50 points. Try as often as you like: your best score of the day counts for the league, and your first try is kept separately. Once the clock starts, it keeps running even if you leave.|Ziel: $, jeder übrige Zug $, jede übrige Sekunde $ Punkte. Ohne Ziel zählt jedes Prozent 50 Punkte. Beliebig viele Versuche: Für die Liga zählt dein bestes Ergebnis des Tages, der erste Versuch wird extra gespeichert. Läuft die Zeit einmal, läuft sie auch weiter, wenn du gehst.|Terminar da $, cada movimiento restante $ y cada segundo restante $ puntos. Si no terminas, cada uno por ciento vale 50 puntos. Inténtalo cuantas veces quieras: para la liga cuenta tu mejor resultado del día y el primer intento se guarda aparte. Cuando empieza el tiempo, sigue corriendo aunque salgas.|Terminer rapporte $, chaque coup restant $ et chaque seconde restante $ points. Sinon, chaque pour cent vaut 50 points. Essaie autant que tu veux : ton meilleur score du jour compte pour la ligue, le premier essai est gardé à part. Une fois lancé, le chrono continue même si tu quittes.
 Rekorların|Your records|Deine Rekorde|Tus récords|Tes records
@@ -175,8 +166,6 @@ $ sa $ dk|$ h $ min|$ Std. $ Min.|$ h $ min|$ h $ min
 $ gün $ sa|$ d $ h|$ T $ Std.|$ d $ h|$ j $ h
 Devam et|Continue|Weiter|Continuar|Continuer
 Devam|Continue|Weiter|Continuar|Continuer
-Rekorunu geliştir|Beat your record|Rekord verbessern|Mejora tu récord|Bats ton record
-Yarışa başla|Start the race|Rennen starten|Empezar la carrera|Lancer la course
 En yüksek puan|Highest score|Höchste Punktzahl|Mejor puntuación|Meilleur score
 En uzun seri|Longest streak|Längste Serie|Racha más larga|Plus longue série
 gün|days|Tage|días|jours
@@ -192,7 +181,6 @@ Sonsuz’da tamamlanan görsel|pictures completed in Endless|in Endlos geschafft
 En iyi seri|Best streak|Beste Serie|Mejor racha|Meilleure série
 üst üste görsel|pictures in a row|Bilder in Folge|imágenes seguidas|images d’affilée
 en çok $ görsel|best: $ pictures|Bestwert: $ Bilder|máximo: $ imágenes|record : $ images
-Günlük yarış|Daily race|Tagesrennen|Carrera diaria|Course du jour
 en uzun seri $ gün|longest streak $ days|längste Serie $ Tage|racha más larga: $ días|plus longue série : $ jours
 Gezgin|Traveller|Reisender|Viajero|Voyageur
 Kolay|Easy|Leicht|Fácil|Facile

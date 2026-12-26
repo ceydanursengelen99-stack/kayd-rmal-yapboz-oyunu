@@ -326,3 +326,9 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Eski kayıttaki jokerler eski satış fiyatıyla altına çevrilir (`CFG.jokerGold`, `store.clean`) ve oyuncuya bir kez haber verilir. Yenileme, iki sekme ve bozuk sayılar denendi. Joker veren sandık, ülke ve maraton ödülleri aynı değerde altın veriyor.
 - Yeni denetim: `node tools/test-devam.js` (29. grup). Düğme ve pencere 5 dilde, 8 ekran boyutunda taşmıyor.
 - Denenmeyen: gerçek telefon, Safari ve Firefox. Yeni çevirileri ana dili olan biri okumadı.
+
+## Şehir hedefi, Günün Resmi, paylaşım, bölüm sayacı (V5.5)
+- `node tools/test-gun.js` (30. grup): Günün Resmi iki oyuncuda aynı, seri, altın bir kez, 30 günde 30 ayrı resim, eski 6×6 yarım oyun; bağlantı yeni gelen, geçmiş gün, bozuk, kesik, gelecek gün ve kendi bağlantısı; ilk şehir armağanı, hedef satırı, üç kademenin kutlaması; ilk üç bölümde kombo ve rekor yok; sayaç bir kez, reddedilince sessiz, sonra yeniden, kapatınca ve eski oyuncuda istek yok. Oyunlar gerçek sürüklemeyle bitirildi.
+- Bitiş pencereleri 5 dilde, 8 ekran boyutunda kaydırmadan sığıyor: olağan sonuç, rekorlu sonuç, sandıklı sonuç, şehir kutlaması, Günün Resmi sonucu, paylaşım. Bu sırada eski bir sorun da düzeldi: yatık telefonda bitiş penceresi kaydırma istiyordu, artık iki sütun.
+- `node tools/test-sayac.js`: sayaç kuralları Firebase’in yerel sürümünde sınandı. Yalnızca bir artırma kabul ediliyor; elle sayı, azaltma, silme, başka ad ve dışarıdan okuma reddediliyor. Yirmi eşzamanlı artırma kaybolmadı. Düello yeni kurallarla da çalışıyor (`tools/test-canli.js`).
+- Denenmeyen: gerçek telefon, Safari, Firefox, WhatsApp içinden açılan bağlantı ve yayındaki Firebase’te sayaç (kurallar henüz yayınlanmadı). Yeni çevirileri ana dili olan biri okumadı.

@@ -248,3 +248,23 @@ const Chal = {
   // Adres çubuğundan gelen meydan okumayı bir kez okur, sonra adresi temizler
   boot() { let h = ''; try { h = decodeURIComponent(location.hash); } catch {} if (!/^#m-/.test(h)) return null; try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Chal.take(h) || { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' }; },
 };
+
+// Günün Resmi'nin paylaşımı. Bağlantıda yalnızca gün, hamle ve süre vardır: #g-<yyyyaagg>-<hamle>-<saniye>-<sağlama>. Ad ve kod taşımaz.
+const Gun = {
+  ad: k => new Date(k + 'T12:00').toLocaleDateString(LOC(), { day: 'numeric', month: 'long' }),
+  link(k, r) { const s = ['g', k.replace(/-/g, ''), r.m, r.t].join('-'); return Chal.base() + '#' + s + '-' + Chal.sum(s); },
+  parse(h) {
+    const m = String(h).toLowerCase().match(/^#?(g-(\d{4})(\d\d)(\d\d)-(\d{1,3})-(\d{1,4}))-([a-z0-9]{4})$/); if (!m || Chal.sum(m[1]) !== m[7]) return null;
+    const d = `${m[2]}-${m[3]}-${m[4]}`, x = new Date(d + 'T12:00'); return +m[5] > 0 && d >= CFG.daily.from && d <= store.today() && x.getDate() === +m[4] ? { d, m: +m[5], t: +m[6] } : null;
+  },
+  // Adres çubuğundaki bağlantı: { day } hemen oynanacak gün ya da { err }
+  boot() {
+    const h = location.hash; if (!/^#g-/i.test(h)) return null; try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    const x = Gun.parse(h); if (!x) return { err: 'Bağlantı eksik ya da bozuk. Bugünün resmini oynayabilirsin.' };
+    const o = store.S.drace[x.d]; if (!o || o.m !== x.m || o.t !== x.t) { store.S.gvs = x; store.quiet(); } return { day: x.d };
+  },
+  vs: k => store.S.gvs?.d === k ? store.S.gvs : null,
+  // Az hamle kazanır, eşitse az süre
+  cmp: (r, v) => r.m - v.m || r.t - v.t,
+  card: (k, l, r) => ({ mode: 'daily', level: l, link: Gun.link(k, r), head: 'Günün Resmi', title: l.title, big: num(r.m), unit: 'hamle', facts: [[mmss(r.t), 'süre'], [`${CFG.daily.size}×${CFG.daily.size}`, 'boyut'], [Gun.ad(k), 'gün']], ask: 'Geçebilir misin?', text: `GLOBIX, ${Gun.ad(k)}: ${r.m} hamle, ${mmss(r.t)}. Geçebilir misin?` }),
+};
