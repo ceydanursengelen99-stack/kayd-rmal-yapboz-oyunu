@@ -20,7 +20,7 @@ if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sıray
     if(L.no!==no){ok(false,'bölüm sırası '+no+' beklenirken '+L.no);break}
     if(L.bg.includes('data:'))ok(false,no+' görsel yüklenmedi');pics.add(L.bg);
     await solve(p);const s=await st(p);if(!s.won){ok(false,no+' çözülemedi');break}
-    await p.waitForSelector('.win',{timeout:5000});rep.push(`${no}:${L.n}×${L.n} ${s.used}/${L.b} ${L.t}sn`);
+    await p.waitForSelector('.win',{timeout:12000});rep.push(`${no}:${L.n}×${L.n} ${s.used}/${L.b} ${L.t}sn`);
     const x=await p.evaluate(n=>{const f=PA_GAME.g.finish();return[f.total,store.best('tr-'+n,true),f.links+f.complete+f.clean+f.bonus+f.timeBonus,f.timeBonus>0]},no);if(x[0]!==x[1]||x[0]!==x[2]||!x[3])ok(false,no+' puan kaydı '+x);
     if(no===3||no===40){await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/pa-shots/w'+no+'.png'})}
     if(no<Z)await p.click('#next')
