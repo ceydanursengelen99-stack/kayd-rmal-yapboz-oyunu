@@ -332,3 +332,8 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Bitiş pencereleri 5 dilde, 8 ekran boyutunda kaydırmadan sığıyor: olağan sonuç, rekorlu sonuç, sandıklı sonuç, şehir kutlaması, Günün Resmi sonucu, paylaşım. Bu sırada eski bir sorun da düzeldi: yatık telefonda bitiş penceresi kaydırma istiyordu, artık iki sütun.
 - `node tools/test-sayac.js`: sayaç kuralları Firebase’in yerel sürümünde sınandı. Yalnızca bir artırma kabul ediliyor; elle sayı, azaltma, silme, başka ad ve dışarıdan okuma reddediliyor. Yirmi eşzamanlı artırma kaybolmadı. Düello yeni kurallarla da çalışıyor (`tools/test-canli.js`).
 - Denenmeyen: gerçek telefon, Safari, Firefox, WhatsApp içinden açılan bağlantı ve yayındaki Firebase’te sayaç (kurallar henüz yayınlanmadı). Yeni çevirileri ana dili olan biri okumadı.
+
+## Fotoğraf kalitesi (V5.6)
+- Bir oyuncu web’de görsellerin düşük kaliteli durduğunu söyledi. Ölçüm: tahta 1920×1080 ekranda 1038, retina dizüstünde 1716 gerçek piksel çiziliyor; görseller 900 ve 1080 px idi, yapay zekâ görsellerinin aslı 627 px.
+- 436 görselin hepsi 1440 px oldu, küçük görseller 240’tan 320 px’e çıktı. Kadraj ve renk aynı. Bir görsel ortalama 200 yerine yaklaşık 350 KB.
+- Büyütme olmayan ayrıntıyı geri getirmez: aslı zayıf fotoğraflar daha temiz görünür ama yeni çekilmiş gibi olmaz.

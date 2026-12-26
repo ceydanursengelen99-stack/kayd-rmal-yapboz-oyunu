@@ -3,7 +3,7 @@ Sıra js/content.js içindeki SHEETS'ten gelir; görsel eklenince ya da takımla
 import json,os,subprocess
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));N=240
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));N=320
 J="const fs=require('fs');eval(['config','engine','levels','content'].map(f=>fs.readFileSync('js/'+f+'.js','utf8')).join('\\n')+';console.log(JSON.stringify(SHEETS.map(([s,L])=>[s,L.map(l=>l.id)])))')"
 def one(a):
     s,ids=a;im=Image.new('RGB',(N*10,N*5))
