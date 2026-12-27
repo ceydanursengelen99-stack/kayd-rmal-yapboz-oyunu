@@ -391,3 +391,4 @@ Bu turda düzeltilenler
 - Kombo rozeti yazının son harfinin üstüne biniyordu.
 - 320×568’de sandıklı başarı ekranı 5 piksel taşıyordu; yatay telefonda “Yarışa başla” ekranın altında kalıyordu.
 - Gizem kutlamasında arkadaki yazılar görünüyordu.
+- Sonuç ekranındaki gizem ve şehir kutuları 700 pikselden geniş ekranlarda ters (aynalı) çıkıyordu: sınıf adı menüdeki eski bir süslemeyle çakışıyordu. Oyuncu bildirdi; `test-gizem ekran` artık bunu da denetler.

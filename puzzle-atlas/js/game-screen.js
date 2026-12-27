@@ -282,7 +282,7 @@ function WinSheet({ simple, r, out, ch, mode, level: l, url, go, open, again }) 
     <figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button><${Stars} n=${r.stars} big/></figure>
     ${out.isRecord && out.prev > 0 && html`<p class="newrec"><${I3} k="trophy" s=${30}/> ${out.overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru'}</p>`}
     <p class=${'huge ' + CFG.tint(r.total)} id="total"><${Count} v=${r.total} from=${0} ms=${1300}/></p>
-    ${mode === 'level' && html`<div class=${'wgoals' + (out.giz ? ' two' : '')}>${out.giz && html`<${GizWin} p=${out.giz} open=${open}/>`}<${CityGoal} c=${l.country} gift=${out.gift} go=${go} kisa=${!!out.giz}/></div>`}
+    ${mode === 'level' && html`<div class=${'wgoals' + (out.giz ? ' cift' : '')}>${out.giz && html`<${GizWin} p=${out.giz} open=${open}/>`}<${CityGoal} c=${l.country} gift=${out.gift} go=${go} kisa=${!!out.giz}/></div>`}
     ${out.news?.length > 0 && html`<ul class="news" id="news">${out.news.map(x => html`<li key=${x}><${I3} k="gift" s=${22}/> ${x}</li>`)}</ul>`}
     ${simple ? html`<dl class="sum sm3"><div><dt>Hamle</dt><dd>${r.used}</dd></div><div><dt>Süre</dt><dd>${mmss(r.spent)}</dd></div><div><dt>Altın</dt><dd class="g"><${I3} k="coin" s=${20}/>+<${Count} v=${out.gold} from=${0} ms=${1400}/></dd></div></dl>` : html`<dl class="sum">
       <div><dt>Bağlantılar</dt><dd>${num(r.links)}</dd></div><div><dt>Tamamlama</dt><dd>${num(r.complete)}</dd></div><div><dt>${r.assisted ? 'Yardımlı çözüm' : 'Yardımsız çözüm'}</dt><dd>${r.clean ? num(r.clean) : '–'}</dd></div><div><dt>Kalan ${r.bonusMoves} hamle</dt><dd>${num(r.bonus)}</dd></div>
