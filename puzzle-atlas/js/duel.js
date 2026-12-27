@@ -137,7 +137,9 @@ const Live = {
   // Maçın durumu: a ve b'nin aldığı oyunlar; over: maç bitti, kazanan a, b ya da t
   score(upto = Live.next()) { const G = Live.games(); let s = { a: 0, b: 0, n: 0, over: '' }; for (let i = 0; i < upto; i++) { if (s.over) s = { a: 0, b: 0, n: 0, over: '' }; const w = Live.r(i)?.win; if (!w) break; if (w.s !== 't') s[w.s]++; s.n++; if (Math.max(s.a, s.b) > G / 2 || s.n >= G) s.over = s.a > s.b ? 'a' : s.b > s.a ? 'b' : 't'; } return s; },
   // Kod yalnızca ilk oyunu değil bütün maçı belirler: her oyunda başka görsel ve dizilim
-  def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const L = Room.pics(p.n), ez = p.n === 3; if (ez) p.n = Live.size(i); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, ez, mech: [], seed: p.seed + i * 7919, factor: 2, warm: ez ? CFG.duelEasy[p.n].warm : 0, limit: ez ? CFG.duelEasy[p.n].time : CFG.duel[p.n].time }); },
+  // Kolay düello: oynanacak yeri kalan ilk dizilişin tohumu. Hesap yalnızca koda bağlıdır, iki oyuncuda aynı çıkar.
+  tohum(s, n) { const T = Live.th ||= {}, w = CFG.duelEasy[n].warm; if (T[s + n / 10]) return T[s + n / 10]; let x = s; for (let k = 0; k < 40 && !Engine.roomy(Engine.warm(Engine.shuffle(n, Engine.rng(x)), n, w), n); k++) x += 104729; return T[s + n / 10] = x; },
+  def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const L = Room.pics(p.n), ez = p.n === 3; if (ez) p.n = Live.size(i); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, ez, mech: [], seed: ez ? Live.tohum(p.seed + i * 7919, p.n) : p.seed + i * 7919, factor: 2, warm: ez ? CFG.duelEasy[p.n].warm : 0, limit: ez ? CFG.duelEasy[p.n].time : CFG.duel[p.n].time }); },
   size: i => Live.bot === 0 ? Bot.size(i) : [3, 3, 5, 3, 5][i % 5],      // Kolay düellonun boyları
   lim: i => Live.def(Live.c, i)?.limit || 0,
   endAt: i => { const go = Live.r(i)?.go; return go ? go - Live.off + Live.WAIT + Live.LOOK + Live.lim(i) * 1000 : 0; },

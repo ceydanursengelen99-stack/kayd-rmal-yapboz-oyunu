@@ -72,8 +72,8 @@ const CFG = {
     previewMs: 1800,
   },
   // Arkadaşla yarış: parça sayısına göre hamle katsayısı ve süre
-  // Kolay düello: 3×3 ve sade fotoğraflı, yarıya yakını hazır 5×5. time: saniye, warm: 5'lik yüzde
-  duelEasy: { 3: { time: 120, warm: 4 }, 5: { time: 240, warm: 9 } },
+  // Kolay düello: 3×3 ve sade fotoğraflı 5×5; en çok 3 parça hazır birleşik (warmMax). time: saniye, warm: 5'lik yüzde
+  duelEasy: { 3: { time: 120, warm: 3 }, 5: { time: 330, warm: 2 } },
   duel: { 3: { factor: 2.4, time: 120 }, 4: { factor: 1.9, time: 150 }, 5: { factor: 1.7, time: 240 }, 6: { factor: 1.6, time: 360 } }, duelPerSecond: 10,
   // Günün Resmi: 16 parça, herkeste aynı, rahat hamle payı. from: bağlantıyla açılabilen ilk gün
   daily: { size: 4, factor: 2, time: 180, previewMs: 2200, from: '2026-12-26', perSecond: 10, gold: 50, streakGold: 5, streakMax: 10 },
