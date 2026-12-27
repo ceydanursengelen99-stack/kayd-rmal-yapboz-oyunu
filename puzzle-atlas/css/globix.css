@@ -255,7 +255,7 @@ g.land path.route{fill:#eef7ffb3!important;stroke-opacity:.9;stroke-width:1.2}g.
 
 /* GLOBIX V4: elektrik mavisi–mor kimlik, ortak parçalar, ana menü ve ülke haritası. En son yüklenir. */
 :root{--elb:#1744f5;--pur:#420fde;--cor:#ff477e;--tq:#00e5f5;--yel:#ffd325;--org:#ff7845;--grn:#49c83d;--ice:#f3faff;--navy:#14215d;
- --panel:linear-gradient(#2a3a9c,#14215d 62%);--rim:inset 0 0 0 2px var(--tq),0 0 12px #00e5f54d,0 5px 12px #0b105299}
+ --panel:linear-gradient(#2a3a9c,#14215d 62%);--rim:inset 0 0 0 1.5px #ffffff47,0 5px 12px #0b105299}
 .mk{display:inline-block;flex:none;text-decoration:none;background:url(../img/ui/marka.webp) 0 0/600% 300% no-repeat;filter:drop-shadow(0 3px 3px #0b105266)}
 .lv{position:absolute;text-decoration:none;aspect-ratio:1;background:url(../img/ui/canli.webp) 0 0/600% 100% no-repeat;pointer-events:none}
 .logo img{filter:drop-shadow(0 6px 8px #0a0b4a8c)}
@@ -306,7 +306,7 @@ g.land path.route{fill:#eef7ffb3!important;stroke-opacity:.9;stroke-width:1.2}g.
 /* ---- Kombo: başlık + mercan patlama ---- */
 .fx .combo.big{display:flex;align-items:center;gap:2px;font-size:clamp(25px,7.4vw,38px);font-style:italic;font-weight:900;color:#fff;-webkit-text-stroke:0;letter-spacing:-.01em}
 .fx .combo.big b{color:#0000;background:linear-gradient(#fff 34%,var(--yel) 78%);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 2px 0 #14215d) drop-shadow(0 0 1.5px #14215d) drop-shadow(0 0 1.5px #14215d) drop-shadow(0 3px 5px #0009);transform:rotate(-4deg);padding:0 .12em}
-.fx .combo.big i{display:grid;place-items:center;width:2.7em;height:2.7em;margin:-.7em -.2em -.7em -.35em;background:url(../img/ui/marka.webp) 100% 0/600% 300% no-repeat;font:900 1em/1 Figtree,sans-serif;font-style:italic;color:var(--yel);text-shadow:0 2px 0 #7d0f38,0 0 4px #7d0f38;animation:burst .5s cubic-bezier(.3,1.9,.5,1)}@keyframes burst{0%{transform:scale(.3) rotate(-30deg)}}
+.fx .combo.big i{display:grid;place-items:center;width:2.7em;height:2.7em;margin:-.7em -.2em -.7em -.02em;background:url(../img/ui/marka.webp) 100% 0/600% 300% no-repeat;font:900 1em/1 Figtree,sans-serif;font-style:italic;color:var(--yel);text-shadow:0 2px 0 #7d0f38,0 0 4px #7d0f38;animation:burst .5s cubic-bezier(.3,1.9,.5,1)}@keyframes burst{0%{transform:scale(.3) rotate(-30deg)}}
 .swirl{width:112%;height:112%;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(#0000 0 12%,var(--k2) 26%,var(--k) 32%,#0000 34% 50%,var(--k2) 74%,var(--cor) 82%,#0000 84%);-webkit-mask:radial-gradient(closest-side,#0000 86%,#000 88% 95%,#0000 98%);mask:radial-gradient(closest-side,#0000 86%,#000 88% 95%,#0000 98%);animation:swirl 1.1s ease-out forwards}.swirl.rev{animation-direction:normal;scale:-1 1;width:126%;height:126%}@keyframes swirl{0%{opacity:0;transform:translate(-50%,-50%) rotate(-60deg) scale(.86)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(150deg) scale(1.08)}}
 .ck1{--k:#00e5f5;--k2:#a8fbff}.ck2{--k:#ffc21a;--k2:#fff0b3}.ck3{--k:#8a4dff;--k2:#6ae4ff}.ck4{--k:#ff477e;--k2:#00e5f5}.ck5{--k:#ffb300;--k2:#fff3c2}.ck6{--k:#ff477e;--k2:#ffd325}
 
@@ -401,7 +401,7 @@ g.land path.route{fill:#ffffff3d!important;stroke-opacity:1}g.land path.on{fill:
 .pins button:not(.far) .pb,.pins .on:not(.far) .pb{left:calc(var(--s) * -.5);top:calc(var(--s) * -.5);width:var(--s);height:var(--s);background:none;border:0;border-radius:50%;box-shadow:none;animation:none}
 .pins .um{position:absolute;inset:-13%;filter:drop-shadow(0 5px 3px #0b145873)}.pins button:not(.on) .um{filter:saturate(.62) brightness(1.04) drop-shadow(0 5px 3px #0b145859)}
 .pins button:not(.far) .pb::before{content:"";position:absolute;left:-3%;right:-3%;top:47%;bottom:-7%;inset-inline:-3%;border:0;border-radius:50%;background:radial-gradient(closest-side,#ffffff8c,#fff0);box-shadow:none;transform:none}
-.pins .on:not(.far) .pb::before{background:radial-gradient(closest-side,#ffd325,#ffd32599 62%,#ffd32500);animation:halo 1.9s ease-in-out infinite alternate}.pins .fin:not(.far) .pb::before{background:radial-gradient(closest-side,#00e5f5,#00e5f599 62%,#00e5f500);animation:none}@keyframes halo{from{transform:scale(.94);opacity:.75}to{transform:scale(1.12);opacity:1}}
+.pins .on:not(.far) .pb::before{background:radial-gradient(closest-side,#ffd325,#ffd32599 62%,#ffd32500);animation:halo 1.9s ease-in-out infinite alternate}.pins .fin:not(.far) .pb::before{background:radial-gradient(closest-side,#ffffffb3,#ffffff80 62%,#fff0);animation:none}@keyframes halo{from{transform:scale(.94);opacity:.75}to{transform:scale(1.12);opacity:1}}
 .pins button:not(.far) .pb em{right:2%;top:2%;min-width:26px;height:26px;border-radius:13px;font-size:14px;box-shadow:0 2px 0 #14215d59}.pins button:not(.on) .pb em{background:#3a4687}
 .pins button:not(.far)>b{top:calc(var(--s) * .4)}.pins button>b{background:linear-gradient(#24378f,#14215d);color:#fff;border:2px solid #ffffff47;border-radius:13px;font-size:17px;box-shadow:0 3px 0 #0a1238,0 7px 12px #14215d59}.pins .on>b{border-color:#ffd325}
 .pins .cur .um{animation:hop 1.5s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-5%)}}
