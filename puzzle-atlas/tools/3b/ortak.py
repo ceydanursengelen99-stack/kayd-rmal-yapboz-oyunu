@@ -1,5 +1,6 @@
 # Blender yardımcıları: malzeme, ışık, biçimler. Kurulum: uv venv -p 3.13 && uv pip install bpy pillow fonttools brotli
-import bpy, math, sys
+import bpy, math, sys, colorsys
+DOGAL=.82      # doygunluk çarpanı
 from mathutils import Vector, Matrix
 def reset(w,h,samples=48,alpha=True):
     bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene
@@ -20,6 +21,11 @@ def mat(c,rough=.32,metal=0,coat=.45,emit=0,alpha=1,sub=0):
     def put(n,v):
         if n in b.inputs: b.inputs[n].default_value=v
     put('Base Color',L); put('Roughness',rough); put('Metallic',metal); put('Coat Weight',coat); put('Coat Roughness',.12); put('Alpha',alpha)
+    if not metal and alpha==1:      # plastik parlaklık yok: mat yüzey, hafif renk oynaması ve pütür
+        h=colorsys.rgb_to_hsv(*L[:3]); L=[*colorsys.hsv_to_rgb(h[0],h[1]*DOGAL,h[2]*.96),1]; put('Roughness',max(rough,.5)); put('Coat Weight',coat*.12)
+        N=m.node_tree.nodes; K=m.node_tree.links.new; tc=N.new('ShaderNodeTexCoord'); n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.22; n.inputs['Detail'].default_value=6; r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.3; r.color_ramp.elements[1].position=.72; r.color_ramp.elements[0].color=[x*.78 for x in L[:3]]+[1]; r.color_ramp.elements[1].color=[min(1,x*1.1) for x in L[:3]]+[1]
+        n2=N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=1.4; n2.inputs['Detail'].default_value=4; bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.22; bu.inputs['Distance'].default_value=.5
+        K(tc.outputs['Object'],n.inputs['Vector']); K(tc.outputs['Object'],n2.inputs['Vector']); K(n.outputs[0],r.inputs[0]); K(r.outputs[0],b.inputs['Base Color']); K(n2.outputs[0],bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal'])
     if emit: put('Emission Color',L); put('Emission Strength',emit)
     if sub: put('Subsurface Weight',sub); put('Subsurface Scale',2)
     _m[k]=m; return m

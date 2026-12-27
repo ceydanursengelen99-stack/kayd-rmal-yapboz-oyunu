@@ -1,9 +1,9 @@
 // Kalıcı oyuncu verisi (localStorage) ve ilerleme kuralları.
 const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
-  fresh: () => Meta.fill({ v: 1, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: {},
+  fresh: () => Meta.fill({ v: 1, sv: Kayit.SV, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: {},
     levels: {}, endless: { best: 0, assisted: 0, cb: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
-    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: 1, timed: false, zor: 1, lang: Lang.guess() }, hos: 0 }),
+    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: globalThis.navigator?.deviceMemory <= 2 ? 0 : 1, timed: false, zor: 1, lang: Lang.guess() }, hos: 0 }),
   today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
   // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
   mend(f, o) {
@@ -18,15 +18,15 @@ const store = {
     if (r.duels) { const res = x => obj(x) && ['s', 't', 'm', 'p'].every(k => Number.isFinite(x[k])); r.duels.open = keep(r.duels.open, (e, k) => obj(e) && e.id === k && PIC(e.lv) && CFG.duel[e.n] && Number.isFinite(e.seed) && (!e.me || res(e.me)) && (!e.them || res(e.them))) || {}; r.duels.log = (r.duels.log || []).filter(x => obj(x) && x.id && PIC(x.lv) && res(x.me) && res(x.them)); r.duels.friends = keep(r.duels.friends, obj) || {}; }
     const jg = store.jokGold(r.jok); if (jg) { r.gold += jg; r.cev = (r.cev || 0) + jg; } r.jok = {};      // jokerler V5.4'te kalktı: elde kalanlar altın olur, yalnızca bir kez
     if (r.set && ![0, 1, 2].includes(r.set.zor)) r.set.zor = 1; if (r.set && !Lang.ALL[r.set.lang]) r.set.lang = 'tr'; r.hos ??= 1;      // eski kayıtlar Türkçe sürer, tanışma ekranı onlara çıkmaz
-    if (r.ch) r.ch = keep(r.ch, Chal.clean);
-    if (r.gvs && !(typeof r.gvs.d === 'string' && Number.isFinite(r.gvs.m) && Number.isFinite(r.gvs.t))) r.gvs = null; if (r.say && !(obj(r.say.k) && obj(r.say.s))) r.say = null;
+    if (r.ch) r.ch = keep(r.ch, Chal.clean); if (r.rk) r.rk = keep(r.rk, Rekor.clean);
+    if (r.giz) r.giz = keep(r.giz, (v, k) => typeof v === 'string' && Gizem.of(k)); if (r.gvs && !(typeof r.gvs.d === 'string' && Number.isFinite(r.gvs.m) && Number.isFinite(r.gvs.t))) r.gvs = null; if (r.say && !(obj(r.say.k) && obj(r.say.s))) r.say = null;
     if (r.city) r.city = keep(r.city, v => [1, 2, 3].includes(v)); if (r.rent && !/^\d{4}-\d\d-\d\d$/.test(r.rent)) r.rent = '';
     if (r.mar) r.mar = keep(r.mar, v => obj(v) && obj(v.st) && Array.isArray(v.got)); for (const k in r.runs || {}) if (!obj(r.runs[k])) r.runs[k] = null; return r;
   },
   load(raw) {
     const F = store.fresh(); let o = null;      // raw yalnızca tarayıcı kaydı yoksa kullanılır: diskteki daha yenidir
     try { store.last = localStorage.getItem(store.KEY); o = JSON.parse((store.last || 'null').replace(/"(x-[\w]+-\d+)(?=["|:])/g, (m, id) => SWAP[id] ? '"' + SWAP[id] : m)); } catch { try { const s = localStorage.getItem(store.KEY); if (s) localStorage.setItem(store.KEY + '-yedek', s); } catch { store.persistent = false; } }
-    o ??= raw; if (o && o.v === 1) o = store.clean(o);
+    o ??= raw; if (o && o.v === 1) o = store.clean(Kayit.yukselt(o, store.last));
     store.S = o && o.v === 1 ? Meta.fill({ ...F, ...o, set: { ...F.set, ...o.set }, endless: { ...F.endless, ...o.endless }, runs: { ...F.runs, ...o.runs } }, o) : F;
     Lang.set(store.S.set.lang);
     // Süresi geçmiş yarım oyunlar
@@ -66,7 +66,7 @@ const store = {
   },
   // Oyun iki sekmede açıksa: öteki sekmenin kaydını al, üstüne eski hâli yazma
   listen() { addEventListener('storage', e => { if (e.key === store.KEY && e.newValue) store.sync(); }); addEventListener('pageshow', store.sync); document.addEventListener('visibilitychange', () => { if (!document.hidden) store.sync(); }); },
-  reset() { try { localStorage.removeItem(store.KEY + '-yedek'); } catch {} try { localStorage.removeItem('pa-sekme'); } catch {} const lang = Lang.now; store.S = store.fresh(); store.S.set.lang = lang; store.S.hos = 1; store.quiet(true); store.save(); },
+  reset() { try { for (const k of ['-yedek', '-geri', '-surum']) localStorage.removeItem(store.KEY + k); } catch {} try { localStorage.removeItem('pa-sekme'); } catch {} const lang = Lang.now; store.S = store.fresh(); store.S.set.lang = lang; store.S.hos = 1; store.quiet(true); store.save(); },
 
   // --- ilerleme ---
   done: id => !!store.S.levels[id],
@@ -95,9 +95,9 @@ const store = {
     if (isRecord && !first) gold += G.record; gold = Math.round(gold * CFG.zorluk[z].gold);
     S.levels[l.id] = { ...rec, ...news.rec, [key]: Math.max(rec[key], r.total), stars: Math.max(rec.stars, r.stars), plays: rec.plays + 1 };
     S.gold += gold; S.runs.level = null; const c = COUNTRIES.find(c => c.code === l.country), full = first && store.countryDone(c); if (full) Meta.cheer({ k: 'stamp', code: c.code }); if (first) Sayac.add(l.id);
-    const gift = first && l.id === CFG.city.gift && !City.at('tr', 0) && City.raise('tr', 0, true);
+    const giz = first && Gizem.piece(l); if (first) Gizem.settle(); const gift = first && l.id === CFG.city.gift && !City.at('tr', 0) && City.raise('tr', 0, true);
     const m = Meta.done({ mode: 'level', first, id: l.id, title: l.title, score: r.total, stars: r.stars, spent: r.spent, used: r.used, assisted: r.assisted, combo: r.maxCombo, record: isRecord && rec[key] > 0, recText: overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru' });
-    return { ...m, gold, first, full, gift, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
+    return { ...m, gold, first, full, gift, giz, isRecord, overall, prev: rec[key], news: news.list, stop: STOPS.find(s => first && s.c === l.country && store.stopReady(s) && l.no >= s.from && l.no <= s.to) };
   },
   // Yardımsız oyunlarda bölümün kişisel rekorları: mv en az hamle, tm en kısa süre, cb en uzun kombo
   // Bölümün tahta boyu değiştiyse eski boyun rekorları `eski` altında kalır, yeni boy baştan sayar
@@ -122,13 +122,13 @@ const store = {
   claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold; store.save(); return true; },
   rewards: () => STOPS.filter(store.stopReady).length + COUNTRIES.filter(store.countryReady).length,
   // r: Game.result({ score, stage }) — bitmiş oyunun değişmez sonucu
-  endEndless(r) {
-    const { score, stage } = r, g = r, E = store.S.endless, key = g.assisted ? 'assisted' : 'best', isRecord = g.score > E[key], prev = E[key];
-    E[key] = Math.max(E[key], g.score);
+  endEndless(r, key = 'endless') {
+    const { stage } = r, g = r, E = store.S.endless, b = g.assisted ? 'assisted' : 'best', isRecord = g.score > E[b], prev = E[b];
+    E[b] = Math.max(E[b], g.score);
     if (!g.assisted) E.cb = Math.max(E.cb || 0, g.maxCombo);
     E.runs = [...E.runs, { score: g.score, stage, date: store.today(), assisted: g.assisted, cb: g.maxCombo }].sort((a, b) => b.score - a.score).slice(0, 10);
     const gold = CFG.endless.gold(stage - 1); store.S.gold += gold;
-    store.S.runs.endless = null; const m = Meta.done({ mode: 'endless', title: `${stage - 1} görsel`, score: g.score, spent: g.spent, used: g.used, assisted: g.assisted, combo: g.maxCombo, count: stage - 1, lost: stage < 2, record: isRecord && prev > 0, recText: 'Sonsuz mod rekoru' }); return { ...m, isRecord, prev, gold };
+    key === 'endless' ? store.S.runs.endless = null : delete store.S.runs[key]; const m = Meta.done({ mode: 'endless', title: `${stage - 1} görsel`, score: g.score, spent: g.spent, used: g.used, assisted: g.assisted, combo: g.maxCombo, count: stage - 1, lost: stage < 2, record: isRecord && prev > 0, recText: 'Rekor Yarışı rekoru' }); return { ...m, isRecord, prev, gold };
   },
   winDaily(r, l, k = store.today()) {
     const S = store.S, D = S.daily, prev = D[k] || 0, o = S.dlog[k], top = store.dailyStats(), first = !prev, visa = !S.world[l.id];

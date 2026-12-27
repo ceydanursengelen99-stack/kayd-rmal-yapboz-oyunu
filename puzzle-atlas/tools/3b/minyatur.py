@@ -1,6 +1,7 @@
 # Ülke haritalarının 3B minyatürleri ve dünya haritasının ağaçları: python minyatur.py <çıktı.png> [örnek] [anahtarlar]
 # Hücre sırası js/yol.js içindeki MINI listesiyle aynıdır: 6 sütun, 240 piksel.
 import sys,os,random; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import ortak; ortak.DOGAL=1.22      # AgX rengi soldurur, burada geri verilir
 from ortak import *
 from mathutils import noise
 KEYS='kule kubbe sutun ev dag traverten cam koy selale balon baca lale kilim davul cay cezve cini baklava kizkulesi kopru beyaz zeytin amfora degirmen '.split()   # dünya haritası için ayrıca: agac1 agac2 agac3 agac4 tepe1 tepe2 tepe3 tepe4 tepe5
@@ -21,9 +22,11 @@ def base(r,top=GR,R=43): cyl((0,0,-5),R,6,top,r,bevel=2.4); cyl((0,0,-11),R-2,8,
 def pine(r,x,y,q=1,z=-2,c='#2f9a4a'):
     cyl((x,y,z+3*q),1.8*q,8*q,WD,r,bevel=.3)
     for i,(w,h) in enumerate(((9,12),(7.4,11),(5.2,10))): cyl((x,y,z+(10+i*7)*q),w*q,h*q,m(c if i%2==0 else '#3fae55',.8),r,bevel=.5,r2=.6*q)
+def yaprak(o,q):      # düz top değil, yaprak kümesi
+    tx=bpy.data.textures.get('yp') or bpy.data.textures.new('yp','CLOUDS'); tx.noise_scale=2.1; tx.noise_depth=2; d=o.modifiers.new('s','SUBSURF'); d.levels=d.render_levels=1; d=o.modifiers.new('d','DISPLACE'); d.texture=tx; d.texture_coords='GLOBAL'; d.strength=5.2*q; d.mid_level=.55
 def tree(r,x,y,q=1,z=-2,c='#4fb648'):
     cyl((x,y,z+5*q),1.9*q,12*q,WD,r,bevel=.3); g=m(c,.85)
-    for dx,dy,dz,w in ((0,0,17,8.5),(-5,1,13,6),(5,-1,13.5,6.3),(1,-4,12.5,5.6)): ball((x+dx*q,y+dy*q,z+dz*q),w*q,g,r)
+    for dx,dy,dz,w in ((0,0,17,8.5),(-5,1,13,6),(5,-1,13.5,6.3),(1,-4,12.5,5.6)): yaprak(ball((x+dx*q,y+dy*q,z+dz*q),w*q,g,r),q)
 def cone4(loc,w,d,h,mt,r):
     o=cyl(loc,.7071,1,mt,r,bevel=0,r2=.02) if 0 else None
     V=[(-w/2,-d/2,0),(w/2,-d/2,0),(w/2,d/2,0),(-w/2,d/2,0),(-w*.18,0,h),(w*.18,0,h)]; F=[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(3,2,1,0)]
@@ -218,7 +221,7 @@ for i,k in enumerate(K):
     X,Y=(i%COL-(COL-1)/2)*C,((ROW-1)/2-i//COL)*C-27; r=root(X,-Y*sa*0,rz=-20 if k in('ev','kubbe','cam','kizkulesi','beyaz','kopru','sutun') else 0,s=.98 if not k[:4] in('agac','tepe') else 1); r.location=(X,Y*sa,Y*ca)
     if k[:4] in('agac','tepe'): r.location=(X,(Y+27)*sa,(Y+27)*ca)
     globals()['M_'+k](r)
-w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; b=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); b.inputs[0].default_value=lin('#cfeaff'); b.inputs[1].default_value=.85
-l=bpy.data.lights.new('s','SUN'); l.energy=3.3; l.angle=math.radians(5); l.color=(1,.95,.85); o=bpy.data.objects.new('s',l); s.collection.objects.link(o); o.rotation_euler=Vector((-.5,-.75,.95)).to_track_quat('Z','Y').to_euler()
+w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; b=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); b.inputs[0].default_value=lin('#c3d6ea'); b.inputs[1].default_value=.85; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=-.05
+l=bpy.data.lights.new('s','SUN'); l.energy=5; l.angle=math.radians(1.4); l.color=(1,.89,.72); o=bpy.data.objects.new('s',l); s.collection.objects.link(o); o.rotation_euler=Vector((-.5,-.75,.95)).to_track_quat('Z','Y').to_euler()
 c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=max(COL,ROW)*C; c.clip_end=5000; o=bpy.data.objects.new('c',c); s.collection.objects.link(o); o.location=(0,-1500*ca,1500*sa); o.rotation_euler=(math.pi/2-A,0,0); s.camera=o
 s.render.filepath=OUT; bpy.ops.render.render(write_still=True)

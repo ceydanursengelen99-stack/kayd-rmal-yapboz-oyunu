@@ -1,7 +1,7 @@
 # Kabartmalı dünya haritası: python dunya.py <ağaç ve tepe sayfası: minyatur.py x.png 40 agac1,agac2,agac3,agac4,tepe1,tepe2,tepe3,tepe4,tepe5> <dünya.webp> <avrupa.webp>
 # js/world.js'deki aynı kıyıları ve izdüşümü kullanır; konumlar oyunla birebir tutar.
 import sys,re,json,math,numpy as np
-from PIL import Image,ImageDraw,ImageFilter
+from PIL import Image,ImageDraw,ImageFilter,ImageEnhance
 from scipy import ndimage as nd
 src=open('js/world.js').read(); W=json.loads(re.search(r'const WORLD=(\{.*?\});',src,re.S)[1]); WW,HH=W['w'],W['h']
 y0=-WW/(2*math.pi)*math.log(math.tan(math.pi/4+math.radians(78)/2)); PR=lambda lo,la:(WW/2+WW/360*lo,-WW/(2*math.pi)*math.log(math.tan(math.pi/4+math.radians(la)/2))-y0)
@@ -60,16 +60,16 @@ def draw(bx,by,bw,bh,S,TS,TQ):
         k=i*S*.16; e=nd.shift(Hs,(k*.75,k*.66),order=1,mode='nearest'); sh=np.maximum(sh,ss(0,S*.12,e-Hs-k*.62))
     sh=nd.gaussian_filter(sh,S*.06)
     # renkler
-    al=np.abs(LA); green=mix(np.broadcast_to(hx('#a2e84c'),X.shape+(3,)),hx('#5fcf40'),ss(.42,.64,n1)); green=mix(green,hx('#35b84a'),ss(18,8,al)*.8); green=mix(green,hx('#c0f060'),ss(.6,.75,n2)*.5); green=mix(green,hx('#7fd06c'),ss(52,64,al)*.8)
-    c=mix(green,hx('#ecd866'),dry*1.15); sand=mix(np.broadcast_to(hx('#ffdc84'),X.shape+(3,)),hx('#f7bf5c'),ss(.3,.7,n2)); c=mix(c,sand,des); rock=mix(np.broadcast_to(hx('#b89a80'),X.shape+(3,)),hx('#8590a8'),ss(20,48,al)); c=mix(c,rock,ss(.62,1.5,H)*.6); 
+    al=np.abs(LA); green=mix(np.broadcast_to(hx('#93b45c'),X.shape+(3,)),hx('#64984f'),ss(.42,.64,n1)); green=mix(green,hx('#4b8b4d'),ss(18,8,al)*.8); green=mix(green,hx('#aec66f'),ss(.6,.75,n2)*.5); green=mix(green,hx('#86a678'),ss(52,64,al)*.8)
+    c=mix(green,hx('#d2c07c'),dry*1.15); sand=mix(np.broadcast_to(hx('#e7cf9a'),X.shape+(3,)),hx('#d5af70'),ss(.3,.7,n2)); c=mix(c,sand,des); rock=mix(np.broadcast_to(hx('#b89a80'),X.shape+(3,)),hx('#8590a8'),ss(20,48,al)); c=mix(c,rock,ss(.62,1.5,H)*.6); 
     ice=ss(63,73,LA+7*(n1-.5)+3*(n2-.5)); grl=((LO>-58)&(LO<-16)&(LA>62)).astype('f')*ss(.6,2.4,ins); ice=np.maximum(np.maximum(ice,grl),ss(-50,-54,LA)*.6); c=mix(c,hx('#f4faff'),ice); c=mix(c,np.array([255,255,255],'f'),ss(2.6,3.2,H+.35*(n3-.5)+.012*np.clip(al-35,0,30)))
-    c=mix(c,hx('#ffe9ae'),ss(.42,.1,ins)*(1-ice)*.95)
+    c=mix(c,hx('#efe0b8'),ss(.42,.1,ins)*(1-ice)*.95)
     lt=.62+.62*np.clip(lam,0,1.2); c=c*lt[...,None]*(1-.42*sh)[...,None]+np.array([0,8,26],'f')*(sh*.5)[...,None]
-    sea=mix(np.broadcast_to(hx('#5ff5e6'),X.shape+(3,)),hx('#16c8f2'),ss(.2,2.2,out+1.2*(n1-.5))); sea=mix(sea,hx('#148cf2'),ss(1.6,9,out+4*(n1-.5))); sea=mix(sea,hx('#1762ea'),ss(9,46,out+16*(n1-.5))); wv=np.sin(Y*7+n2*16+X*.8); sea=sea+(ss(.93,1,wv)*ss(.5,.66,n1)*26)[...,None]; sea=mix(sea,hx('#eafffb'),ss(.34,.1,out)*.85); sea=sea+((ss(.12,.0,np.abs(out-.62-.12*(n2-.5)))*46))[...,None]
+    sea=mix(np.broadcast_to(hx('#a4dfd9'),X.shape+(3,)),hx('#5cbad3'),ss(.2,2.2,out+1.2*(n1-.5))); sea=mix(sea,hx('#3690c4'),ss(1.6,9,out+4*(n1-.5))); sea=mix(sea,hx('#2c6fae'),ss(9,46,out+16*(n1-.5))); wv=np.sin(Y*7+n2*16+X*.8); sea=sea+(ss(.93,1,wv)*ss(.5,.66,n1)*26)[...,None]; sea=mix(sea,hx('#eef8f5'),ss(.34,.1,out)*.85); sea=sea+((ss(.12,.0,np.abs(out-.62-.12*(n2-.5)))*46))[...,None]
     nav=nd.shift(land,(S*.42,S*.34),order=1); sea=sea*(1-.34*nd.gaussian_filter(nav,S*.12))[...,None]
     A=mix(sea,c,land); img=Image.fromarray(np.clip(A,0,255).astype('uint8')).convert('RGBA')
     # ağaçlar: yalnızca yeşil alanlarda, eğik bakışla
-    sh0=Image.open(sys.argv[1]).convert('RGBA'); cell=[sh0.crop((i%6*240,i//6*240,i%6*240+240,i//6*240+240)) for i in range(9)]; bb=[c.getbbox() for c in cell]; cell=[c.crop(b) for c,b in zip(cell,bb)]
+    sh0=Image.open(sys.argv[1]).convert('RGBA'); sh0=ImageEnhance.Color(sh0).enhance(.72); cell=[sh0.crop((i%6*240,i//6*240,i%6*240+240,i//6*240+240)) for i in range(9)]; bb=[c.getbbox() for c in cell]; cell=[c.crop(b) for c,b in zip(cell,bb)]
     R=np.random.RandomState(5); N=int(WW*HH*TQ); px,py=R.uniform(0,WW,N),R.uniform(0,HH,N); kk=R.rand(N); T=[]
     for x,y,u in zip(px,py,kk):
         i,j=int((x-bx)*S),int((y-by)*S)

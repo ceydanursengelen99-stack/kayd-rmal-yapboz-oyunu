@@ -63,8 +63,9 @@ edge=np.maximum(X-E(1),-X-E(-1));
 edge=np.maximum(edge,np.maximum((16-V)+10*nz,V-(HT-46)+12*nz+.004*X*X))
 CDV={3:4,6:8,9:12,12:16}                                        # şehirlerin altı hep kara: kıyı ve kenar şehri yutmasın
 for k_ in range(15): a_,b_=pocket(k_); edge=np.minimum(edge,np.hypot(X-52*a_,Y-float(v2y(b_+CDV.get(k_,0))))-49)
-seaE=edge+0
-Zt-=S(-2.4,.5,edge)*(15*(1-sea)+2.5*sea)
+from scipy.ndimage import gaussian_filter as GF
+edge=GF(edge,1.6)+.5*fbm(X,Y,.35,3,11); seaE=edge+0
+Zt-=(S(-2.6,.2,edge)*11+S(.2,3.4,edge)*13)*(1-sea)+S(-2.4,.5,edge)*2.5*sea
 def setpads():
     global Zt
     for x,v,r,dz,f in PADS:
@@ -86,12 +87,18 @@ def nm(c,var=.18,sc=.5,bump=.35,rough=.8,kind='n',c2=None,dist=.6,spec=.3):
     K(o,r.inputs[0]); K(r.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=spec
     u=N.new('ShaderNodeBump'); u.inputs['Strength'].default_value=bump; u.inputs['Distance'].default_value=dist; K(o,u.inputs['Height']); K(u.outputs[0],b.inputs['Normal']); return m
 s=reset(int(200*Q),int(round((V1-V0)*Q)),SM); s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2
-STN=nm('#e6c892',.24,.35,.5,.85,'brick'); STN2=nm('#c9a877',.25,.4,.5,.85,'brick'); TUF=nm('#edc99a',.2,.16,.7,.9,c2='#fff0d6',dist=1.6); CAP=nm('#a8683f',.25,.3,.7,.9,dist=1); WHT=nm('#fbfbf6',.05,.5,.12,.7); MRB=nm('#f3e6cb',.14,.6,.3,.6); ROF=nm('#d9532f',.3,1.3,.9,.75,'tile',dist=.7); ROF2=nm('#c8462f',.3,1.3,.9,.75,'tile',dist=.7); WOO=nm('#8a5630',.3,.9,.5,.7); BLU=nm('#1f6fe0',.12,.5,.1,.35); LEA=nm('#6f8fae',.15,.3,.1,.35); GOL=mat('#ffc22e',.25,.8,.4); GLS=mat('#27466e',.1,.2,.8); RDC=mat('#f0384c',.6,0,.1); WPL=nm('#f8f1e2',.07,.5,.15,.75)
-BLD=[nm(c,.12,.4,.25,.8) for c in ('#f4d9a8','#eec39a','#f7e9cf','#e9b58a','#f2d1c0','#d8c6a2')]
-TRV=nm('#ffffff',.06,.4,.35,.35,c2='#ffffff'); ROCK=nm('#8f8a86',.3,.12,.9,.9,c2='#c9c0b2',dist=2); SNOW=nm('#ffffff',.04,.3,.3,.5)
+STN=nm('#cdb48a',.24,.35,.5,.85,'brick'); STN2=nm('#a98f6a',.25,.4,.5,.85,'brick'); TUF=nm('#c9a279',.3,.22,1,.95,c2='#ecdcc0',dist=2.2); CAP=nm('#7d5a43',.35,.3,.7,.9,dist=1); WHT=nm('#f1eee6',.1,.6,.3,.85); MRB=nm('#d9ccb2',.2,.7,.5,.8); ROF=nm('#a9553a',.3,1.3,.9,.75,'tile',dist=.7); ROF2=nm('#94472f',.3,1.3,.9,.75,'tile',dist=.7); WOO=nm('#6b4a30',.3,.9,.5,.7); BLU=nm('#2c62a8',.18,.6,.2,.6); LEA=nm('#6d7f8d',.2,.4,.2,.55); GOL=mat('#ffc22e',.25,.8,.4); GLS=mat('#26343f',.14,.1,.5); RDC=mat('#c23b40',.75,0,0); WPL=nm('#ece4d3',.1,.6,.2,.85)
+BLD=[nm(c,.12,.4,.25,.8) for c in ('#dcc39a','#d0ab86','#e5d8bf','#c99d7a','#d9bcab','#bfb090')]
+TRV=nm('#ffffff',.06,.4,.35,.35,c2='#ffffff'); ROCK=nm('#6f6a64',.4,.16,1,.95,c2='#a9a196',dist=2.4); SNOW=nm('#ffffff',.04,.3,.3,.5)
 def watermat(c1,c2,k=.25):
     m=nm(c1,.1,.12,.16,.06,c2=c2,dist=.5,spec=.7); b=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); K=m.node_tree.links.new; r=next(n for n in m.node_tree.nodes if n.type=='VALTORGB'); K(r.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=k; b.inputs['Coat Weight'].default_value=.6; return m
-WSEA=watermat('#0a9fd8','#25d8e0'); WPOOL=watermat('#35cfe8','#8df0f4',.35); WRIV=watermat('#19a8dc','#6fe6f2',.3); FOAM=mat('#ffffff',.4,0,.2,.25)
+WSEA=watermat('#0f6d96','#2b9db0',.1); WPOOL=watermat('#5fb9c6','#a9dfe0',.16); WRIV=watermat('#2a86a3','#74bfc6',.1)
+def shore(m):      # sığ su: köşe rengindeki R sığlık, G köpük. Kıyıya yumuşak geçer
+    N=m.node_tree.nodes; K=m.node_tree.links.new; b=next(n for n in N if n.type=='BSDF_PRINCIPLED'); r=next(n for n in N if n.type=='VALTORGB'); a=N.new('ShaderNodeAttribute'); a.attribute_name='c'; sp=N.new('ShaderNodeSeparateColor'); K(a.outputs['Color'],sp.inputs[0]); src=r.outputs[0]
+    for o,c in (('Red','#8fd3cf'),('Green','#f4faf8')):
+        x=N.new('ShaderNodeMix'); x.data_type='RGBA'; K(sp.outputs[o],x.inputs[0]); K(src,x.inputs[6]); x.inputs[7].default_value=lin(c); src=x.outputs[2]
+    K(src,b.inputs['Base Color']); K(src,b.inputs['Emission Color'])
+shore(WSEA)
 def mesh(VV,FF,m,smooth=True,name='x'):
     me=bpy.data.meshes.new(name); me.from_pydata(VV,[],FF); 
     if smooth: me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
@@ -100,7 +107,14 @@ def mesh(VV,FF,m,smooth=True,name='x'):
 def obj(me,loc,rz=0,sc=1,m=None):
     o=bpy.data.objects.new('i',me); s.collection.objects.link(o); o.location=loc; o.rotation_euler=(0,0,rz); o.scale=(sc,sc,sc) if not isinstance(sc,tuple) else sc; return o
 # ---- bitkiler: birkaç ayrıntılı örnek, çok sayıda kopya
-def leafmat(c,c2,kind='n',sc=1.1): return nm(c,.42,sc,.9,.75,kind,c2,1.0,.25)
+def leafmat(c,c2,kind='n',sc=1.1): return nm(c,.42,sc,.9,.85,kind,c2,1.0,.12)
+def leafisl(c,c2):                                   # her yaprağın tonu ayrıdır, ışığı biraz geçirir
+    m=bpy.data.materials.new('y'); m.use_nodes=True; N=m.node_tree.nodes; K=m.node_tree.links.new; b=next(n for n in N if n.type=='BSDF_PRINCIPLED'); g=N.new('ShaderNodeNewGeometry'); q=N.new('ShaderNodeValToRGB'); e=q.color_ramp.elements; a=lin(c); e[0].color=[x*.85 for x in a[:3]]+[1]; e[1].color=lin(c2); K(g.outputs['Random Per Island'],q.inputs[0]); K(q.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.62; b.inputs['Specular IOR Level'].default_value=.22; b.inputs['Transmission Weight'].default_value=0; return m
+def leafy(o,mt,n=1500,sz=.62,seed=0,lift=.35):       # yüzeye n yaprak eker; alttaki gövde koyu kalır
+    q=np.random.RandomState(seed); me=o.data; V=np.array([v.co[:] for v in me.vertices]); T=np.array([p.vertices[:3] for p in me.polygons]); A,B_,C_=V[T[:,0]],V[T[:,1]],V[T[:,2]]; nn=np.cross(B_-A,C_-A); ar=np.linalg.norm(nn,axis=1); nn/=np.maximum(ar,1e-9)[:,None]; i=q.choice(len(T),n,p=ar/ar.sum()); u,v=q.rand(n),q.rand(n); f=u+v>1; u[f],v[f]=1-u[f],1-v[f]
+    P=A[i]+u[:,None]*(B_-A)[i]+v[:,None]*(C_-A)[i]+nn[i]*q.uniform(-.1,lift,n)[:,None]; d=nn[i]+q.normal(0,.55,(n,3))+np.array([0,0,.35]); d/=np.linalg.norm(d,axis=1)[:,None]; t=np.cross(d,q.normal(0,1,(n,3))); t/=np.linalg.norm(t,axis=1)[:,None]; w=np.cross(d,t); s_=sz*q.uniform(.6,1.25,n)[:,None]
+    VV=np.concatenate([P-t*s_,P-w*s_*.55,P+t*s_,P+w*s_*.55]); I=np.arange(n); FF=[tuple(x) for x in np.c_[I,I+n,I+2*n,I+3*n]]; k=len(V)
+    ob=[tuple(p.vertices) for p in me.polygons]; nm_=bpy.data.meshes.new('y'); nm_.from_pydata(np.r_[V*np.array([.93,.93,.95]),VV].tolist(),[],ob+[tuple(a+k for a in x) for x in FF]); nm_.materials.append(me.materials[0]); nm_.materials.append(mt); nm_.polygons.foreach_set('material_index',[0]*len(ob)+[1]*n); nm_.polygons.foreach_set('use_smooth',[True]*(len(ob)+n)); bpy.data.objects.remove(o); r_=bpy.data.objects.new('y',nm_); s.collection.objects.link(r_); return r_
 def clump(seed,blobs,sub=3,am=.42,fr=.9):
     VV=[];FF=[]; q=random.Random(seed)
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub,radius=1); b=bpy.context.object; bv=np.array([v.co[:] for v in b.data.vertices]); bf=[tuple(p.vertices) for p in b.data.polygons]; bpy.data.objects.remove(b)
@@ -114,28 +128,33 @@ def addtrunk(o,h,r,m=WOO):
     me=o.data; me.materials.append(m); n=len(me.vertices); k=8; me2=[(r*(1-.4*t)*math.cos(a*2*math.pi/k),r*(1-.4*t)*math.sin(a*2*math.pi/k),h*t) for t in (0,1) for a in range(k)]
     VV=[v.co[:] for v in me.vertices]+me2; FF=[tuple(p.vertices) for p in me.polygons]; nf=len(FF); FF+=[(n+a,n+(a+1)%k,n+k+(a+1)%k,n+k+a) for a in range(k)]
     nme=bpy.data.meshes.new('t'); nme.from_pydata(VV,[],FF); [nme.materials.append(x) for x in me.materials]; nme.polygons.foreach_set('use_smooth',[True]*len(FF)); nme.polygons.foreach_set('material_index',[0]*nf+[1]*k); return nme
-GREEN=[('#2f8a2c','#8fd84a'),('#3f9a2e','#a6e052'),('#267a34','#74c94c')]
+GREEN=[('#3f7030','#9ab550'),('#4d7a32','#aabf58'),('#336638','#80a650')]
 TREE=[];BUSH=[];FLOW=[];PINE=[];CYP=[];OLV=[];PALM=[]
 for k in range(3):
-    q=random.Random(k); bl=[(0,0,9.5,4.4)]+[(4*math.cos(a)*q.uniform(.7,1.1),4*math.sin(a)*q.uniform(.7,1.1),7.5+q.uniform(-1,2.4),q.uniform(2.4,3.4)) for a in np.linspace(0,6.28,7)[:-1]]; VV,FF=clump(k,bl); o=mesh(VV,FF,leafmat(*GREEN[k])); TREE.append(addtrunk(o,8,.8)); bpy.data.objects.remove(o)
-    VV,FF=clump(k+9,[(q.uniform(-2,2),q.uniform(-2,2),1.2,q.uniform(1.4,2.3)) for _ in range(5)]); o=mesh(VV,FF,leafmat(*GREEN[k])); BUSH.append(o.data); bpy.data.objects.remove(o)
-    VV,FF=clump(k+9,[(q.uniform(-2.2,2.2),q.uniform(-2,2),1.4,q.uniform(1.4,2.4)) for _ in range(6)]); o=mesh(VV,FF,leafmat(('#e0206e','#e83a8a','#c81e78')[k],('#ff8ac0','#ffb0d4','#ff7ab8')[k])); FLOW.append(o.data); bpy.data.objects.remove(o)
-    VV,FF=clump(k+20,[(q.uniform(-2.6,2.6),q.uniform(-2.6,2.6),6+q.uniform(-1.2,1.6),q.uniform(1.8,2.8)) for _ in range(8)]); o=mesh(VV,FF,leafmat('#6f8f56','#c3d59a')); OLV.append(addtrunk(o,5,1.0)); bpy.data.objects.remove(o)
+    q=random.Random(k); bl=[(0,0,9.5,4.4)]+[(4*math.cos(a)*q.uniform(.7,1.1),4*math.sin(a)*q.uniform(.7,1.1),7.5+q.uniform(-1,2.4),q.uniform(2.4,3.4)) for a in np.linspace(0,6.28,7)[:-1]]; VV,FF=clump(k,bl); o=leafy(mesh(VV,FF,leafmat(GREEN[k][0],GREEN[k][0])),leafisl(*GREEN[k]),3000,.62,k); TREE.append(addtrunk(o,8,.8)); bpy.data.objects.remove(o)
+    VV,FF=clump(k+9,[(q.uniform(-2,2),q.uniform(-2,2),1.2,q.uniform(1.4,2.3)) for _ in range(5)]); o=leafy(mesh(VV,FF,leafmat(GREEN[k][0],GREEN[k][0])),leafisl(*GREEN[k]),1100,.5,k+3); BUSH.append(o.data); bpy.data.objects.remove(o)
+    VV,FF=clump(k+9,[(q.uniform(-2.2,2.2),q.uniform(-2,2),1.4,q.uniform(1.4,2.4)) for _ in range(6)]); o=leafy(leafy(mesh(VV,FF,leafmat('#35592a','#35592a')),leafisl('#3a6329','#7a9644'),700,.45,k+6),leafisl(('#b03a6c','#c2558a','#a03468')[k],('#e79cbc','#efb9cf','#d988ae')[k]),700,.42,k+9,.6); FLOW.append(o.data); bpy.data.objects.remove(o)
+    VV,FF=clump(k+20,[(q.uniform(-2.6,2.6),q.uniform(-2.6,2.6),6+q.uniform(-1.2,1.6),q.uniform(1.8,2.8)) for _ in range(8)]); o=leafy(mesh(VV,FF,leafmat('#5b6b45','#5b6b45')),leafisl('#68794f','#b0b98c'),2600,.5,k+12); OLV.append(addtrunk(o,5,1.0)); bpy.data.objects.remove(o)
     VV=[];FF=[]; n=26
     for l in range(6):
         z0=2.2+l*2.35; r0=4.2*(1-l/6.6); off=len(VV); VV.append((0,0,z0+4.1))
         for a in range(n): rr=r0*(1 if a%2 else .68)*q.uniform(.85,1.12); VV.append((rr*math.cos(a*6.283/n),rr*math.sin(a*6.283/n),z0-(.7 if a%2 else 0)+q.uniform(-.2,.2)))
         FF+=[(off,off+1+a,off+1+(a+1)%n) for a in range(n)]
-    o=mesh(VV,FF,leafmat(('#1c6a3a','#23783c','#17603c')[k],('#55b85a','#6cc860','#46a862')[k]),False); PINE.append(addtrunk(o,4,.7)); bpy.data.objects.remove(o)
-    VV,FF=clump(k+30,[(0,0,2.5+i*1.9,1.9*(1-(i/8.)**2.2)+.25) for i in range(8)],3,.3); o=mesh(VV,FF,leafmat('#1f6636','#5aa648')); CYP.append(o.data); bpy.data.objects.remove(o)
+    o=mesh(VV,FF,leafmat(('#1f4630','#284f33','#1b3f2f')[k],('#4f7d4d','#5f8a51','#436f4a')[k]),False); PINE.append(addtrunk(o,4,.7)); bpy.data.objects.remove(o)
+    VV,FF=clump(k+30,[(0,0,2.5+i*1.9,1.9*(1-(i/8.)**2.2)+.25) for i in range(8)],3,.3); o=leafy(mesh(VV,FF,leafmat('#24452c','#24452c')),leafisl('#34603c','#729a58'),1900,.42,k+15,.2); CYP.append(o.data); bpy.data.objects.remove(o)
 def palm(k):
     q=random.Random(k); VV=[];FF=[]
     for i in range(11):
         a=i*.571+q.uniform(-.1,.1); L=q.uniform(5.4,6.6); c,sn=math.cos(a),math.sin(a); off=len(VV)
         for t in np.linspace(0,1,9): r=L*t; h=12.6+2*t-6.4*t*t; wd=1.05*math.sin(math.pi*min(.97,t*.88+.1)); VV+=[(r*c-wd*sn,r*sn+wd*c,h-.55),(r*c,r*sn,h),(r*c+wd*sn,r*sn-wd*c,h-.55)]
         for j in range(8): b=off+j*3; FF+=[(b,b+1,b+4,b+3),(b+1,b+2,b+5,b+4)]
-    o=mesh(VV,FF,leafmat('#2f9a3e','#8fd84a')); x=addtrunk(o,12.6,.55); bpy.data.objects.remove(o); return x
+    o=mesh(VV,FF,leafmat('#3d6b33','#8fa951')); x=addtrunk(o,12.6,.55); bpy.data.objects.remove(o); return x
 PALM=[palm(1),palm(2)]
+GRASS=[]
+for k in range(3):                                   # ot kümeleri
+    q=np.random.RandomState(k+40); VV=[];FF=[]
+    for i in range(46): a,rr=q.uniform(0,6.28),q.uniform(0,1.5)**1.0; x_,y_=rr*math.cos(a),rr*math.sin(a); h=q.uniform(.5,1.35); b_=q.uniform(0,6.28); w_=.075; lx,ly=q.normal(0,.35,2); o_=len(VV); VV+=[(x_-w_*math.cos(b_),y_-w_*math.sin(b_),-.2),(x_+w_*math.cos(b_),y_+w_*math.sin(b_),-.2),(x_+lx,y_+ly,h)]; FF.append((o_,o_+1,o_+2))
+    o=mesh(VV,FF,leafisl(('#4f6b2c','#5d7431','#6b7a3a')[k],('#93a552','#a3ad5a','#b5b26a')[k]),False); GRASS.append(o.data); bpy.data.objects.remove(o)
 # ---- yapılar (yerel birim ≈ ekran birimi)
 class Grp:
     def __init__(g,x,v,rz=0,sc=1,dz=0):
@@ -238,7 +257,7 @@ def peak(x,v,w,h,snow=.5,sd=1,mt=None,rough=1,dz=0):
     def f():
         y=float(v2y(v)); z0=ground(x,y)-3+dz; n=150; u=np.linspace(-1,1,n+1); a,b=np.meshgrid(u,u); d=np.hypot(a,b)*(1+.3*fbm(a*30+sd*17,b*30,.05,3)); rg=1-np.abs(fbm(a*40+sd*31,b*40,.05,4,2))*2.1; H=np.clip(1-d,0,None)**1.12*(.6+.5*rg*rough)+.05*fbm(a*60,b*60+sd,.12,4)*np.clip(1-d,0,1); z=H*h
         VV=np.c_[(x+a*w).ravel(),(y+b*w*.8).ravel(),(z0+z).ravel()]; idx=np.arange((n+1)**2).reshape(n+1,n+1); FF=np.c_[idx[:-1,:-1].ravel(),idx[:-1,1:].ravel(),idx[1:,1:].ravel(),idx[1:,:-1].ravel()]; mz=z.ravel()[FF].max(1); FF=FF[mz>.4]
-        o=mesh(VV.tolist(),FF.tolist(),mt or ROCK); o.data.materials.append(SNOW); o.data.materials.append(leafmat('#3f9a2e','#8fd84a',sc=.3)); c=z.ravel()[FF].mean(1); nn=6*fbm(VV[FF[:,0],0],VV[FF[:,0],1],.12,3); mi=np.where((snow>0)&(c+nn*h/70>snow*h),1,np.where(c+nn*.5<h*.14,2,0)); o.data.polygons.foreach_set('material_index',mi.astype(int).tolist()); FOOT.append((x,y,w*.62))
+        o=mesh(VV.tolist(),FF.tolist(),mt or ROCK); o.data.materials.append(SNOW); o.data.materials.append(leafmat('#46672f','#88994c',sc=.3)); c=z.ravel()[FF].mean(1); nn=6*fbm(VV[FF[:,0],0],VV[FF[:,0],1],.12,3); mi=np.where((snow>0)&(c+nn*h/70>snow*h),1,np.where(c+nn*.5<h*.14,2,0)); o.data.polygons.foreach_set('material_index',mi.astype(int).tolist()); FOOT.append((x,y,w*.62))
     HER.append(f)
 def fall(x,v,w=7,h=26):
     def f():
@@ -309,7 +328,7 @@ def wood(x,v,sc=1,n=4):
             for i in range(3): win(g,a-w*.33+i*w*.33,b-w*.4-.75,6,1.2,1.7)
             for i in range(5): B(g,(a-w*.5+i*w*.25,b-w*.4-1.9,4.4),(.25,.25,2),WPL,.02)
     HER.append(f)
-def tea(x,v,sc=1,col_=('#2f9a2c','#8fe04a'),rows=8,L=17):
+def tea(x,v,sc=1,col_=('#3a6b2c','#86a549'),rows=8,L=17):
     def f():
         m=leafmat(*col_); g=Grp(x,v,0,sc)
         for j in range(rows):
@@ -403,15 +422,15 @@ for k_,n_ in enumerate(SEH): at(k_,lambda x,v:city(x,v,n_,1.55),52,CDV.get(k_,0)
 grn=lambda c1,c2:leafmat(c1,c2,sc=.25)
 if C=='tr':
     at(0,cappadocia,70,66,5,.8,18); near(20) and cappadocia(76,14,4,.62,14); at(1,cappadocia,72,-62,4,.7,14); at(1,temple,70,64,.62,10); at(2,theatre,64,-62,.62,8); at(2,umbrellas,70,60,5)
-    at(3,peak,56,74,32,50,.5,2); at(4,peak,60,-72,24,30,0,5,grn('#2f8a2c','#8fd84a')); at(4,peak,54,76,34,60,.45,4); at(5,wood,70,-60,.5,3); at(5,peak,54,80,32,54,.5,7)
+    at(3,peak,56,74,32,50,.5,2); at(4,peak,60,-72,24,30,0,5,grn('#46672f','#88994c')); at(4,peak,54,76,34,60,.45,4); at(5,wood,70,-60,.5,3); at(5,peak,54,80,32,54,.5,7)
     at(6,boat,76,-46,1,20); at(6,boat,40,-50,.8,-30); at(6,boat,78,64,.9,10); at(7,boat,78,56,1,-20); at(7,umbrellas,66,-54,8); at(7,boat,84,-40,.8,30); at(8,boat,70,-54,1.1,10); at(8,boat,80,58,.9,-15); at(8,umbrellas,48,56,6)
-    at(9,peak,56,80,32,52,.5,3); at(10,peak,58,78,32,46,0,3,grn('#2f8a2c','#8fd84a')); at(10,wood,72,-60,.5,3); at(11,tea,54,-76,.62); at(11,peak,54,82,34,60,.55,8)
+    at(9,peak,56,80,32,52,.5,3); at(10,peak,58,78,32,46,0,3,grn('#46672f','#88994c')); at(10,wood,72,-60,.5,3); at(11,tea,54,-76,.62); at(11,peak,54,82,34,60,.55,8)
     at(12,stonecity,72,66,.5); at(13,heads,70,-60,.7); at(13,temple,68,66,.6,10); at(14,theatre,68,-62,.6,6); near(HT-40) and ayasofya(6,HT-64,.86)
 else:
     at(0,boat,76,60,1,20); near(20) and boat(80,12,.9,-20); at(1,windmill,72,64,.8); at(1,windmill,52,72,.7); at(1,boat,80,-52,.9,10); at(1,boat,56,-62,.8,-20); at(2,boat,76,58,1,10); at(2,boat,72,-58,.9,-15); at(2,white,44,74,.36,5,8)
-    at(3,temple,70,-60,.55,-12); at(3,peak,56,78,28,34,0,3,grn('#6f9a3c','#b8dc62')); at(4,theatre,68,-62,.62,0); at(4,temple,70,66,.6,14); at(5,peak,56,78,32,50,.6,6); at(5,temple,70,-60,.55,-20)
+    at(3,temple,70,-60,.55,-12); at(3,peak,56,78,28,34,0,3,grn('#66793a','#a5a860')); at(4,theatre,68,-62,.62,0); at(4,temple,70,66,.6,14); at(5,peak,56,78,32,50,.6,6); at(5,temple,70,-60,.55,-20)
     at(6,boat,76,-46,1,20); at(6,boat,40,-50,.8,-30); at(6,boat,78,64,.9,10); at(7,boat,78,56,1,-20); at(7,umbrellas,66,-54,8); at(7,boat,84,-40,.8,30); at(8,lighthouse,76,58,.8); at(8,boat,64,-56,1.1,10)
-    at(9,peak,56,80,30,44,.5,3); at(10,tea,54,-76,.62,('#5f8f2c','#b0d84a'),8,17); at(10,wood,70,64,.5,4); at(11,temple,70,-60,.55,-10); at(11,peak,58,80,30,42,0,3,grn('#4f8a3c','#a8d06a'))
+    at(9,peak,56,80,30,44,.5,3); at(10,tea,54,-76,.62,('#5a7533','#9fae55'),8,17); at(10,wood,70,64,.5,4); at(11,temple,70,-60,.55,-10); at(11,peak,58,80,30,42,0,3,grn('#566f38','#98a358'))
     at(12,pillar,70,68,.6,1); at(13,pillar,74,-62,.5,4); at(13,peak,56,80,30,50,.5,5); near(HT-40) and temple(4,HT-64,.85,-48,0,6,5,24)
 for k_ in SEA:                                             # açık denizde rastgele yelkenliler
     if k_==REG:
@@ -426,9 +445,9 @@ hpad=np.zeros_like(V)
 gy,gx=np.gradient(Zt,RES); slope=np.hypot(gx,gy)
 wl=sealevel(V); under=(Zt<wl+.2)&(sea>.5)
 cr=lambda *c:np.array([lin(x)[:3] for x in c])
-GRS=cr('#a9cc4e','#4cc036','#c9d468','#3fba36','#b4cf50') if C=='tr' else cr('#c4d468','#74c83e','#d0d878','#66c43c','#80cc46')
-GR2=cr('#86d848','#94ea50','#98e04c','#8aea4e','#a6e04c') if C=='tr' else cr('#a4dc50','#b2ea5c','#acea58','#a6ea54','#bcea66')
-RCK=cr('#f0b674','#cbb698','#ecd09c','#b9ae92','#ecc07c') if C=='tr' else cr('#e6c08c','#d8c4a0','#ecd4a4','#c8ba9a','#c4baaf')
+GRS=cr('#98a35a','#5b8240','#b3ad6c','#547d40','#99a357') if C=='tr' else cr('#aeae6c','#758f49','#b9b478','#6f8d48','#7b9450')
+GR2=cr('#6f9046','#7ba04c','#8b9d52','#739a4a','#84994e') if C=='tr' else cr('#8a9c54','#90a458','#949f58','#8aa054','#9aa65e')
+RCK=cr('#b48d66','#978a78','#c2ab84','#8a8272','#b2946c') if C=='tr' else cr('#b39a78','#a89a82','#bfab88','#9a907c','#968f86')
 wt=[S(CUT[i]-34,CUT[i]+34,V+26*nz) if i else np.ones_like(V) for i in range(5)]
 def blend(T):
     c=np.zeros(V.shape+(3,))+T[0]
@@ -436,22 +455,28 @@ def blend(T):
     return c
 g1,g2,rk=blend(GRS),blend(GR2),blend(RCK); k=S(-.22,.3,fbm(X,Y,.05,5,7)+.25*n3)[...,None]; col3=g1*(1-k)+g2*k; col3*=(1+.22*n3+.16*n2)[...,None]
 rs=S(.78,1.35,slope+.25*n3)[...,None]; strat=(1+.12*np.sin(Zt*.55+4*nz+3*n2)+.34*n3+.2*n2)[...,None]; col3=col3*(1-rs)+rk*strat*rs
-sd=(sea*(1-S(1.5,5.5,Zt-wl+n2)))[...,None]; col3=col3*(1-sd)+cr('#ffe9b8')[0]*sd
+sd=(sea*(1-S(1.5,5.5,Zt-wl+n2)))[...,None]; col3=col3*(1-sd)+cr('#dccba0')[0]*sd
+ke=(S(-3.5,-1.2,edge)*S(.2,.6,sea)*(1-S(.5,3.5,Zt-wl)))[...,None]; col3=col3*(1-ke)+cr('#1d6f92')[0]*ke      # denizin dış kenarı kum değil, derin su
 rb=(1-S(5.0,6.4,rv+n3))[...,None]*0
 ROADW=5.6; rd=((1-S(ROADW,ROADW+1.4,d+.7*n3))*S(BOT-34,BOT-26,V+3*n2))[...,None]; eg=(S(ROADW-1.5,ROADW-.2,d+.4*n3)*(1-S(ROADW+.6,ROADW+1.8,d))*S(BOT-34,BOT-26,V+3*n2))[...,None]
 from scipy.spatial import cKDTree as KT
 cob=np.random.RandomState(1); cp=np.c_[cob.uniform(-108,108,26000),cob.uniform(Y0,Y1,26000)]; dd,_i=KT(cp).query(np.c_[X.ravel(),Y.ravel()],k=2); cell=np.clip((dd[:,1]-dd[:,0]).reshape(X.shape)/.55,0,1); hue=cob.uniform(.86,1.06,26000)[_i[:,0]].reshape(X.shape)
-roadc=cr('#f7e8c8')[0]*(hue*(.68+.32*cell))[...,None]; col3=col3*(1-rd)+roadc*rd; col3=col3*(1-.45*eg)+cr('#b88a50')[0]*.45*eg
+roadc=cr('#c9b692')[0]*(hue*(.68+.32*cell))[...,None]; col3=col3*(1-rd)+roadc*rd; col3=col3*(1-.45*eg)+cr('#7a6547')[0]*.45*eg
 Zt+=(rd[...,0]*(.35*cell-.1))
-keep=edge<1.2; idx=np.arange(X.size).reshape(X.shape); q=keep[:-1,:-1]&keep[1:,1:]; FF=np.c_[idx[:-1,:-1][q],idx[:-1,1:][q],idx[1:,1:][q],idx[1:,:-1][q]]
+LIM=3.4-2.9*np.clip(sea*3,0,1); ey,ex=np.gradient(edge,RES); eg_=np.maximum(ex*ex+ey*ey,.12); mv=np.where((edge>LIM)&(edge<LIM+3),(edge-LIM)/eg_,0); mv=np.clip(mv,0,1.6)*(edge<LIM+3)      # kıyı çizgisi ızgaraya değil, eğrinin kendisine oturur
+X0,Y0_=X,Y; X=X-ex*mv; Y=Y-ey*mv; keep=edge<LIM; idx=np.arange(X.size).reshape(X.shape); q=keep[:-1,:-1]|keep[1:,1:]|keep[1:,:-1]|keep[:-1,1:]; FF=np.c_[idx[:-1,:-1][q],idx[:-1,1:][q],idx[1:,1:][q],idx[1:,:-1][q]]
 me=bpy.data.meshes.new('ter'); me.vertices.add(X.size); me.vertices.foreach_set('co',np.c_[X.ravel(),Y.ravel(),Zt.ravel()].ravel()); me.loops.add(FF.size); me.loops.foreach_set('vertex_index',FF.ravel()); me.polygons.add(len(FF)); me.polygons.foreach_set('loop_start',np.arange(0,FF.size,4)); me.polygons.foreach_set('loop_total',np.full(len(FF),4)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',[True]*len(FF))
 at_=me.color_attributes.new('c','FLOAT_COLOR','POINT'); at_.data.foreach_set('color',np.c_[np.clip(col3,0,1).reshape(-1,3),np.ones(X.size)].ravel())
 tm=nm('#808080',.3,.45,.55,.92,dist=.8); N=tm.node_tree.nodes; K=tm.node_tree.links.new; b=next(n for n in N if n.type=='BSDF_PRINCIPLED'); a=N.new('ShaderNodeAttribute'); a.attribute_name='c'; mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='OVERLAY'; mx.inputs[0].default_value=.32; r=next(n for n in N if n.type=='VALTORGB'); K(a.outputs['Color'],mx.inputs[6]); K(r.outputs[0],mx.inputs[7]); K(mx.outputs[2],b.inputs['Base Color'])
 me.materials.append(tm); s.collection.objects.link(bpy.data.objects.new('ter',me))
+if (sea>.4).any():      # su yüzeyi araziyle aynı oturtulmuş kenarı kullanır
+    M=(sea>.03)&(Zt<wl+2.4)&(edge<LIM+.01); M=M[:-1,:-1]|M[1:,1:]|M[1:,:-1]|M[:-1,1:]; M&=(sea>.02)[:-1,:-1]&(sea>.02)[1:,1:]&(q if q.shape==M.shape else True); dp=wl-Zt; sh=np.clip(1-dp/2.6,0,1)**1.5*.8; fo=S(.55,.12,dp+.25*n2)*.75*(1-S(-4,-1.5,edge))
+    wm=mesh(np.c_[X.ravel(),Y.ravel(),(wl+.12*np.sin(X*.5+Y*.3)).ravel()].tolist(),np.c_[idx[:-1,:-1][M],idx[:-1,1:][M],idx[1:,1:][M],idx[1:,:-1][M]].tolist(),WSEA)
+    a_=wm.data.color_attributes.new('c','FLOAT_COLOR','POINT'); a_.data.foreach_set('color',np.c_[(sh*(1-S(-4,-1.5,edge))).ravel(),fo.ravel(),np.zeros(X.size),np.ones(X.size)].ravel())
+X,Y=X0,Y0_
 def sheet(mask,z,m,st=3):
     XX,YY,ZZ,M=X[::st,::st],Y[::st,::st],z[::st,::st],mask[::st,::st]; I=np.arange(XX.size).reshape(XX.shape); q=M[:-1,:-1]&M[1:,1:]&M[1:,:-1]&M[:-1,1:]
     mesh(np.c_[XX.ravel(),YY.ravel(),ZZ.ravel()].tolist(),np.c_[I[:-1,:-1][q],I[:-1,1:][q],I[1:,1:][q],I[1:,:-1][q]].tolist(),m)
-if (sea>.4).any(): sheet((sea>.03)&(edge<1.2)&(Zt<wl+1.2),wl+.12*np.sin(X*.5+Y*.3),WSEA,1); sheet((sea>.03)&(edge<1)&(np.abs(Zt-wl)<.6),wl+.25,FOAM,1)
 for v in rivv:
     if near(v,60): sheet((rv<9)&(np.abs(V-v)<40)&(edge<2),np.full_like(V,v2z(v)-3.6),WRIV,1)
 for f in HER: f()
@@ -480,10 +505,11 @@ mixv=lambda x,v,i,j:fbm(x,float(y2v(ys[i])),.03,2,9)>-.15
 if C=='tr': SC=[[(TREE,70,.85,4,12),(FLOW,80,.8,3,3),(BUSH,110,.8,3,3),(CYP,34,.9,2,16)],[(PINE,190,.95,3.6,17),(TREE,60,.85,4,12),(BUSH,90,.8,3,3),(FLOW,30,.7,3,3)],[(PALM,46,.9,3,14),(OLV,60,.85,3,9),(FLOW,70,.8,3,3),(BUSH,70,.8,3,3),(CYP,30,.9,2,16)],[(PINE,230,1,3.6,17),(TREE,90,.9,4,12),(BUSH,110,.8,3,3),(FLOW,40,.7,3,3)],[(CYP,60,1,2,16),(OLV,80,.85,3,9),(TREE,50,.85,4,12),(FLOW,70,.8,3,3),(BUSH,90,.8,3,3)]][REG]
 else: SC=[[(FLOW,100,.8,3,3),(OLV,46,.85,3,9),(PALM,16,.8,3,14),(BUSH,80,.7,3,3),(CYP,20,.8,2,16)],[(CYP,80,1,2,16),(OLV,110,.9,3,9),(BUSH,100,.8,3,3),(FLOW,46,.75,3,3)],[(PALM,40,.9,3,14),(OLV,60,.85,3,9),(FLOW,80,.8,3,3),(BUSH,70,.8,3,3),(CYP,20,.9,2,16)],[(OLV,170,.9,3,9),(CYP,50,1,2,16),(TREE,40,.85,4,12),(BUSH,80,.8,3,3),(FLOW,50,.75,3,3)],[(PINE,130,.95,3.6,17),(CYP,50,1,2,16),(OLV,60,.85,3,9),(BUSH,90,.8,3,3),(FLOW,50,.75,3,3)]][REG]
 for k_,n_,*z_ in SC: put(k_,int(n_*1.75),*z_)
+put(GRASS,1500,1.25,.7,1,ok=lambda x,v,i,j:slope[i,j]<.7 and n2[i,j]>-.25)
 rk_=[mesh(*clump(70+i,[(0,0,.4,1.6),(1.4,.5,.1,1)],3,.5,.8),ROCK) for i in range(3)]; rm=[o.data for o in rk_]; [bpy.data.objects.remove(o) for o in rk_]; put(rm,70,.8,2,2)
 # ---- ışık ve kamera
-w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; b=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); b.inputs[0].default_value=lin('#bfd8ff'); b.inputs[1].default_value=.5
-sun((-.66,-.5,.72),4.3,1.6,(1,.93,.8)); s.view_settings.look='None'
+w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; b=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); b.inputs[0].default_value=lin('#c3d6ea'); b.inputs[1].default_value=.85
+sun((-.66,-.5,.66),5,1.4,(1,.89,.72)); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.45
 c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.sensor_fit='HORIZONTAL'; c.ortho_scale=200; c.clip_end=20000; o=bpy.data.objects.new('c',c); s.collection.objects.link(o); vm=(V0+V1)/2; D=4000
 # ekran v = y·sinA + z·cosA; kamera (0, y, z) bu düzlemde vm'ye bakar
 o.location=(0,vm*SA-D*CA,vm*CA+D*SA); o.rotation_euler=(math.pi/2-A,0,0); s.camera=o; c.clip_start=1

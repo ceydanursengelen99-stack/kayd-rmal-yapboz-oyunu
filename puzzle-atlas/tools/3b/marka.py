@@ -2,6 +2,7 @@
 #             python marka.py canli <çıktı.png> → haritada gezinen balon, vapur, yelkenli, bulut, martı
 #             python marka.py dik|yatay <çıktı.png>      → elektrik mavisi–mor zemin, mercan ve turkuaz kıvrımlar
 import sys,os,random; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import ortak; ortak.DOGAL=1.02
 from ortak import *
 K,OUT=sys.argv[1],sys.argv[2]; SM=int(sys.argv[3]) if len(sys.argv)>3 else 64
 def rr(w,h,q):
@@ -69,9 +70,9 @@ def burst(r):
     plate([[(math.cos(math.radians(i*180/n))*(27 if i%2==0 else 20),math.sin(math.radians(i*180/n))*(25 if i%2==0 else 19)) for i in range(2*n)]],mat('#ff6d98',.3,0,.6),r,7,3,.9)
 def grid(n,c1,c2,base):
     def f(r):
-        r.rotation_euler=(math.radians(24),math.radians(-5),0); plate([rr(66,66,11)],mat(base,.3,0,.6),r,-9,14,3.4); a=59/n; q=random.Random(n)
+        r.rotation_euler=(math.radians(24),math.radians(-5),0); plate([rr(66,66,5)],mat(base,.3,0,.6),r,-3,7,1.4); a=59/n; q=random.Random(n)
         for i in range(n):
-            for j in range(n): box((-29.5+a*(i+.5),-29.5+a*(j+.5),7),(a*.93,a*.93,6),mat(c1 if (i+j)%2 else c2,.24,0,.8),r,a*.13)
+            for j in range(n): box((-29.5+a*(i+.5),-29.5+a*(j+.5),5),(a*.955,a*.955,3.4),mat(c1 if (i+j)%2 else c2,.24,0,.8),r,a*.05)
     return f
 def chest(op):
     def f(r):

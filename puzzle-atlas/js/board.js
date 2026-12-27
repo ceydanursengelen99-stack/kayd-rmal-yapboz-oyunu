@@ -10,33 +10,43 @@ class BoardView {
   destroy() { this.ro.disconnect(); for (const k in this.on) this.el.removeEventListener(k, this.on[k]); this.el.replaceChildren(); }
   setup(n, url, cells) {
     this.n = n; this.url = url; this.sel = null; this.drag = null; this.cells = cells.slice();
-    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx);
-    this.fx.replaceChildren(); this.layout();
+    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; f.append(document.createElement('canvas')); d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx);
+    this.fx.replaceChildren(); this.im = null; this.layout();
+    const im = new Image(); im.src = url; (im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; })).then(() => { if (this.url === url && im.naturalWidth) { this.im = im; this.paint(); } });
+  }
+  // Her parça fotoğraftaki payını kendi tuvalinde taşır. Böylece sürüklenirken görsel bir an bile boşalmaz.
+  // Dört yandan bir piksel taşma, birleşen parçaların arasında ince çizgi kalmasını önler.
+  paint() {
+    const { im, n, cell } = this; if (!im || !cell || !this.tiles.length) return;
+    const d = this.dpr, c = Math.round(cell * d), W = c + 2, k = im.naturalWidth / (c * n), h = im.naturalHeight / (c * n);
+    this.tiles.forEach((t, v) => { const cv = t.firstChild.firstChild; if (cv.width !== W) cv.width = cv.height = W; cv.style.cssText = `left:${-1 / d}px;top:${-1 / d}px;width:${W / d}px;height:${W / d}px`;
+      const x = cv.getContext('2d'); if (!x) return; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; const a = v % n * c - 1, b = (v / n | 0) * c - 1, x0 = Math.max(0, a), y0 = Math.max(0, b), x1 = Math.min(c * n, a + W), y1 = Math.min(c * n, b + W);
+      x.drawImage(im, x0 * k, y0 * h, (x1 - x0) * k, (y1 - y0) * h, x0 - a, y0 - b, x1 - x0, y1 - y0); });
   }
   layout() {
     if (!this.n) return;
     const b = this.el.parentElement, w = Math.min(b.clientWidth, b.clientHeight); if (w < 60) return;
-    const c = Math.floor(w / this.n), s = c * this.n; if (c !== this.cell) this.cancel(); this.cell = c;
+    const dp = Math.min(3, devicePixelRatio || 1), c = Math.floor(w / this.n * dp) / dp, s = c * this.n, fresh = c !== this.cell || dp !== this.dpr; if (c !== this.cell) this.cancel(); this.cell = c; this.dpr = dp;
     this.el.style.width = this.el.style.height = s + 'px';
-    this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; });
+    this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; }); if (fresh) this.paint();
     this.el.classList.add('still'); this.draw(); this.el.offsetWidth; this.el.classList.remove('still'); if (this.tipped) this.show(this.tipped);
   }
   xy(p) { return [p % this.n * this.cell, (p / this.n | 0) * this.cell]; }
   update(cells) { this.cells = cells.slice(); this.draw(); }
-  // Bağlı kenarda boşluk ve köşe yuvarlaması yok: çizgi kaybolur. Boştaki parça kalın bir taş gibi durur:
-  // i = fotoğraflı yüz, s = altından görünen taş kenarı, q = kenar parlaması ve gölgesi.
+  // Bağlı kenarda boşluk, köşe yuvarlaması, parlama ve gölge yoktur: birleşen parçalar tek yüzey olur.
+  // i = fotoğraf, s = taşın yere düşen gölgesi (satın alınan görünümlerde ince renkli kenar), q = ince ışık ve gölge çizgisi.
   draw() {
-    const { n, cells } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = Math.max(1.5, this.cell * .022), R = Math.max(7, this.cell * .13), H = Math.max(3, Math.min(9, this.cell * .075));
+    const { n, cells, cell: C } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = Math.max(1, C * .012), R = Math.max(3, C * .05), H = Math.max(1.5, Math.min(3, C * .024)), W = this.el.dataset.skin === 'kum' ? 0 : H + 1;
     cells.forEach((v, p) => {
       const d = this.tiles[v], [x, y] = this.xy(p), c = v % n;
       const r = !L || L.has(v * 2) && c < n - 1, l = !L || c > 0 && L.has((v - 1) * 2), b = !L || L.has(v * 2 + 1), u = !L || v >= n && L.has((v - n) * 2 + 1);
       d.style.transform = `translate3d(${x}px,${y}px,0)`;
-      const q = (a, b) => a || b ? '0px' : R + 'px', k = o => o ? '0px' : g + 'px';
-      const [f, wall, rim] = d.children, side = [k(u), k(r), b ? '0px' : g + H + 'px', k(l)], cor = `${q(u, l)} ${q(u, r)} ${q(b, r)} ${q(b, l)}`, t = !L ? 0 : this.G?.rot?.[v] || 0;
-      f.style.clipPath = `inset(${[0, 1, 2, 3].map(j => side[(j + t) % 4]).join(' ')} round ${cor})`;      // çevrilmiş parçada taş kenarı yine altta kalır
-      wall.style.cssText = b ? 'display:none' : `inset:${k(u)} ${k(r)} ${g}px ${k(l)};border-radius:${cor}`;
-      rim.style.cssText = u && r && b && l ? 'display:none' : `inset:${side.join(' ')};border-radius:${cor};box-shadow:${[[u, 'inset 0 2px 0 #ffffff94'], [l, 'inset 1.5px 0 0 #ffffff59'], [r, 'inset -1.5px 0 0 #0b145838'], [b, 'inset 0 -2px 0 #0b145852']].filter(x => !x[0]).map(x => x[1]).join(',')}`;
-      d.classList.toggle('shade', !b); d.classList.toggle('lk', r || l || b || u); this.deco(d, v);
+      const q = (a, b) => a || b ? '0px' : R + 'px', k = o => o ? '-.6px' : g + 'px', z = o => o ? '0px' : g + 'px', w = o => o ? '0px' : '-26px';
+      const [f, wall, rim] = d.children, cor = `${q(u, l)} ${q(u, r)} ${q(b, r)} ${q(b, l)}`, t = !L ? 0 : this.G?.rot?.[v] || 0, cut = [k(u), k(r), b ? '-.6px' : g + W + 'px', k(l)], side = [z(u), z(r), b ? '0px' : g + W + 'px', z(l)];
+      f.style.clipPath = `inset(${[0, 1, 2, 3].map(j => cut[(j + t) % 4]).join(' ')} round ${cor})`;      // çevrilmiş parçada alt kenar yine altta kalır
+      wall.style.cssText = u && r && b && l ? 'display:none' : `inset:${z(u)} ${z(r)} ${z(b)} ${z(l)};border-radius:${cor};clip-path:inset(${w(u)} ${w(r)} ${w(b)} ${w(l)})`;      // gölge yalnızca açık kenarlardan taşar
+      rim.style.cssText = u && r && b && l ? 'display:none' : `inset:${side.join(' ')};border-radius:${cor};box-shadow:${[[u, 'inset 0 1px 0 #ffffff8c'], [l, 'inset 1px 0 0 #ffffff40'], [r, 'inset -1px 0 0 #0b145833'], [b, `inset 0 ${-H}px 0 #0b14584f`]].filter(x => !x[0]).map(x => x[1]).join(',')}`;
+      d.classList.toggle('lk', r || l || b || u); this.deco(d, v);
     });
   }
   // Özel mekaniklerin parça üstündeki görünümü: dönüş, eksik parça, kilit
@@ -76,7 +86,7 @@ class BoardView {
     const [a, b, c, d] = D.lim; D.dx = Math.max(a, Math.min(b, mx)); D.dy = Math.max(c, Math.min(d, my));  // tahtadan çıkamaz
     D.raf ||= requestAnimationFrame(() => {
       D.raf = 0; if (this.drag !== D) return;
-      for (const p of D.grp) { const [x, y] = this.xy(p); this.tiles[this.cells[p]].style.transform = `translate3d(${x + D.dx}px,${y + D.dy - 5}px,0)`; }
+      for (const p of D.grp) { const [x, y] = this.xy(p); this.tiles[this.cells[p]].style.transform = `translate3d(${x + D.dx}px,${y + D.dy - 4}px,0)`; }
       const dr = Math.round(D.dy / this.cell), dc = Math.round(D.dx / this.cell), off = dr + ',' + dc;
       if (off !== D.off) { D.off = off; const P = new Set(D.grp); this.markIds('brk', dr || dc ? Engine.breaks(this.cells, this.n, D.grp, dr, dc, this.G?.off) : null); 
         // Kaydırma hissi: taşınan parça nereye gelirse ötekiler o anda yer açar
@@ -84,7 +94,7 @@ class BoardView {
         this.cells.forEach((v, p) => { if (P.has(p)) return; const [x, y] = this.xy(nx && !held ? nx.indexOf(v) : p); this.tiles[v].style.transform = `translate3d(${x}px,${y}px,0)`; }); Sound.play('drag'); }
     });
   }
-  end() { const D = this.drag; this.drag = null; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 210); }   // yerine otururken de üstte kalır
+  end() { const D = this.drag; this.drag = null; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 300); }   // yerine otururken de üstte kalır
     if (D?.raf) cancelAnimationFrame(D.raf); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
   cancel() { if (this.drag) { this.end(); this.draw(); } }
   up(e) {
@@ -116,6 +126,12 @@ class BoardView {
   pulse(ids) { ids.forEach(v => { const d = this.tiles[v]; if (!d) return; d.classList.remove('lit'); d.offsetWidth; d.classList.add('lit'); setTimeout(() => d.classList.remove('lit'), 600); }); }
   shake(ps) { ps.forEach(p => { const f = this.tiles[this.cells[p]].firstChild; f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake'); }); }
 
+  // Birleşen grup, ortak merkezinden bir an büyüyüp oturur. Bütün parçalar aynı merkezi kullandığı için aralarına boşluk girmez.
+  snap(p) {
+    if (p === undefined || !FXON()) return; const G = this.group(p), c = this.cell; if (G.length >= this.n * this.n) return;
+    const m = G.reduce((a, q) => { const [x, y] = this.xy(q); return [a[0] + x + c / 2, a[1] + y + c / 2]; }, [0, 0]).map(k => k / G.length), k = 1 + Math.min(.05, .05 / Math.sqrt(G.length));
+    G.forEach(q => { const d = this.tiles[this.cells[q]]; d.style.transformOrigin = m.map(x => x + 'px').join(' '); d.style.zIndex = 3; d.animate?.([{ scale: 1 }, { scale: k, offset: .35 }, { scale: 1 }], { duration: 240, easing: 'ease-out' }); setTimeout(() => { d.style.zIndex = ''; }, 250); });
+  }
   // --- efektler ---
   spawn(cls, x, y, text, ms = 900) { const d = document.createElement('div'); d.className = cls; d.style.left = x + 'px'; d.style.top = y + 'px'; if (text) d.textContent = T(text); this.fx.append(d); setTimeout(() => d.remove(), ms); return d; }
   celebrate(res) {
@@ -125,24 +141,36 @@ class BoardView {
       const [a, b] = Engine.ends(k, n), [x, y] = this.xy(pos[a]), v = k & 1, cx = v ? x + c / 2 : x + c, cy = v ? y + c : y + c / 2;
       const s = this.spawn('seam' + (v ? ' h' : ''), cx, cy, '', 700); s.style.setProperty('--c', c + 'px'); sx += cx; sy += cy; lit.add(a); lit.add(b);
     }
-    lit.forEach(v => { const f = this.tiles[v]; f.classList.remove('lit'); f.offsetWidth; f.classList.add('lit'); setTimeout(() => f.classList.remove('lit'), 600); });
+    this.pulse([...lit]); this.snap(pos[[...lit][0]]);
     if (res.calm || !res.fresh.length) return;
     const m = res.made.length, S = c * n, x = Math.max(60, Math.min(S - 60, sx / m)), y = Math.max(40, Math.min(S - 20, sy / m));
-    const Q = CFG.tier(res.combo), up = tierUp(res.combo), fx = FXON() ? store.S.set.fx : 0, side = y < 90 ? S - 24 : 24;
+    const Q = CFG.tier(res.combo), up = tierUp(res.combo), fx = FXON() ? store.S.set.fx : 0, gap = this.el.getBoundingClientRect().top - (document.querySelector('.hwrap')?.getBoundingClientRect().bottom ?? 0), side = gap > 44 ? -26 : y < 90 ? S - 24 : 24;
     if (res.points) this.spawn('pts' + (res.points >= 1000 ? ' hi' : ''), x, y, '+' + num(res.points), 950);
-    // Yazı hep kenarda durur, fotoğrafı kapatmaz. Büyük olanı yalnızca yeni kademede çıkar.
+    // Yer varsa tahtanın üstündeki boşlukta, yoksa kenarda durur; fotoğrafı kapatmaz. Büyük olanı yalnızca yeni kademede çıkar.
+    this.fx.querySelectorAll('.combo').forEach(e => e.remove());
     if (up) this.spawn('combo big ck' + Q.k, S / 2, side, '', 1500).innerHTML = `<b>${T(Q.t)}</b><i>×${res.combo}</i>`; else this.spawn('combo ck' + Q.k, S / 2, side, res.combo > 1 ? `${res.combo} kombo` : Q.t, 900);
     if (!fx) return;
-    const k = (up ? 5 + Q.k * 3 : 3) * (fx > 1 ? 1.6 : 1) | 0;
-    for (let i = 0; i < k; i++) { const p = this.spawn('spark ck' + Q.k + (i % 3 ? '' : ' st'), x, y, '', 800), a = i / k * 6.3 + Math.random() * .5, r = c * (.5 + Math.random() * (up ? 1.1 : .5)); p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r + 'px'); }
-    if (up) for (let i = 0; i < Math.min(3, Q.k - 1); i++) setTimeout(() => this.fx.isConnected && this.spawn((i ? 'swirl' : 'ringfx') + ' ck' + Q.k + (i > 1 ? ' rev' : ''), S / 2, S / 2, '', 1100), i * 160);
+    this.burst(Q.k, up, x, y, c, S, fx > 1 ? 1.5 : 1);
     if (res.points && Q.k > 1) this.flow(x, y, Q.k);
+  }
+  // Her kombo kademesinin kendi efekti vardır. Hepsi kısa, saydam ve tahtanın dokunuşunu kesmeyen süslerdir.
+  // 1 küçük yıldız · 2 altın kıvılcım · 3 mavi-mor dalga · 4 renkli parçacık · 5 altın halka · 6 büyük kutlama
+  burst(k, up, x, y, c, S, m) {
+    const dot = (cls, n, r, ms = 800) => { n = n * m | 0; for (let i = 0; i < n; i++) { const p = this.spawn('spark ck' + k + ' ' + cls, x, y, '', ms), a = i / n * 6.283 + Math.random() * .5, q = r * (.55 + Math.random() * .6); p.style.setProperty('--x', Math.cos(a) * q + 'px'); p.style.setProperty('--y', Math.sin(a) * q + 'px'); if (k === 4 || k === 6) p.style.background = ['#ff477e', '#00c2ff', '#ffd325', '#49c83d', '#9b6bff', '#ff7845'][i % 6]; } };
+    const ring = (cls, X, Y, d, wait = 0) => setTimeout(() => { if (!this.fx.isConnected) return; const e = this.spawn(cls + ' ck' + k, X, Y, '', 1200); e.style.width = e.style.height = d + 'px'; }, wait);
+    if (k === 1) return dot('st', 3, c * .5);
+    if (k === 2) return dot(up ? '' : 'st', up ? 12 : 5, c * (up ? .95 : .6));
+    if (k === 3) { ring('wave', x, y, c * (up ? 3 : 1.7)); if (up) ring('wave', x, y, c * 4.2, 140); return dot('', up ? 8 : 4, c * .8); }
+    if (k === 4) { if (up) ring('wave', x, y, c * 3); return dot('', up ? 20 : 7, c * (up ? 1.4 : .8), 900); }
+    if (k === 5) { ring('halo', S / 2, S / 2, S); return dot('st', up ? 12 : 5, c); }
+    ring('halo', S / 2, S / 2, S); dot('', up ? 22 : 8, c * 1.3, 900); if (up) { ring('wave', S / 2, S / 2, S * 1.1, 160); ring('wave', S / 2, S / 2, S * 1.1, 420); }
   }
   // Puan, birleşme yerinden puan sayacına akar
   flow(x, y, k) {
     const to = document.getElementById('score')?.getBoundingClientRect(), b = this.el.getBoundingClientRect(); if (!to) return;
     for (let i = 0; i < 4; i++) { const d = document.createElement('i'); d.className = 'flow ck' + k; document.body.append(d); const ax = b.left + x + (i - 1.5) * 10, ay = b.top + y, bx = to.left + to.width / 2, by = to.top + to.height / 2;
       d.animate([{ transform: `translate(${ax}px,${ay}px) scale(1)`, opacity: 1 }, { transform: `translate(${(ax + bx) / 2 + (i - 1.5) * 26}px,${(ay + by) / 2}px) scale(1.15)`, opacity: 1, offset: .5 }, { transform: `translate(${bx}px,${by}px) scale(.4)`, opacity: .3 }], { duration: 620, delay: 120 + i * 60, easing: 'cubic-bezier(.4,0,.4,1)', fill: 'both' }).onfinish = () => d.remove(); }
+    if (k > 2) document.getElementById('score')?.animate([{ scale: 1 }, { scale: 1 + k * .06, offset: .4 }, { scale: 1 }], { duration: 420, delay: 640, easing: 'ease-out' });      // yüksek komboda puan kısa süre büyür
   }
 }
 

@@ -24,7 +24,7 @@ const Cal = {
 const TITLES = { gezgin: ['Gezgin', 'Başlangıç unvanı'], kasif: ['Kaşif', '10 bölüm tamamla'], dunya: ['Dünya Gezgini', '15 farklı ülkeyi keşfet'], usta: ['Globix Ustası', 'Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş'],
   maraton: ['Maratoncu', 'Bir maratonda 20 etap tamamla'], sampiyon: ['Hafta Sonu Şampiyonu', 'Bir turnuvada altın kupa kazan'], mevsim: ['Mevsim Yolcusu', 'Bir mevsim etkinliğini bitir'], duellocu: ['Düellocu', '5 düello kazan'], elmas: ['Elmas Yıldız', 'Elmas Lig’e çık'], mimar: ['Şehir Mimarı', 'Bir ülkenin 15 şehrini de canlandır'] };
 const FRAMES = { yok: ['Sade', 'Başlangıç'], yaprak: ['Defne', '5. seviyeye ulaş'], gumus: ['Gümüş Halka', 'Gümüş Lig’e çık'], altin: ['Altın Halka', 'Altın Lig’e çık'], platin: ['Platin Halka', 'Platin Lig’e çık'], elmas: ['Elmas Halka', 'Elmas Lig’e çık'], maraton: ['Maraton Kordonu', 'Bir maratonda 15 etap tamamla'], turnuva: ['Turnuva Tacı', 'Turnuvada dört bulmacayı da bitir'], mevsim: ['Mevsim Çelengi', 'Bir mevsim etkinliğinde 4 bulmaca bitir'] };
-const COVERS = { klasik: ['Lacivert Deri', 'Başlangıç kapağı', '#12365e', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34e', 'trophy'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#20365e', '#7ff0e6', 'rare'] };
+const COVERS = { klasik: ['Lacivert Deri', 'Başlangıç kapağı', '#12365e', '#ffe27a', 'compass'], turkiye: ['Türkiye', 'Türkiye’yi tamamla', '#d3283f', '#ffe9b0', 'star'], yunanistan: ['Ege Mavisi', 'Yunanistan’ı tamamla', '#0f86c9', '#ffffff', 'map'], turnuva: ['Turnuva', 'Bir turnuvada altın kupa kazan', '#6a3fd6', '#ffd34e', 'trophy'], 'giz-tr': ['İstanbul Akşamı', 'Türkiye’nin ikinci gizemini çöz', '#5b2a6e', '#ffc48a', 'star'], 'giz-gr': ['Meteora Işığı', 'Yunanistan’ın ikinci gizemini çöz', '#6b4327', '#ffe0ae', 'daily'], nadir: ['Mühürdar', '12 nadir mührün hepsini topla', '#20365e', '#7ff0e6', 'rare'] };
 // Görevlerin üçünü de bitirince gelen nadir mühürler
 const SEALS = [['Pusula Gülü', 'compass'], ['Kervan', 'map'], ['Fener', 'flame'], ['Göçmen Kuş', 'plane'], ['Kutup Yıldızı', 'star'], ['Eski Harita', 'passport'], ['Defne', 'trophy'], ['Sonsuzluk', 'endless'], ['Mıknatıs Taşı', 'magnet'], ['Göz', 'eye'], ['Şafak', 'daily'], ['Hazine', 'gift']];
 // Taş görünümleri: [ad, altın fiyatı ya da kazanma yolu]. Yalnızca görünüştür, oyunu kolaylaştırmaz. Renkleri: css/globix.css [data-skin]
@@ -37,19 +37,19 @@ const QUESTS = {
   temiz: { t: 'Yardım almadan bir bölüm bitir', need: 1, gold: 35, xp: 50, on: e => e.mode === 'level' && !e.assisted, go: ['world'] },
   yildiz: { t: 'Bir bölümden üç yıldız kazan', need: 1, gold: 40, xp: 50, on: e => e.mode === 'level' && e.stars === 3, go: ['world'] },
   gunluk: { t: 'Günün Resmi’ni bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
-  zen: { t: 'Sonsuz’da bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
+  zen: { t: 'Zen Modu’nda bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
   etap: { t: 'Bir maraton etabı bitir', need: 1, gold: 40, xp: 60, on: e => e.mode === 'marathon', go: ['marathon'] },
   rekor: { t: 'Kişisel rekorunu geliştir', need: 1, gold: 45, xp: 60, on: e => e.record, go: ['ranks'] },
   kombo: { t: 'Bir bölümde 4’lü kombo yap', need: 1, gold: 35, xp: 50, on: e => ['level', 'endless'].includes(e.mode) && e.combo >= 4, go: ['world'] },
   hizli: { t: 'Bir bulmacayı 2 dakikanın altında bitir', need: 1, gold: 40, xp: 50, on: e => e.spent > 0 && e.spent < 120 && !['zen', 'endless'].includes(e.mode), go: ['menu'] },
 };
 const QUEST_MODE = { gunluk: 'daily', etap: 'marathon' };   // bu görevler yalnızca modu açıkken çıkar
-const MODE_NAME = { level: 'Bölüm', daily: 'Günün Resmi', endless: 'Eski Sonsuz', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Sonsuz', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
+const MODE_NAME = { level: 'Bölüm', daily: 'Günün Resmi', endless: 'Rekor Yarışı', duel: 'Düello', code: 'Düello', canli: 'Canlı düello', bot: 'Bilgisayarla düello', marathon: 'Maraton', zen: 'Zen Modu', tour: 'Turnuva', event: 'Etkinlik', meydan: 'Meydan okuma' };
 
 const Meta = {
   fx: [],                                       // sırada bekleyen kutlamalar
   fresh: () => ({ xp: 0, solved: 0, quest: { day: '', ids: [], p: {}, got: [] }, seals: {}, hist: [], fast: 0,
-    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '', ch: {}, gvs: null, say: null,
+    prof: { title: 'gezgin', frame: 'yok', cover: 'klasik', av: 0, skin: 'kum' }, own: { title: { gezgin: 1 }, frame: { yok: 1 }, cover: { klasik: 1 }, trophy: {}, stamp: {}, skin: { kum: 1 } }, city: {}, rent: '', ch: {}, rk: {}, giz: {}, gvs: null, say: null,
     lig: { tier: 0, week: '', pts: 0, best: 0, log: [] }, mar: {}, tour: {}, ev: {}, drace: {}, tut: {}, pics: {}, bout: {}, zen: { done: {}, song: 0 }, duels: { uid: '', open: {}, friends: {}, log: [], fin: {}, w: 0, l: 0, t: 0 } }),
   // Eski kayıtlara yeni alanları ekler; var olan ilerleme seviyeye sayılır
   fill(S, o) {
@@ -64,7 +64,7 @@ const Meta = {
   addXp(k) { const S = store.S, a = Meta.level(); S.xp += k; const b = Meta.level(); if (b > a) { const g = (b - a) * 30; S.gold += g; Meta.cheer({ k: 'level', n: b, gold: g }); } return k; },
   // Süren kutlamalar oyun bitiş görüntüsünün üstüne binmesin diye bekletilir
   hold: false,
-  cheer(c) { if (Meta.quietly) return; c = { ...c, id: Math.random() }; ['stamp', 'league', 'city'].includes(c.k) ? Meta.fx.unshift(c) : Meta.fx.push(c); },   // tören, kısa bildirimlerin önüne geçer
+  cheer(c) { if (Meta.quietly) return; c = { ...c, id: Math.random() }; ['stamp', 'league', 'city', 'gizem'].includes(c.k) ? Meta.fx.unshift(c) : Meta.fx.push(c); },   // tören, kısa bildirimlerin önüne geçer
   give(kind, id, meta) { const O = store.S.own[kind]; if (O[id]) return false; O[id] = meta || store.today(); if (kind !== 'stamp') Meta.cheer({ k: 'item', kind, id, name: Meta.name(kind, id) }); return true; },
   name(kind, id) { return kind === 'title' ? TITLES[id][0] : kind === 'frame' ? FRAMES[id][0] : kind === 'cover' ? Meta.cover(id)[0] : kind === 'skin' ? SKINS[id][0] : id; },
   cover(id) { if (COVERS[id]) return COVERS[id]; const [t, k] = id.split(':'); if (t === 'mar') { const m = THEMES[+k.split('-')[1] - 1]; return [m.name + ' ' + k.split('-')[0], 'Maratonun 30 etabını bitir', m.col[1], m.col[0], 'flame']; } const e = EVENTS.find(e => e.id === k); return e ? [e.name, 'Etkinliği tamamla', e.col[1], e.col[0], 'star'] : COVERS.klasik; },

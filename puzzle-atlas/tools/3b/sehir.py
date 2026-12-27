@@ -14,11 +14,11 @@ class MB:                                    # çok parçalı tek ağ: evler hı
         o=mesh(k.V,k.F,None,False); [o.data.materials.append(m) for m in k.M]; o.data.polygons.foreach_set('material_index',k.I); o.parent=g.o
         if bev: b=o.modifiers.new('b','BEVEL'); b.width=bev; b.segments=2; b.limit_method='ANGLE'
         return o
-RED1=nm('#e2592f',.22,1.6,.7,.7,'tile',dist=.5); RED2=nm('#c9482c',.22,1.6,.7,.7,'tile',dist=.5); PAVE=nm('#efe0c0',.14,.9,.35,.85,'v',dist=.4); PAV2=nm('#d9c7a2',.16,.9,.35,.85,'v',dist=.4); TRQ=nm('#17b9b4',.16,.8,.25,.3,c2='#3fe0d2'); GRY=nm('#8c97a8',.12,.5,.15,.4); LAWN=nm('#6cc944',.2,.8,.5,.9,c2='#9be35a'); BRZ=nm('#a8683a',.14,.6,.2,.45,c2='#c98a52'); SAKU=leafmat('#ff8fc0','#ffd3e6')
-PAL={'sicak':['#f7dba6','#f2c08e','#fbeccd','#f0ab86','#f6d3c0','#e8d2a4'],'beyaz':['#ffffff','#fdfaf2','#f6f8ff'],'renkli':['#ff9a6b','#ffd166','#7fd3e8','#f7a8b8','#a8dd8a','#fff0d0','#c5a8f0'],'tas':['#e6c892','#d8b67c','#f0d9ab','#dcc08e'],'modern':['#f4f7fb','#dbe6f2','#fbeedb','#cfe0ee'],'ahsap':['#ffffff','#fdf3e0','#f6e2c0','#ffe9c9'],'pastel':['#ffd9a8','#ffbfa0','#fff0c8','#f9c9b6','#fbe0b0']}
+RED1=nm('#b05a3c',.22,1.6,.7,.7,'tile',dist=.5); RED2=nm('#97492f',.22,1.6,.7,.7,'tile',dist=.5); PAVE=nm('#b9a684',.22,.9,.6,.95,'v',dist=.6); PAV2=nm('#9f8e70',.22,.9,.35,.85,'v',dist=.4); TRQ=nm('#2b8f8c',.2,.8,.3,.45,c2='#5fb8ae'); GRY=nm('#8c97a8',.12,.5,.15,.4); LAWN=nm('#5f8a3e',.3,.8,.8,.95,c2='#8ba04e'); BRZ=nm('#a8683a',.14,.6,.2,.45,c2='#c98a52'); SAKU=leafmat('#d98fae','#f1cfdb')
+PAL={'sicak':['#dac49a','#d1ad89','#e5d5b6','#cd9d83','#ddbead','#cbbb99'],'beyaz':['#e6e6e6','#ece5d2','#d1d8f2'],'renkli':['#d69070','#d5b56d','#7eb7c5','#da9ca8','#9abe85','#eadab7','#b29cd3'],'tas':['#c7b28c','#b7a17b','#d4c29e','#beaa88'],'modern':['#d6dee7','#c3cfdc','#e7d7c0','#bacad7'],'ahsap':['#e6e6e6','#eaddc3','#ddcbad','#e9d2b2'],'pastel':['#e2c39b','#e0ae95','#e8d9b1','#deb6a5','#dfc9a1']}
 _pm={}
 def wall(c):
-    if c not in _pm: _pm[c]=nm(c,.07,.5,.18,.75)
+    if c not in _pm: _pm[c]=nm(c,.12,.6,.3,.88)
     return _pm[c]
 def hus(b,x,y,w,d,fl,rz,wm,rm,kind='kirma',tim=None,z=0,win_=None):
     at=(x,y,z,rz); fh=2.7; h=fl*fh+.5; b.box(0,0,-3,w,d,h+3,wm,at); wn=win_ or WPL
@@ -57,8 +57,14 @@ def town(g,q,R0=26,avoid=(),pal='sicak',roof=(RED1,RED2),fl=(2,4),kind='kirma',t
         if y<wet or any(abs(x-e)<w and abs(y-c)<h for e,c,w,h in avoid) and r<R0-2.4: continue
         t=obj(q.choice(BUSH+FLOW if q.random()<.5 else TREE),(0,0,0),q.random()*6,q.uniform(.3,.42) if 0 else q.uniform(.42,.6)); t.parent=g.o; t.location=(x,y,.3)
     return D
-def base(g,R0=27,m=None,sq=.94,rim=MRB,h=7):
-    o=lathe(g,[(R0*.94,-h),(R0,-.9),(R0+.5,-.5),(R0+.5,.35),(R0-.5,.6),(R0-.7,.25),(0,.25)],rim,n=72); o.scale=(1,sq,1); o=lathe(g,[(R0-.7,.28),(R0*.5,.3),(0,.3)],m or PAVE,n=72); o.scale=(1,sq,1)
+EARTH=nm('#7a6248',.4,.35,1,.95,c2='#a58c68',dist=1.6)
+def base(g,R0=27,m=None,sq=.94,rim=None,h=7):
+    k=R0*7.3; f=lambda t:1+.035*math.sin(3*t+k)+.025*math.sin(7*t+k*2)+.014*math.sin(13*t+k)      # kenarı düzgün bir tepsi değil, doğal bir kesit
+    def bend(o,dz=0):
+        for p in o.data.vertices:
+            t=math.atan2(p.co.y,p.co.x); q=math.hypot(p.co.x,p.co.y); w=f(t)*(1+(.045*math.sin(23*t+p.co.z*1.7)+.03*math.sin(41*t+p.co.z*3) if dz and p.co.z<-.3 else 0)); p.co.x*=w; p.co.y*=w
+        o.scale=(1,sq,1)
+    bend(lathe(g,[(R0*.8,-h),(R0*.9,-h*.72),(R0*.93,-h*.45),(R0*.985,-h*.2),(R0*.99,-.5)],rim or EARTH,n=144),1); bend(lathe(g,[(R0*.99,-.5),(R0+.25,-.1),(R0,.28),(R0-1.1,.3)],LAWN,n=144)); bend(lathe(g,[(R0-1.1,.3),(R0*.5,.32),(0,.32)],m or PAVE,n=144))
 def disc(g,x,y,r,m,z=.42,sy=.9): o=lathe(g,[(r+.5,.1),(r+.5,z+.12),(r,z+.12)],MRB,(x,y,0),40); o.scale=(1,sy,1); o=lathe(g,[(r,z),(0,z)],m,(x,y,0),40); o.scale=(1,sy,1)
 def green(g,q,x,y,k,n=1,sp=3,z=.3,sc=1):
     for i in range(n): t=obj(q.choice(k),(0,0,0),q.random()*6,sc*q.uniform(.8,1.15)); t.parent=g.o; t.location=(x+q.uniform(-sp,sp)*(n>1),y+q.uniform(-sp,sp)*(n>1),z)

@@ -66,7 +66,7 @@ const Net = {
   },
 
   // --- bulut kaydı ---
-  DATA: ['levels', 'gold', 'jok', 'endless', 'daily', 'login', 'since', 'claims', 'world', 'dlog', 'xp', 'solved', 'fast', 'quest', 'seals', 'hist', 'prof', 'own', 'lig', 'mar', 'tour', 'ev', 'drace', 'tut', 'pics', 'zen', 'duels', 'city', 'rent', 'ch'],
+  DATA: ['levels', 'gold', 'jok', 'endless', 'daily', 'login', 'since', 'claims', 'world', 'dlog', 'xp', 'solved', 'fast', 'quest', 'seals', 'hist', 'prof', 'own', 'lig', 'mar', 'tour', 'ev', 'drace', 'tut', 'pics', 'zen', 'duels', 'city', 'rent', 'ch', 'rk', 'giz'],
   snap: () => JSON.stringify(Object.fromEntries(Net.DATA.map(k => [k, store.S[k]]))),
   merge(c) { // buluttaki kayıt ile bu cihazdakini birleştirir; hiçbir rekor kaybolmaz
     const S = store.S, empty = !Object.keys(S.levels).length, M = Math.max, L = { ...c.levels };

@@ -42,7 +42,7 @@ const CFG = {
     { from: 4, k: 2, t: 'Harika!', big: 1, vib: [30, 30, 40] },
     { from: 6, k: 3, t: 'Muhteşem!', big: 1, vib: [40, 40, 60] },
     { from: 9, k: 4, t: 'Efsanevi!', big: 1, vib: [50, 40, 50, 40, 90] },
-    { from: 13, k: 5, t: 'Globix Ustası!', big: 1, vib: [60, 40, 60, 40, 110] },
+    { from: 13, k: 5, t: 'Atlas Ustası!', big: 1, vib: [60, 40, 60, 40, 110] },
     { from: 20, k: 6, t: 'Efsanevi Seri!', big: 1, vib: [70, 40, 70, 40, 130] },
   ],
   tier: n => { let t = null; for (const c of CFG.combos) if (n >= c.from) t = c; return t; },
@@ -83,7 +83,6 @@ const CFG = {
   lockIdle: 4,                                  // kilitli bulmacada bu kadar sonuçsuz hamleden sonra bir kilit kendiliğinden açılır
   // Günlük yarış ve turnuva puanı: tamamlanma + kalan hamle + kalan süre
   race: { done: 5000, perMove: 100, perSecond: 10 },
-  cine3d: 4600, cineMax: 12000,                 // 3 boyutlu gösterim: süresi, oyuncu oynatırsa en uzun hâli
   cineMs: 2600,                                 // biten görselin sinematik gösterimi
   countryGold: 1700,          // ülke tamamlama ödülü
 };
