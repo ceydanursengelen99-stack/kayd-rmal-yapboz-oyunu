@@ -40,7 +40,7 @@ function GizemModal({ m, open, go, W }) {
   return W(`${c.name}, ${g.k + 1}. gizem`, html`<${GizBoard} g=${g} big=${n > 0}/><p class="gzn"><b>${n}/25</b> parça</p><p>${!store.countryOpen(c) ? `${c.name} açılınca başlar.` : nx ? `${nx.no}. bölümü tamamlayınca yeni parça gelir.` : `${prev ? prev.to : 0}. bölümü tamamlayınca başlar.`}</p><p class="gzpr"><${I3} k="gift" s=${28}/> ${Gizem.GOLD[g.k]} altın, ${Gizem.XP[g.k]} deneyim${g.k ? ', özel pasaport kapağı' : ''} ve koleksiyona özel fotoğraf</p>
     ${nx && store.countryOpen(c) && html`<button class="cta" id="gzgo" onClick=${() => playLevel(nx, open, go)}><${Icon} k="play"/> ${nx.no}. bölümü oyna</button>`}`);
 }
-const GizCredit = ({ g, b = GBY[g.id] }) => b ? html`<p class="credit">Fotoğraf: <a href=${b[1]} target="_blank" rel="noopener" translate="no">${b[0]}</a>, <a href=${b[3]} target="_blank" rel="noopener" translate="no">${b[2]}</a></p>` : null;
+const GizCredit = ({ g, b = GBY[g.id] }) => b ? html`<p class="credit">Fotoğraf: <a href=${b[1]} target="_blank" rel="noopener" translate="no">${b[0]}</a>, <a href=${b[3]} target="_blank" rel="noopener" translate="no">${b[2]}</a>. Kırpıldı.</p>` : null;
 // kimlik: [fotoğrafçı, sayfa, lisans, lisans metni]
 const GBY = {
  "g-tr-1": [

@@ -1,7 +1,7 @@
 // Yeni modların mantık testi: her maraton etabı, turnuva, etkinlik ve düello tahtası kurulup oyun kurallarıyla çözülür; takvim geçişleri denenir.
 // node tools/test-modes.js [parça 0-3 | karma | mantik]
 const fs=require('fs'),path=require('path'),part=process.argv[2];global.localStorage={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}};
-const J=['config','engine','levels','content','world','online','store','i18n','meta','modes','duel','tabs','net'].map(f=>fs.readFileSync(path.join(__dirname,'../js/'+f+'.js'),'utf8')).join('\n');
+const J=['config','engine','levels','content','world','online','store','i18n','meta','modes','duel','rekor','gizem','kayit','tabs','net'].map(f=>fs.readFileSync(path.join(__dirname,'../js/'+f+'.js'),'utf8')).join('\n');
 eval(J+`;(${main.toString()})()`);
 function main(){CFG.kapali=[];CFG.maratonAt=0;
 let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};

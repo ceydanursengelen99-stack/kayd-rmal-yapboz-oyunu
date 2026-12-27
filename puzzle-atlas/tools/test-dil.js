@@ -2,7 +2,7 @@ require('./orta');
 // node tools/test-dil.js <ekran|ilk|kural> [dil] — çeviriler: eksik yazı, taşan yazı, ilk giriş ekranı, dil değiştirme. Sunucu: 8123
 const {chromium}=require('playwright'),fs=require('fs');let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 const [,,part='ekran',only]=process.argv,OUT='/tmp/pa-shots/dil';fs.mkdirSync(OUT,{recursive:true});
-const seed=l=>({v:1,hos:1,gold:900,xp:2600,name:'Kaya',set:{lang:l,music:false,sfx:false},tut:{rot:1,miss:1,mem:1,blind:1,lock:1},solved:70,claims:{},
+const seed=l=>({v:1,hos:1,gold:900,xp:2600,name:'Kaya',set:{lang:l,music:false,sfx:false},tut:{rot:1,miss:1,mem:1,blind:1,lock:1},solved:70,giz:{'g-tr-1':'2026-01-01','g-tr-2':'2026-01-01'},claims:{},
  levels:Object.fromEntries([...Array(53)].map((_,i)=>[i<50?'tr-'+(i+1):'gr-'+(i-49),{best:3000+i,assisted:0,stars:1+i%3,date:'2026-01-01',plays:1,mv:7+i,tm:30+i,cb:4}]))});
 // Sayfadaki yazılar: taşanlar ve çevirisi bulunamayanlar
 // Tarih, sayı, büyük harfli kısaltma ve özel adlar dışında, çevirisi bulunamayan yazılar

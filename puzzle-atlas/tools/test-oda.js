@@ -3,7 +3,7 @@ require('./orta');
 require('fs').mkdirSync('/tmp/pa-shots',{recursive:true});const {chromium}=require('playwright'),part=process.argv[2],U='http://localhost:8123/';let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 (async()=>{const b=await chromium.launch(),V=(p,f,a)=>p.evaluate(f,a),lv=n=>Object.fromEntries([...Array(n)].map((_,i)=>['tr-'+(i+1),{best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1}])),TUT={rot:1,miss:1,mem:1,blind:1,lock:1};
 const mk=async(save,o={},hash='')=>{const c=await b.newContext({viewport:{width:390,height:844},...o}),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>ok(false,'sayfa hatası '+e.message));p.on('console',m=>m.type()==='error'&&!/ERR_/.test(m.text())&&ok(false,'konsol '+m.text().slice(0,200)));
-  if(save)await p.addInitScript(s=>{if(!localStorage['puzzle-atlas-v1'])localStorage['puzzle-atlas-v1']=s},JSON.stringify({v:1,gold:300,levels:{},...save}));await p.goto(U+hash);await p.waitForSelector('#play');return p};
+  if(save)await p.addInitScript(s=>{if(!localStorage['puzzle-atlas-v1'])localStorage['puzzle-atlas-v1']=s},JSON.stringify({v:1,gold:300,levels:{},giz:Object.fromEntries(['tr','gr','it','fr','es','pt','de','jp'].flatMap(c=>[1,2].map(k=>['g-'+c+'-'+k,'2026-01-01']))),...save}));await p.goto(U+hash);await p.waitForSelector('#play');return p};
 const shot=(p,n)=>p.screenshot({path:'/tmp/pa-shots/o-'+n+'.png'});
 const start=async p=>{await p.waitForFunction(()=>['preview','play'].includes(window.PA_GAME?.phase));if(await V(p,()=>PA_GAME.phase)==='preview')await p.click('.board');await p.waitForFunction(()=>PA_GAME.phase==='play')};
 // Gerçek sürüklemeyle bitirir; waste: önce boşa harcanan hamle

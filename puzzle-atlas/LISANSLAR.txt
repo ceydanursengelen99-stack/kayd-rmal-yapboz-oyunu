@@ -1,5 +1,10 @@
 GLOBIX içinde kullanılan yazılım, simge ve yazı tiplerinin lisansları.
 Fotoğrafların sahipleri ve CC BY 2.0 lisansı oyunda: Ayarlar > Görseller hakkında.
+Gizemli Yapbozlar (Wikimedia Commons; kırpıldı, küçültüldü, Meteora'nın ışığı açıldı):
+  Kapadokya: rheins, CC BY 3.0, commons.wikimedia.org/wiki/File:Balloons_over_Cappadocia_-_2014.10_-_panoramio.jpg
+  İstanbul: Jorge Franganillo, CC BY 2.0, commons.wikimedia.org/wiki/File:Istanbul_sunset_(54490714777).jpg
+  Santorini: Edgardo W. Olivera, CC BY 2.0, commons.wikimedia.org/wiki/File:Atardecer_en_Oia,_Santorini,_Grecia.jpg
+  Meteora: Jolovema, CC BY 4.0, commons.wikimedia.org/wiki/File:DSC_0548_meteora_monastery_2.jpg
 Harita verisi: Natural Earth (kamu malı).
 
 ======================================================================

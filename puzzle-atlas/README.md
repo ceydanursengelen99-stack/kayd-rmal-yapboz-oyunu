@@ -22,7 +22,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `30` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `32` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.
@@ -37,3 +37,10 @@ Menüyü sade tutmak için Hafta Sonu Turnuvası ve Etkinlikler gizlidir; Aylık
 - **Paylaşım:** `Gun` (`js/duel.js`). Bağlantı `#g-<yyyyaagg>-<hamle>-<saniye>-<sağlama>`; ad ve oyuncu kodu taşımaz, resmi tanışma penceresini beklemeden açar. Eski bir günün bağlantısı o günün resmini açar ama seriye ve altına yazılmaz. `CFG.daily.from` öncesi ve gelecek günler açılmaz; boyut ya da hamle payı değişirse eski günlerin dizilimi de değişir.
 - **Sade başlangıç:** Türkiye 1-3. bölümlerde puan, kombo ve rekor kutusu yok (`R.simple`). Kombo 4. bölümde tanıtılır. 3. bölümü geçen oyuncu geri dönünce hepsini görür.
 - **Bölüm sayacı:** `Sayac` (`js/store.js`). `sayac/basla` ve `sayac/<bölüm>` sayılarını birer artırır, başka hiçbir şey göndermez. Yalnızca bu sürümle başlayanlar sayılır. Ayarlar, Gizlilik ekranından kapatılır; tarayıcısı izleme istemeyen sayılmaz. **Çalışması için `server/canli-kurallar.json` Firebase konsolunda yayınlanmalıdır**; yayınlanana kadar sayılar cihazda bekler. Okuma: Firebase konsolu, Realtime Database, Veri, `sayac`.
+
+## Rekor Yarışı, Gizemli Yapbozlar, kayıt yedeği (V6)
+- **Sonsuz sayfası:** iki sekme. *Rekor Yarışı* (`js/rekor.js`) tohumdan kurulur: aynı tohum herkese aynı fotoğrafları ve dizilişleri verir. İpucu, ek hak ve altınla devam yoktur. Sonuç `S.endless` ve meydan okumalar `S.rk` içinde. Bağlantı `#r-<tohum>-<puan>-…-<sağlama>`. *Zen Modu* `Zen` (`js/modes.js`), puanı yarışa karışmaz.
+- **Gizemli Yapbozlar:** `js/gizem.js`. Parçalar saklanmaz, tamamlanan bölümden hesaplanır; `S.giz` yalnızca ödül günüdür. Yeni ülke için `Gizem.ALL` listesine iki satır, `img/g-<ülke>-<1|2>.jpg` (kare) ve `k.webp` (300 px), `GBY` içine fotoğrafçı ve lisans eklenir.
+- **Kayıt:** `js/kayit.js`. `S.sv` içerik sürümü, `Kayit.GOC` yükseltme adımları. Yükseltmeden önceki hâl `puzzle-atlas-v1-surum`, geri yüklemeden önceki hâl `-geri` anahtarında durur. Dosyaya alma ve geri yükleme Ayarlar’da. Kendiliğinden bulut kaydı için sunucu gerekir; GitHub Pages yalnızca dosya sunar.
+- **Görünüm:** `css/cila.css` en son yüklenir. Taşlar `js/board.js` içinde tuvale çizilir; fotoğraf eğilmez, birleşen kenarda çizgi ve gölge kalmaz. Arka plan `tools/3b/gok.py`, minyatürlerin mat malzemesi `tools/3b/ortak.py` `mat`.
+- Testler: `node tools/test-rekor.js <kural|akis|ekran>`, `node tools/test-gizem.js <kazan|gecmis|ekran|yedek>`.
