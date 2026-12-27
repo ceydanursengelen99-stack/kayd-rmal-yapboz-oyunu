@@ -118,6 +118,11 @@ const Engine = {
     const a = road(c => Engine.homeMove(c, n)), b = road(c => { const m = Engine.bestMove(c, n); return m && m.net > 0 ? m.next : Engine.homeMove(c, n); }), R = Engine.solved(b[b.length - 1]) && b.length <= a.length ? b : a, len = R.length - 1;
     let k = Math.max(0, Math.min(Math.round(len * w / 20), len - 2)); while (k && Engine.solve(R[k], n) < 2) k--; return R[k];
   },
+  // Oynanacak yer kaldı mı: hazır bağlantı ve birleşik parça sınırın altında, en az 3 (3×3) ya da 6 (4×4) hamle var
+  roomy(cells, n) {
+    const { pct, grup } = CFG.warmMax;
+    return Engine.links(cells, n).size <= 2 * n * (n - 1) * pct && Engine.groups(cells, n).every(g => (g.length ?? g.size) <= grup) && Engine.solve(cells, n) >= (n < 4 ? 3 : 6);
+  },
   // Başlangıçta hazır bağlantı ve yerinde duran parça olmasın.
   shuffle(n, rnd) {
     let best = null, bv = 99;

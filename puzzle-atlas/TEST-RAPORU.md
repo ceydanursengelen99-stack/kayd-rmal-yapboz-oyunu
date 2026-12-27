@@ -392,3 +392,6 @@ Bu turda düzeltilenler
 - 320×568’de sandıklı başarı ekranı 5 piksel taşıyordu; yatay telefonda “Yarışa başla” ekranın altında kalıyordu.
 - Gizem kutlamasında arkadaki yazılar görünüyordu.
 - Sonuç ekranındaki gizem ve şehir kutuları 700 pikselden geniş ekranlarda ters (aynalı) çıkıyordu: sınıf adı menüdeki eski bir süslemeyle çakışıyordu. Oyuncu bildirdi; `test-gizem ekran` artık bunu da denetler.
+
+## Hazır başlayan bölümler (V6.1)
+Oyuncu bildirdi: 6. bölüm %54 bitmiş, 11 parçası birleşik açılıyordu. İlk bölümleri kolaylaştıran `CFG.warm` 4–10. bölümlerde tahtanın ortalama yarısını hazır veriyordu. Artık ilk 10 bölümde en çok %25 bağlantı ve 3 parçalık küme hazır gelir, 3×3’te en az 3, 4×4’te en az 6 hamle kalır; 11. bölümden sonra hazır parça yoktur. Hiç dokunulmamış eski oyunlar yeniden dağıtılır, başlanmış oyunlar sürer. Denetim: `test-basla`.

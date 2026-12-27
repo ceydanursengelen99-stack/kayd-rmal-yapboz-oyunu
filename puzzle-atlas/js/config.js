@@ -18,7 +18,8 @@ const CFG = {
   // zor: görselin kendi zorluğu (content.js ZOR, 0-9). Parçaları birbirine benzeyen görselde hak artar.
   moveFactor: (no, zor = 0, n = CFG.size(no)) => no <= CFG.gentle ? 3 : { 3: 3, 4: 2.6, 5: 2.35, 6: 2.32 }[n] - no / 50 * .5 - (no % 10 ? 0 : .06) + zor / 9 * .15,
   // Tahtanın ne kadarı hazır birleşmiş başlar, 5'lik yüzde. İlerledikçe azalır.
-  warm: no => no <= 3 ? 5 : no <= 7 ? 10 : no <= 10 ? 8 : no <= 20 ? 5 : no <= 30 ? 3 : 0,
+  warm: no => no <= 3 ? 3 : no <= 10 ? 2 : 0,
+  warmMax: { pct: .25, grup: 3 },      // hazır başlangıcın üst sınırı: bağlantı payı ve birleşik parça sayısı
   // Aynı bölümde üst üste bu kadar kaybedince yeni denemede ek hamle ve süre (oran). Karşılıksızdır, puana çevrilmez.
   help: { from: 2, step: .1, max: .3, least: 3 },
   // Bölümlerde artık zorluk seçilmez (hep 1). 0 ve 2 yalnızca V5.1'de yarım kalan oyunlar için durur. ease: puana çevrilmeyen ek hamle, mv: hamle hakkı çarpanı (cap: en çok bu katsayı), tm: süre çarpanı (0 = süresiz)

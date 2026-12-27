@@ -31,7 +31,7 @@ case "$2" in
 23) for k in kural akis ekran; do r m-$k node tools/test-meydan.js $k; done;;
 24) for k in kural akis zor ekran; do r o-$k node tools/test-oda.js $k; done;;
 25) for k in kural mac kayip serbest ekran; do r b-$k node tools/test-bot.js $k; done;;
-26) r boy node tools/test-boy.js;;
+26) r boy node tools/test-boy.js; r basla node tools/test-basla.js;;
 27) for k in kural ilk ekran\ en ekran\ de; do r d-${k/ /} node tools/test-dil.js $k; done; wait; for k in ekran\ es ekran\ fr oyun\ en\ 320 oyun\ de\ 320; do r "d-${k// /}" node tools/test-dil.js $k; done; wait; for k in oyun\ es\ 320 oyun\ fr\ 320 oyun\ de oyun\ fr; do r "d-${k// /}" node tools/test-dil.js $k; done;;
 28) for k in yeni gorev yirmi eski sigma; do r z-$k node tools/test-sade.js $k; done;;
 29) for k in kayit pencere bak odul ekran; do r v-$k node tools/test-devam.js $k; done;;
