@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, otuz bir grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-31>
+# Bütün testler, otuz iki grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-32>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }

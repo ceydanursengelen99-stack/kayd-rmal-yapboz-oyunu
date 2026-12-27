@@ -351,3 +351,43 @@ Maratondaki kurallar artık Dünya Keşfi'nde de var (`js/modes.js` içinde `Spe
 - Yavaş cihazda çözünürlük 240 piksele kadar düşüp bulanıklaşıyordu. Artık en çok %70'e iner; yine yetişmezse net düz fotoğrafa döner, kart eğilmeye devam eder.
 - Siyah bantlı karanlık gösterim yerine parlak mavi zemin, ışık hüzmeleri, yıldızlar ve parmakla eğilen kart geldi. Kart bütün ülkelerde ve modlarda, fotoğrafın içindeki derinlik Türkiye'nin 48 bölümünde.
 - Bölüm sonunda artık 4,6 saniye (derinliği olmayan görsellerde 3 saniye), oynatırken en çok 12 saniye.
+
+## Yayın öncesi cila (V6.0, 27 Aralık 2026)
+Denemeler masaüstü Chromium’da, telefon ekranı boyutlarında ve gerçek fare/dokunma olaylarıyla yapıldı.
+
+| Konu | Sonuç | Nasıl denendi |
+|---|---|---|
+| İlk bölüm öğreticisi | Başarılı | `test-dil ilk`, `test-gun ilk`, `test-sade yeni` |
+| Normal bulmaca çözümü | Başarılı | `test-ui levels`: Türkiye’nin 50 bölümü sırayla, sürükleyerek |
+| Son iki yanlış parçada ipucu | Başarılı | `test-ipucu`, `test-hints`, `test-dokunus` |
+| Yanlış ve doğru hamle, art arda hızlı hamle | Başarılı | `test-tahta`: 90 rastgele hareket, çok parmak, iptal edilen dokunuş |
+| Kombo puanı; sonuçta ve kartta aynı en yüksek kombo | Başarılı | `test-globix kombo`, `test-rekor kural` |
+| Rekor Yarışı toplam puanı | Başarılı | `test-rekor kural`, `akis` |
+| Zen Modu, puanın yarışa karışmaması | Başarılı | `test-new zen`, `test-ui modes` |
+| Özel bölüm mekanikleri | Başarılı | `test-ozel`, `test-ozelui`, `test-modes` (600 oyun) |
+| Gizem parçası kazanma | Başarılı | `test-gizem kazan` |
+| 25 ve 50 parça ödülleri | Başarılı | `test-gizem kazan`, `test-ui levels 18 25`, `45 50` |
+| Ödülün ikinci kez alınamaması | Başarılı | `test-gizem kazan`, `gecmis`, `test-globix odul` |
+| Şehir canlandırma | Başarılı | `test-sehir`, `test-gun sehir` |
+| Ülke kilitleri | Başarılı | `test-new ulke`, `test-globix odul` |
+| Meydan okuma bağlantısı | Başarılı | `test-meydan`, `test-rekor akis` |
+| İki ayrı oyuncunun skorunu karşılaştırma | Başarılı | İki ayrı tarayıcı oturumu: `test-meydan akis` |
+| Yenilemeden sonra kayıt | Başarılı | `test-kararli kayit` |
+| Eski kaydın yeni sürüme geçmesi, yedekten dönme | Başarılı | `test-gizem gecmis`, `yedek`, `test-ui extras` |
+| Beş dilde arayüz (çeviri eksiği, taşma) | Başarılı | `test-dil ekran`, `oyun` 320 ve 390 px |
+| Ekran boyutları (320’den 1440’a, 844×390) | Başarılı | `test-gun ekran`, `test-gizem ekran`, `test-sehir ekran`, `test-harita` |
+| Tarayıcı konsol hataları | Başarılı | Testler konsol ve sayfa hatasında kalır |
+| Fotoğraf parçalarının doğru kesilmesi | Başarılı | `test-ui cut`: 130 görsel, 2.300 parça. Az dokulu 3 parça ayrıca gözle karşılaştırıldı |
+| Gerçek iPhone ve Android telefon | Test Edilemedi | Elimde cihaz yok |
+| Safari ve Firefox | Test Edilemedi | Yalnızca Chromium var |
+| Gerçek telefonda 60 kare/saniye | Test Edilemedi | Deneme bilgisayarında ekran kartı yok |
+| Çevirilerin ana dili konuşanlarca okunması | Test Edilemedi | |
+| Buluta kayıt | Test Edilemedi | Bu özellik yok; sunucu gerekir. Dosyaya yedekleme var |
+
+Bu turda düzeltilenler
+- Hızlı art arda sürüklemede taş parmağın gerisinde kalıyordu.
+- Taşınan taşın altında krem yüzey görünüyordu; birleşen taşlarda çizgi kalıyordu.
+- Dünya haritasında ülke modelleri birbirini ve bayrakları kapatıyordu; “Yunanistan” iki satıra bölünüyordu.
+- Kombo rozeti yazının son harfinin üstüne biniyordu.
+- 320×568’de sandıklı başarı ekranı 5 piksel taşıyordu; yatay telefonda “Yarışa başla” ekranın altında kalıyordu.
+- Gizem kutlamasında arkadaki yazılar görünüyordu.

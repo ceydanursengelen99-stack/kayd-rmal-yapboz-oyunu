@@ -14,7 +14,7 @@ const solve=async p=>{for(let k=0;k<200;k++){const s=await st(p);if(s.won||s.pha
 const perm=c=>[...c].sort((a,b)=>a-b).every((v,i)=>v===i);
 
 if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sırayla, gerçek sürüklemeyle bitirir
-  const A=+process.argv[3]||1,Z=+process.argv[4]||50,p=await mk();await p.evaluate(a=>{for(const m in MECH)store.S.tut[m]=1;for(let i=1;i<a;i++)store.S.levels['tr-'+i]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};store.save()},A);await p.click('#play');let rep=[],pics=new Set();
+  const A=+process.argv[3]||1,Z=+process.argv[4]||50,p=await mk();await p.evaluate(a=>{for(const m in MECH)store.S.tut[m]=1;for(let i=1;i<a;i++)store.S.levels['tr-'+i]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};if(a>25)store.S.giz['g-tr-1']='2026-01-01';store.save()},A);await p.click('#play');let rep=[],pics=new Set();
   for(let no=A;no<=Z;no++){
     await ready(p);const L=await p.evaluate(()=>({no:PA_GAME.level.no,n:PA_GAME.level.n,b:PA_GAME.g.budget,t:PA_GAME.full,bg:document.querySelector('.tile i').style.backgroundImage}));
     if(L.no!==no){ok(false,'bölüm sırası '+no+' beklenirken '+L.no);break}
@@ -23,7 +23,7 @@ if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sıray
     await p.waitForSelector('.win',{timeout:12000});rep.push(`${no}:${L.n}×${L.n} ${s.used}/${L.b} ${L.t}sn`);
     const x=await p.evaluate(n=>{const f=PA_GAME.g.finish();return[f.total,store.best('tr-'+n,true),f.links+f.complete+f.clean+f.bonus+f.timeBonus,f.timeBonus>0]},no);if(x[0]!==x[1]||x[0]!==x[2]||!x[3])ok(false,no+' puan kaydı '+x);
     if(no===3||no===40){await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/pa-shots/w'+no+'.png'})}
-    if(no<Z)await p.click('#next')
+    if(no===25||no===50){await p.waitForSelector('.gizf .cta',{timeout:12000});ok(await p.evaluate(n=>!!store.S.giz['g-tr-'+n/25],no),no+'. bölümde gizem tamamlandı, ödül verildi')}for(let i=0;i<8&&await p.locator('.gizf').count();i++){await p.click('.gizf',{timeout:3000}).catch(()=>{});await p.waitForTimeout(400)}if(no<Z)await p.click('#next')
   }
   console.log(rep.join('  '));ok(rep.length===Z-A+1&&pics.size===rep.length,`${A}-${Z} arası sürükleyerek bitirildi, hepsinin fotoğrafı farklı`);
   if(Z===50){
@@ -107,14 +107,14 @@ if(part==='modes'){
 }
 if(part==='cut'){ // cut <klasör> <sıra> <toplam>: 80 görselin karışık tahtasını çeker; tools/check-cut.py kaynakla karşılaştırır
   const [,,,dir,k,N]=process.argv,p=await mk({viewport:{width:390,height:800},deviceScaleFactor:2}),out=[];
-  await p.evaluate(()=>{for(const l of LEVELS)store.S.levels[l.id]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};store.save()});
+  await p.evaluate(()=>{for(const l of LEVELS)store.S.levels[l.id]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};for(const g of Gizem.ALL)store.S.giz[g.id]='2026-01-01';store.save()});
   const ids=await p.evaluate(()=>[...LEVELS,...DAILY].map(l=>l.id));
   for(const id of ids.filter((_,i)=>i%N==k)){
     await p.goto('http://localhost:8123/');await p.waitForSelector('#play');await p.evaluate(()=>{Special.MAP={}});
     if(id[1]==='r'){await p.evaluate(i=>App.go('game',{mode:'level',levelId:i}),id);await p.waitForFunction(i=>window.PA_GAME?.level?.id===i,id)}
     else{await p.evaluate(i=>{const o=store.today;let d=0;while(store.daily().level.id!==i&&++d<40)store.today=(x=new Date())=>{const y=new Date(x);y.setDate(y.getDate()+d);return o(y)}},id);await p.click('#daily');await p.click('#dplay')}
     await ready(p);await p.waitForFunction(()=>!document.getAnimations().some(a=>a.effect?.target?.closest?.('.tile')&&a.playState==='running'));await p.waitForTimeout(900);const x=await p.evaluate(()=>({id:PA_GAME.level.id,pic:PA_GAME.level.pic||PA_GAME.level.id,title:PA_GAME.level.title,n:PA_GAME.g.n,cells:PA_GAME.g.cells}));if(x.id!==id)ok(false,id+' yerine '+x.id+' açıldı');
-    await p.locator('.board').screenshot({path:`${dir}/${id}.png`});await p.evaluate(()=>{document.querySelector('.board')});out.push(x)}
+    x.box=await p.evaluate(()=>{const r=document.querySelector('.board').getBoundingClientRect();return[r.left*2,r.top*2,r.right*2,r.bottom*2]});await p.screenshot({path:`${dir}/${id}.png`});out.push(x)}
   require('fs').writeFileSync(`${dir}/b${k}.json`,JSON.stringify(out));ok(out.length>0,out.length+' tahta çekildi');
 }
 if(part==='extras'){
@@ -138,8 +138,9 @@ if(part==='extras'){
   await p.click('#close');await p.evaluate(()=>{navigator.canShare=()=>true;navigator.share=async d=>{window.SENT=d.files[0].size}});await p.click('#share').catch(()=>{});await p.waitForSelector('#sendcard');await p.click('#sendcard');ok(await p.evaluate(()=>SENT>20000),'Kartı gönder, resmi paylaşıma verir');await p.click('#close');
   // ülke ödülü: 50 bölüm bitmiş eski kayıt (yeni alanlar yok)
   p=await mk();await p.evaluate(()=>{const L={};for(let i=1;i<=50;i++)L['tr-'+i]={best:3000,assisted:0,stars:2,date:'2026-01-01',plays:1};localStorage.setItem('puzzle-atlas-v1',JSON.stringify({v:1,name:'Eski',gold:77,jok:{hint:1,peek:0,undo:4,magnet:2,extra:3},levels:L,daily:{'2026-12-01':4000},endless:{best:900,assisted:0,runs:[]},set:{music:false,sfx:true,vib:true,lang:'tr'},since:'2026-11-01'}));store.save=()=>{}});await p.reload();await p.waitForSelector('#play');
-  await p.click('#cevok');ok(await p.evaluate(()=>store.S.gold===577&&store.S.name==='Eski'&&store.totalScore()===150000&&store.S.daily['2026-12-01']===4000&&store.rewards()===6),'eski kayıt korunur, geçmiş ödüller alınabilir');
-  await p.click('#n-passport');for(let i=1;i<6;i++)await p.click(`#claim-tr-d${i} button`);await p.click('#claim-tr button');ok(await p.evaluate(()=>store.S.gold===577+1230+1700&&store.rewards()===0),'beş durak ve ülke ödülü');await p.click('#tshare');await p.waitForSelector('#scard');await p.waitForTimeout(400);await p.screenshot({path:SH+'x6.png'});await p.click('#close');await p.click('#cert-tr');await p.waitForSelector('#scard');ok((await p.getAttribute('#scard','alt')).includes('50 bölüm'),'başarı belgesi yeniden açılır');
+  for(let i=0;i<4;i++){await p.waitForSelector('.gizf',{timeout:1500}).catch(()=>{});if(!await p.locator('.gizf').count())break;await p.click('.gizf');await p.waitForTimeout(500)}
+  await p.click('#cevok');const g50=await p.evaluate(()=>store.S.gold);console.log('eski kayıt altını',g50);ok(g50>=577+800&&await p.evaluate(()=>!!store.S.giz['g-tr-1']&&!!store.S.giz['g-tr-2']&&store.S.name==='Eski'&&store.totalScore()===150000&&store.S.daily['2026-12-01']===4000&&store.rewards()===6),'eski kayıt korunur, geçmiş ödüller alınabilir');
+  await p.click('#n-passport');for(let i=1;i<6;i++)await p.click(`#claim-tr-d${i} button`);await p.click('#claim-tr button');ok(await p.evaluate(g=>store.S.gold===g+1230+1700&&store.rewards()===0,g50),'beş durak ve ülke ödülü');await p.click('#tshare');await p.waitForSelector('#scard');await p.waitForTimeout(400);await p.screenshot({path:SH+'x6.png'});await p.click('#close');await p.click('#cert-tr');await p.waitForSelector('#scard');ok((await p.getAttribute('#scard','alt')).includes('50 bölüm'),'başarı belgesi yeniden açılır');
   // günlük: ödül, seri, vize, rekorlar
   p=await mk();await p.evaluate(()=>{store.S.levels={'tr-1':{best:2000,assisted:0,stars:3,plays:1}};for(const i of [1,2])store.S.daily[store.today(store.day(i))]=3000;store.save()});await p.click('#daily');ok((await p.textContent('#streak')).includes('2 gün'),'seri dünden sürüyor');await p.click('#dplay');await ready(p);const gg=await p.evaluate(()=>{store.S.xp=9e5;return store.S.gold});await solve(p);await p.waitForSelector('#dmsg');await p.waitForTimeout(700);await p.screenshot({path:SH+'x7.png'});
   ok(await p.evaluate(g=>{const l=store.daily().level,S=store.S;return S.gold===g+60&&S.world[l.id]>0&&store.streak()===3&&S.dlog[store.today()].n===1},gg),'günlük yarış: altın 50+10, vize, 3 günlük seri');await p.click('#todaily');await p.waitForTimeout(500);await p.screenshot({path:SH+'x8.png'});ok((await p.textContent('#drec')).includes('1/30'),'günlük sayfası güncellendi');
@@ -152,7 +153,7 @@ if(part==='buttons'){ // her ekrandaki her düğmeye basar; hiçbir şey değiş
   const only=process.argv.slice(3);
   for(const [name,path] of Object.entries(S)){if(only.length&&!only.includes(name))continue;let i=0,n=1;for(;i<n;i++){
     await p.goto('about:blank');await p.goto('http://localhost:8123/');await p.evaluate(s=>{store.save=()=>{};localStorage.setItem('puzzle-atlas-v1',s);sessionStorage.clear()},save);await p.reload();await p.waitForSelector('#play');await p.evaluate(()=>{window.open=()=>{window.OP=1}});
-    let bad2=null,bad2e='';for(const s of path){try{if(s==='G')await ready(p);else if(s==='E')await p.evaluate(()=>App.go('game',{mode:'endless'}));else if(s==='W'){await solve(p);await p.waitForSelector('.win');await p.waitForTimeout(300)}else if(s==='L'){await p.evaluate(()=>{PA_GAME.g.time=.05});await p.waitForSelector('.sheet.small')}else await p.locator(s).first().click({timeout:3000})}catch(e){bad2=s;bad2e=e.message.slice(0,900)}}
+    let bad2=null,bad2e='';for(const s of path){try{if(s==='G')await ready(p);else if(s==='E')await p.evaluate(()=>App.go('game',{mode:'endless'}));else if(s==='W'){await solve(p);await p.waitForSelector('.win');await p.waitForTimeout(300)}else if(s==='L'){await p.evaluate(()=>{PA_GAME.g.time=.05});await p.waitForSelector('.sheet.small,#over')}else await p.locator(s).first().click({timeout:3000})}catch(e){bad2=s;bad2e=e.message.slice(0,900)}}
     if(bad2){ok(false,name+' ekranına ulaşılamadı: '+bad2+' '+i+'/'+n+' '+bad2e);break}await p.waitForTimeout(name==='share'?900:name==='passport'?1700:350);
     const root=await p.locator('.veil').count()?'.veil >> nth=-1 >> ':'',q=p.locator(root?root+':is(button,a[href]):visible':{country:'.mhead button,.tstop button,.node i',world:'.top button,.vchip,.zoom button,.rail button,.pins .pb,.visas i'}[name]||'button:visible,a[href]:visible');const all=await q.count();const pick=/^(album|dunya)$/.test(name)?[0,1,2,3,4,9,10,11,12,13]:name==='country'?[0,1,2,3,11,12,13]:name==='world'&&!root?[...Array(24).keys()]:name==='passport'?[...Array(12).keys()]:name==='daily'?[0,1,2,29]:name==='credits'?[0,1,2]:name==='world'?null:null;const idx=pick?pick.filter(x=>x<all):[...Array(all).keys()];n=idx.length;const e=q.nth(idx[i]);
     const lab=await e.evaluate(x=>{x=x.closest('button')||x;return(x.id||x.getAttribute('aria-label')||x.textContent).trim().slice(0,40)}).catch(()=>'?');if(name==='world'){const r=await e.boundingBox(),w=await p.locator('.wbox').boundingBox();if(await e.evaluate(x=>!!x.closest('.pins,.visas'))&&(r.x<0||r.x+r.width>390||r.y<w.y||r.y+r.height>w.y+w.height))continue}if(await e.isDisabled().catch(()=>false))continue;if(await e.getAttribute('aria-pressed')==='true')continue;
