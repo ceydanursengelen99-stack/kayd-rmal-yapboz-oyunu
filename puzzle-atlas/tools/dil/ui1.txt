@@ -227,7 +227,7 @@ Oyunun sürümleri farklı. İkiniz de sayfayı yenileyip yeni bir meydan okuma 
 Bu senin kendi bağlantın. Onu arkadaşına gönder.|This is your own link. Send it to your friend.|Das ist dein eigener Link. Schick ihn deinem Freund.|Este es tu propio enlace. Envíaselo a tu amigo.|C’est ton propre lien. Envoie-le à ton ami.
 Gizli görsel|Secret picture|Geheimes Bild|Imagen secreta|Image secrète
 Meydan okuma|Challenge|Herausforderung|Reto|Défi
-hamlede bitirdim|moves to finish|Züge bis zum Ziel|movimientos para terminar|coups pour finir
+hamlede tamamladım|moves to finish|Züge bis zum Ziel|movimientos para terminar|coups pour finir
 süre|time|Zeit|tiempo|temps
 çözüm|solution|Lösung|solución|solution
 Sen kaç hamlede bitirirsin?|How many moves will you need?|Wie viele Züge brauchst du?|¿Cuántos movimientos necesitas tú?|Et toi, en combien de coups ?

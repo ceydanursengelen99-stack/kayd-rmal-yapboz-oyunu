@@ -5,9 +5,9 @@ const Gizem = {
   N: 25, GOLD: [300, 500], XP: [150, 250],
   ALL: [
     { id: 'g-tr-1', c: 'tr', k: 0, title: 'Kapadokya’da gün doğumu', land: 'Nevşehir, Türkiye', fact: 'Balonlar rüzgârın en sakin olduğu gün doğumunda havalanır. Pilotlar yönü, farklı yükseklikteki rüzgârları seçerek ayarlar.' },
-    { id: 'g-tr-2', c: 'tr', k: 1, title: 'İstanbul’da gün batımı', land: 'İstanbul, Türkiye', fact: 'İstanbul iki kıtaya yayılır. Gün batarken Avrupa yakasındaki kubbe ve minareler gökyüzüne karşı siluete dönüşür.' },
+    { id: 'g-tr-2', c: 'tr', k: 1, title: 'İstanbul’da gün batımı', land: 'İstanbul, Türkiye', fact: 'Süleymaniye Camii’ni Mimar Sinan, Haliç’e bakan tepenin üzerine kurdu. Yapımı 1550’lerde yaklaşık yedi yıl sürdü.' },
     { id: 'g-gr-1', c: 'gr', k: 0, title: 'Santorini’de gün batımı', land: 'Santorini, Yunanistan', fact: 'Santorini’nin hilal biçimi, yaklaşık 3.600 yıl önceki büyük yanardağ patlamasından kalan çukurun kenarıdır.' },
-    { id: 'g-gr-2', c: 'gr', k: 1, title: 'Meteora’da akşam ışığı', land: 'Teselya, Yunanistan', fact: 'Meteora “havada asılı” demektir. Keşişler malzemeyi yüzyıllarca ağ ve halatlarla yukarı çekti.' },
+    { id: 'g-gr-2', c: 'gr', k: 1, title: 'Meteora’da ışık ve sis', land: 'Teselya, Yunanistan', fact: 'Meteora “havada asılı” demektir. Keşişler malzemeyi yüzyıllarca ağ ve halatlarla yukarı çekti.' },
   ].map(g => ({ ...g, country: g.c, img: `img/${g.id}.jpg`, small: `img/${g.id}k.webp`, from: g.k * 25 + 1, to: g.k * 25 + 25 })),
   of: id => Gizem.ALL.find(g => g.id === id),
   set: l => Gizem.ALL.find(g => g.c === l.country && l.no >= g.from && l.no <= g.to),
@@ -41,4 +41,30 @@ function GizemModal({ m, open, go, W }) {
     ${nx && store.countryOpen(c) && html`<button class="cta" id="gzgo" onClick=${() => playLevel(nx, open, go)}><${Icon} k="play"/> ${nx.no}. bölümü oyna</button>`}`);
 }
 const GizCredit = ({ g, b = GBY[g.id] }) => b ? html`<p class="credit">Fotoğraf: <a href=${b[1]} target="_blank" rel="noopener" translate="no">${b[0]}</a>, <a href=${b[3]} target="_blank" rel="noopener" translate="no">${b[2]}</a></p>` : null;
-const GBY = {};
+// kimlik: [fotoğrafçı, sayfa, lisans, lisans metni]
+const GBY = {
+ "g-tr-1": [
+  "rheins",
+  "https://commons.wikimedia.org/wiki/File:Balloons_over_Cappadocia_-_2014.10_-_panoramio.jpg",
+  "CC BY 3.0",
+  "https://creativecommons.org/licenses/by/3.0/deed.tr"
+ ],
+ "g-tr-2": [
+  "Jorge Franganillo",
+  "https://commons.wikimedia.org/wiki/File:Istanbul_sunset_(54490714777).jpg",
+  "CC BY 2.0",
+  "https://creativecommons.org/licenses/by/2.0/deed.tr"
+ ],
+ "g-gr-1": [
+  "Edgardo W. Olivera",
+  "https://commons.wikimedia.org/wiki/File:Atardecer_en_Oia,_Santorini,_Grecia.jpg",
+  "CC BY 2.0",
+  "https://creativecommons.org/licenses/by/2.0/deed.tr"
+ ],
+ "g-gr-2": [
+  "Jolovema",
+  "https://commons.wikimedia.org/wiki/File:DSC_0548_meteora_monastery_2.jpg",
+  "CC BY 4.0",
+  "https://creativecommons.org/licenses/by/4.0/deed.tr"
+ ]
+};

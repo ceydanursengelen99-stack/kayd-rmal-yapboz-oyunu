@@ -16,7 +16,7 @@ const gez=async(p,yasak)=>{const o=[],bak=async n=>{const t=await V(p,()=>docume
 const T={
  async yeni(mk){const p=await mk({levels:lv(3)});const m=await menu(p);ok(m==='play,daily,duel,zen','yeni oyuncunun menüsü '+m);ok(await p.textContent('#zen')==='Sonsuz','düğmenin adı Sonsuz');
   const o=await gez(p,/günlük yarış|turnuva|etkinli|maraton|serbest oyun|\blig\b/i);ok(!o.length,'10 ekranda gizli moda yol ve söz yok '+o.join(' | '));
-  await menu(p);await p.click('#zen');ok(await p.textContent('h1')==='Sonsuz','Sonsuz sayfası');await p.click('#zgo');await start(p);ok(await V(p,()=>PA_GAME.mode==='zen'||App.screen.props.mode==='zen'),'Sonsuz oynanıyor');
+  await menu(p);await p.click('#zen');ok(await p.textContent('h1')==='Sonsuz','Sonsuz sayfası');await p.click('#zt-zen');await p.click('#zgo');await start(p);ok(await V(p,()=>PA_GAME.mode==='zen'||App.screen.props.mode==='zen'),'Sonsuz oynanıyor');
   await menu(p);await p.click('#duel');ok(await p.locator('#bot-3').count()===1,'düello açılıyor');
   const w=await mk({levels:lv(3)},[1440,900]);ok(await w.locator('#m-events,#m-tour,#m-league').count()===0&&await w.locator('#m-album').count()===1,'geniş ekranda alt kutular da sade')},
  async gorev(mk){const p=await mk({levels:lv(3)});const r=await V(p,()=>{const s=new Set,f=store.today;for(let i=0;i<120;i++){const d=new Date(2027,0,1+i,12);store.today=x=>f(x||d);for(const q of Meta.quests())s.add(q.id)}return[...s].sort().join()});ok(r==='gunluk,hizli,kombo,rekor,temiz,uc,yildiz,zen','120 günde çıkan görevler '+r);

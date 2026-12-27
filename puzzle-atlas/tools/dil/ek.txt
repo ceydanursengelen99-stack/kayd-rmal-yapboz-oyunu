@@ -4,7 +4,7 @@ $. durak, $|Stop $, $|Station $, $|Parada $, $|Étape $, $
 kilitli|locked|gesperrt|bloqueado|verrouillé
 $. etap, $|Stage $, $|Etappe $, $|Etapa $, $|Étape $, $
 $ gün sonra|in $ day~in $ days|in $ Tag~in $ Tagen|en $ día~en $ días|dans $ jour~dans $ jours
-Sonsuz: $|Endless: $|Endlos: $|Infinito: $|Infini : $
+Zen: $|Zen: $|Zen: $|Zen: $|Zen : $
 $ $/50|$ $/50|$ $/50|$ $/50|$ $/50
 Işıklı Geceler $|Nights of Light $|Lichternächte $|Noches de luz $|Nuits de lumière $
 Karadeniz|Black Sea|Schwarzes Meer|Mar Negro|Mer Noire

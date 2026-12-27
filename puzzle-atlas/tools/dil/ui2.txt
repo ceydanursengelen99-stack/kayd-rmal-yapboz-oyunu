@@ -1,6 +1,6 @@
-GLOBIX’te $ görselini $ hamlede bitirdim$.|I finished $ in GLOBIX in $ moves$.|Ich habe $ in GLOBIX in $ Zügen geschafft$.|He terminado $ en GLOBIX en $ movimientos$.|J’ai fini $ sur GLOBIX en $ coups$.
-GLOBIX’te gizli görseli $ hamlede bitirdim$.|I finished the secret picture in GLOBIX in $ moves$.|Ich habe das geheime Bild in GLOBIX in $ Zügen geschafft$.|He terminado la imagen secreta en GLOBIX en $ movimientos$.|J’ai fini l’image secrète sur GLOBIX en $ coups$.
-$ $ hamlede kalmıştı. Beni geçebilir misin?|$ needed $ moves. Can you beat me?|$ brauchte $ Züge. Schlägst du mich?|$ necesitó $ movimientos. ¿Puedes superarme?|$ a mis $ coups. Peux-tu me battre ?
+GLOBIX’te $ yapbozunu $ hamlede tamamladım$.|I completed the $ puzzle in GLOBIX in $ moves$.|Ich habe das Puzzle „$“ in GLOBIX in $ Zügen geschafft$.|He completado el puzle $ en GLOBIX en $ movimientos$.|J’ai terminé le puzzle $ sur GLOBIX en $ coups$.
+GLOBIX’te gizli görseli $ hamlede tamamladım$.|I finished the secret picture in GLOBIX in $ moves$.|Ich habe das geheime Bild in GLOBIX in $ Zügen geschafft$.|He terminado la imagen secreta en GLOBIX en $ movimientos$.|J’ai fini l’image secrète sur GLOBIX en $ coups$.
+$ $ hamlede kalmıştı. Sen rekorumu geçebilir misin?|$ needed $ moves. Can you beat me?|$ brauchte $ Züge. Schlägst du mich?|$ necesitó $ movimientos. ¿Puedes superarme?|$ a mis $ coups. Peux-tu me battre ?
 Rövanş için aynı tahtayı yeniden dene:|Try the same board again for a rematch:|Spiel dasselbe Brett noch einmal für die Revanche:|Prueba otra vez el mismo tablero para la revancha:|Rejoue le même plateau pour la revanche :
 Dokun, aynı tahta açılsın:|Tap to open the same board:|Tippen öffnet dasselbe Brett:|Toca para abrir el mismo tablero:|Touche pour ouvrir le même plateau :
 geçen|elapsed|vergangen|pasado|écoulé

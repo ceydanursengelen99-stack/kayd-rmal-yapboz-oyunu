@@ -82,7 +82,7 @@ class BoardView {
   moveTo(e) {
     const D = this.drag; if (!D || e.pointerId !== D.id) return;
     const mx = e.clientX - D.x, my = e.clientY - D.y;
-    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.select(null); this.mark('hint'); this.mark('up', D.grp); this.el.classList.add('dragging'); }
+    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.select(null); this.mark('hint'); this.mark('up', D.grp); this.tiles.forEach(d => d.classList.remove('set')); this.el.classList.add('dragging'); }
     const [a, b, c, d] = D.lim; D.dx = Math.max(a, Math.min(b, mx)); D.dy = Math.max(c, Math.min(d, my));  // tahtadan çıkamaz
     D.raf ||= requestAnimationFrame(() => {
       D.raf = 0; if (this.drag !== D) return;

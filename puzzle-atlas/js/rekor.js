@@ -45,7 +45,7 @@ const Rekor = {
   card(k, last) {
     const e = store.S.rk[k], m = e.me, o = Rekor.top(e), v = Rekor.verdict(e), a = `GLOBIX Rekor Yarışı’nda ${num(m.s)} puan yaptım.`;
     return { mode: 'endless', rk: k, level: last || Rekor.kur(e.seed, 1, []).level, head: 'Rekor Yarışı', title: `${m.f} fotoğraf tamamlandı`, big: num(m.s), unit: 'puan', facts: [[m.f, 'fotoğraf'], [mmss(m.tm), 'süre'], [m.cb, 'en yüksek kombo']], ask: 'Rekorumu geçebilir misin?',
-      text: v === 'w' ? `${a} ${o.n} ${num(o.s)} puanda kalmıştı. Beni geçebilir misin?` : v === 't' ? `${a} Berabere kaldık! Rövanşa var mısın?` : `${a} Sen rekorumu geçebilir misin?` };
+      text: v === 'w' ? `${a} ${o.n} ${num(o.s)} puanda kalmıştı. Sen rekorumu geçebilir misin?` : v === 't' ? `${a} Berabere kaldık! Rövanşa var mısın?` : `${a} Sen rekorumu geçebilir misin?` };
   },
   boot() { let h = ''; try { h = decodeURIComponent(location.hash); } catch {} if (!/^#r-/.test(h)) return null; try { history.replaceState(null, '', location.pathname + location.search); } catch {} return Rekor.take(h) || { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' }; },
 };

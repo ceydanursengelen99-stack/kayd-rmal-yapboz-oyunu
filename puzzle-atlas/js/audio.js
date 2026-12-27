@@ -79,7 +79,7 @@ const Sound = {
       merge: () => { n(160, 0, .09, .16, 'sine', 90); for (let i = 0; i < Math.min(4, x); i++) { n(P[i + 1], .03 + i * .06, .34, .12); n(P[i + 1] * 2, .03 + i * .06, .18, .045); n(P[i + 1] * 1.5, .05 + i * .06, .3, .03, 'triangle'); } },
       soft: () => { for (let i = 0; i < Math.min(3, x); i++) n(P[i] / 2, i * .12, .9, .07); },
       // Kombo sesi her adımda bir nota yükselir, sekizincide bir üst oktava geçip orada kalır
-      combo: () => { const i = Math.min(11, x - 1), f = P[i % 8] * (i > 7 ? 2 : 1); n(f, .1, .28, .09, 'triangle'); n(f * 1.26, .16, .26, .06, 'triangle'); },
+      combo: () => { const i = Math.min(11, x - 1), f = P[i % 8] * (i > 7 ? 2 : 1); n(f, .1, .28, .09, 'triangle'); n(f * 1.26, .16, .26, .06, 'triangle'); if (x > 3) n(f / 2, .1, .22, .05); if (x > 8) [2, 2.52, 3].forEach((m, k) => n(f * m, .2 + k * .05, .3, .022)); },
       // Yeni kademe: kademe büyüdükçe uzayan kısa fanfar; 6. kademe (20 kombo) kendi bitişiyle ayrılır
       tier: () => { const L = [392, 523, 659, 784, 1047, 1319, 1568].slice(0, 2 + x); L.forEach((f, i) => { n(f, .1 + i * .07, .34, .085, 'triangle'); n(f / 2, .1 + i * .07, .3, .04); }); if (x > 5) [1047, 1319, 1568, 2093].forEach(f => n(f, .1 + L.length * .07, .9, .05)); },
       win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => { n(f, i * .1, .6, .11); n(f / 2, i * .1, .6, .06, 'triangle'); }),
@@ -152,5 +152,5 @@ const Sound = {
     const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), l = a.createOscillator(), m = a.createGain(), v = { rain: .012, wave: .16, wind: .1 }[k]; s.buffer = b; s.loop = true; f.type = k === 'rain' ? 'highpass' : 'lowpass'; f.frequency.value = { rain: 1800, wave: 700, wind: 420 }[k]; g.gain.value = v; l.frequency.value = k === 'wave' ? .11 : .07; m.gain.value = v * (k === 'rain' ? .2 : .7); l.connect(m).connect(g.gain); s.connect(f).connect(g).connect(Sound.mus); s.start(); l.start(); Sound.loop = [s, l];
   },
   stopMusic() { clearInterval(Sound.timer); clearTimeout(Sound.first); Sound.timer = 0; Sound.playing = ''; const m = Sound.mus, a = Sound.ac, L = Sound.loop; Sound.loop = null; if (m && a) { m.gain.cancelScheduledValues(a.currentTime); m.gain.setTargetAtTime(0, a.currentTime, .25); setTimeout(() => { L?.forEach(x => { try { x.stop(); } catch {} }); m.disconnect(); }, 1500); } },
-  buzz(p) { if (store.S.set.vib) try { navigator.vibrate?.(p); } catch {} },
+  buzz(p) { if (store.S.set.vib && navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate?.(p); } catch {} },
 };
