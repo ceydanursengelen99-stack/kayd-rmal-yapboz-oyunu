@@ -39,22 +39,44 @@ function Land({ code, r, items }) {
     ${items.map(([, k, x, y, w, mv], i) => html`<s key=${i} class=${'lv ' + mv} style=${{ left: `calc(${x} * var(--u))`, bottom: y * 100 + '%', width: `calc(${w} * var(--u))`, backgroundPosition: k * 20 + '% 0', animationDelay: -i * 2.7 + 's' }}/>`)}</div>`;
 }
 
-// Canlanan şehrin üstündeki süsler: 1 ışıklar, 2 bayraklar ve balonlar, 3 altın çember ve havai fişek
-const CDOT = [[14, 50], [22, 40], [30, 55], [37, 33], [44, 47], [52, 26], [58, 53], [65, 38], [73, 48], [27, 28], [48, 60], [69, 61]], CFLAG = ['#ff477e', '#ffd325', '#00e5f5', '#49c83d', '#ff7845'];
-const CityFx = React.memo(function CityFx({ k, at, neu }) {
-  const rope = (x0, x1, y, d, n) => [...Array(n)].map((_, i) => { const t = (i + .5) / n, x = x0 + (x1 - x0) * t, h = y + d * 4 * t * (1 - t); return html`<path key=${x0 + '-' + i} d=${`M${x - 2.6} ${h}h5.2l-2.6 5.6z`} fill=${CFLAG[i % 5]} stroke="#fff" stroke-width=".5"/>`; });
-  return html`<div class=${'cfx' + (neu ? ' neu' : '')} aria-hidden="true" style=${at}><svg viewBox="0 0 88 76"><defs><radialGradient id="cgl"><stop offset="0" stop-color="#ffe27a" stop-opacity=".62"/><stop offset=".6" stop-color="#ffb52e" stop-opacity=".26"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient><radialGradient id="cgd"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="44" cy="46" rx="43" ry="30" fill="url(#cgl)"/>${k > 2 && html`<g fill="none"><path d="M3 53A41 17 0 0 0 85 53" stroke="#b87900" stroke-width="5" stroke-linecap="round"/><path d="M3 52.2A41 17 0 0 0 85 52.2" stroke="#ffd325" stroke-width="3.4" stroke-linecap="round"/><path d="M4 51.6A40 16.4 0 0 0 84 51.6" stroke="#fff3b0" stroke-width=".9"/></g>`}
-    ${[0, 1, 2].map(g => html`<g key=${g} class=${'tw t' + g}>${CDOT.filter((_, i) => i % 3 === g).map(([x, y]) => html`<g key=${x}><circle cx=${x} cy=${y} r="6.4" fill="url(#cgd)"/><path d=${`M${x} ${y - 4.6}l1 3.6 3.6 1-3.6 1-1 3.6-1-3.6-3.6-1 3.6-1z`} fill="#fff" stroke="#ffb52e" stroke-width=".4"/></g>`)}</g>`)}
-    ${k > 1 && html`<g><path d="M6 34Q25 47 44 30Q63 47 82 34" fill="none" stroke="#fff" stroke-width=".9"/>${rope(6, 44, 33, 6, 6)}${rope(44, 82, 31, 7, 6)}</g><g class="bl"><g><path d="M12 24v11" stroke="#fff" stroke-width=".6"/><ellipse cx="12" cy="17" rx="6" ry="7.4" fill="#ff477e"/><ellipse cx="10" cy="14" rx="1.6" ry="2.4" fill="#ffffffb0"/></g><g><path d="M77 20v13" stroke="#fff" stroke-width=".6"/><ellipse cx="77" cy="13" rx="6" ry="7.4" fill="#00c4e8"/><ellipse cx="75" cy="10" rx="1.6" ry="2.4" fill="#ffffffb0"/></g></g>`}
-    ${k > 2 && [[28, 10, '#ffd325'], [60, 8, '#ff7ba4']].map(([x, y, c], j) => html`<g key=${j} class=${'fw f' + j} style=${{ transformOrigin: `${x}px ${y}px` }}>${[...Array(10)].map((_, i) => { const a = i * Math.PI / 5; return html`<path key=${i} d=${`M${x + Math.cos(a) * 3} ${y + Math.sin(a) * 3}L${x + Math.cos(a) * 8} ${y + Math.sin(a) * 8}`} stroke=${i % 2 ? '#fff' : c} stroke-width="1.5" stroke-linecap="round"/>`; })}</g>`)}</svg>${neu && [...Array(10)].map((_, i) => html`<i key=${i} style=${{ '--a': i * 36 + 'deg' }}/>`)}</div>`;
+// Canlanan şehirler: her kademenin kendi 3B çizimi vardır (tools/3b/kademe.py). Kare 64×70 birim, şehrin ortası alttan 27 birimde.
+// Haritada gündüz çizimi, minyatürün tam üstüne oturur (yeri tabeladan ölçülür; altında sandık olanların tabelası daha yakındır).
+const CityFx = React.memo(function CityFx({ c, i, k, at, neu }) {
+  return html`<div class=${'cfx' + (neu ? ' neu' : '')} aria-hidden="true" style=${{ ...at, marginTop: `calc(${i % 3 === 0 && i && i < 13 ? -13 : -25} * var(--u))`, backgroundImage: `url(img/sehir/${c + i}g.webp)`, backgroundPosition: (k - 1) * 50 + '% 0' }}/>`;
 }, (a, b) => a.k === b.k && a.neu === b.neu);
 
-// Kutlamada ve bölüm sonunda şehrin haritadaki minyatürü: manzara resminden kesilir, üstüne canlanma süsleri gelir
-function CityPic({ c, i, k = 0, w = 280 }) {
-  const q = YOL.cities(c)[i], u = w / 96, y = q.y - 76, B = [4, 3, 2, 1, 0].map(r => [r, YOL.land(r)]).filter(([, L]) => L.top < y + 80 && L.top + L.h > y), css = f => B.map(f).join();      // iki bölgenin sınırındaki şehirde iki resim üst üste gelir
-  return html`<div class=${'cpic' + (k ? ' lit' : '')} aria-hidden="true" style=${{ width: w + 'px', height: 80 * u + 'px', '--u': u + 'px' }}><i style=${{ backgroundImage: css(([r]) => `url(img/ulke/${c + r}.webp)`), backgroundSize: css(([, L]) => `${200 * u}px ${L.h * u}px`), backgroundPosition: css(([, L]) => `${-(q.x - 48) * u}px ${-(y - L.top) * u}px`) }}/>${k > 0 && html`<${CityFx} k=${k} at=${{ left: 48 * u + 'px', top: 76 * u + 'px' }} neu=${true}/>`}</div>`;
+// Pencerede ve kutlamada akşam sahnesi: 0 uykuda, 1 ışıklar, 2 şenlik, 3 altın. Kademe değişince eski hâlinden yenisine yumuşakça geçer.
+const CityArt = ({ c, i, k }) => html`<div class="cscene" aria-hidden="true">${[0, 1, 2, 3].map(j => html`<i key=${j} class=${j === k ? 'on' : ''} style=${{ backgroundImage: `url(img/sehir/${c + i}.webp)`, backgroundPosition: j * 100 / 3 + '% 0' }}/>`)}</div>`;
+const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches || document.documentElement.classList.contains('noanim');
+// Önce bugünkü hâli görünür, sonra hedef kademeye geçer
+const useDawn = (from, to, ms) => { const [v, set] = useState(() => still() ? to : from); useEffect(() => { if (v === to) return; const t = setTimeout(() => set(to), ms); return () => clearTimeout(t); }, []); return [v, set]; };
+
+// Şehir penceresinin üstü: büyük sahne ve dokununca o kademeyi gösteren üç kart
+function CityStage({ c, i, k }) {
+  const [v, set] = useDawn(k, Math.min(3, k + 1), 900), d = City.STEP[Math.max(0, v - 1)][1];
+  return html`<div class="chero"><${CityArt} c=${c} i=${i} k=${v}/>${v >= k && html`<em>${v > k ? 'Böyle görünecek' : 'Şu anki hali'}</em>`}</div>
+    <ol class="csteps" id="csteps">${City.STEP.map(([t], j) => html`<li key=${j} class=${(j < k ? 'got' : j === k ? 'now' : 'lok') + (v === j + 1 ? ' see' : '')}><button aria-pressed=${v === j + 1} onClick=${() => set(j + 1)}><span class="cthumb" style=${{ backgroundImage: `url(img/sehir/${c + i}.webp)`, backgroundPosition: `${(j + 1) * 100 / 3}% 62%` }}>${j < k && html`<${Icon} k="check"/>`}</span><b>${t}</b></button></li>`)}</ol>
+    <p class="cdesc" aria-live="polite">${d}</p>`;
 }
+
+// Havai fişek: ışığı üst üste binen kıvılcımlar, yavaşça sönen izler. On saniye sonra kendiliğinden durur.
+function Havai() {
+  const el = useRef();
+  useEffect(() => {
+    if (still()) return; const v = el.current, g = v.getContext('2d'), q = Math.min(2, devicePixelRatio || 1), W = v.width = v.clientWidth * q, H = v.height = v.clientHeight * q, C = ['255,206,110', '255,150,120', '150,220,255', '255,236,190'];
+    let P = [], raf, last = performance.now(), next = 300, T = 0;
+    const burst = () => { const x = W * (.14 + Math.random() * .72), y = H * (.07 + Math.random() * .2), c = C[Math.random() * 4 | 0], s = (70 + Math.random() * 50) * q; for (let i = 0; i < 64; i++) { const a = Math.random() * 6.283, r = s * Math.sqrt(.25 + Math.random() * .75); P.push({ x, y, vx: Math.cos(a) * r, vy: Math.sin(a) * r, l: 0, m: 1.3 + Math.random() * .8, c }); } };
+    const step = n => { const d = Math.min(.05, (n - last) / 1000); last = n; T += d * 1000; if (T > next && T < 9000) { burst(); next = T + 650 + Math.random() * 500; }
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = `rgba(0,0,0,${1 - Math.pow(.035, d)})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+      for (const p of P) { const x = p.x, y = p.y, k = Math.pow(.22, d); p.vx *= k; p.vy = p.vy * k + 42 * q * d; p.x += p.vx * d; p.y += p.vy * d; p.l += d; const a = Math.max(0, 1 - p.l / p.m); g.strokeStyle = `rgba(${p.c},${a})`; g.lineWidth = (1 + a) * q; g.beginPath(); g.moveTo(x, y); g.lineTo(p.x, p.y); g.stroke(); }
+      P = P.filter(p => p.l < p.m); if (T < 12000) raf = requestAnimationFrame(step); else g.clearRect(0, 0, W, H); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+  }, []);
+  return html`<canvas ref=${el} class="havai" aria-hidden="true"/>`;
+}
+
+// Kademe yükselince tam ekran kutlama sahnesi
+function CityPic({ c, i, k = 0 }) { const [v] = useDawn(k - 1, k, 700); return html`<div class="cpic"><${CityArt} c=${c} i=${i} k=${v}/></div>`; }
 
 function MapNode({ no, l, s, stars, pop, next, onClick }) {
   const n = l.n, M = Special.of(l), nm = s === 'locked' ? '' : s === 'open' && M.includes('blind') ? 'Gizli görsel' : l.title;
@@ -101,7 +123,7 @@ function Country({ go, open, code, town }) {
         ${[0, 1, 2, 3, 4].map(r => html`<${Land} key=${r} code=${code} r=${r} items=${YOL.live(code).filter(x => x[0] === r)}/>`)}
         <div class="tin"><svg viewBox=${`0 0 200 ${YOL.H}`} aria-hidden="true"><path class="way" d=${YOL.path(1, own.length)}/>${(fresh && step < 9 ? fresh : lit) > 1 && html`<path class="walk u" d=${YOL.path(1, fresh && step < 9 ? fresh : lit)}/><path class="walk" d=${YOL.path(1, fresh && step < 9 ? fresh : lit)}/>`}${fresh > 0 && step > 1 && step < 9 && fresh < own.length && html`<path class="walk u go" pathLength="1" d=${YOL.path(fresh, fresh + 1)}/><path class="walk go" pathLength="1" d=${YOL.path(fresh, fresh + 1)}/>`}</svg>
           ${YOL.cities(code).map((q, i) => { const k = City.at(code, i), on = n >= q.no, at = { left: q.x / 2 + '%', top: `calc(${q.y.toFixed(1)} * var(--u))` }, F = Country.fresh, neu = F?.c === code && F.i === i && Date.now() - F.t < 2500;
-            return html`<${React.Fragment} key=${q.name}>${k > 0 && Math.abs(YOL.zone(q.no) - zone) < 2 && html`<${CityFx} k=${k} at=${at} neu=${neu}/>`}<button class=${'cty' + (on ? ' got ck' + k : '') + (on && !k && store.S.gold >= City.price(code, i) ? ' can' : '')} id=${`cty-${i}`} tabIndex=${on ? null : -1} aria-label=${on ? `${q.name}, ${k ? k + '. kademe' : 'canlandırılabilir'}` : q.name} style=${at} onClick=${() => on ? open({ k: 'city', c: code, i }) : open({ k: 'toast', text: `${q.name}, ${q.no}. bölümü bitirince canlandırılabilir.` })}><b>${q.name}</b><small>${!on ? q.sub : k > 2 ? 'Altın şehir' : k ? [1, 2, 3].map(j => html`<${I3} key=${j} k="star" s=${15} c=${j > k ? 'dim' : ''}/>`) : html`<${I3} k="coin" s=${16}/> ${City.price(code, i)}`}</small></button><//>`; })}
+            return html`<${React.Fragment} key=${q.name}>${k > 0 && Math.abs(YOL.zone(q.no) - zone) < 2 && html`<${CityFx} c=${code} i=${i} k=${k} at=${at} neu=${neu}/>`}<button class=${'cty' + (on ? ' got ck' + k : '') + (on && !k && store.S.gold >= City.price(code, i) ? ' can' : '')} id=${`cty-${i}`} tabIndex=${on ? null : -1} aria-label=${on ? `${q.name}, ${k ? k + '. kademe' : 'canlandırılabilir'}` : q.name} style=${at} onClick=${() => on ? open({ k: 'city', c: code, i }) : open({ k: 'toast', text: `${q.name}, ${q.no}. bölümü bitirince canlandırılabilir.` })}><b>${q.name}</b><small>${!on ? q.sub : k > 2 ? 'Altın şehir' : k ? [1, 2, 3].map(j => html`<${I3} key=${j} k="star" s=${15} c=${j > k ? 'dim' : ''}/>`) : html`<${I3} k="coin" s=${16}/> ${City.price(code, i)}`}</small></button><//>`; })}
           ${Gizem.ALL.filter(g => g.c === code).map(g => { const m = Gizem.count(g), x = YOL.nx(g.to), y = YOL.ny(g.to); return html`<button key=${g.id} class=${'gzm' + (m === 25 ? ' don' : '')} id=${'gzm-' + (g.k + 1)} aria-label=${`${g.k + 1}. gizem, ${m}/25 parça`} style=${{ left: (g.k ? x - 40 : x + 44) / 2 + '%', top: `calc(${y.toFixed(1)} * var(--u))` }} onClick=${() => open({ k: 'gizem', id: g.id })}><${GizBoard} g=${g}/><small>${m === 25 ? html`<${Icon} k="check"/>` : m + '/25'}</small></button>`; })}
           ${S5.map(s => html`<${ZoneChest} key=${s.id} s=${s} k=${store.stopDone(s)} open=${open}/>`)}
           ${own.map(l => { const no = l.no, s0 = store.status(code, no), s = fresh && no === fresh + 1 && step < 3 ? 'locked' : s0; return html`<${MapNode} key=${no} no=${no} l=${l} s=${s} stars=${store.S.levels[l.id]?.stars} next=${curL && no === at - 1} pop=${no === fresh && step < 9 ? step ? 'won' : 'wait' : no === fresh + 1 && step === 3 ? 'born' : ''} onClick=${() => hit(no, s0, l)}/>`; })}

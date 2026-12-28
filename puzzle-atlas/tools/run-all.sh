@@ -27,7 +27,7 @@ case "$2" in
 19) r sim node tools/sim-zorluk.js; r destek node tools/test-zorluk.js;;
 20) r ipucu node tools/test-ipucu.js; r dokunus node tools/test-dokunus.js;;
 21) for k in 0 1 2 3; do r oz$k node tools/test-ozel.js $k; done; wait; for k in oyna kural ekran; do r u-$k node tools/test-ozelui.js $k; done;;
-22) for k in kural akis ekran; do r s-$k node tools/test-sehir.js $k; done;;
+22) for k in kural akis ekran resim; do r s-$k node tools/test-sehir.js $k; done;;
 23) for k in kural akis ekran; do r m-$k node tools/test-meydan.js $k; done;;
 24) for k in kural akis zor ekran; do r o-$k node tools/test-oda.js $k; done;;
 25) for k in kural mac kayip serbest ekran; do r b-$k node tools/test-bot.js $k; done;;

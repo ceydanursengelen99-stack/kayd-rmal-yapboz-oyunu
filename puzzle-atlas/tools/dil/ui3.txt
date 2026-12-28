@@ -572,3 +572,5 @@ Meteora’da ışık ve sis|Light and mist at Meteora|Licht und Nebel in Meteora
 Gizemli Yapbozlar da gerçek fotoğraflardır; kırpıldı, küçültüldü ve Meteora’nın ışığı açıldı.|The Mystery Puzzles are real photos too: cropped, resized, and Meteora was brightened.|Auch die Rätselpuzzles sind echte Fotos: zugeschnitten, verkleinert, Meteora aufgehellt.|Los puzles misteriosos también son fotos reales: recortadas, reducidas y Meteora aclarada.|Les puzzles mystères sont aussi de vraies photos : recadrées, réduites, Météores éclaircie.
 $. fotoğraf|Photo $|Foto $|Foto $|Photo $
 Fotoğraf: <>, <>. Kırpıldı.|Photo: <>, <>. Cropped.|Foto: <>, <>. Zugeschnitten.|Foto: <>, <>. Recortada.|Photo : <>, <>. Recadrée.
+Böyle görünecek|How it will look|So wird es aussehen|Así se verá|Voici le résultat
+Şu anki hali|How it looks now|So sieht es jetzt aus|Así está ahora|Son aspect actuel
