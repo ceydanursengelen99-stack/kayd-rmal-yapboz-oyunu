@@ -410,3 +410,10 @@ Oyuncu bildirdi: 6. bölüm %54 bitmiş, 11 parçası birleşik açılıyordu. �
 Test: şehir (kural, akış, ekran, resim), gün sonu ve kutlama, harita, dört dilde ekran, 320–1440 px ve yatık telefon. Gerçek telefonda denenmedi.
 
 Bütün takım (32 grup) çalıştırıldı. Makine yoğunken süre aşımına düşen gruplar tek başına yeniden koşuldu ve geçti. Kutlama resminin dar ekranda kutusundan birkaç piksel taşması bu sırada bulundu ve düzeltildi.
+
+## V6.3: Gizemli Yapboz dünyaları (28 Aralık 2026)
+
+- Dört gizem fotoğrafı (853–1200 piksel, yerleri bölümlerde de geçiyordu) kaldırıldı. Yerlerine bu oyun için çizilen dört 3B dünya geldi: Türkiye Adaları, Karlı Anadolu, Ege’nin İncileri, Tanrılar Vadisi. Her biri 2048 piksel; gündüzü ve gecesi var.
+- Gece resmi yalnızca istenince iner. Tam ekranda dokunulan yer yakınlaşır.
+- Düzeltilen: tamamlanan resim 390 genişlikte sağdan taşıyordu, yatay telefonda pencere alttan kesiliyordu. İkisi de `test-gizem.js ekran` içinde sekiz boyda denetleniyor.
+- Gerçek telefonda denenmedi.

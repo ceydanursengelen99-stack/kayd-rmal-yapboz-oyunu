@@ -41,7 +41,7 @@ Menüyü sade tutmak için Hafta Sonu Turnuvası ve Etkinlikler gizlidir; Aylık
 
 ## Rekor Yarışı, Gizemli Yapbozlar, kayıt yedeği (V6)
 - **Sonsuz sayfası:** iki sekme. *Rekor Yarışı* (`js/rekor.js`) tohumdan kurulur: aynı tohum herkese aynı fotoğrafları ve dizilişleri verir. İpucu, ek hak ve altınla devam yoktur. Sonuç `S.endless` ve meydan okumalar `S.rk` içinde. Bağlantı `#r-<tohum>-<puan>-…-<sağlama>`. *Zen Modu* `Zen` (`js/modes.js`), puanı yarışa karışmaz.
-- **Gizemli Yapbozlar:** `js/gizem.js`. Parçalar saklanmaz, tamamlanan bölümden hesaplanır; `S.giz` yalnızca ödül günüdür. Yeni ülke için `Gizem.ALL` listesine iki satır, `img/g-<ülke>-<1|2>.jpg` (kare) ve `k.webp` (300 px), `GBY` içine fotoğrafçı ve lisans eklenir.
+- **Gizemli Yapbozlar:** `js/gizem.js`. Parçalar saklanmaz, tamamlanan bölümden hesaplanır; `S.giz` yalnızca ödül günüdür. Yeni ülke için `Gizem.ALL` listesine iki satır, `tools/3b/gizem.py` içindeki `SAHNE` listesine iki sahne eklenir. Çıktılar `img/g-<ülke>-<1|2>.webp` (gündüz), `…n.webp` (gece, ikisi de 2048 px) ve `…k.webp` (300 px küçük) olur.
 - **Kayıt:** `js/kayit.js`. `S.sv` içerik sürümü, `Kayit.GOC` yükseltme adımları. Yükseltmeden önceki hâl `puzzle-atlas-v1-surum`, geri yüklemeden önceki hâl `-geri` anahtarında durur. Dosyaya alma ve geri yükleme Ayarlar’da. Kendiliğinden bulut kaydı için sunucu gerekir; GitHub Pages yalnızca dosya sunar.
 - **Görünüm:** `css/cila.css` en son yüklenir. Taşlar `js/board.js` içinde tuvale çizilir; fotoğraf eğilmez, birleşen kenarda çizgi ve gölge kalmaz. Arka plan `tools/3b/gok.py`, minyatürlerin mat malzemesi `tools/3b/ortak.py` `mat`.
 - Testler: `node tools/test-rekor.js <kural|akis|ekran>`, `node tools/test-gizem.js <kazan|gecmis|ekran|yedek>`.
