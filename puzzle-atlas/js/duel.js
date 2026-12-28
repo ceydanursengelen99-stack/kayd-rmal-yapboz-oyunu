@@ -201,10 +201,10 @@ const Chal = {
   level: k => LEVELS.find(l => l.id === String(k).split('-').slice(0, 2).join('-')),
   key: (l, seed) => l.id + '-' + (seed >>> 0).toString(36),
   // Tohumun 2^32 üstü tahtayı anlatır: boy × 16 + hazır pay. Eski bağlantılarda boştur, onlar eski boy ve kurallarla açılır.
-  pack: (seed, n, w) => (seed >>> 0) + (128 + n * 16 + w) * 2 ** 32,      // 128: V5.2 kuralları
-  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32); return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 & 7 : CFG.was(l.no), warm: c % 16, mech: c > 127 ? Special.of(l) : c ? Special.o51(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(l.no, ZOR[l.id], c >> 4 & 7) * (c > 127 ? 1 : .8) : 1.68, budget: b, limit: null }); },
+  pack: (seed, n, w) => (seed >>> 0) + (128 + n * 16 + (w || 11)) * 2 ** 32,      // 128: V5.2 kuralları; pay 11: hazır pay yok, V6.5 kuralları
+  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32); return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 & 7 : CFG.was(l.no), warm: c % 16 > 10 ? 0 : c % 16, mech: c > 127 ? c % 16 > 10 ? Special.of(l) : Special.o64(l) : c ? Special.o51(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(c % 16 > 10 ? l.r : l.no, ZOR[l.id], c >> 4 & 7) * (c > 127 ? 1 : .8) : 1.68, budget: b, limit: null }); },
   def(k) { const e = store.S.ch[k], l = Chal.level(k); return e && l ? Chal.tile(l, e.seed, e.b) : null; },
-  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4 & 7; return Number.isSafeInteger(s) && c < 256 && (!c || n > 2 && n < 7 && c % 16 <= 10); },
+  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4 & 7; return Number.isSafeInteger(s) && c < 256 && (!c || n > 2 && n < 7 && c % 16 <= (c > 127 ? 11 : 10)); },
   sign: g => (Engine.hash([g.cells, g.rot, g.miss?.ok, g.locks?.map(x => x.v)].join('|')) % 46656).toString(36),
   sum: s => (Engine.hash('meydan ' + s) % 1679616).toString(36).padStart(4, '0'),
   name: { to: s => BigInt('0x' + [...new TextEncoder().encode(s)].map(x => x.toString(16).padStart(2, '0')).join('')).toString(36), from: s => { let v = 0n; for (const c of s) v = v * 36n + BigInt(parseInt(c, 36)); let h = v.toString(16); if (h.length % 2) h = '0' + h; return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } },

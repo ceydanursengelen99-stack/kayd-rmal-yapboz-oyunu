@@ -8,11 +8,14 @@ const CFG = {
     perMoveLeft: 100,
     perSecond: 5,                     // kalan her saniye
   },
-  // Bölümlerin tahta boyu, sırayla 1-50 (iki ülkede aynı): 3×3 ile başlar, 5×5'e kadar yavaşça çıkar. Büyük tahtadan sonra küçüğü dinlendirir.
-  sizes: '3334443444' + '4543454354' + '4543545435' + '5453545545' + '5545355455',
-  size: no => +CFG.sizes[no - 1],
+  // Bölümlerin tahta boyu, sırayla 1-50. Türkiye 3×3 ile başlar, 5×5'e kadar yavaşça çıkar; büyük tahtadan sonra küçüğü dinlendirir.
+  // Yunanistan'a 50 bölüm oynamış oyuncu gelir: orta zorlukla başlar, 3×3 yoktur, ikinci yarıda dört 6×6 vardır (yalnızca düz alanı az fotoğraflarda; çok gökyüzü olan 6×6'da parçalar birbirinin aynısı olur).
+  sizes: { tr: '3334443444' + '4543454354' + '4543545435' + '5453545545' + '5545355455', gr: '4454545455' + '5455455455' + '5545545455' + '5554655465' + '5646545545' },
+  size: (no, c = 'tr') => +(CFG.sizes[c] || CFG.sizes.gr)[no - 1],
+  // Zorluk basamağı (l.r): hamle hakkı, süre ve kolaylıklar bölüm numarasına değil buna bakar. Yunanistan, Türkiye'nin 30. bölümünün zorluğunda başlar, finalini geçer.
+  rank: (no, c = 'tr') => c === 'tr' ? no : 30 + no * .6,
   was: no => no <= 5 ? 3 : no <= 14 ? 4 : no <= 35 ? 5 : 6,      // V5.1 öncesi boylar: eski rekorlar ve eski meydan okuma bağlantıları için
-  gentle: 10,                         // bu bölüme kadar hak bol, süre isteğe bağlı, fotoğraflar sade, özel kural yok
+  gentle: 10,                         // bu basamağa kadar hak bol, süre isteğe bağlı, fotoğraflar sade, özel kural yok
   ease: no => no <= 10 ? .6 : no <= 20 ? .3 : 0,      // puana çevrilmeyen ek hamle payı
   // Hamle hakkı = çözücünün bulduğu çözüm uzunluğu × katsayı. Tahta boyuna bağlıdır, ilerledikçe yavaşça sıkılaşır; 10'un katları biraz zordur.
   // zor: görselin kendi zorluğu (content.js ZOR, 0-9). Parçaları birbirine benzeyen görselde hak artar.

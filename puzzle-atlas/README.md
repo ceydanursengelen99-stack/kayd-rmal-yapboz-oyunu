@@ -2,6 +2,7 @@
 Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) eski oyuncuların ilerlemesi kaybolmasın diye değişmedi.
 Çalıştırma: `python3 -m http.server 8123` ve http://localhost:8123
 - `js/config.js` puan, hamle, altın, elenince altınla devam (`goOn`) ve sonsuz mod sayıları
+- Bölüm zorluğu: `CFG.sizes` tahta boyu (ülkeye göre), `CFG.rank` zorluk basamağı (`l.r`; hamle, süre ve kolaylıklar buna bakar), `Special.MAP` özel kurallar. Yunanistan orta-zor başlar, öğretici yalnızca Türkiye’dedir. Yeni 6×6 için düz alanı az fotoğraf seç
 - `js/levels.js` ülkeler ve bölümler (yeni içerik yalnızca buraya eklenir)
 - `js/engine.js` saf oyun kuralları, `js/board.js` tahta ve sürükleme, `js/game-screen.js` oyun ekranı, `js/app.js` diğer ekranlar
 - `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)

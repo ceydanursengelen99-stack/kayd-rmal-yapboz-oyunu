@@ -3,7 +3,7 @@
 const fs=require('fs'),vm=require('vm'),J=f=>fs.readFileSync(__dirname+'/../js/'+f,'utf8');
 const {CFG,Engine,L,Z}=vm.runInNewContext(['config','engine','levels','content'].map(f=>J(f+'.js')).join('')+';({CFG,Engine,L:LEVELS,Z:ZOR})',{});
 const pool={};for(const n of [3,4,5,6])pool[n]=[...Array(40)].map((_,i)=>Engine.solve(Engine.shuffle(n,Engine.rng(i+9)),n));
-const pay=(l,w,h=0)=>{const r=Engine.rng(l.no*50+7);let win=0;const N=2000;for(let k=0;k<N;k++){const par=pool[l.n][k%40],lim=Math.ceil(par*CFG.moveFactor(l.no,Z[l.id]))+Math.ceil(par*h);let u=par;for(let i=0;i<par;i++)while(r()<w)u++;if(u<=lim)win++}return Math.round(win/N*100)};
+const pay=(l,w,h=0)=>{const r=Engine.rng(l.no*50+7);let win=0;const N=2000;for(let k=0;k<N;k++){const par=pool[l.n][k%40],lim=Math.ceil(par*CFG.moveFactor(l.r,Z[l.id],l.n))+Math.ceil(par*h);let u=par;for(let i=0;i<par;i++)while(r()<w)u++;if(u<=lim)win++}return Math.round(win/N*100)};
 let bad=0;const ok=(c,m)=>{console.log((c?'GEÇTİ ':'KALDI ')+m);if(!c)bad++};
 for(const c of ['tr','gr']){const A=L.filter(l=>l.country===c),P=A.map(l=>pay(l,.4));console.log(c,'%40 savruk:',P.join(' '));
   for(const w of [.2,.5])console.log(c,`%${w*100} savruk:`,A.map(l=>pay(l,w)).join(' '));

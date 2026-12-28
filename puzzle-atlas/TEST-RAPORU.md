@@ -430,3 +430,15 @@ Bütün takım (32 grup) çalıştırıldı. Makine yoğunken süre aşımına d
 - Yeni testler: 30 şenlik yazısı birbirinden farklı ve “balon” yalnızca Nevşehir’de geçiyor, ikinci kart o şehrin süsünü anlatıyor, kutlama yedi ekran boyunda kaydırmadan sığıyor.
 - Denenmeyen: gerçek telefon. Bütün denemeler masaüstü Chromium’da telefon boyutunda yapıldı.
 - Kararsız test: “günlük: yarım oyun” süre ölçümü, testler aynı anda çalışınca 0,6 saniyelik sınırı aştı (0,65–0,85). Tek başına 0,00 saniye farkla geçti. Önceki sürümde de aynı ölçüm sınıra yakındı (0,49).
+
+## V6.5: Yunanistan orta-zor (28 Aralık 2026)
+
+Şikâyet: “Yunanistan çok basitleşiyor, anlatmaya yeniden başlıyor.” İkisi de doğruydu: zorluk eğrisi ve ilk üç bölümün öğreticisi iki ülkede aynıydı.
+
+- Öğretici ve ipucu sözleri yalnızca Türkiye’de.
+- Yunanistan’da 3×3 tahta, süresiz oyun, hazır birleşik parça ve ek hamle yok. Boylar 4×4 ve 5×5, dört bölüm 6×6 (35, 39, 42, 44).
+- Özel kurallar 3. bölümde başlıyor (önceden 12), ikili kurallar daha sık.
+- Bulunan ve düzeltilen: 50. bölümü 6×6 ve dönük yapınca gökyüzü yüzünden 11 parça birbirinin aynısı oluyordu. 6×6’lar düz alanı az fotoğraflara verildi, dönük parça kuralı düz gökyüzlü fotoğraflardan alındı.
+- Eski sürümde gönderilmiş meydan okuma bağlantıları (Yunanistan’ın 50 bölümü denendi) aynı tahtayla açılıyor. Boyu değişen bölümde eski rekor saklanıyor, yeni boy baştan sayılıyor.
+- Zorluk sayıları benzetimdir, gerçek oyuncu verisi değildir. Gerçek telefonda denenmedi.
+- Kararsız “günlük: yarım oyun” testi: kaydedilen ve açılışta okunan süre birebir aynı ölçüldü (3 tekrar). Test kendi bekleme süresini de sayıyordu; artık diske yazılan süreye bakıyor.

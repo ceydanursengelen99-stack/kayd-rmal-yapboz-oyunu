@@ -767,4 +767,4 @@ const SIRA = {
   for (const c in SIRA) SIRA[c].split(' ').forEach((k, i) => { const { z, ...p } = P[c + '-' + k], l = LEVELS.find(l => l.id === `${c}-${i + 1}`); Object.assign(l, p); ZOR[l.id] = z; }); }
 // Kolay düellonun fotoğrafları: tek konulu, parçaları kolay ayırt edilen, farklı ülkelerden (gözle seçildi)
 const SADE = 'x-cic7-1 x-golden-3 tr-1 x-hay11-1 x-mim9-7 daily-26 x-bigben-0 gr-3 x-havana-3 x-hay9-4 daily-22 x-brand-0 x-cic1-3 x-isle-11 tr-7 x-nyc-1 x-hay10-4 daily-28 x-samark-2 x-toledo-6 gr-2 x-galap-2 x-colos-0 daily-30 x-doga9-0 x-vegas-9 tr-15 x-carcas-9 x-san9-6 daily-3 x-abusim-0 x-tallinn-2 daily-19 x-rothen-0 gr-44 x-durdle-3 x-oxford-3 tr-50 x-nara-6 daily-10 x-luzern-4'.split(' ');
-LEVELS.forEach(l => { l.n = CFG.size(l.no); });       // tahta boyu yalnızca CFG.sizes'tan gelir
+LEVELS.forEach(l => { l.n = CFG.size(l.no, l.country); l.r = CFG.rank(l.no, l.country); });       // tahta boyu yalnızca CFG.sizes'tan gelir

@@ -71,17 +71,21 @@ const Season = {
 const Special = {
   MAP: {
     tr: { 13: ['lock'], 16: ['miss'], 19: ['mem'], 22: ['rot'], 24: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
-    gr: { 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['miss'], 22: ['rot'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] },
+    // Kuralları Türkiye'de öğrenen oyuncu için: özel bölümler baştan başlar, ikili kurallar daha sıktır; 6×6'larda en çok bir kural
+    gr: { 3: ['rot'], 5: ['lock'], 8: ['mem'], 10: ['miss'], 12: ['rot', 'lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'miss'], 22: ['rot'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot', 'lock'], 37: ['mem'], 39: ['miss'], 41: ['rot', 'lock'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'lock'] },
   },
   of: l => Special.MAP[l.country]?.[l.no] || [],
   // Eski sürümlerin kuralları, o sürümde gönderilmiş meydan okuma bağlantıları için: o51 V5.1, was daha öncesi
   O51: { tr: { 8: ['rot'], 10: ['rot'], 12: ['lock'], 14: ['lock'], 17: ['miss'], 19: ['rot'], 21: ['mem'], 23: ['lock'], 26: ['mem'] }, gr: { 8: ['rot'], 10: ['miss'], 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'lock'], 22: ['miss'], 25: ['mem'] } },
-  o51: l => l.no < 27 ? Special.O51[l.country]?.[l.no] || [] : Special.of(l),
+  o51: l => l.no < 27 ? Special.O51[l.country]?.[l.no] || [] : Special.o64(l),
+  // V6.4 ve öncesi: Yunanistan'ın eski kuralları
+  O64: { gr: { 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['miss'], 22: ['rot'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] } },
+  o64: l => Special.O64[l.country] ? Special.O64[l.country][l.no] || [] : Special.of(l),
   WAS: { 'tr-7': ['rot'], 'tr-8': [], 'gr-6': ['rot'], 'gr-8': [], 'gr-9': ['miss'], 'gr-10': [] }, was: l => Special.WAS[l.id] || Special.o51(l),
   // Fazladan düşünme payı: süre bu kadar uzar
   slow: { rot: 1.2, lock: 1.15, miss: 1.1, mem: 1.2, blind: 1.25 },
-  time: (l, n) => Math.round(CFG.time(l.no, n) * Special.of(l).reduce((s, k) => s * Special.slow[k], 1)),
-  game(l, seed, warm) { const mech = Special.of(l), g = Modes.game({ n: l.n, seed, mech, warm, factor: CFG.moveFactor(l.no, ZOR[l.id]), limit: Special.time(l) }); g.mech = mech; return g; },
+  time: (l, n) => Math.round(CFG.time(l.r, n ?? l.n) * Special.of(l).reduce((s, k) => s * Special.slow[k], 1)),
+  game(l, seed, warm) { const mech = Special.of(l), g = Modes.game({ n: l.n, seed, mech, warm, factor: CFG.moveFactor(l.r, ZOR[l.id], l.n), limit: Special.time(l) }); g.mech = mech; return g; },
   preview: (m, n) => m.includes('mem') ? 3000 + n * 600 : CFG.previewMs,
 };
 const ZEN = { doga: 'Doğa', sehir: 'Şehirler', mimari: 'Mimari', hayvan: 'Hayvanlar', cicek: 'Çiçekler', sanat: 'Sanat' };

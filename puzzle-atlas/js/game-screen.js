@@ -91,15 +91,15 @@ function GameScreen(P) {
     if (D) { R.level = D.level; R.g = Modes.game(D); R.endAt = 0; }
     else if (mode === 'duel') { const r = R.race, c = CFG.duel[r.n]; R.level = raceLevel(r); R.g = Game.create({ n: r.n, seed: r.seed, factor: c.factor, time: c.time, perSecond: CFG.duelPerSecond }); }
     else if (mode === 'endless') { R.stage = 1; R.seen = []; R.th = P.rk ? store.S.rk[P.rk].seed : seed(); R.fair = 1; const x = pick(), par = Engine.solve(x.cells, x.n); R.g = new Game({ n: x.n, cells: x.cells, par, budget: Math.ceil(par * CFG.endless.startFactor), endless: true, time: CFG.endless.startTime }); }
-    else { R.level = LEVELS.find(l => l.id === levelId); const w = CFG.warm(R.level.no); for (let k = 0; k < 60; k++) { R.sd = Chal.pack(seed(), R.level.n, w); if (!w || Engine.roomy(Engine.warm(Engine.shuffle(R.level.n, Engine.rng(R.sd)), R.level.n, w), R.level.n)) break; } R.g = Special.of(R.level).length ? Special.game(R.level, R.sd, w) : Game.create({ n: R.level.n, seed: R.sd, warm: w, factor: CFG.moveFactor(R.level.no, ZOR[R.level.id]), time: easy() ? null : CFG.time(R.level.no) }); 
-      R.z = 1; R.g.ease(helpFor(fails()) + CFG.ease(R.level.no)); R.b0 = R.g.budget + (R.g.eased || 0); }
+    else { R.level = LEVELS.find(l => l.id === levelId); const w = CFG.warm(R.level.r); for (let k = 0; k < 60; k++) { R.sd = Chal.pack(seed(), R.level.n, w); if (!w || Engine.roomy(Engine.warm(Engine.shuffle(R.level.n, Engine.rng(R.sd)), R.level.n, w), R.level.n)) break; } R.g = Special.of(R.level).length ? Special.game(R.level, R.sd, w) : Game.create({ n: R.level.n, seed: R.sd, warm: w, factor: CFG.moveFactor(R.level.r, ZOR[R.level.id], R.level.n), time: easy() ? null : CFG.time(R.level.r, R.level.n) }); 
+      R.z = 1; R.g.ease(helpFor(fails()) + CFG.ease(R.level.r)); R.b0 = R.g.budget + (R.g.eased || 0); }
     R.simple = undefined; R.full = R.g.time; R.best = undefined; R.passed = 0; R.bar0 = store.S.endless.best; R.passed2 = 0;
   };
-  const easy = () => R.level.no <= CFG.gentle && !store.S.set.timed;
+  const easy = () => R.level.r <= CFG.gentle && !store.S.set.timed;
   // İlk bölümlerde saate dokununca süre açılır/kapanır; yalnızca ilk hamleden önce
   const toggleTime = () => {
     if (!['preview', 'play'].includes(R.phase)) return; if (R.g.used) return open({ k: 'toast', text: 'Süre, ilk hamleden önce açılıp kapatılabilir.' });
-    const on = store.S.set.timed = R.g.time === null; R.g.time = on ? CFG.time(R.level.no) : null; R.g.extraTime = 0; R.full = R.g.time; persist(); draw(); Sound.play('tap');
+    const on = store.S.set.timed = R.g.time === null; R.g.time = on ? CFG.time(R.level.r, R.level.n) : null; R.g.extraTime = 0; R.full = R.g.time; persist(); draw(); Sound.play('tap');
     open({ k: 'toast', text: on ? 'Süre açık. Kalan her saniye puan kazandırır.' : 'Süre kapalı. Rahatça oyna.' });
   };
   const fresh = () => { Tabs.take(RK); R.away = false; Meta.hold = true; make(); persist(); setNote(null); deal(); };
@@ -109,7 +109,7 @@ function GameScreen(P) {
     Tabs.take(RK);
     if (mode === 'duel') { R.race = Net.pairs.find(p => p.id === pairId).race; R.rid = R.race.id; }
     const s = store.S.runs[RK], l = s && (mode !== 'duel' || s.rid === R.rid) && (!D || s.game.n === D.n) && (mode === 'duel' ? [raceLevel(R.race)] : D ? [D.level] : LEVELS).find(x => x.id === s.level);
-    if (l && (mode !== 'level' || s.level === levelId) && (mode !== 'daily' || s.day === D.day) && !(mode === 'level' && !s.game.used && l.no <= 30 && Engine.links(s.game.cells, s.game.n).size > 2 * s.game.n * (s.game.n - 1) * .3)) { R.level = l; R.stage = s.stage; R.g = new Game(s.game); R.sd = s.sd; R.b0 = s.b0; R.th = s.th; R.fair = s.th !== undefined; R.z = s.z ?? 1; R.endAt = s.endAt; R.seen = s.seen; R.full = mode === 'duel' ? CFG.duel[R.g.n].time : D ? D.limit : mode === 'endless' ? CFG.endless.startTime : Math.round((R.g.mech ? Special.time(l, R.g.n) : CFG.time(l.no, R.g.n)) * (mode === 'level' && CFG.zorluk[R.z].tm || 1)); if (s.full !== undefined) R.full = s.full; if (s.game.time === undefined) R.g.time = R.full; if (s.game.spent === undefined) R.g.spent = Math.max(0, (R.full || 0) - (R.g.time || 0)); R.resume = R.g.used > 0 || R.stage > 1 || !!R.endAt; }
+    if (l && (mode !== 'level' || s.level === levelId) && (mode !== 'daily' || s.day === D.day) && !(mode === 'level' && !s.game.used && (s.game.n !== l.n || l.no <= 30 && Engine.links(s.game.cells, s.game.n).size > 2 * s.game.n * (s.game.n - 1) * .3))) { R.level = l; R.stage = s.stage; R.g = new Game(s.game); R.sd = s.sd; R.b0 = s.b0; R.th = s.th; R.fair = s.th !== undefined; R.z = s.z ?? 1; R.endAt = s.endAt; R.seen = s.seen; R.full = mode === 'duel' ? CFG.duel[R.g.n].time : D ? D.limit : mode === 'endless' ? CFG.endless.startTime : Math.round((R.g.mech ? Special.time(l, R.g.n) : CFG.time(l.r, R.g.n)) * (mode === 'level' && CFG.zorluk[R.z].tm || 1)); if (s.full !== undefined) R.full = s.full; if (s.game.time === undefined) R.g.time = R.full; if (s.game.spent === undefined) R.g.spent = Math.max(0, (R.full || 0) - (R.g.time || 0)); R.resume = R.g.used > 0 || R.stage > 1 || !!R.endAt; }
     else make();
   }
   // İlk üç bölüm sade: puan, kombo ve rekor kutusu yok; resim, hamle ve bitirme sevinci var
@@ -120,7 +120,7 @@ function GameScreen(P) {
     if (R.g.eased && helpFor(fails())) setTip(`Bu denemede ${R.g.eased} ek hamlen var. Bu sefer olacak!`);
     if (mode === 'daily' && !Object.keys(store.S.levels).length) { R.nw = 2; later(showHint, 80); }      // bağlantıyla ilk kez gelen oyuncu
     if (mode === 'level' && R.level.id === 'tr-4' && !store.done('tr-4')) setTip('Yeni: üst üste birleştir, kombon ve puanın büyüsün!');
-    R.T = null; if (mode !== 'level' || R.level.no > CFG.tutorialLevels || store.done(R.level.id) && !P.teach) return;
+    R.T = null; if (mode !== 'level' || R.level.country !== 'tr' || R.level.no > CFG.tutorialLevels || store.done(R.level.id) && !P.teach) return;
     if (R.level.no === 1) { R.T = 0; draw(); later(point, 80); }
     if (R.level.no === 2) setTip('Birleşen parçalar birlikte taşınır. Büyük grubu taşımak da tek hamledir.');
     if (R.level.no === 3) setTip('Takılırsan “Resme bak” düğmesine dokun. Ücretsizdir.');
@@ -226,7 +226,7 @@ function GameScreen(P) {
     <header class="gtop">
       <button class="round" id="back" onClick=${back} aria-label="Geri dön"><${Icon} k="back"/></button>
       <div class="gname"><b>${!secret && l.country && html`<${Flag} c=${l.country}/> `}${mode === 'level' ? html`Bölüm ${l.no}${R.z !== 1 && html` <em class=${'zc z' + R.z} id="zc">${CFG.zorluk[R.z].name}</em>`}` : D ? D.mode === 'marathon' ? `${D.no}. etap` : stageName(D) : mode === 'duel' ? 'Yarış' : `${R.stage}. fotoğraf`}</b>${!D && mech().length ? html`<button class="mchip" id="mchip" aria-label=${mech().map(m => MECH[m].name).join(' ve ') + ', nasıl oynanır?'} onClick=${() => open({ k: 'rules', list: mech() })}>${mech().map(m => html`<${I3} key=${m} k=${M3[m]} s=${20}/>`)}<b>${mech().length > 1 ? mech().length + ' kural' : MECH[mech()[0]].s}</b></button>` : html`<span>${secret ? 'Gizli görsel' : l.title}</span>`}</div>
-      <${Clock} R=${R} toggle=${mode === 'level' && R.z === 1 && l.no <= CFG.gentle ? toggleTime : null}/>
+      <${Clock} R=${R} toggle=${mode === 'level' && R.z === 1 && l.r <= CFG.gentle ? toggleTime : null}/>
       ${g.free ? html`<div class="left" role="status"><b>${g.used}</b><span>hamle</span></div>` : html`<div class=${'left' + (g.left <= 3 ? ' low' : '')} role="status"><b>${Math.max(0, g.left)}</b><span>hamle</span></div>`}
     </header>
     <div class="hwrap">${D ? html`<div class="hud st"><div><span>Tamamlanan</span><b id="pct">%${pct}</b></div><div class="mechs">${D.mech.map(m => html`<span key=${m} title=${MECH[m].name}><${I3} k=${M3[m]} s=${20}/>${MECH[m].name}</span>`)}</div><div class="r"><span>${mode === 'canli' ? 'Oyun' : D.zen ? 'Boyut' : rival ? rival.n : 'Rekor'}</span><b>${mode === 'canli' ? `${(s => s.over ? 1 : s.n + 1)(Live.score(P.i))}/${Live.games()}` : D.zen ? `${D.n}×${D.n}` : rival ? rival.mv + ' hamle' : best ? num(best) : '–'}</b></div></div>` : R.simple ? '' : html`<div class="hud">
