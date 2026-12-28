@@ -247,7 +247,6 @@ Yeni kişisel rekor|New personal best|Neuer persönlicher Rekord|Nueva marca per
 Işıkları yak|Light it up|Lichter an|Enciende las luces|Allumer les lumières
 Sokaklar ve pencereler ışıldar.|Streets and windows glow.|Straßen und Fenster leuchten.|Calles y ventanas brillan.|Rues et fenêtres s’illuminent.
 Şenlik kur|Throw a festival|Fest feiern|Monta una fiesta|Lancer la fête
-Bayraklar asılır, balonlar havalanır.|Flags go up and balloons take off.|Flaggen wehen, Ballons steigen auf.|Se cuelgan banderas y vuelan globos.|Drapeaux hissés, ballons envolés.
 Altın şehir yap|Make it golden|Vergolden|Hazla dorada|En faire une ville dorée
 Altın kuşak ve havai fişekler gelir.|A golden band and fireworks appear.|Goldenes Band und Feuerwerk kommen dazu.|Llegan un aro dorado y fuegos artificiales.|Un ruban doré et des feux d’artifice.
 Rotasyon|Rotation|Drehung|Rotación|Rotation

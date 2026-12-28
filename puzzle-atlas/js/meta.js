@@ -129,7 +129,12 @@ const League = {
 
 // Haritadaki minyatür şehirler: altınla üç kademede canlanır, canlanan şehir her gün altın biriktirir. Yerleri YOL.cities içinde.
 const City = {
-  STEP: [['Işıkları yak', 'Sokaklar ve pencereler ışıldar.'], ['Şenlik kur', 'Bayraklar asılır, balonlar havalanır.'], ['Altın şehir yap', 'Altın kuşak ve havai fişekler gelir.']],
+  STEP: [['Işıkları yak', 'Sokaklar ve pencereler ışıldar.'], ['Şenlik kur', ''], ['Altın şehir yap', 'Altın kuşak ve havai fişekler gelir.']],
+  // Her şehrin şenliği kendine özeldir; sıra YOL.cities ve tools/3b/susler.py ile aynıdır
+  FEST: {
+    tr: ['Balonlar havalanır, kilimler asılır.', 'Denizli horozu gelir, dokumalar asılır.', 'Nazar boncukları asılır, gevrek arabası gelir.', 'Karagöz perdesi kurulur, teleferik çalışır.', 'Güvercinler uçar, bakır fenerler yanar.', 'Horon kurulur, bordo mavi flamalar asılır.', 'Mahya yanar, vapur Boğaz’a açılır.', 'Portakallar asılır, şemsiyeler açılır.', 'Yamaç paraşütleri uçar, gulet yelken açar.', 'Türk bayrakları ve Atatürk posterleri asılır.', 'Elmalar asılır, fenerli kayıklar gelir.', 'İnce belli bardakta çay demlenir.', 'İsot dizileri asılır, güvercinler uçar.', 'Semazenler döner, turkuaz fenerler yanar.', 'Bayraklar asılır, gelincikler açar.'],
+    gr: ['Süslü eşekler gelir, mavi beyaz bayraklar asılır.', 'Deniz feneri yanar, balıkçı kayıkları döner.', 'Değirmenler ışıldar, pelikan limana iner.', 'Evzonlar nöbete durur, baykuş gelir.', 'Sahilde şemsiyeler yükselir.', 'Zeus’un kartalları uçar, kutsal ateş yanar.', 'Şövalye sancakları asılır, kelebekler uçar.', 'Altın boğa ve dev küpler gelir.', 'Kurdeleli testiler dizilir, kumkuatlar asılır.', 'Göle fenerler bırakılır, kuğular gelir.', 'Su kemeri renklenir, üzümler asılır.', 'Meşale yanar, defne dalları asılır.', 'Çanlar asılır, ağ asansörü çalışır.', 'Kehribar tespihler asılır, yelkenliler gelir.', 'Caretta carettalar gelir, mavi fenerler yanar.'] },
+  desc: (c, i, k) => k === 2 ? City.FEST[c][i] : City.STEP[k - 1][1],
   list: c => YOL.cities(c),
   at: (c, i) => store.S.city[c + ':' + i] || 0,
   open: (c, i) => store.cleared(c) >= City.list(c)[i].no,

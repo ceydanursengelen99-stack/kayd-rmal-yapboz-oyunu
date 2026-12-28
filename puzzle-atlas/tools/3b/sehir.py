@@ -298,7 +298,7 @@ def f(g,q):
         for i in range(n):
             t=math.pi*(1.05+.9*i/(n-1)); x,y=r*math.cos(t),r*math.sin(t)*.84+j*4+1; h=q.choice((1,2)); hus(b,x,y,5.8,5,h,(t-1.5*math.pi)*.5,wall('#ffffff'),RED1,'kubbe',z=z,win_=BLU)
             if (i+j)%2: ball((x,y,z+h*2.7+.6),2.2,BLU,g.o,(1,1,.95)); cyl((x,y,z+h*2.7+.7),2.35,.7,WHT,g.o,bevel=.1)
-    b.end(g); ball((0,10,15.6),5,BLU,g.o,(1,1,.95)); cyl((0,10,13),5.2,6,WHT,g.o,bevel=.2); B(g,(0,10,21.4),(.35,.35,2.4),WHT,.02); B(g,(0,10,21.8),(1.5,.35,.35),WHT,.02); green(g,q,0,-12,FLOW,9,17,1,.6)
+    b.end(g); ball((0,10,15.6),5,BLU,g.o,(1,1,.95)); cyl((0,10,13),5.2,6,WHT,g.o,bevel=.2); B(g,(0,10,21.4),(.35,.35,2.4),WHT,.02); B(g,(0,10,21.8),(1.5,.35,.35),WHT,.02); green(g,q,0,-12,FLOW,9,17,1,.6); [bpy.data.objects.remove(o,do_unlink=True) for o in list(g.o.children) if o.data in [getattr(m,'data',m) for m in FLOW] and (o.location.x/25)**2+(o.location.y/22)**2>1]
 def l_degirmen(k): lathe(k,[(4.6,-2),(4.1,8.4),(4.6,8.8),(.2,14)],WHT,n=32); lathe(k,[(4.9,8.7),(4.3,9.8),(.1,14.6)],nm('#b98a4e',.3,1.2,.8,.9),n=32); B(k,(0,-4.5,1.2),(1.5,.5,2.8),BLU); [ (tube([(0,-5.4,9.6),(8*math.cos(a),-5.4,9.6+8*math.sin(a))],.15,WOO,k.o)) for a in np.arange(10)*math.pi/5]; [setattr(mesh([(2.6*math.cos(a),-5.5,9.6+2.6*math.sin(a)),(7.7*math.cos(a),-5.5,9.6+7.7*math.sin(a)),(7*math.cos(a+.42),-5.7,9.6+7*math.sin(a+.42))],[(0,1,2)],WPL,False),'parent',k.o) for a in np.arange(5)*math.pi/2.5]
 @C_('mikonos')
 def f(g,q): base(g); watr(g,-14); [l_degirmen(Sub(g,a,b,rz,1)) for a,b,rz in((-14,8,10),(-1,11,0),(12,8,-10))]; town(g,q,26,[(-1,10,21,8),(0,-20,40,11)],'beyaz',kind='kubbe',fl=(1,2),wmat=BLU); green(g,q,0,-9,FLOW,7,16,sc=.6)

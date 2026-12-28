@@ -417,3 +417,16 @@ Bütün takım (32 grup) çalıştırıldı. Makine yoğunken süre aşımına d
 - Gece resmi yalnızca istenince iner. Tam ekranda dokunulan yer yakınlaşır.
 - Düzeltilen: tamamlanan resim 390 genişlikte sağdan taşıyordu, yatay telefonda pencere alttan kesiliyordu. İkisi de `test-gizem.js ekran` içinde sekiz boyda denetleniyor.
 - Gerçek telefonda denenmedi.
+
+## V6.4: Her şehre kendi süsü (28 Aralık 2026)
+
+İstek: “Bütün minyatürlere uçan balon niye ekliyorsun, o Kapadokya’ya özel.” Eskiden 30 şehrin şenliği aynıydı: renkli flama ve balon.
+
+- 30 şehrin şenliği ayrı ayrı çizildi (`tools/3b/susler.py`). Balon yalnızca Nevşehir’de. Ankara’da Türk bayrakları, Atatürk’lü bayrak ve Atatürk posterleri, ışık dizileri var.
+- Şehir penceresi ve şenlik kutlaması o şehrin süsünü beş dilde anlatıyor. Kart ve şenlik resmi de aynı süsü gösteriyor.
+- Ülke haritasında gezen balonlar yalnızca ilk Türkiye bölgesinde (Kapadokya) kaldı, ötekilerin yerine martılar geldi.
+- Türkiye ve Yunanistan’ın dört gizem dünyası yeni süslerle yeniden çizildi, balonlar kalktı.
+- Bulunan ve düzeltilen: yeni satır, yatay telefonda kutlamanın “Devam” düğmesini ekranın dışına itiyordu. Santorini’nin iki çiçeği tepsinin dışında duruyordu.
+- Yeni testler: 30 şenlik yazısı birbirinden farklı ve “balon” yalnızca Nevşehir’de geçiyor, ikinci kart o şehrin süsünü anlatıyor, kutlama yedi ekran boyunda kaydırmadan sığıyor.
+- Denenmeyen: gerçek telefon. Bütün denemeler masaüstü Chromium’da telefon boyutunda yapıldı.
+- Kararsız test: “günlük: yarım oyun” süre ölçümü, testler aynı anda çalışınca 0,6 saniyelik sınırı aştı (0,65–0,85). Tek başına 0,00 saniye farkla geçti. Önceki sürümde de aynı ölçüm sınıra yakındı (0,49).

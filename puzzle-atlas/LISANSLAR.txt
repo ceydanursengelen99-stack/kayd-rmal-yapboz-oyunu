@@ -1,6 +1,7 @@
 GLOBIX içinde kullanılan yazılım, simge ve yazı tiplerinin lisansları.
 Fotoğrafların sahipleri ve CC BY 2.0 lisansı oyunda: Ayarlar > Görseller hakkında.
 Gizemli Yapbozların dünyaları bu oyun için 3B çizildi (tools/3b/gizem.py).
+Ankara minyatüründeki Atatürk portresi (1932, fotoğrafçısı bilinmiyor): kamu malı (Türkiye), Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg
 Harita verisi: Natural Earth (kamu malı).
 
 ======================================================================

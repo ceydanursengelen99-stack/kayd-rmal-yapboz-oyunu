@@ -1,5 +1,6 @@
 # Canlanan şehirlerin kademe resimleri: python kademe.py <tr|gr> <çıktı klasörü> <sıra,sıra|hepsi> [örnek=40]
 # Her şehir için iki şerit çıkar (js/yol.js CityArt, CityFx):
+# Şenliğin süsleri her şehirde ayrıdır: susler.py
 #   <ülke><sıra>.webp   akşam sahnesi, 4 kare: uykuda, ışıklar, şenlik, altın (pencere ve kutlama)
 #   <ülke><sıra>g.webp  gündüz sahnesi, 3 kare: ışıklar, şenlik, altın (ülke haritasında minyatürün tam üstüne oturur)
 # Kare: 64 birim en, 70 birim boy; şehrin orta noktası alttan 27 birimde. ulke.py'nin malzemelerini, sehir.py'nin yapılarını kullanır.
@@ -36,24 +37,6 @@ def lambalar(g):
         cyl((x,y,1.9),.13,3.6,DIREK,g.o,bevel=0); ball((x,y,3.9),.42,LAMBA,g.o); 
         if i%2==0: nokta(g,x*.95,y*.95,4.4,130)
     for x,y in((-9,-3),(8,-2),(0,8),(-15,10),(15,10)): nokta(g,x,y,11,420,r=1.5)
-def flama(g):
-    q=random.Random(4); D_=[(math.radians(a),h) for a,h in((187,11),(222,12),(256,12.5),(290,12.5),(322,12),(355,11))]; T=[]
-    for a,h in D_: x,y=24.6*math.cos(a),24.6*math.sin(a)*.94; cyl((x,y,h/2),.2,h,mat('#c9a35a',.4,.6),g.o,bevel=0); ball((x,y,h+.2),.42,HALKA,g.o); T.append((x,y,h-.2))
-    M=[MB() for _ in FL]; k=0
-    for A_,B__ in zip(T,T[1:]):
-        p=kemer_ip(A_,B__,3.0,26); ip(p,.07,FL[5],g)
-        for i in range(1,25,2):
-            x,y,z=p[i]; dx,dy=(p[i+1][0]-p[i-1][0]),(p[i+1][1]-p[i-1][1]); n=math.hypot(dx,dy) or 1; dx,dy=dx/n*.72,dy/n*.72; w=q.uniform(-.35,.35)
-            M[k%5].add([(x-dx,y-dy,z),(x+dx,y+dy,z),(x+w*dy*2,y-abs(w)-.1,z-1.9)],[(0,1,2)],FL[k%5]); k+=1
-    for m in M[:5]: m.end(g,0)
-    # ikinci sıra: ampul dizisi, iç taraftan
-    for A_,B__ in zip(T,T[1:]):
-        p=kemer_ip((A_[0]*.93,A_[1]*.93,A_[2]+.6),(B__[0]*.93,B__[1]*.93,B__[2]+.6),1.8,14); ip(p,.05,DIREK,g)
-        for i in range(1,13): ball((p[i][0],p[i][1],p[i][2]-.25),.24,AMPUL[i%3],g.o)
-    for x,y,c in((-12.5,-19.6,0),(-6.4,-21.8,1),(6.4,-21.8,2),(12.5,-19.6,4)):      # çizgili pazar çadırları; denizli şehirde ahşap iskelenin üstünde
-        if SU[0]: cyl((x,y,.75),2.7,.4,WOO,g.o,bevel=.08)
-        for i in range(12): a0,a1=i*math.pi/6,(i+1)*math.pi/6; o=mesh([(1.9*math.cos(a0),1.9*math.sin(a0),2.5),(1.9*math.cos(a1),1.9*math.sin(a1),2.5),(0,0,4.4),(1.9*math.cos(a0),1.9*math.sin(a0),2.0),(1.9*math.cos(a1),1.9*math.sin(a1),2.0)],[(0,1,2),(3,4,1,0)],FL[c] if i%2 else FL[5],False); o.parent=g.o; o.location=(x,y,0)
-        cyl((x,y,1.4),.12,2.6,DIREK,g.o,bevel=0); ball((x,y,4.5),.24,HALKA,g.o); B(g,(x,y,.9),(2.2,1.2,.9),WOO,.1); nokta(g,x,y-.6,1.8,40)
 def balon(g,x,y,z,r,c1,c2,yan):      # dilimli sıcak hava balonu
     n=48; pr=[(.02,1.0),(.38,.93),(.7,.74),(.92,.44),(1,.1),(.95,-.24),(.78,-.6),(.52,-.94),(.3,-1.2),(.24,-1.28)]; VV=[];FF=[];I=[]
     for q,h in pr: VV+=[((q*r*(1+.035*abs(math.sin(8*t))))*math.cos(t),(q*r*(1+.035*abs(math.sin(8*t))))*math.sin(t),h*r) for t in np.linspace(0,2*math.pi,n,endpoint=False)]
@@ -67,28 +50,28 @@ def halka(g):
     f=lambda r0,r1,z0,z1,m:setattr(lathe(g,[(r0,z0),(r1,z0),(r1+.25,(z0+z1)/2),(r1,z1),(r0,z1)],m,n=128),'scale',(1,.94,1))
     f(26,29.4,-3.4,-1.2,HALKA); f(26,28.6,-1.2,.1,HALKA)
     for i in range(40): a=i*2*math.pi/40; ball((29.3*math.cos(a),29.3*math.sin(a)*.94,-1.9),.42,AMPUL[2] if i%2 else mat('#c8324f',.15,0,.8),g.o)
-SU=[0]; _wt=watr
-def watr(*a,**k): SU[0]=1; return _wt(*a,**k)
+exec(compile(open(D+'/susler.py').read(),'susler.py','exec'))
+DENE=(('',AKS,(2,)),) if 'dene' in ARG else None
 SEC=range(15) if ARG[3]=='hepsi' else [int(x) for x in ARG[3].split(',')]
 world_=bpy.data.worlds.new('w'); s.world=world_; world_.use_nodes=True; WB=next(x for x in world_.node_tree.nodes if x.type=='BACKGROUND'); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'
 gunes=sun((-.66,-.5,.66),5,1.4,(1,.89,.72)); ay=sun((.55,.35,.75),.9,6,(.55,.68,1)); batis=sun((-.8,-.35,.35),1.1,8,(1,.56,.36))
 c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.sensor_fit='HORIZONTAL'; c.ortho_scale=W_; c.clip_end=9000; o=bpy.data.objects.new('c',c); s.collection.objects.link(o); s.camera=o; o.rotation_euler=(math.pi/2-A,0,0); vm=H_/2-ALT; o.location=(0,vm*SA-2000*CA,vm*CA+2000*SA)
 zem=mesh([(-300,-300,-.05),(300,-300,-.05),(300,300,-.05),(-300,300,-.05)],[(0,1,2,3)],WHT,False); zem.is_holdout=True; zem.visible_shadow=False; zem.visible_diffuse=False
-SAB=set(s.collection.objects); CATI=[RED1,RED2,ROF,ROF2,LEA,BLU,GRY,CAP]
+SAB=set(s.collection.objects); YES={x if isinstance(x,bpy.types.Mesh) else x.data for K_ in(TREE,BUSH,FLOW,PALM,CYP,PINE,OLV) for x in K_}; CATI=[RED1,RED2,ROF,ROF2,LEA,BLU,GRY,CAP]
 goster=lambda O,v:[setattr(o,'hide_render',not v) for o in O]
 s.cycles.samples=SMP; s.cycles.max_bounces=4
 for i in SEC:
-    n=L[i]; SU[0]=0; g=Grp(0,0); CITY[n](g,random.Random(len(n)*7)); ana=list(s.collection.objects)
-    G1=grup(lambda:lambalar(g)); G2=grup(lambda:(flama(g),balon(g,-23.5,6,29,4.7,FL[0],FL[5],1),balon(g,27.4,8,27,3.5,FL[2],FL[1],1))); G3=grup(lambda:halka(g))
+    n=L[i]; ACIK.clear(); EV.clear(); g=Grp(0,0); CITY[n](g,random.Random(len(n)*7)); ana=list(s.collection.objects)
+    G1=grup(lambda:lambalar(g)); G2=grup(lambda:SUS[n](g)); AG=[o for o in ana if o.type=='MESH' and o.parent==g.o and o.data in YES and any(math.hypot(o.location.x-x,o.location.y-y)<r for x,y,r in ACIK)]; G3=grup(lambda:halka(g))
     GK=grup(lambda:kaide(g)); G4=[o for o in ana if o.type=='MESH' and o not in SAB and EARTH in list(o.data.materials)]; yer=[(o,j,m) for o in ana if o.type=='MESH' and o not in SAB for j,m in enumerate(o.data.materials) if m in CATI and not (m==BLU and len(o.data.vertices)<9)]      # bayrak ve kapı mavi kalır
     def boya(alt):
         for o_,j,m in yer: o_.data.materials[j]=ALTIN if alt else m
     def isikler(gun):
         gunes.hide_render=not gun; ay.hide_render=batis.hide_render=gun; WB.inputs[0].default_value=lin('#c3d6ea' if gun else '#4a62b8'); WB.inputs[1].default_value=.85 if gun else .42; s.view_settings.exposure=.45 if gun else .55; zem.hide_render=not gun
-    for ad,boy,K_ in(('',AKS,(0,1,2,3)),('g',GUN,(1,2,3))):
+    for ad,boy,K_ in DENE or (('',AKS,(0,1,2,3)),('g',GUN,(1,2,3))):
         s.render.resolution_x,s.render.resolution_y=boy; T=Image.new('RGBA',(boy[0]*len(K_),boy[1])); isikler(ad=='g'); goster(GK,not ad); goster(G4,bool(ad))
         for j,k in enumerate(K_):
-            cam(0 if not k else 5 if ad else 7); goster(G1,k>0); goster(G2,k>1); goster(G3,k>2); boya(k>2); [setattr(o_,'hide_render',True) for o_ in G1+G2 if ad and o_.type=='LIGHT']
+            cam(0 if not k else 5 if ad else 7); goster(G1,k>0); goster(G2,k>1); goster(AG,k<2); goster(G3,k>2); boya(k>2); [setattr(o_,'hide_render',True) for o_ in G1+G2 if ad and o_.type=='LIGHT']
             batis.data.energy=1.1 if k else .5
             f=f'{OUT}/{C_K}{i}{ad}.{k}.png'; render(f); T.paste(Image.open(f).convert('RGBA'),(j*boy[0],0)); os.remove(f)
         T.save(f'{OUT}/{C_K}{i}{ad}.webp',quality=84,alpha_quality=88,method=6)

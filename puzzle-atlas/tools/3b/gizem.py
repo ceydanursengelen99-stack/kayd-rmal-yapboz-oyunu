@@ -3,7 +3,7 @@
 import sys,os; D=os.path.dirname(os.path.abspath(__file__)); ARG=sys.argv[:]
 src=open(D+'/ulke.py').read(); sys.argv=['x',ARG[1][:2],'0','x','2']; exec(compile(src[:src.index('for c in CH: pad(c[0],c[1],10)')],D+'/ulke.py','exec')); exec(compile(open(D+'/sehir.py').read(),'sehir.py','exec'))
 ground=lambda x,y:0.
-k_=open(D+'/kademe.py').read(); exec(k_[k_.index('P=lambda m:'):k_.index('def halka(g):')].replace("SU[0]","0"))
+k_=open(D+'/kademe.py').read(); exec(k_[k_.index('P=lambda m:'):k_.index('def halka(g):')]); exec(compile(open(D+'/susler.py').read(),'susler.py','exec'))
 AD,OUT=ARG[1],ARG[2]; PX=int(ARG[3]) if len(ARG)>3 else 2048; SMP=int(ARG[4]) if len(ARG)>4 else 48; NE=ARG[5] if len(ARG)>5 else 'ikisi'
 A11=[(0,0,1.5),(-64,40,1),(64,40,1),(-64,-42,1),(64,-42,1),(0,94,1),(0,-88,1),(-60,116,1),(60,116,1),(-60,-118,1),(60,-118,1)]
 A7=[(0,-2,1.3),(-60,38,1),(60,38,1),(-60,-46,1),(60,-46,1),(0,86,1),(0,-88,1)]
@@ -15,9 +15,9 @@ TUR,EN,YER,AD_=SAHNE[AD]; AD_=AD_.split(); Q=random.Random(sum(map(ord,AD))*31)
 g0=bpy.data.objects.new('o',None); s.collection.objects.link(g0)
 class Yer:
     def __init__(k,x,y,sc=1,z=0): k.o=bpy.data.objects.new('g',None); s.collection.objects.link(k.o); k.o.location=(x,y,z); k.o.scale=(sc,)*3
-GR=[]
+GR=[]; EVL=[]
 for i,(n,(x,y,sc)) in enumerate(zip(AD_,YER)):
-    g=Yer(x,y,sc); CITY[n](g,random.Random(len(n)*7+i)); GR.append(g)
+    g=Yer(x,y,sc); EV.clear(); CITY[n](g,random.Random(len(n)*7+i)); GR.append(g); EVL.append(EV[:])
 # ---- zemin: köşe rengi R sığlık, G köpük (deniz) ya da doğrudan renk (kara)
 N_=620; gx=np.linspace(-150,150,N_); gy=np.linspace(-215,235,int(N_*1.5)); XX,YY=np.meshgrid(gx,gy); ds=np.min([(np.hypot(XX-x,(YY-y)/.94)-28*sc) for x,y,sc in YER],0); w_=fbm(XX,YY,.05,4,3); w2=fbm(XX,YY,.25,3,5)
 I=np.arange(XX.size).reshape(XX.shape); FF=np.c_[I[:-1,:-1].ravel(),I[:-1,1:].ravel(),I[1:,1:].ravel(),I[1:,:-1].ravel()].tolist()
@@ -63,10 +63,11 @@ else:
             else: mx.inputs[6].default_value=b.inputs['Base Color'].default_value
             K.new(mx.outputs[2],b.inputs['Base Color'])
 # ---- süsler ve ışıklar
-SUS=grup(lambda:(flama(GR[0]),))
-[setattr(o,'hide_render',True) for o in SUS if o.type=='LIGHT']
-bl=Yer(0,0)
-for x,y,z,r,a,b_ in ((-46,8,52,7,0,5),(38,62,50,6,2,1),(70,-6,44,5,3,5),(-33,-96,44,5.4,4,1),(-78,86,40,4.4,2,5)): balon(bl,x,y,z,r,FL[a],FL[b_],1)
+YES={x if isinstance(x,bpy.types.Mesh) else x.data for K_ in(TREE,BUSH,FLOW,PALM,CYP,PINE,OLV) for x in K_}      # her şehir kendi süsünü takar (susler.py)
+for g,n,e in zip(GR,AD_,EVL):
+    ACIK.clear(); EV[:]=e; ag_=[o for o in s.collection.objects if o.type=='MESH' and o.parent==g.o and o.data in YES]; SUS[n](g)
+    for o in ag_:
+        if any(math.hypot(o.location.x-x,o.location.y-y)<r for x,y,r in ACIK): bpy.data.objects.remove(o,do_unlink=True)
 GL=[o for o in s.collection.objects if o.type=='LIGHT' and not o.hide_render]
 def fener(g,sc):
     for i in range(14): a=i*2*math.pi/14; x,y=26*math.cos(a),26*math.sin(a)*.94; cyl((x,y,1.9),.13,3.6,DIREK,g.o,bevel=0); ball((x,y,3.9),.42,LAMBA,g.o)
