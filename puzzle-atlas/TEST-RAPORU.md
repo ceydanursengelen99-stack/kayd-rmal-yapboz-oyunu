@@ -408,3 +408,5 @@ Oyuncu bildirdi: 6. bölüm %54 bitmiş, 11 parçası birleşik açılıyordu. �
 - Bazı şehirlerde (Ankara, Atina, Mardin, Selanik gibi) kiremit çatı az olduğundan altın görünüm çoğunlukla kuşaktadır.
 
 Test: şehir (kural, akış, ekran, resim), gün sonu ve kutlama, harita, dört dilde ekran, 320–1440 px ve yatık telefon. Gerçek telefonda denenmedi.
+
+Bütün takım (32 grup) çalıştırıldı. Makine yoğunken süre aşımına düşen gruplar tek başına yeniden koşuldu ve geçti. Kutlama resminin dar ekranda kutusundan birkaç piksel taşması bu sırada bulundu ve düzeltildi.
