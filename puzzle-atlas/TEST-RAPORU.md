@@ -395,3 +395,16 @@ Bu turda düzeltilenler
 
 ## Hazır başlayan bölümler (V6.1)
 Oyuncu bildirdi: 6. bölüm %54 bitmiş, 11 parçası birleşik açılıyordu. İlk bölümleri kolaylaştıran `CFG.warm` 4–10. bölümlerde tahtanın ortalama yarısını hazır veriyordu. Artık ilk 10 bölümde en çok %25 bağlantı ve 3 parçalık küme hazır gelir, 3×3’te en az 3, 4×4’te en az 6 hamle kalır; 11. bölümden sonra hazır parça yoktur. Hiç dokunulmamış eski oyunlar yeniden dağıtılır, başlanmış oyunlar sürer. Kolay düellodaki 5×5 tahta da (yarıya yakını hazırdı) aynı sınıra uydu, süresi 4 dakikadan 5,5 dakikaya çıktı. Denetim: `test-basla`.
+
+## Şehir canlandırma sahneleri (V6.2)
+
+Şehir penceresindeki numaralı liste ve minyatürün üstüne yapıştırılmış düz balon, yıldız ve çizgiler kaldırıldı. 30 şehrin her kademesi artık kendi 3B çizimidir: yanan pencereler ve sokak lambaları, asılı bayrak ve ampul dizileri, çadırlar, sıcak hava balonları, altın kuşak ve altın çatılar.
+
+- Pencere önce şehrin bugünkü hâlini gösterir, sonra sıradaki kademeye geçer. Üç karta dokununca o kademe görünür.
+- Kutlama akşam sahnesinde açılır; altın şehirde havai fişek vardır. Hareketi azalt açıksa geçiş ve fişek yoktur.
+- Haritada gündüz çizimi, minyatürün üstüne ölçülerek oturtuldu.
+- Fiyat, gelir, ödül ve kayıtlar değişmedi. Çizimler toplam 6,2 MB; şehir başına yaklaşık 0,2 MB ve yalnız gerektiğinde iner.
+- Selanik’in altın kademesinde bayrak da altına boyanıyordu, düzeltildi. Bir günlük görevin eksik çevirisi eklendi.
+- Bazı şehirlerde (Ankara, Atina, Mardin, Selanik gibi) kiremit çatı az olduğundan altın görünüm çoğunlukla kuşaktadır.
+
+Test: şehir (kural, akış, ekran, resim), gün sonu ve kutlama, harita, dört dilde ekran, 320–1440 px ve yatık telefon. Gerçek telefonda denenmedi.

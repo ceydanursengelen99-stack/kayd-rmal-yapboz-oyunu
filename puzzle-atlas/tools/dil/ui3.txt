@@ -574,3 +574,4 @@ $. fotoğraf|Photo $|Foto $|Foto $|Photo $
 Fotoğraf: <>, <>. Kırpıldı.|Photo: <>, <>. Cropped.|Foto: <>, <>. Zugeschnitten.|Foto: <>, <>. Recortada.|Photo : <>, <>. Recadrée.
 Böyle görünecek|How it will look|So wird es aussehen|Así se verá|Voici le résultat
 Şu anki hali|How it looks now|So sieht es jetzt aus|Así está ahora|Son aspect actuel
+Zen Modu’nda bir görsel tamamla|Complete a picture in Zen Mode|Ein Bild im Zen-Modus schaffen|Completa una imagen en modo zen|Termine une image en mode zen

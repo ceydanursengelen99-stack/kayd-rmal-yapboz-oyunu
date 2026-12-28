@@ -80,7 +80,7 @@ s.cycles.samples=SMP; s.cycles.max_bounces=4
 for i in SEC:
     n=L[i]; SU[0]=0; g=Grp(0,0); CITY[n](g,random.Random(len(n)*7)); ana=list(s.collection.objects)
     G1=grup(lambda:lambalar(g)); G2=grup(lambda:(flama(g),balon(g,-23.5,6,29,4.7,FL[0],FL[5],1),balon(g,27.4,8,27,3.5,FL[2],FL[1],1))); G3=grup(lambda:halka(g))
-    GK=grup(lambda:kaide(g)); G4=[o for o in ana if o.type=='MESH' and o not in SAB and EARTH in list(o.data.materials)]; yer=[(o,j,m) for o in ana if o.type=='MESH' and o not in SAB for j,m in enumerate(o.data.materials) if m in CATI]
+    GK=grup(lambda:kaide(g)); G4=[o for o in ana if o.type=='MESH' and o not in SAB and EARTH in list(o.data.materials)]; yer=[(o,j,m) for o in ana if o.type=='MESH' and o not in SAB for j,m in enumerate(o.data.materials) if m in CATI and not (m==BLU and len(o.data.vertices)<9)]      # bayrak ve kapı mavi kalır
     def boya(alt):
         for o_,j,m in yer: o_.data.materials[j]=ALTIN if alt else m
     def isikler(gun):

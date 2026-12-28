@@ -40,9 +40,11 @@ function Land({ code, r, items }) {
 }
 
 // Canlanan şehirler: her kademenin kendi 3B çizimi vardır (tools/3b/kademe.py). Kare 64×70 birim, şehrin ortası alttan 27 birimde.
-// Haritada gündüz çizimi, minyatürün tam üstüne oturur (yeri tabeladan ölçülür; altında sandık olanların tabelası daha yakındır).
+// Haritada gündüz çizimi, minyatürün tam üstüne oturur (altında sandık olanların tabelası daha yakındır).
+// CY: arazinin yüksekliğine göre ölçülmüş dikey düzeltme; ülke resimleri yeniden çizilirse yeniden ölçülmeli (tools/3b/hiza.py).
+const CY = { tr: [-1, 1, -1.5, 6.5, 1.5, 1, -1, -0.5, -0.5, -3.5, -1, -0.5, -5, -2, 5.5], gr: [-0.5, -0.5, -1, 1.5, -0.5, 0.5, -1, -0.5, -1, -1.5, -2, 4, -5, -3.5, 5.5] };
 const CityFx = React.memo(function CityFx({ c, i, k, at, neu }) {
-  return html`<div class=${'cfx' + (neu ? ' neu' : '')} aria-hidden="true" style=${{ ...at, marginTop: `calc(${i % 3 === 0 && i && i < 13 ? -13 : -25} * var(--u))`, backgroundImage: `url(img/sehir/${c + i}g.webp)`, backgroundPosition: (k - 1) * 50 + '% 0' }}/>`;
+  return html`<div class=${'cfx' + (neu ? ' neu' : '')} aria-hidden="true" style=${{ ...at, marginTop: `calc(${(i % 3 === 0 && i && i < 13 ? -12 : -24) + CY[c][i]} * var(--u))`, backgroundImage: `url(img/sehir/${c + i}g.webp)`, backgroundPosition: (k - 1) * 50 + '% 0' }}/>`;
 }, (a, b) => a.k === b.k && a.neu === b.neu);
 
 // Pencerede ve kutlamada akşam sahnesi: 0 uykuda, 1 ışıklar, 2 şenlik, 3 altın. Kademe değişince eski hâlinden yenisine yumuşakça geçer.
