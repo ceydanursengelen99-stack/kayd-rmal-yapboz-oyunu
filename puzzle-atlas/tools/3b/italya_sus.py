@@ -9,7 +9,7 @@ def kontrada(a,b,k):      # Siena mahallelerini andıran iki renkli bayraklar
     i=PI.new('RGB',(600,600),a); d=PD.Draw(i)
     if k==0: [d.polygon([(x*150,0),(x*150+75,0),(x*150+225,600),(x*150+150,600)],fill=b) for x in range(-2,4)]
     elif k==1: [d.rectangle([x*150,y*150,x*150+149,y*150+149],fill=b) for x in range(4) for y in range(4) if (x+y)%2]
-    elif k==2: d.polygon([(300,40),(560,300),(300,560),(40,300)],fill=b); d.ellipse([200,200,400,400],fill=a)
+    elif k==2: [d.polygon([(300,300),(x,0),(x,600)],fill=b) for x in(0,600)]
     else: [d.line([(0,y+0),(150,y+60),(300,y),(450,y+60),(600,y)],fill=b,width=46,joint='curve') for y in range(20,600,140)]
     return i
 def esarp(a,b,c): i=PI.new('RGB',(300,420),a); d=PD.Draw(i); d.rectangle([24,24,276,396],outline=b,width=16); [d.ellipse([x-34,y-34,x+34,y+34],fill=c) for x in(90,210) for y in(110,210,310)]; return i

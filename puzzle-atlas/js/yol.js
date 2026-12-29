@@ -24,7 +24,7 @@ const YOL = (() => {
   // Minyatür şehirler: yolun her kıvrımının karşısındaki boşlukta biri durur (tools/3b/ulke.py SEH ile aynı sıra)
   const TRC = [['Nevşehir', 'Peri bacaları'], ['Denizli', 'Pamukkale'], ['İzmir', 'Saat Kulesi'], ['Bursa', 'Ulu Cami'], ['Mardin', 'Taş evler'], ['Trabzon', 'Sümela'], ['İstanbul', 'Boğaz'], ['Antalya', 'Hadrian Kapısı'], ['Muğla', 'Bodrum Kalesi'], ['Ankara', 'Anıtkabir'], ['Amasya', 'Yalıboyu evleri'], ['Rize', 'Çay bahçeleri'], ['Şanlıurfa', 'Balıklıgöl'], ['Konya', 'Mevlana Müzesi'], ['Çanakkale', 'Truva Atı']];
   const GRC = [['Santorini', 'Mavi kubbeler'], ['Hanya', 'Eski liman'], ['Mikonos', 'Yel değirmenleri'], ['Atina', 'Akropolis'], ['Selanik', 'Beyaz Kule'], ['Delfi', 'Tholos'], ['Kalambaka', 'Meteora'], ['Olimpia', 'Zeus Tapınağı']];
-  const ITC = [['Venedik', 'Büyük Kanal'], ['Cenova', 'Eski liman'], ['Manarola', 'Cinque Terre'], ['Floransa', 'Brunelleschi’nin kubbesi'], ['Pisa', 'Eğik kule'], ['Siena', 'Campo Meydanı'], ['Napoli', 'Vezüv ve körfez'], ['Positano', 'Amalfi Kıyısı'], ['Palermo', 'Arap-Norman kubbeleri'], ['Roma', 'Kolezyum'], ['Alberobello', 'Trullo evleri'], ['Matera', 'Sassi mağara evleri'], ['Verona', 'Arena'], ['Torino', 'Mole Antonelliana'], ['Milano', 'Duomo']];
+  const ITC = [['Venedik', 'Büyük Kanal'], ['Cenova', 'Eski liman'], ['Manarola', 'Cinque Terre'], ['Floransa', 'Büyük kubbe'], ['Pisa', 'Eğik kule'], ['Siena', 'Campo Meydanı'], ['Napoli', 'Vezüv'], ['Positano', 'Yeşil kubbe'], ['Palermo', 'Kırmızı kubbeler'], ['Roma', 'Kolezyum'], ['Alberobello', 'Trullo evleri'], ['Matera', 'Sassi evleri'], ['Verona', 'Arena'], ['Torino', 'Mole kulesi'], ['Milano', 'Duomo']];
   const CTY = { tr: TRC, gr: GRC, it: ITC }, LV = { tr: LTR, gr: LGR, it: LIT }, ZN = { tr: TR, gr: GR, it: IT };
   const memo = {}, of = c => memo[c] ||= geo(c), DV = { 3: 4, 6: 8, 9: 12, 12: 16 }, cities = c => CTY[c].map(([name, sub], k) => { const i = (Math.PI / 2 + k * Math.PI) / .95; return { name, sub, no: Math.round(i), x: 100 + (Math.sin(i * .95) < 0 ? 52 : -52), y: of(c).H - v(i) - (DV[k] || 0) + (DV[k] ? 12 : 24) }; });      // altında sandık olanların tabelası biraz yukarıda
   return { STEP, of, cities, live: c => LV[c], zones: c => ZN[c] };
@@ -43,14 +43,14 @@ function Land({ code, r, items }) {
     const root = el.current.closest('.mapv'), a = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { set(true); a.disconnect(); } }, { root, rootMargin: '110% 0px' }), b = new IntersectionObserver(e => el.current?.classList.toggle('live', e.at(-1).isIntersecting), { root });
     a.observe(el.current); b.observe(el.current); return () => { a.disconnect(); b.disconnect(); };
   }, []);
-  return html`<div ref=${el} class=${'land l' + r} aria-hidden="true" style=${{ top: `calc(${L.top} * var(--u))`, height: `calc(${L.h} * var(--u))`, backgroundImage: `url(data:image/webp;base64,${LANDS[code + r]})`, zIndex: r }}>${near && html`<img src=${`img/ulke/${code + r}.webp`} alt="" decoding="async" onLoad=${e => { e.target.classList.add('in'); e.target.parentNode.style.backgroundImage = 'none'; }}/>`}
+  return html`<div ref=${el} class=${'land l' + r} aria-hidden="true" style=${{ top: `calc(${L.top} * var(--u))`, height: `calc(${L.h} * var(--u))`, backgroundImage: `url(data:image/webp;base64,${LANDS[code + r]})`, zIndex: r }}>${near && html`<img src=${`img/ulke/${code + r}.webp`} alt="" decoding="async" onLoad=${e => { const d = e.target; d.classList.add('in'); setTimeout(() => { if (d.parentNode) d.parentNode.style.backgroundImage = 'none'; }, 360); }}/>`}
     ${items.map(([, k, x, y, w, mv], i) => html`<s key=${i} class=${'lv ' + mv} style=${{ left: `calc(${x} * var(--u))`, bottom: y * 100 + '%', width: `calc(${w} * var(--u))`, backgroundPosition: k * 20 + '% 0', animationDelay: -i * 2.7 + 's' }}/>`)}</div>`;
 }
 
 // Canlanan şehirler: her kademenin kendi 3B çizimi vardır (tools/3b/kademe.py). Kare 64×70 birim, şehrin ortası alttan 27 birimde.
 // Haritada gündüz çizimi, minyatürün tam üstüne oturur (altında sandık olanların tabelası daha yakındır).
 // CY: arazinin yüksekliğine göre ölçülmüş dikey düzeltme; ülke resimleri yeniden çizilirse yeniden ölçülmeli (tools/3b/hiza.py).
-const CY = { tr: [-1, 1, -1.5, 6.5, 1.5, 1, -1, -0.5, -0.5, -3.5, -1, -0.5, -5, -2, 5.5], gr: [-0.5, -0.5, -1, 1.5, -0.5, 0.5, 4, -6], it: Array(15).fill(0) };
+const CY = { tr: [-1, 1, -1.5, 6.5, 1.5, 1, -1, -0.5, -0.5, -3.5, -1, -0.5, -5, -2, 5.5], gr: [-0.5, -0.5, -1, 1.5, -0.5, 0.5, 4, -6], it: [-0.5, -0.5, -1.0, 5.5, -0.5, 0.5, -1.0, -0.5, -1.0, 3.0, -1.0, -0.5, -5.5, -1.5, 3.0] };
 const CityFx = React.memo(function CityFx({ c, i, k, at, neu }) {
   return html`<div class=${'cfx' + (neu ? ' neu' : '')} aria-hidden="true" style=${{ ...at, marginTop: `calc(${(i % 3 === 0 && i && i < 13 ? -12 : -24) + CY[c][i]} * var(--u))`, backgroundImage: `url(img/sehir/${c + i}g.webp)`, backgroundPosition: (k - 1) * 50 + '% 0' }}/>`;
 }, (a, b) => a.k === b.k && a.neu === b.neu);

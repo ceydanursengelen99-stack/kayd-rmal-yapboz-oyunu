@@ -453,3 +453,14 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Eski kayıt: 30 Yunanistan bölümü bitmiş kayıtta 80 bölüm, puan ve yıldız duruyor; kalkan şehirlerin altını bir kez geri geliyor.
 - Test sırasında bulunan ve düzeltilen: harita yüksekliği 50 bölüme göre kalmıştı, altın yol kayıyordu; ülke adı ilerleme sayısına değiyordu.
 - Denenmeyen: gerçek telefon.
+
+## V6.7: 50 bölümlü İtalya (29 Aralık 2026)
+- Görseller paketteki numara sırasıyla: `it-1`…`it-50`, gizemler `g-it-1`, `g-it-2`. Kırpılmadı, süzgeç uygulanmadı. 627 pikselden 1440 (gizemler 2048) piksele büyütüldü; büyütürken oluşan küçük renk sapması özgün renklere geri oturtuldu (her görselde ortalama renk farkı 255’te 0,5’in altında).
+- Boylar: 1–10. bölüm ortalama 20,5 parça; sonraki onluklarda 23,2 → 27,2 → 28,3 → 29,4. 3×3 yok; 6×6 ilk kez 25. bölümde ve hiç arka arkaya gelmiyor. 19 özel kurallı bölüm var.
+- Zorluk benzetimi (`sim-zorluk.js`, gerçek oyuncu verisi değildir): hamlelerinin %40’ı boşa giden oyuncu 1. bölümü %97, 50. bölümü %70 oranında ilk denemede bitiriyor.
+- Yeni testler: `tools/test-italya.js` (içerik, eski kayıt, oyun, ekran) ve grup 34.
+- Düello ve kodla oynanan oda, İtalya fotoğraflarını yalnızca bölümü bitirene gösterir; eski düello kodları aynı fotoğrafı açar.
+- Harita: 15 şehir minyatürü 8 ekran boyunda ve 5 dilde çakışmasız, taşmasız; her şehrin şenliği farklı.
+- Kesim denetimi: 156 görselin hepsi doğru bölümde, 3307 parçada kayma 0.
+- Bütün test grupları koşuldu. İlk koşuda kalanlar: Manarola'nın çevirisi eksikti ve üç şehir etiketi 320 pikselde taşıyordu (oyunda düzeltildi); koleksiyon, kesim ve 5–6. oyuncu testleri İtalya'dan ve gizemlerden önceki duruma göre yazılmıştı (testler güncellendi). Düzeltmelerden sonra hepsi geçti.
+- Denenmeyen: gerçek telefon.

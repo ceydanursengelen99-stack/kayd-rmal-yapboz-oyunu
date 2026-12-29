@@ -629,13 +629,13 @@ Toskana tepeleri|Tuscan hills|Hügel der Toskana|Colinas toscanas|Collines tosca
 Güneşli güney|Sunny south|Sonniger Süden|Sur soleado|Sud ensoleillé
 Taş ve zeytin|Stone and olives|Stein und Oliven|Piedra y olivos|Pierre et oliviers
 Alplere doğru|Towards the Alps|Zu den Alpen|Hacia los Alpes|Vers les Alpes
-Brunelleschi’nin kubbesi|Brunelleschi’s dome|Brunelleschis Kuppel|Cúpula de Brunelleschi|Coupole de Brunelleschi
+Büyük kubbe|Great dome|Große Kuppel|Gran cúpula|Grande coupole
 Eğik kule|Leaning tower|Schiefer Turm|Torre inclinada|Tour penchée
 Campo Meydanı|Piazza del Campo|Piazza del Campo|Piazza del Campo|Piazza del Campo
-Vezüv ve körfez|Vesuvius and the bay|Vesuv und Golf|El Vesubio y la bahía|Le Vésuve et la baie
-Arap-Norman kubbeleri|Arab-Norman domes|Arabisch-normannische Kuppeln|Cúpulas árabe-normandas|Coupoles arabo-normandes
+Vezüv|Vesuvius|Vesuv|Vesubio|Vésuve
+Kırmızı kubbeler|Red domes|Rote Kuppeln|Cúpulas rojas|Coupoles rouges
 Trullo evleri|Trulli houses|Trulli-Häuser|Casas trulli|Maisons trulli
-Sassi mağara evleri|Sassi cave houses|Höhlenhäuser der Sassi|Casas cueva de los Sassi|Maisons troglodytes des Sassi
+Sassi evleri|Sassi houses|Sassi-Häuser|Casas Sassi|Les Sassi
 Arena|Arena|Arena|Arena|Arènes
 Duomo|Duomo|Duomo|Duomo|Duomo
 Karnaval maskeleri asılır, gondolcular gelir.|Carnival masks go up and the gondoliers arrive.|Karnevalsmasken werden aufgehängt, die Gondolieri kommen.|Se cuelgan máscaras de carnaval y llegan los gondoleros.|On accroche des masques de carnaval, les gondoliers arrivent.
@@ -662,3 +662,5 @@ Gondolun iki yanı eşit değildir. Sol tarafı daha geniş yapılır, böylece 
 Dağ gölünde gün batımı|Sunset on a mountain lake|Sonnenuntergang am Bergsee|Atardecer en un lago de montaña|Coucher de soleil sur un lac de montagne
 Kuzey İtalya’nın büyük gölleri, buzulların oyduğu vadileri doldurur. Göller kıyıların havasını yumuşatır.|The great lakes of northern Italy fill valleys carved by glaciers. They keep the weather on their shores mild.|Die großen Seen Norditaliens füllen von Gletschern geformte Täler. Sie machen das Klima am Ufer milder.|Los grandes lagos del norte de Italia llenan valles tallados por glaciares. Suavizan el clima de sus orillas.|Les grands lacs du nord de l’Italie remplissent des vallées creusées par les glaciers. Ils adoucissent le climat de leurs rives.
 Başkenti Roma. Sınırları içinde iki küçük ülke daha vardır: Vatikan ve San Marino.|The capital is Rome. Two small countries lie within its borders: Vatican City and San Marino.|Die Hauptstadt ist Rom. Innerhalb der Grenzen liegen zwei kleine Staaten: die Vatikanstadt und San Marino.|La capital es Roma. Dentro de sus fronteras hay dos países pequeños: la Ciudad del Vaticano y San Marino.|La capitale est Rome. Deux petits pays se trouvent dans ses frontières : le Vatican et Saint-Marin.
+Mole kulesi|Mole tower|Mole-Turm|Torre Mole|Tour de la Mole
+Yeşil kubbe|Green dome|Grüne Kuppel|Cúpula verde|Coupole verte
