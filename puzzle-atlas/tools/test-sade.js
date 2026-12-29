@@ -9,14 +9,14 @@ const menu=p=>V(p,()=>{App.go('menu')}).then(()=>p.waitForSelector('#play')).the
 // Oyuncunun gidebildiği bütün ekranlardaki yazılar
 const gez=async(p,yasak)=>{const o=[],bak=async n=>{const t=await V(p,()=>document.body.innerText+[...document.querySelectorAll('[aria-label],[title]')].map(e=>e.ariaLabel||e.title).join(' ')),m=t.match(yasak);if(m)o.push(`${n}: ${t.slice(Math.max(0,m.index-20),m.index+40).replace(/\n/g,' ')}`);if(/undefined|NaN/.test(t))o.push(n+' bozuk');for(const q of IDS)if(await p.locator(q).count())o.push(n+' '+q)};
   for(const [s,a] of [['menu'],['world'],['country',{code:'tr'}],['passport'],['quests'],['profile'],['zen'],['duel'],['album'],['ranks']]){await V(p,([s,a])=>App.go(s,a),[s,a]);await p.waitForTimeout(s==='country'?900:300);await bak(s);
-    if(s==='album'||s==='ranks')for(let i=0;i<await p.locator('.chips button').count();i++){await p.locator('.chips button').nth(i).click();await p.waitForTimeout(60);await bak(s+' '+await p.locator('.chips button').nth(i).textContent())}
+    for(const q of ['.page>.seks button',...(s==='album'?['.page .chips button']:[])])for(let i=0;i<await p.locator(q).count();i++){await p.locator(q).nth(i).click();await p.waitForTimeout(60);await bak(s+' '+await p.locator(q).nth(i).textContent())}
     // kilitli her şeye dokununca çıkan ipucu da gizli bir modu söylememeli
     if(['profile','passport','album'].includes(s))for(const q of ['.opts .off','#covers .off','#visas2 button','.album .hid'])for(let i=0;i<Math.min(12,await p.locator(q).count());i++){await p.locator(q).nth(i).click();await bak(s+' ipucu')}}
   return o};
 const T={
  async yeni(mk){const p=await mk({levels:lv(3)});const m=await menu(p);ok(m==='play,daily,duel,zen','yeni oyuncunun menüsü '+m);ok(await p.textContent('#zen')==='Sonsuz','düğmenin adı Sonsuz');
   const o=await gez(p,/günlük yarış|turnuva|etkinli|maraton|serbest oyun|\blig\b/i);ok(!o.length,'10 ekranda gizli moda yol ve söz yok '+o.join(' | '));
-  await menu(p);await p.click('#zen');ok(await p.textContent('h1')==='Sonsuz','Sonsuz sayfası');await p.click('#zt-zen');await p.click('#zgo');await start(p);ok(await V(p,()=>PA_GAME.mode==='zen'||App.screen.props.mode==='zen'),'Sonsuz oynanıyor');
+  await menu(p);await p.click('#zen');ok(await p.textContent('h1')==='Zen Modu','Zen sayfası');await p.click('#zt-zen');await p.click('#zgo');await start(p);ok(await V(p,()=>PA_GAME.mode==='zen'||App.screen.props.mode==='zen'),'Sonsuz oynanıyor');
   await menu(p);await p.click('#duel');ok(await p.locator('#bot-3').count()===1,'düello açılıyor');
   const w=await mk({levels:lv(3)},[1440,900]);ok(await w.locator('#m-events,#m-tour,#m-league').count()===0&&await w.locator('#m-album').count()===1,'geniş ekranda alt kutular da sade')},
  async gorev(mk){const p=await mk({levels:lv(3)});const r=await V(p,()=>{const s=new Set,f=store.today;for(let i=0;i<120;i++){const d=new Date(2027,0,1+i,12);store.today=x=>f(x||d);for(const q of Meta.quests())s.add(q.id)}return[...s].sort().join()});ok(r==='gunluk,hizli,kombo,rekor,temiz,uc,yildiz,zen','120 günde çıkan görevler '+r);

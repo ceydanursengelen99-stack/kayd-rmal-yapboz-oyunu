@@ -308,7 +308,7 @@ function WinSheet({ simple, r, out, ch, mode, level: l, url, go, open, again }) 
   const C = COUNTRIES.find(c => c.code === l.country), next = store.level(l.country, l.no + 1), land = COUNTRIES[COUNTRIES.indexOf(C) + 1], first = land && store.level(land.code, 1);
   const share = () => open({ k: 'share', card: ch ? Chal.card(Chal.from(l, r, ch)) : scoreCard(l, r, mode) });
   return html`<div class="veil"><${Confetti}/><div class=${'sheet win' + (out.isRecord && out.prev > 0 ? ' nrec' : '')}>
-    <figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button><${Stars} n=${r.stars} big/></figure>
+    <figure><button class="zoomimg" id="zoomimg" aria-label="Görseli büyüt" onClick=${() => open({ k: 'full', level: l })}><img src=${url} alt=${l.title}/></button><span class="wav" aria-hidden="true"><${Avatar} av=${store.S.prof.av} frame=${store.S.prof.frame} s=${48}/></span><${Stars} n=${r.stars} big/></figure>
     ${out.isRecord && out.prev > 0 && html`<p class="newrec"><${I3} k="trophy" s=${30}/> ${out.overall ? 'Yeni genel rekor' : r.assisted ? 'Yeni yardımlı rekor' : 'Yeni bölüm rekoru'}</p>`}
     <p class=${'huge ' + CFG.tint(r.total)} id="total"><${Count} v=${r.total} from=${0} ms=${1300}/></p>
     ${mode === 'level' && html`<div class=${'wgoals' + (out.giz ? ' cift' : '')}>${out.giz && html`<${GizWin} p=${out.giz} open=${open}/>`}<${CityGoal} c=${l.country} gift=${out.gift} go=${go} kisa=${!!out.giz}/></div>`}
