@@ -464,3 +464,8 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Kesim denetimi: 156 görselin hepsi doğru bölümde, 3307 parçada kayma 0.
 - Bütün test grupları koşuldu. İlk koşuda kalanlar: Manarola'nın çevirisi eksikti ve üç şehir etiketi 320 pikselde taşıyordu (oyunda düzeltildi); koleksiyon, kesim ve 5–6. oyuncu testleri İtalya'dan ve gizemlerden önceki duruma göre yazılmıştı (testler güncellendi). Düzeltmelerden sonra hepsi geçti.
 - Denenmeyen: gerçek telefon.
+
+## V6.7.1: Yunanistan görsellerinin renk ve doğallığı (29 Aralık 2026)
+- Büyütme, 26 bölüm ve 2 gizem görselini koyulaştırıp sertleştirmişti (kanal ortalaması 255'te en çok 4,75 kaymış). Paketteki özgün görsellerle yeniden harmanlandı: bölüm ve gizem görsellerinde kayma en çok 0,75; yapay keskinleştirme yarıya indi.
+- Sıra, oran, 26 bölüm ve 13 + 13 gizem düzeni zaten pakete uygundu, değişmedi.
+- Yeniden koşulan: Yunanistan (içerik, eski kayıt, oyun, ekran), gizemler, kesim denetimi, 5. oyuncu. Hepsi geçti. Denenmeyen: gerçek telefon.
