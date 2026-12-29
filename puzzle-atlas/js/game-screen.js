@@ -164,7 +164,7 @@ function GameScreen(P) {
   };
   // Biten bulmaca: kenarlar kaybolur, fotoğraf bütün olarak öne çıkar, sonra sonuç gelir. Dokununca atlanır.
   const cinema = then => {
-    const v = view.current, calm = !store.S.set.anim; Meta.hold = true; later(() => { Sound.play('win'); Sound.buzz([20, 40, 30]); v.whole(true); v.el.classList.add('glow'); }, 300);
+    const v = view.current, calm = !store.S.set.anim; Meta.hold = true; later(() => { Sound.play('win'); Sound.buzz([20, 40, 30]); v.whole(true); v.el.classList.add('glow'); }, 420); later(() => v.finale(), JOIN + 20);
     const end = () => { if (R.over) return; R.over = true; v.el.classList.remove('glow'); setCine(false); Meta.hold = false; then(); store.subs.forEach(f => f()); };
     R.over = false; R.skip = end; if (calm) return later(end, 1000); later(() => { if (!R.over) setCine(true); }, 1150);
     later(end, 1150 + CFG.cineMs);

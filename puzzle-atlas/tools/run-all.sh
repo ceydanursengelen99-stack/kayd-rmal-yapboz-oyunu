@@ -17,7 +17,7 @@ case "$2" in
 10) for k in maraton4 maraton5 maraton6 maraton7; do r y-$k node tools/test-new.js $k; done;;
 9) for k in ulke lig dokun boyut; do r y-$k node tools/test-new.js $k; done;;
 16) ui b6 buttons lig gorev; ui b9 buttons profil; ui b7 buttons maraton; ui b10 buttons etap zen; ui b8 buttons turnuva etkinlik duello;;
-12) r birles node tools/test-birles.js; r tema node tools/test-tema.js; r ses node tools/test-audio.js; r tahta node tools/test-tahta.js;;
+12) for k in yuzey tut mek kombo; do r tas-$k node tools/test-tas.js $k; done; wait; r birles node tools/test-birles.js; r tema node tools/test-tema.js; r ses node tools/test-audio.js; r tahta node tools/test-tahta.js;;
 13) for k in puan saat foto ulke duello hiz; do r q-$k node tools/test-kalite.js $k; done;;
 14) for k in cozum1 cozum2 cozum3 cozum4; do r q-$k node tools/test-kalite.js $k; done;;
 15) for k in yol en1 en2 sigma; do r q-$k node tools/test-kalite.js $k; done;;

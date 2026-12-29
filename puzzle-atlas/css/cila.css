@@ -1,9 +1,9 @@
 /* Yayın öncesi cila: 2,5 boyutlu sade derinlik, bölüm sonu gösterimi, kombo efektleri */
 .board,.game .board{border-radius:8px}
-.board.ck1,.board.ck2,.board.ck3,.board.ck4,.board.ck5,.board.ck6{box-shadow:0 0 0 2.5px color-mix(in srgb,var(--k) 78%,#fff),0 12px 26px #0b114566!important}
-.fx{overflow:visible}.wave{transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#0000 72%,#5b8cff8c 84%,#a06bff99 92%,#0000);animation:wave .8s cubic-bezier(.2,.7,.4,1) forwards}@keyframes wave{from{transform:translate(-50%,-50%) scale(.2);opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.board.ck1,.board.ck2,.board.ck3,.board.ck4,.board.ck5,.board.ck6{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 58%,#dbe6ff),0 12px 26px #0b114566!important}
+.fx{overflow:visible}.wave{transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#0000 72%,var(--w1,#5b8cff8c) 84%,var(--w2,#a06bff99) 92%,#0000);animation:wave .8s cubic-bezier(.2,.7,.4,1) forwards}@keyframes wave{from{transform:translate(-50%,-50%) scale(.2);opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .halo{transform:translate(-50%,-50%);border-radius:10px;box-shadow:0 0 0 3px #ffd766,0 0 26px 6px #ffc62e99;animation:halo 1.1s ease-out forwards}@keyframes halo{0%{opacity:0}25%{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(1.03)}}
-.fx .spark.ck2{background:#ffc62e;box-shadow:0 0 5px #ffb300}.fx .spark.ck3{background:#8fa4ff;box-shadow:0 0 6px #7a3df2}.fx .spark.ck4,.fx .spark.ck6{border-radius:2px;box-shadow:none}
+.fx .spark.ck2{background:#ffc62e;box-shadow:0 0 5px #ffb300}.fx .spark.ck3{background:#7df6ff;box-shadow:0 0 6px #1f8bff}.fx .spark.ck4,.fx .spark.ck6{border-radius:2px;box-shadow:none}
 .fx .combo.big b{filter:drop-shadow(0 1.5px 0 #14215d) drop-shadow(0 0 1.5px #14215d) drop-shadow(0 3px 5px #0007)}
 /* Biten fotoğraf: düz ve bozulmadan durur; derinlik ışık, gölge ve ince kenardan gelir */
 .cine.kart{align-content:center;gap:clamp(14px,3.2vh,28px);background:#14215d}.cine.kart::before,.cine.kart::after{display:none}.cine.kart>i{filter:blur(34px) brightness(.62) saturate(.9)}
@@ -69,9 +69,24 @@
 @media(max-height:479px) and (orientation:landscape){.sheet:has(>.gzbig){width:min(680px,calc(100vw - 24px));max-width:none;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}.sheet:has(>.gzbig)>.gzbig{grid-column:1;grid-row:1/3;width:min(300px,calc(100vh - 80px))}.sheet:has(>.gzbig)>h2{grid-column:2;grid-row:1;padding-right:48px;align-self:end}.sheet:has(>.gzbig)>.fact{grid-column:2;grid-row:2;align-self:start}}
 @media(max-height:479px) and (orientation:landscape){.cityf .cfb:has(.cfest){grid-template-rows:1fr auto auto 1fr}.cityf .cfb:has(.cfest)>.cpic{grid-row:1/5}.cityf .cfest{margin:0}}
 /* Birleşme: grubun dış çizgisi, üstünden geçen ışık, temas kıvılcımları. Yalnızca transform ve opacity canlanır. */
-.jline svg{display:block;overflow:visible}.jline path{fill:none;stroke:var(--jl,#ffe27a);stroke-width:9;stroke-linecap:round;opacity:.45}.jline path+path{stroke:#fff;stroke-width:3;opacity:1}
+.jline svg{display:block;overflow:visible}.jline path{fill:none;stroke:var(--jl,#4fe9f5);stroke-width:9;stroke-linecap:round;opacity:.45}.jline path+path{stroke:#fff;stroke-width:3;opacity:1}
 .jline{animation:jline .58s ease-out both}@keyframes jline{0%{opacity:0}14%{opacity:1}40%{opacity:.85}100%{opacity:0}}.jline.soft{animation-duration:.62s;--jl:#fff}.jline.soft path+path{opacity:.6;stroke-width:2}
-.jline.ck2,.jchip.ck2{--jl:#ffc62e}.jline.ck3,.jchip.ck3{--jl:#7f95ff}.jline.ck4,.jchip.ck4{--jl:#ff6b98}.jline.ck5,.jchip.ck5{--jl:#ffb020}.jline.ck6,.jchip.ck6{--jl:#19d3ea}
+.jline.ck2,.jchip.ck2{--jl:#ffc62e}.jline.ck3,.jchip.ck3{--jl:#2f9bff}.jline.ck4,.jchip.ck4{--jl:#c05bff}.jline.ck5,.jchip.ck5{--jl:#ffb020}.jline.ck6,.jchip.ck6{--jl:#19d3ea}
 .jshine{overflow:hidden}.jshine b{position:absolute;top:-20%;bottom:-20%;left:0;width:55%;min-width:60px;background:linear-gradient(90deg,#fff0,#ffffff8c 45%,#ffffffb8 50%,#ffffff8c 55%,#fff0);animation:jshine .56s .06s cubic-bezier(.4,0,.5,1) both}.jshine.soft b{opacity:.55}@keyframes jshine{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
-.jchip{width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--jl,#ffe27a);animation:jchip .48s cubic-bezier(.15,.75,.4,1) both}@keyframes jchip{from{transform:scale(1.2)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}}
+.jchip{width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--jl,#4fe9f5);animation:jchip .48s cubic-bezier(.15,.75,.4,1) both}@keyframes jchip{from{transform:scale(1.2)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.jline,.jshine,.jchip{display:none}}
+
+/* Manyetik taş: tutulan taşın gölgesi, kombo renkleri, bitiş dalgası. Işıklar bir kez yanıp söner, hiçbiri kalıcı değildir. */
+.tile s{transition:box-shadow .14s ease-out}
+.fx .seam{background:#fff;box-shadow:0 0 14px 5px color-mix(in srgb,var(--k2,#a8fbff) 80%,#0000)}
+.ck3{--k:#1f8bff;--k2:#7df6ff}.wave.ck3{--w1:#1f8bff8c;--w2:#7df6ffb3}.wave.ck4{--w1:#9b5bff8c;--w2:#ff6fb0b3}.wave.ck5{--w1:#ffb3008c;--w2:#ffe79ab3}.wave.ck6{--w1:#00c2ff80;--w2:#ffd325b3}
+.fx .spark.cry{width:9px;height:19px;margin:-9px -4px;border-radius:0;box-shadow:none;background:linear-gradient(115deg,#fff 0 34%,#7df6ff 35% 62%,#1f8bff);clip-path:polygon(50% 0,100% 34%,62% 100%,0 60%)}
+.jline.ck3 path+path{stroke:#d9fdff;stroke-width:4}.jline.ck3 path{stroke-width:12}
+.pts.pk2{font-size:31px}.pts.pk3{font-size:33px}.pts.pk4{font-size:35px}.pts.pk5{font-size:37px}.pts.pk6{font-size:40px}.pts.pk2,.pts.pk5{color:#ffe27a}.pts.pk3{color:#c9fbff}.pts.pk4{color:#ffc3e0}.pts.pk6{color:#fff0a0}
+.wcell{background:radial-gradient(circle,#ffffffb8,#a8fbff66);opacity:0;animation:wcell .42s ease-out both}@keyframes wcell{0%{opacity:0}35%{opacity:.62}100%{opacity:0}}
+.rimfx{inset:-5px;border-radius:12px;padding:5px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:rimo var(--t,1.1s) ease-out both}
+.rimfx::before{content:"";position:absolute;left:-25%;top:-25%;width:150%;height:150%;background:conic-gradient(#00e5f5,#fff,#1744f5,#00e5f5,#fff,#1744f5,#00e5f5);animation:rimr var(--t,1.1s) ease-out both}@keyframes rimr{to{transform:rotate(300deg)}}@keyframes rimo{0%{opacity:0}16%,60%{opacity:1}100%{opacity:0}}
+.rimfx.rk5::before{background:conic-gradient(#ffd325,#ff7845,#ff477e,#9b5bff,#00e5f5,#49c83d,#ffd325)}.rimfx.rk6::before{background:conic-gradient(#ffd325,#fff,#ff477e,#ffd325,#00e5f5,#fff,#9b5bff,#ffd325)}
+.legend{animation:rimo 1.9s ease-out both}.legend b{position:absolute;inset:-20%;background:repeating-conic-gradient(#ffd32580 0 7deg,#0000 7deg 15deg,#00e5f566 15deg 21deg,#0000 21deg 30deg);-webkit-mask:radial-gradient(closest-side,#000 62%,#0000);mask:radial-gradient(closest-side,#000 62%,#0000);animation:rimr2 1.9s linear both}@keyframes rimr2{to{transform:rotate(38deg)}}
+.lstar{width:15px;height:15px;margin:-7px;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 97%,50% 75%,20% 97%,30% 60%,0 38%,38% 36%);animation:lstar 1.1s ease-out both}@keyframes lstar{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:translateY(var(--y)) rotate(160deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.wcell,.rimfx,.legend,.lstar{display:none}.tile s{transition:none}}

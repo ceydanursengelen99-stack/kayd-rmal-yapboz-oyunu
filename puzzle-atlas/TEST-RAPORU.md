@@ -480,7 +480,17 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 
 ## V6.8: Birleşme hareketi (29 Aralık 2026)
 - Bırakılan parça ile komşusu bir an ayrılıp mıknatıs gibi çekilir, yaklaşık 0,14 sn'de çarpışır. O anda ses, titreşim, ek yeri ışığı ve kıvılcım başlar; grup yaylanır, dış çizgisi parlar, üstünden ışık geçer, çevredeki parçalar hafifçe itilir. Zen modunda hepsi daha yumuşaktır.
-- Bulunan eski hata: tarayıcı, bağı değişen parçayı yeniden çizerken 0,3 saniyeye kadar boş bırakabiliyordu. Parçaların altına son yerleşimin kopyası kondu. Aynı ölçümde boş parça görülen kare payı %19'dan %0'a indi (yazılımla çizen Chromium'da, 12 hamlelik denemeler).
+- Bulunan eski hata: bırakılan parça 0,3 saniyeye kadar boş görünebiliyordu. İlk çözüm parçaların altına kopya koymaktı; gerçek neden V6.9'da bulundu (aşağıda) ve kopya kaldırıldı.
 - Akıcılık: 390×844 ekranda en uzun kare 17 ms.
 - Yeni test: `tools/test-birles.js` (grup 12). Animasyon kapalı, hareketi azalt ve efekt kapalı ayarlarında süs çıkmaz, parçalar yalnızca yerine oturur.
 - Bütün test grupları yeniden koşuldu (161 komut ve kesim denetimi), hepsi geçti. Denenmeyen: gerçek telefon; sesin ve titreşimin hissi.
+
+## V6.9: Manyetik taşlar (29 Aralık 2026)
+- Taş yüzeyi: sırlı üst ışık, ince yan pah, alt kalınlık, yumuşak gölge, tahta boyuna göre 5-12 px köşe. Fotoğraf taşın tamamını kaplar. Bağlı kenarda çizgi, köşe ve gölge çizilmez.
+- Dokununca taş ya da grup %4 büyüyüp yükselir. Sığan bir yere yaklaşınca hafifçe çekilir; çekim her yuvada aynıdır, doğru yeri ele vermez.
+- Kombo efektleri altı kademedir. Puan, kombo ve zorluk kuralları (`js/engine.js`) değişmedi.
+- Son parçada ışık son birleşim yerinden bütün taşlara yayılır.
+- Boş parça hatasının nedeni: bırakılan parçanın `set` sınıfı, ayar düğmesinin `.set>i` biçimini de alıyordu. Sınıfın adı değişti. İki tarayıcı kipinde 11-12 hamlelik ölçümde boş kare %0.
+- Yeni test: `tools/test-tas.js` yuzey, tut, mek, kombo (grup 12).
+- Tam koşu: 165 komut ve kesim denetimi. 163'ü ilk seferde geçti. Harita kaydırma hızı makine yükünde kaldı, tek başına 3 kez geçti. Oyuncu 6, harita kapanırken nadir görülen eski bir çökmeyi buldu; düzeltildi (`js/yol.js` pan) ve yeniden geçti.
+- Denenmeyen: gerçek telefon, titreşimin ve sesin hissi.

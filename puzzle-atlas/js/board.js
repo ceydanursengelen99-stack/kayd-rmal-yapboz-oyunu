@@ -1,3 +1,4 @@
+const LIFT = .04;     // tutulan taş bu oranda büyür
 const JOIN = 130;      // bırakılan parçanın yerine varıp çarptığı an (ms); ses, titreşim ve ışık bu anda başlar
 // Tahtanın görünümü ve dokunma/fare girişi. Kurallar engine.js'te; burası yalnızca çizer ve niyeti bildirir.
 class BoardView {
@@ -11,7 +12,7 @@ class BoardView {
   destroy() { this.ro.disconnect(); for (const k in this.on) this.el.removeEventListener(k, this.on[k]); this.el.replaceChildren(); }
   setup(n, url, cells) {
     this.n = n; this.url = url; this.sel = null; this.drag = null; this.cells = cells.slice();
-    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; f.append(document.createElement('canvas')); d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx); this.el.prepend(this.bed = Object.assign(document.createElement('canvas'), { className: 'bed' })); this.lay(false);
+    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; f.append(document.createElement('canvas')); d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx);
     this.fx.replaceChildren(); this.im = null; this.layout();
     const im = new Image(); im.src = url; (im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; })).then(() => { if (this.url === url && im.naturalWidth) { this.im = im; this.paint(); } });
   }
@@ -29,35 +30,25 @@ class BoardView {
     const b = this.el.parentElement, w = Math.min(b.clientWidth, b.clientHeight); if (w < 60) return;
     const dp = Math.min(3, devicePixelRatio || 1), c = Math.floor(w / this.n * dp) / dp, s = c * this.n, fresh = c !== this.cell || dp !== this.dpr; if (c !== this.cell) this.cancel(); this.cell = c; this.dpr = dp;
     this.el.style.width = this.el.style.height = s + 'px';
-    this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; }); if (fresh) this.paint(); this.lay(false);
+    this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; }); if (fresh) this.paint();
     this.el.classList.add('still'); this.draw(); this.el.offsetWidth; this.el.classList.remove('still'); if (this.tipped) this.show(this.tipped);
   }
-  // Yatak: parçaların altında duran, son yerleşimin kopyası. Tarayıcı bağı değişen parçayı yeniden çizerken onu bir an boş bırakabilir;
-  // o anda alttaki kopya görünür. Parça taşınırken gizlidir, çünkü boşalan yer boş görünmelidir.
-  lay(on) {
-    clearTimeout(this.bedT); const { bed, n, cell: c, dpr: d } = this; if (!bed) return; if (!on || !this.im || !c || this.solvedLook || this.drag?.live) { bed.style.visibility = 'hidden'; return; }
-    const W = Math.round(c * n * d); if (bed.width !== W) { bed.width = bed.height = W; bed.style.width = bed.style.height = c * n + 'px'; } const x = bed.getContext('2d'); if (!x) return; x.clearRect(0, 0, W, W);
-    const mem = this.el.classList.contains('mem');
-    this.cells.forEach((v, p) => { const t = this.tiles[v], E = t.edge; if (!E || t.matches('.miss,.locked') || mem && !t.matches('.lk')) return; const [a, b] = this.xy(p), [u, r, o, l] = E.side;
-      x.save(); x.scale(d, d); x.beginPath(); const box = [a + l, b + u, c - l - r, c - u - o]; x.roundRect ? x.roundRect(...box, E.cor) : x.rect(...box); x.clip(); x.translate(a + c / 2, b + c / 2); x.rotate(((t.turn || 0) % 4) * Math.PI / 2); x.drawImage(t.firstChild.firstChild, -c / 2 - 1 / d, -c / 2 - 1 / d, c + 2 / d, c + 2 / d); x.restore(); });
-    bed.style.visibility = 'visible';
-  }
   xy(p) { return [p % this.n * this.cell, (p / this.n | 0) * this.cell]; }
-  update(cells) { this.cells = cells.slice(); this.draw(); this.lay(false); if (this.dropped) this.lay(true); else this.bedT = setTimeout(() => this.lay(true), this.el.classList.contains('deal') ? 900 : 220); this.dropped = false; }
+  update(cells) { this.cells = cells.slice(); this.draw(); }
   // Bağlı kenarda boşluk, köşe yuvarlaması, parlama ve gölge yoktur: birleşen parçalar tek yüzey olur.
-  // i = fotoğraf, s = taşın yere düşen gölgesi (satın alınan görünümlerde ince renkli kenar), q = ince ışık ve gölge çizgisi.
+  // i = fotoğraf, s = taşın yere düşen gölgesi (satın alınan görünümlerde ince renkli kenar), q = kabartma: sırlı üst ışık, yan pah, alt kalınlık.
+  // Kabartmanın her çizgisi tek bir kenara aittir; bağlı kenarınki hiç çizilmez.
   draw() {
-    const { n, cells, cell: C } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = Math.max(1, C * .012), R = Math.max(3, C * .05), H = Math.max(1.5, Math.min(3, C * .024)), W = this.el.dataset.skin === 'kum' ? 0 : H + 1;
+    const { n, cells, cell: C } = this, L = this.solvedLook ? null : Engine.links(cells, n, this.G?.off), g = Math.max(.9, C * .0105), R = Math.max(5, Math.min(12, C * .082)), H = Math.max(1.6, Math.min(2.8, C * .024)), W = this.el.dataset.skin === 'kum' ? 0 : H + 1;
     cells.forEach((v, p) => {
       const d = this.tiles[v], [x, y] = this.xy(p), c = v % n;
       const r = !L || L.has(v * 2) && c < n - 1, l = !L || c > 0 && L.has((v - 1) * 2), b = !L || L.has(v * 2 + 1), u = !L || v >= n && L.has((v - n) * 2 + 1);
       d.style.transform = `translate3d(${x}px,${y}px,0)`;
-      const q = (a, b) => a || b ? '0px' : R + 'px', k = o => o ? '-.6px' : g + 'px', z = o => o ? '0px' : g + 'px', w = o => o ? '0px' : '-26px';
-      d.edge = { side: [u, r, b, l].map((o, j) => o ? 0 : j === 2 ? g + W : g), cor: [u || l, u || r, b || r, b || l].map(o => o ? 0 : R) };
+      const q = (a, b) => a || b ? '0px' : R + 'px', k = o => o ? '-.6px' : g + 'px', z = o => o ? '0px' : g + 'px', w = o => o ? '0px' : '-30px';
       const [f, wall, rim] = d.children, cor = `${q(u, l)} ${q(u, r)} ${q(b, r)} ${q(b, l)}`, t = !L ? 0 : this.G?.rot?.[v] || 0, cut = [k(u), k(r), b ? '-.6px' : g + W + 'px', k(l)], side = [z(u), z(r), b ? '0px' : g + W + 'px', z(l)];
       f.style.clipPath = `inset(${[0, 1, 2, 3].map(j => cut[(j + t) % 4]).join(' ')} round ${cor})`;      // çevrilmiş parçada alt kenar yine altta kalır
       wall.style.cssText = u && r && b && l ? 'display:none' : `inset:${z(u)} ${z(r)} ${z(b)} ${z(l)};border-radius:${cor};clip-path:inset(${w(u)} ${w(r)} ${w(b)} ${w(l)})`;      // gölge yalnızca açık kenarlardan taşar
-      rim.style.cssText = u && r && b && l ? 'display:none' : `inset:${side.join(' ')};border-radius:${cor};box-shadow:${[[u, 'inset 0 1px 0 #ffffff8c'], [l, 'inset 1px 0 0 #ffffff40'], [r, 'inset -1px 0 0 #0b145833'], [b, `inset 0 ${-H}px 0 #0b14584f`]].filter(x => !x[0]).map(x => x[1]).join(',')}`;
+      rim.style.cssText = u && r && b && l ? 'display:none' : `inset:${side.join(' ')};border-radius:${cor};box-shadow:${[[u, 'inset 0 1.2px 0 #ffffffb8,inset 0 5px 4px -3px #ffffff70'], [l, 'inset 1px 0 0 #ffffff66,inset 4px 0 4px -3px #ffffff30'], [r, 'inset -1px 0 0 #14080038,inset -4px 0 4px -3px #1408002e'], [b, `inset 0 ${-H}px 0 #1408004d,inset 0 ${-H - .8}px 0 #ffffff3d,inset 0 ${-H - 6}px 6px -5px #14080040`]].filter(x => !x[0]).map(x => x[1]).join(',')}`;
       d.classList.toggle('lk', r || l || b || u); this.deco(d, v);
     });
   }
@@ -71,7 +62,7 @@ class BoardView {
     else if (d.badge) { d.badge.remove(); d.badge = null; }
   }
   whole(on) {
-    this.solvedLook = on; this.draw(); this.lay(false); this.full?.remove(); this.full = null;
+    this.solvedLook = on; this.draw(); this.full?.remove(); this.full = null;
     // Biten görsel: parçaların üstüne tek parça resim gelir, ek yeri kalmaz
     if (on && this.url) { const im = this.full = new Image(); im.className = 'fullpic'; im.alt = ''; im.src = this.url; this.el.append(im); }
   }
@@ -89,24 +80,37 @@ class BoardView {
     try { this.el.setPointerCapture(e.pointerId); } catch {}
     this.drag = { id: e.pointerId, t: performance.now(), p, grp, x: e.clientX, y: e.clientY, dx: 0, dy: 0, live: false, off: '0,0',
       lim: [-Math.min(...cs), n - 1 - Math.max(...cs), -Math.min(...rs), n - 1 - Math.max(...rs)].map(k => k * this.cell) };
-    Sound.play('pick');
+    this.mark('up', grp); grp.forEach(q => this.tiles[this.cells[q]].classList.remove('oturan')); this.drag.k = FXON() ? 0 : 1; this.float(); Sound.play('pick');
+  }
+  // Tutulan taş (ya da grup) ortak merkezinden büyüyüp yükselir ve parmağı aynı karede izler.
+  // Sığacağı bir yere yaklaşınca oraya hafifçe çekilir; başladığı yer çekmez. Çekim her yuvada aynıdır, doğru yeri ele vermez.
+  float() {
+    const D = this.drag; if (!D) return; const c = this.cell, m = D.mid ||= D.grp.reduce((a, q) => { const [x, y] = this.xy(q); return [a[0] + (x + c / 2) / D.grp.length, a[1] + (y + c / 2) / D.grp.length]; }, [0, 0]);
+    D.k = Math.min(1, Math.max(D.k, (performance.now() - D.t) / 110)); const e = 1 - (1 - D.k) ** 3, s = 1 + LIFT * e, [dx, dy] = this.pull(D);
+    for (const p of D.grp) { const [x, y] = this.xy(p); this.tiles[this.cells[p]].style.transform = `translate3d(${x + dx + (s - 1) * (x + c / 2 - m[0])}px,${y + dy - 6 * e + (s - 1) * (y + c / 2 - m[1])}px,0) scale(${s})`; }
+    if (D.k < 1) D.raf ||= requestAnimationFrame(() => this.tick(D));
+  }
+  pull(D) {
+    const c = this.cell, X = Math.round(D.dx / c), Y = Math.round(D.dy / c), a = D.dx - X * c, b = D.dy - Y * c, u = Math.hypot(a, b) / c / .26; if (!X && !Y || !D.fit || u >= 1) return [D.dx, D.dy];
+    const f = 1 - .5 * (1 - u * u) ** 2; return [X * c + a * f, Y * c + b * f];
   }
   moveTo(e) {
     const D = this.drag; if (!D || e.pointerId !== D.id) return;
     const mx = e.clientX - D.x, my = e.clientY - D.y;
-    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.lay(false); this.select(null); this.mark('hint'); this.mark('up', D.grp); this.tiles.forEach(d => d.classList.remove('set')); this.el.classList.add('dragging'); }
+    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.select(null); this.mark('hint'); this.tiles.forEach(d => d.classList.remove('oturan')); this.el.classList.add('dragging'); }
     const [a, b, c, d] = D.lim; D.dx = Math.max(a, Math.min(b, mx)); D.dy = Math.max(c, Math.min(d, my));  // tahtadan çıkamaz
-    D.raf ||= requestAnimationFrame(() => {
-      D.raf = 0; if (this.drag !== D) return;
-      for (const p of D.grp) { const [x, y] = this.xy(p); this.tiles[this.cells[p]].style.transform = `translate3d(${x + D.dx}px,${y + D.dy - 4}px,0)`; }
-      const dr = Math.round(D.dy / this.cell), dc = Math.round(D.dx / this.cell), off = dr + ',' + dc;
-      if (off !== D.off) { D.off = off; const P = new Set(D.grp); this.markIds('brk', dr || dc ? Engine.breaks(this.cells, this.n, D.grp, dr, dc, this.G?.off) : null); 
-        // Kaydırma hissi: taşınan parça nereye gelirse ötekiler o anda yer açar
-        const nx = dr || dc ? Engine.shift(this.cells, this.n, D.grp, dr, dc) : this.cells, held = nx && this.G?.locks?.some(l => this.cells.indexOf(l.v) !== nx.indexOf(l.v));
-        this.cells.forEach((v, p) => { if (P.has(p)) return; const [x, y] = this.xy(nx && !held ? nx.indexOf(v) : p); this.tiles[v].style.transform = `translate3d(${x}px,${y}px,0)`; }); Sound.play('drag'); }
-    });
+    D.raf ||= requestAnimationFrame(() => this.tick(D));
   }
-  end() { const D = this.drag; this.drag = null; this.dropped = !!D?.live; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 300); }   // yerine otururken de üstte kalır
+  tick(D) {
+    D.raf = 0; if (this.drag !== D) return;
+    const dr = Math.round(D.dy / this.cell), dc = Math.round(D.dx / this.cell), off = dr + ',' + dc;
+    if (off !== D.off) { D.off = off; const P = new Set(D.grp); this.markIds('brk', dr || dc ? Engine.breaks(this.cells, this.n, D.grp, dr, dc, this.G?.off) : null);
+      // Kaydırma hissi: taşınan parça nereye gelirse ötekiler o anda yer açar
+      const nx = dr || dc ? Engine.shift(this.cells, this.n, D.grp, dr, dc) : this.cells, held = nx && this.G?.locks?.some(l => this.cells.indexOf(l.v) !== nx.indexOf(l.v)); D.fit = nx && !held;
+      this.cells.forEach((v, p) => { if (P.has(p)) return; const [x, y] = this.xy(D.fit ? nx.indexOf(v) : p); this.tiles[v].style.transform = `translate3d(${x}px,${y}px,0)`; }); Sound.play('drag'); }
+    this.float();
+  }
+  end() { const D = this.drag; this.drag = null; if (D) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('oturan')); setTimeout(() => T.forEach(d => d.classList.remove('oturan')), 300); }   // yerine otururken de üstte kalır
     if (D?.raf) cancelAnimationFrame(D.raf); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
   cancel() { if (this.drag) { this.end(); this.draw(); } }
   up(e) {
@@ -116,7 +120,7 @@ class BoardView {
       // Kısa ve hızlı kaydırış parçayı o yöne bir kare iter
       if (!dr && !dc && performance.now() - D.t < 260 && Math.max(Math.abs(D.dx), Math.abs(D.dy)) > this.cell * .22) Math.abs(D.dx) > Math.abs(D.dy) ? dc = Math.sign(D.dx) : dr = Math.sign(D.dy);
       if (!dr && !dc || !this.onMove(D.p, dr, dc)) { this.draw(); Sound.play('drop'); } return; }
-    const a = this.sel, b = D.p, n = this.n;
+    this.draw(); const a = this.sel, b = D.p, n = this.n;      // yalnızca dokunuldu: taş yerine iner
     if (a === null && this.G?.rot && D.grp.length === 1 && this.onTurn?.(b)) return;
     if (a === null) return this.select(b);
     if (this.group(a).includes(b)) return this.select(null);
@@ -167,7 +171,8 @@ class BoardView {
     if (!FXON()) return; const { n, cells, cell: c } = this, all = this.joined(res), inside = new Set(all.flatMap(g => g.ps));
     for (const { ps } of all) {
       const N = ps.length, m = ps.reduce((a, q) => { const [x, y] = this.xy(q); return [a[0] + x + c / 2, a[1] + y + c / 2]; }, [0, 0]).map(k => k / N), s = Math.max(.014, .085 / Math.sqrt(N)) * (res.soft ? .5 : 1);
-      if (N < n * n) ps.forEach(q => { const d = this.tiles[cells[q]]; d.style.transformOrigin = m.map(x => x + 'px').join(' '); d.style.zIndex = 3; this.play(d, [{ scale: 1, easing: 'ease-out' }, { scale: 1 + s, offset: .26, easing: 'ease-in-out' }, { scale: 1 - s * .3, offset: .58, easing: 'ease-in-out' }, { scale: 1 + s * .08, offset: .8 }, { scale: 1 }], { duration: 400 }); clearTimeout(d.zt); d.zt = setTimeout(() => { d.style.zIndex = ''; }, 410); });
+      if (N < n * n) ps.forEach(q => { const d = this.tiles[cells[q]]; d.style.zIndex = 3; const at = z => ({ scale: 1 + z, translate: `${-z * (m[0] - c / 2)}px ${-z * (m[1] - c / 2)}px` });
+        this.play(d, [{ ...at(0), easing: 'ease-out' }, { ...at(s), offset: .26, easing: 'ease-in-out' }, { ...at(-s * .3), offset: .58, easing: 'ease-in-out' }, { ...at(s * .08), offset: .8 }, at(0)], { duration: 400 }); clearTimeout(d.zt); d.zt = setTimeout(() => { d.style.zIndex = ''; }, 410); });
       this.trace(ps, k, res.soft);
       if (!res.soft) cells.forEach((v, p) => { if (inside.has(p) || this.G?.locks?.some(l => l.v === v)) return; const near = Math.min(...ps.map(q => Math.hypot(q % n - p % n, (q / n | 0) - (p / n | 0)))); if (near > 1.5) return;
         const [x, y] = this.xy(p), a = x + c / 2 - m[0], b = y + c / 2 - m[1], w = Math.min(3.5, c * .035) / near / (Math.hypot(a, b) || 1); this.play(this.tiles[v], [{ translate: '0px 0px', easing: 'ease-out' }, { translate: `${a * w}px ${b * w}px`, offset: .3, easing: 'ease-in-out' }, { translate: '0px 0px' }], { duration: 300 }); });
@@ -177,7 +182,9 @@ class BoardView {
   trace(ps, k, soft) {
     const { n, cell: c } = this, P = new Set(ps), X = ps.map(q => q % n), Y = ps.map(q => q / n | 0), x0 = Math.min(...X), y0 = Math.min(...Y), W = (Math.max(...X) - x0 + 1) * c, H = (Math.max(...Y) - y0 + 1) * c; let box = '', line = '';
     ps.forEach((q, i) => { const x = (X[i] - x0) * c, y = (Y[i] - y0) * c, f = X[i]; box += `M${x} ${y}h${c}v${c}h${-c}z`;
-      if (!P.has(q - n)) line += `M${x} ${y}h${c}`; if (!P.has(q + n)) line += `M${x} ${y + c}h${c}`; if (!f || !P.has(q - 1)) line += `M${x} ${y}v${c}`; if (f === n - 1 || !P.has(q + 1)) line += `M${x + c} ${y}v${c}`; });
+      const u = P.has(q - n), d = P.has(q + n), l = f && P.has(q - 1), r = f < n - 1 && P.has(q + 1), R = Math.max(5, Math.min(12, c * .082)), e = (a, b) => a || b ? 0 : R, A = e(u, l), B = e(u, r), C = e(d, r), D = e(d, l);
+      if (!u) line += `M${x + A} ${y}H${x + c - B}`; if (!d) line += `M${x + D} ${y + c}H${x + c - C}`; if (!l) line += `M${x} ${y + A}V${y + c - D}`; if (!r) line += `M${x + c} ${y + B}V${y + c - C}`;
+      if (A) line += `M${x} ${y + R}a${R} ${R} 0 0 1 ${R} ${-R}`; if (B) line += `M${x + c - R} ${y}a${R} ${R} 0 0 1 ${R} ${R}`; if (C) line += `M${x + c} ${y + c - R}a${R} ${R} 0 0 1 ${-R} ${R}`; if (D) line += `M${x + R} ${y + c}a${R} ${R} 0 0 1 ${-R} ${-R}`; });
     const o = this.spawn('jline ck' + k + (soft ? ' soft' : ''), x0 * c, y0 * c, '', 620); o.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><path d="${line}"/><path d="${line}"/></svg>`;
     const s = this.spawn('jshine' + (soft ? ' soft' : ''), x0 * c, y0 * c, '', 760); s.style.cssText += `;width:${W}px;height:${H}px;clip-path:path("${box}")`; s.append(document.createElement('b'));
   }
@@ -189,17 +196,17 @@ class BoardView {
   spawn(cls, x, y, text, ms = 900) { const d = document.createElement('div'); d.className = cls; d.style.left = x + 'px'; d.style.top = y + 'px'; if (text) d.textContent = T(text); this.fx.append(d); setTimeout(() => d.remove(), ms); return d; }
   celebrate(res) {
     const { n, cell: c } = this, pos = []; this.cells.forEach((v, p) => pos[v] = p);
-    let sx = 0, sy = 0; const lit = new Set();
+    let sx = 0, sy = 0; const lit = new Set(), T0 = !res.calm && res.fresh.length ? CFG.tier(res.combo).k : 1;
     for (const k of res.made) {
       const [a, b] = Engine.ends(k, n), [x, y] = this.xy(pos[a]), v = k & 1, cx = v ? x + c / 2 : x + c, cy = v ? y + c : y + c / 2;
-      const s = this.spawn('seam' + (v ? ' h' : ''), cx, cy, '', 700); s.style.setProperty('--c', c + 'px'); sx += cx; sy += cy; lit.add(a); lit.add(b);
+      const s = this.spawn('seam ck' + T0 + (v ? ' h' : ''), cx, cy, '', 700); s.style.setProperty('--c', c + 'px'); sx += cx; sy += cy; lit.add(a); lit.add(b);
     }
-    this.pulse([...lit]); const T0 = !res.calm && res.fresh.length ? CFG.tier(res.combo).k : 1; this.snap(res, T0);
+    this.pulse([...lit]); this.last = [sx / res.made.length, sy / res.made.length]; this.snap(res, T0);
     if (!res.soft && FXON()) res.made.slice(0, 4).forEach(k => { const [a, b] = Engine.ends(k, n).map(v => this.xy(pos[v])); this.chips((a[0] + b[0] + c) / 2, (a[1] + b[1] + c) / 2, k & 1, c, T0, store.S.set.fx > 1 ? 5 : 3); });
     if (res.calm || !res.fresh.length) return;
     const m = res.made.length, S = c * n, x = Math.max(60, Math.min(S - 60, sx / m)), y = Math.max(40, Math.min(S - 20, sy / m));
     const Q = CFG.tier(res.combo), up = tierUp(res.combo), fx = FXON() ? store.S.set.fx : 0, gap = this.el.getBoundingClientRect().top - (document.querySelector('.hwrap')?.getBoundingClientRect().bottom ?? 0), side = gap > 44 ? -26 : y < 90 ? S - 24 : 24;
-    if (res.points) this.spawn('pts' + (res.points >= 1000 ? ' hi' : ''), x, y, '+' + num(res.points), 950);
+    if (res.points) this.spawn('pts pk' + Q.k + (res.points >= 1000 ? ' hi' : ''), x, y, '+' + num(res.points), 1050);
     // Yer varsa tahtanın üstündeki boşlukta, yoksa kenarda durur; fotoğrafı kapatmaz. Büyük olanı yalnızca yeni kademede çıkar.
     this.fx.querySelectorAll('.combo').forEach(e => e.remove());
     if (up) this.spawn('combo big ck' + Q.k, S / 2, side, '', 1500).innerHTML = `<b>${T(Q.t)}</b><i>×${res.combo}</i>`; else this.spawn('combo ck' + Q.k, S / 2, side, res.combo > 1 ? `${res.combo} kombo` : Q.t, 900);
@@ -207,23 +214,38 @@ class BoardView {
     this.burst(Q.k, up, x, y, c, S, fx > 1 ? 1.5 : 1);
     if (res.points && Q.k > 1) this.flow(x, y, Q.k);
   }
+  // Son parça: ışık, son birleşen yerden bütün taşlara yayılır; ardından tek parça fotoğraf gelir
+  finale() {
+    if (!FXON()) return; const { n, cell: c } = this, [x, y] = this.last || [c * n / 2, c * n / 2];
+    for (let p = 0; p < n * n; p++) { const [a, b] = this.xy(p), d = this.spawn('wcell', a, b, '', 900); d.style.width = d.style.height = c + 'px'; d.style.animationDelay = Math.hypot(a + c / 2 - x, b + c / 2 - y) / (c * n) * 260 + 'ms'; }
+    this.rim(0, 1100);
+  }
+  // Çerçeve ışığı: tahtanın kenarında döner, fotoğrafın üstüne binmez
+  rim(k, ms) { const e = this.spawn('rimfx rk' + k, 0, 0, '', ms); e.style.setProperty('--t', ms + 'ms'); return e; }
   // Her kombo kademesinin kendi efekti vardır. Hepsi kısa, saydam ve tahtanın dokunuşunu kesmeyen süslerdir.
-  // 1 küçük yıldız · 2 altın kıvılcım · 3 mavi-mor dalga · 4 renkli parçacık · 5 altın halka · 6 büyük kutlama
+  // 1 küçük yıldız · 2 altın kıvılcım · 3 kristal dalga · 4 mor, pembe, altın patlama · 5 çerçevede renk geçişi · 6 efsanevi: ışınlar, halkalar, yıldız yağmuru
   burst(k, up, x, y, c, S, m) {
-    const dot = (cls, n, r, ms = 800) => { n = n * m | 0; for (let i = 0; i < n; i++) { const p = this.spawn('spark ck' + k + ' ' + cls, x, y, '', ms), a = i / n * 6.283 + Math.random() * .5, q = r * (.55 + Math.random() * .6); p.style.setProperty('--x', Math.cos(a) * q + 'px'); p.style.setProperty('--y', Math.sin(a) * q + 'px'); if (k === 4 || k === 6) p.style.background = ['#ff477e', '#00c2ff', '#ffd325', '#49c83d', '#9b6bff', '#ff7845'][i % 6]; } };
+    const mix = { 4: ['#9b5bff', '#ff477e', '#ffd325'], 5: ['#ffd325', '#ff7845', '#fff3c2'], 6: ['#ffd325', '#ff477e', '#00e5f5', '#9b5bff'] }[k];
+    const dot = (cls, n, r, ms = 800) => { n = n * m | 0; for (let i = 0; i < n; i++) { const p = this.spawn('spark ck' + k + ' ' + cls, x, y, '', ms), a = i / n * 6.283 + Math.random() * .5, q = r * (.55 + Math.random() * .6); p.style.setProperty('--x', Math.cos(a) * q + 'px'); p.style.setProperty('--y', Math.sin(a) * q + 'px'); if (mix) p.style.background = mix[i % mix.length]; } };
     const ring = (cls, X, Y, d, wait = 0) => setTimeout(() => { if (!this.fx.isConnected) return; const e = this.spawn(cls + ' ck' + k, X, Y, '', 1200); e.style.width = e.style.height = d + 'px'; }, wait);
-    if (k === 1) return dot('st', 3, c * .5);
-    if (k === 2) return dot(up ? '' : 'st', up ? 12 : 5, c * (up ? .95 : .6));
-    if (k === 3) { ring('wave', x, y, c * (up ? 3 : 1.7)); if (up) ring('wave', x, y, c * 4.2, 140); return dot('', up ? 8 : 4, c * .8); }
-    if (k === 4) { if (up) ring('wave', x, y, c * 3); return dot('', up ? 20 : 7, c * (up ? 1.4 : .8), 900); }
-    if (k === 5) { ring('halo', S / 2, S / 2, S); return dot('st', up ? 12 : 5, c); }
-    ring('halo', S / 2, S / 2, S); dot('', up ? 22 : 8, c * 1.3, 900); if (up) { ring('wave', S / 2, S / 2, S * 1.1, 160); ring('wave', S / 2, S / 2, S * 1.1, 420); }
+    if (k === 1) return dot('st', 4, c * .5);
+    if (k === 2) return dot('st', up ? 7 : 4, c * .8), dot('', up ? 12 : 6, c * .95);
+    if (k === 3) { ring('wave', x, y, c * (up ? 3 : 1.9)); if (up) ring('wave', x, y, c * 4.2, 140); return dot('cry', up ? 12 : 6, c * .95); }
+    if (k === 4) { ring('wave', x, y, c * (up ? 3.4 : 2)); if (up) ring('wave', x, y, c * 4.6, 150); return dot('', up ? 22 : 9, c * (up ? 1.5 : .95), 900); }
+    if (k === 5) { this.rim(5, up ? 1500 : 800); if (up) { ring('halo', S / 2, S / 2, S); ring('wave', x, y, c * 4); } return dot('st', up ? 16 : 6, c * (up ? 1.4 : 1)); }
+    this.rim(6, up ? 1900 : 900); dot('st', up ? 18 : 7, c * 1.4, 900); if (!up) return ring('wave', x, y, c * 2.4);
+    ring('halo', S / 2, S / 2, S); ring('wave', S / 2, S / 2, S * 1.1, 160); ring('wave', S / 2, S / 2, S * 1.1, 420); this.legend(S);
+  }
+  // Efsanevi seri: ışınlar ve yıldızlar yalnızca tahtanın dışında görünür
+  legend(S) {
+    const o = 90, e = this.spawn('legend', -o, -o, '', 1900), W = S + 2 * o; e.style.cssText += `;width:${W}px;height:${W}px;clip-path:path(evenodd,"M0 0h${W}v${W}h${-W}zM${o} ${o}h${S}v${S}h${-S}z")`; e.append(document.createElement('b'));
+    for (let i = 0; i < 14; i++) { const s = this.spawn('lstar', S * (i + .5) / 14, i % 2 ? 0 : S, '', 1700); s.style.setProperty('--y', (i % 2 ? -1 : 1) * (34 + Math.random() * 46) + 'px'); s.style.animationDelay = 120 + Math.random() * 420 + 'ms'; s.style.background = ['#ffd325', '#ff477e', '#00e5f5', '#fff'][i % 4]; }
   }
   // Puan, birleşme yerinden puan sayacına akar
   flow(x, y, k) {
     const to = document.getElementById('score')?.getBoundingClientRect(), b = this.el.getBoundingClientRect(); if (!to) return;
     for (let i = 0; i < 4; i++) { const d = document.createElement('i'); d.className = 'flow ck' + k; document.body.append(d); const ax = b.left + x + (i - 1.5) * 10, ay = b.top + y, bx = to.left + to.width / 2, by = to.top + to.height / 2;
-      d.animate([{ transform: `translate(${ax}px,${ay}px) scale(1)`, opacity: 1 }, { transform: `translate(${(ax + bx) / 2 + (i - 1.5) * 26}px,${(ay + by) / 2}px) scale(1.15)`, opacity: 1, offset: .5 }, { transform: `translate(${bx}px,${by}px) scale(.4)`, opacity: .3 }], { duration: 620, delay: 120 + i * 60, easing: 'cubic-bezier(.4,0,.4,1)', fill: 'both' }).onfinish = () => d.remove(); }
+      d.animate([{ transform: `translate(${ax}px,${ay}px) scale(1)`, opacity: 1 }, { transform: `translate(${(ax + bx) / 2 + (i - 1.5) * 26}px,${(ay + by) / 2}px) scale(1.15)`, opacity: 1, offset: .5 }, { transform: `translate(${bx}px,${by}px) scale(.4)`, opacity: .3 }], { duration: 620, delay: 120 + i * 60, easing: 'cubic-bezier(.4,0,.4,1)', fill: 'forwards' }).onfinish = () => d.remove(); }
     if (k > 2) document.getElementById('score')?.animate([{ scale: 1 }, { scale: 1 + k * .06, offset: .4 }, { scale: 1 }], { duration: 420, delay: 640, easing: 'ease-out' });      // yüksek komboda puan kısa süre büyür
   }
 }
