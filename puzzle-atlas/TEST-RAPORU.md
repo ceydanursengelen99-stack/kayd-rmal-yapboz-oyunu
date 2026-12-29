@@ -473,3 +473,7 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 ## V6.7.2: İtalya görsellerinin doğallığı (29 Aralık 2026)
 - 50 bölüm ve 2 gizem görselinde yapay keskinleştirme yarıya indi; renk kayması 255'te en çok 0,54. Sıra ve oran değişmedi.
 - Yeniden koşulan: İtalya (içerik, eski kayıt, oyun, ekran), gizemler, kesim denetimi. Hepsi geçti. Denenmeyen: gerçek telefon.
+
+## V6.7.3: Yunanistan 9. bölümün yeni görseli (29 Aralık 2026)
+- `yn-9` (Halk dansı) sonradan gönderilen 1254 piksellik görselle değişti; kırpılmadı, süzgeç uygulanmadı, 1440 piksele büyütüldü. Zorluk ölçümü eskisiyle aynı düzeyde (0,6 → 0,8), bölüm ayarı değişmedi. Artık paketteki 09 numaralı dosya kullanılmıyor.
+- Yeniden koşulan: Yunanistan (içerik, eski kayıt, oyun, ekran), kesim denetimi. Hepsi geçti. Denenmeyen: gerçek telefon.
