@@ -30,7 +30,7 @@ function World({ go, open }) {
   };
   const route = ms => { const b = box.current, k = Math.min(b.clientWidth / 170, b.clientHeight / 88); fly(540, 220 + (b.clientWidth < 500 ? 30 : 4) / k, k, ms); };       // Portekiz'den Türkiye'ye bütün Avrupa rotası
   const whole = () => { const b = box.current; fly(688, 232, Math.min(b.clientWidth / 500, b.clientHeight / 170), 800); };   // Portekiz'den Japonya'ya bütün rota
-  const focus = (id, scroll = true) => { setSel(id); const [x, y] = WORLD.pin[id]; fly(x, y, id === '792' ? Math.min(7, box.current.clientWidth / 66) : 6); if (scroll) rail.current.querySelector(`[data-c="${id}"]`)?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); Sound.play('tap'); };
+  const focus = (id, scroll = true) => { setSel(id); const [x, y] = WORLD.pin[id]; fly(x, y, id === '792' ? Math.min(7, box.current.clientWidth / 66) : 6); if (scroll) (e => { Sayfa.show(e); return e; })(rail.current.querySelector(`[data-c="${id}"]`))?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); Sound.play('tap'); };
   useEffect(() => {
     const b = box.current; route(0);
     const wh = e => { e.preventDefault(); stop(); const r = b.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .002), e.clientX - r.left, e.clientY - r.top); };
@@ -199,7 +199,7 @@ function App({ init }) {
     store.load(d?.S); store.listen(); Net.init(); Cal.sync(); for (const c of COUNTRIES) Country.seen[c.code] = store.cleared(c.code); const s = d?.screen, okay = s && SCREENS[s.name] && !['duel', 'code', 'canli', 'meydan'].includes(s.props?.mode);
     App.screen = okay ? s : { name: Net.on && !Net.A && (!store.S.guest || Net.invite) ? 'auth' : 'menu', props: {} };
     if (Net.A && Net.invite) Net.useInvite().then(() => { Net.refresh(); });
-    ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} init=${{ ...App.screen, key: 0 }}/>`);
+    ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} init=${{ ...App.screen, key: 0 }}/>`); Sayfa.watch();
   };
   hot?.snapshot?.(() => ({ S: store.S, screen: App.screen }));
   hot?.ready ? hot.ready(start) : start(hot?.data);
