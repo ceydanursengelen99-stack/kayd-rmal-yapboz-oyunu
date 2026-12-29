@@ -1,3 +1,4 @@
+const JOIN = 130;      // bırakılan parçanın yerine varıp çarptığı an (ms); ses, titreşim ve ışık bu anda başlar
 // Tahtanın görünümü ve dokunma/fare girişi. Kurallar engine.js'te; burası yalnızca çizer ve niyeti bildirir.
 class BoardView {
   constructor(el, onMove) {
@@ -10,7 +11,7 @@ class BoardView {
   destroy() { this.ro.disconnect(); for (const k in this.on) this.el.removeEventListener(k, this.on[k]); this.el.replaceChildren(); }
   setup(n, url, cells) {
     this.n = n; this.url = url; this.sel = null; this.drag = null; this.cells = cells.slice();
-    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; f.append(document.createElement('canvas')); d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx);
+    this.el.replaceChildren(...(this.tiles = [...Array(n * n)].map(() => { const d = document.createElement('div'); d.className = 'tile'; const f = document.createElement('i'); f.style.backgroundImage = `url("${url}")`; f.append(document.createElement('canvas')); d.append(f, document.createElement('s'), document.createElement('q')); return d; })), this.fx); this.el.prepend(this.bed = Object.assign(document.createElement('canvas'), { className: 'bed' })); this.lay(false);
     this.fx.replaceChildren(); this.im = null; this.layout();
     const im = new Image(); im.src = url; (im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; })).then(() => { if (this.url === url && im.naturalWidth) { this.im = im; this.paint(); } });
   }
@@ -28,11 +29,21 @@ class BoardView {
     const b = this.el.parentElement, w = Math.min(b.clientWidth, b.clientHeight); if (w < 60) return;
     const dp = Math.min(3, devicePixelRatio || 1), c = Math.floor(w / this.n * dp) / dp, s = c * this.n, fresh = c !== this.cell || dp !== this.dpr; if (c !== this.cell) this.cancel(); this.cell = c; this.dpr = dp;
     this.el.style.width = this.el.style.height = s + 'px';
-    this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; }); if (fresh) this.paint();
+    this.tiles.forEach((d, v) => { d.style.width = d.style.height = c + 'px'; const f = d.firstChild.style; f.backgroundSize = s + 'px ' + s + 'px'; f.backgroundPosition = `${-(v % this.n) * c}px ${-(v / this.n | 0) * c}px`; }); if (fresh) this.paint(); this.lay(false);
     this.el.classList.add('still'); this.draw(); this.el.offsetWidth; this.el.classList.remove('still'); if (this.tipped) this.show(this.tipped);
   }
+  // Yatak: parçaların altında duran, son yerleşimin kopyası. Tarayıcı bağı değişen parçayı yeniden çizerken onu bir an boş bırakabilir;
+  // o anda alttaki kopya görünür. Parça taşınırken gizlidir, çünkü boşalan yer boş görünmelidir.
+  lay(on) {
+    clearTimeout(this.bedT); const { bed, n, cell: c, dpr: d } = this; if (!bed) return; if (!on || !this.im || !c || this.solvedLook || this.drag?.live) { bed.style.visibility = 'hidden'; return; }
+    const W = Math.round(c * n * d); if (bed.width !== W) { bed.width = bed.height = W; bed.style.width = bed.style.height = c * n + 'px'; } const x = bed.getContext('2d'); if (!x) return; x.clearRect(0, 0, W, W);
+    const mem = this.el.classList.contains('mem');
+    this.cells.forEach((v, p) => { const t = this.tiles[v], E = t.edge; if (!E || t.matches('.miss,.locked') || mem && !t.matches('.lk')) return; const [a, b] = this.xy(p), [u, r, o, l] = E.side;
+      x.save(); x.scale(d, d); x.beginPath(); const box = [a + l, b + u, c - l - r, c - u - o]; x.roundRect ? x.roundRect(...box, E.cor) : x.rect(...box); x.clip(); x.translate(a + c / 2, b + c / 2); x.rotate(((t.turn || 0) % 4) * Math.PI / 2); x.drawImage(t.firstChild.firstChild, -c / 2 - 1 / d, -c / 2 - 1 / d, c + 2 / d, c + 2 / d); x.restore(); });
+    bed.style.visibility = 'visible';
+  }
   xy(p) { return [p % this.n * this.cell, (p / this.n | 0) * this.cell]; }
-  update(cells) { this.cells = cells.slice(); this.draw(); }
+  update(cells) { this.cells = cells.slice(); this.draw(); this.lay(false); if (this.dropped) this.lay(true); else this.bedT = setTimeout(() => this.lay(true), this.el.classList.contains('deal') ? 900 : 220); this.dropped = false; }
   // Bağlı kenarda boşluk, köşe yuvarlaması, parlama ve gölge yoktur: birleşen parçalar tek yüzey olur.
   // i = fotoğraf, s = taşın yere düşen gölgesi (satın alınan görünümlerde ince renkli kenar), q = ince ışık ve gölge çizgisi.
   draw() {
@@ -42,6 +53,7 @@ class BoardView {
       const r = !L || L.has(v * 2) && c < n - 1, l = !L || c > 0 && L.has((v - 1) * 2), b = !L || L.has(v * 2 + 1), u = !L || v >= n && L.has((v - n) * 2 + 1);
       d.style.transform = `translate3d(${x}px,${y}px,0)`;
       const q = (a, b) => a || b ? '0px' : R + 'px', k = o => o ? '-.6px' : g + 'px', z = o => o ? '0px' : g + 'px', w = o => o ? '0px' : '-26px';
+      d.edge = { side: [u, r, b, l].map((o, j) => o ? 0 : j === 2 ? g + W : g), cor: [u || l, u || r, b || r, b || l].map(o => o ? 0 : R) };
       const [f, wall, rim] = d.children, cor = `${q(u, l)} ${q(u, r)} ${q(b, r)} ${q(b, l)}`, t = !L ? 0 : this.G?.rot?.[v] || 0, cut = [k(u), k(r), b ? '-.6px' : g + W + 'px', k(l)], side = [z(u), z(r), b ? '0px' : g + W + 'px', z(l)];
       f.style.clipPath = `inset(${[0, 1, 2, 3].map(j => cut[(j + t) % 4]).join(' ')} round ${cor})`;      // çevrilmiş parçada alt kenar yine altta kalır
       wall.style.cssText = u && r && b && l ? 'display:none' : `inset:${z(u)} ${z(r)} ${z(b)} ${z(l)};border-radius:${cor};clip-path:inset(${w(u)} ${w(r)} ${w(b)} ${w(l)})`;      // gölge yalnızca açık kenarlardan taşar
@@ -59,7 +71,7 @@ class BoardView {
     else if (d.badge) { d.badge.remove(); d.badge = null; }
   }
   whole(on) {
-    this.solvedLook = on; this.draw(); this.full?.remove(); this.full = null;
+    this.solvedLook = on; this.draw(); this.lay(false); this.full?.remove(); this.full = null;
     // Biten görsel: parçaların üstüne tek parça resim gelir, ek yeri kalmaz
     if (on && this.url) { const im = this.full = new Image(); im.className = 'fullpic'; im.alt = ''; im.src = this.url; this.el.append(im); }
   }
@@ -72,7 +84,7 @@ class BoardView {
   down(e) {
     if (this.locked || this.drag || e.button > 0 || !e.isPrimary) return;
     const p = this.at(e); if (p === null) return;
-    e.preventDefault(); if (this.group(p).some(q => this.G?.locked(this.cells[q]))) { if (this.sel === null && this.G.rot && this.onTurn?.(p)) return; Sound.play('bad'); return this.shake(this.group(p)); }
+    e.preventDefault(); this.rest(); if (this.group(p).some(q => this.G?.locked(this.cells[q]))) { if (this.sel === null && this.G.rot && this.onTurn?.(p)) return; Sound.play('bad'); return this.shake(this.group(p)); }
     const { n } = this, grp = this.group(p), rs = grp.map(q => q / n | 0), cs = grp.map(q => q % n);
     try { this.el.setPointerCapture(e.pointerId); } catch {}
     this.drag = { id: e.pointerId, t: performance.now(), p, grp, x: e.clientX, y: e.clientY, dx: 0, dy: 0, live: false, off: '0,0',
@@ -82,7 +94,7 @@ class BoardView {
   moveTo(e) {
     const D = this.drag; if (!D || e.pointerId !== D.id) return;
     const mx = e.clientX - D.x, my = e.clientY - D.y;
-    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.select(null); this.mark('hint'); this.mark('up', D.grp); this.tiles.forEach(d => d.classList.remove('set')); this.el.classList.add('dragging'); }
+    if (!D.live) { if (Math.hypot(mx, my) < 6) return; this.guide(null); D.live = true; this.lay(false); this.select(null); this.mark('hint'); this.mark('up', D.grp); this.tiles.forEach(d => d.classList.remove('set')); this.el.classList.add('dragging'); }
     const [a, b, c, d] = D.lim; D.dx = Math.max(a, Math.min(b, mx)); D.dy = Math.max(c, Math.min(d, my));  // tahtadan çıkamaz
     D.raf ||= requestAnimationFrame(() => {
       D.raf = 0; if (this.drag !== D) return;
@@ -94,7 +106,7 @@ class BoardView {
         this.cells.forEach((v, p) => { if (P.has(p)) return; const [x, y] = this.xy(nx && !held ? nx.indexOf(v) : p); this.tiles[v].style.transform = `translate3d(${x}px,${y}px,0)`; }); Sound.play('drag'); }
     });
   }
-  end() { const D = this.drag; this.drag = null; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 300); }   // yerine otururken de üstte kalır
+  end() { const D = this.drag; this.drag = null; this.dropped = !!D?.live; if (D?.live) { const T = D.grp.map(p => this.tiles[this.cells[p]]); T.forEach(d => d.classList.add('set')); setTimeout(() => T.forEach(d => d.classList.remove('set')), 300); }   // yerine otururken de üstte kalır
     if (D?.raf) cancelAnimationFrame(D.raf); this.mark('up'); this.markIds('brk', null); this.el.classList.remove('dragging'); return D; }
   cancel() { if (this.drag) { this.end(); this.draw(); } }
   up(e) {
@@ -126,11 +138,52 @@ class BoardView {
   pulse(ids) { ids.forEach(v => { const d = this.tiles[v]; if (!d) return; d.classList.remove('lit'); d.offsetWidth; d.classList.add('lit'); setTimeout(() => d.classList.remove('lit'), 600); }); }
   shake(ps) { ps.forEach(p => { const f = this.tiles[this.cells[p]].firstChild; f.classList.remove('shake'); f.offsetWidth; f.classList.add('shake'); }); }
 
-  // Birleşen grup, ortak merkezinden bir an büyüyüp oturur. Bütün parçalar aynı merkezi kullandığı için aralarına boşluk girmez.
-  snap(p) {
-    if (p === undefined || !FXON()) return; const G = this.group(p), c = this.cell; if (G.length >= this.n * this.n) return;
-    const m = G.reduce((a, q) => { const [x, y] = this.xy(q); return [a[0] + x + c / 2, a[1] + y + c / 2]; }, [0, 0]).map(k => k / G.length), k = 1 + Math.min(.05, .05 / Math.sqrt(G.length));
-    G.forEach(q => { const d = this.tiles[this.cells[q]]; d.style.transformOrigin = m.map(x => x + 'px').join(' '); d.style.zIndex = 3; d.animate?.([{ scale: 1 }, { scale: k, offset: .35 }, { scale: 1 }], { duration: 240, easing: 'ease-out' }); setTimeout(() => { d.style.zIndex = ''; }, 250); });
+  // --- birleşme hareketi ---
+  // Yeni bağların kurduğu gruplar: ps = parçaların yeri, parts = birleşmeden önceki öbekler
+  joined(res) {
+    const { n, cells } = this, now = Engine.links(cells, n, this.G?.off), old = new Set(now); res.made.forEach(k => old.delete(k));
+    const seen = new Set(), out = [];
+    for (const k of res.made) {
+      const p = cells.indexOf(k >> 1); if (seen.has(p)) continue; const ps = Engine.group(cells, n, p, now), left = new Set(ps), parts = []; ps.forEach(q => seen.add(q));
+      while (left.size) { const g = Engine.group(cells, n, left.values().next().value, old); g.forEach(q => left.delete(q)); parts.push(g); }
+      out.push({ ps, parts });
+    }
+    return out;
+  }
+  play(d, frames, opt) { const a = d.animate?.(frames, opt); if (a) (this.moves ||= new Set()).add(a), a.onfinish = a.oncancel = () => this.moves.delete(a); }
+  rest() { this.moves && [...this.moves].forEach(a => a.cancel()); }      // yeni sürükleme süren hareketi beklemez
+  // Bırakıldığı an: öbekler birbirinden bir an uzaklaşır, mıknatıs gibi çekilip JOIN ms'de çarpışır. Küçük öbek daha çok oynar.
+  attract(res) {
+    if (!FXON()) return; const { n, cells, cell: c } = this, gap = Math.min(7, c * .07);
+    for (const { ps, parts } of this.joined(res)) for (const g of parts) {
+      let x = 0, y = 0; const own = new Set(g);
+      for (const k of res.made) { const [a, b] = Engine.ends(k, n).map(v => cells.indexOf(v)), s = own.has(a) - own.has(b); if (s) k & 1 ? y -= s : x -= s; }
+      const l = Math.hypot(x, y); if (!l) continue; const m = gap * Math.min(1.3, 2 * (1 - g.length / ps.length)) / l, at = k => `${(x * m * k).toFixed(2)}px ${(y * m * k).toFixed(2)}px`;
+      for (const q of g) this.play(this.tiles[cells[q]], [{ translate: '0px 0px', easing: 'ease-out' }, { translate: at(1), offset: .24, easing: 'cubic-bezier(.6,0,1,.6)' }, { translate: at(-.22), offset: .57, easing: 'ease-out' }, { translate: '0px 0px' }], { duration: JOIN / .55 });
+    }
+  }
+  // Çarpışma anı: grup ortak merkezinden yaylanır, dış çizgisi parlar, üstünden ışık geçer, komşular hafifçe itilir
+  snap(res, k = 1) {
+    if (!FXON()) return; const { n, cells, cell: c } = this, all = this.joined(res), inside = new Set(all.flatMap(g => g.ps));
+    for (const { ps } of all) {
+      const N = ps.length, m = ps.reduce((a, q) => { const [x, y] = this.xy(q); return [a[0] + x + c / 2, a[1] + y + c / 2]; }, [0, 0]).map(k => k / N), s = Math.max(.014, .085 / Math.sqrt(N)) * (res.soft ? .5 : 1);
+      if (N < n * n) ps.forEach(q => { const d = this.tiles[cells[q]]; d.style.transformOrigin = m.map(x => x + 'px').join(' '); d.style.zIndex = 3; this.play(d, [{ scale: 1, easing: 'ease-out' }, { scale: 1 + s, offset: .26, easing: 'ease-in-out' }, { scale: 1 - s * .3, offset: .58, easing: 'ease-in-out' }, { scale: 1 + s * .08, offset: .8 }, { scale: 1 }], { duration: 400 }); clearTimeout(d.zt); d.zt = setTimeout(() => { d.style.zIndex = ''; }, 410); });
+      this.trace(ps, k, res.soft);
+      if (!res.soft) cells.forEach((v, p) => { if (inside.has(p) || this.G?.locks?.some(l => l.v === v)) return; const near = Math.min(...ps.map(q => Math.hypot(q % n - p % n, (q / n | 0) - (p / n | 0)))); if (near > 1.5) return;
+        const [x, y] = this.xy(p), a = x + c / 2 - m[0], b = y + c / 2 - m[1], w = Math.min(3.5, c * .035) / near / (Math.hypot(a, b) || 1); this.play(this.tiles[v], [{ translate: '0px 0px', easing: 'ease-out' }, { translate: `${a * w}px ${b * w}px`, offset: .3, easing: 'ease-in-out' }, { translate: '0px 0px' }], { duration: 300 }); });
+    }
+  }
+  // Grubun dış çizgisi ve üstünden geçen ışık. İkisi de grubun biçimindedir; fotoğrafın geri kalanına taşmaz.
+  trace(ps, k, soft) {
+    const { n, cell: c } = this, P = new Set(ps), X = ps.map(q => q % n), Y = ps.map(q => q / n | 0), x0 = Math.min(...X), y0 = Math.min(...Y), W = (Math.max(...X) - x0 + 1) * c, H = (Math.max(...Y) - y0 + 1) * c; let box = '', line = '';
+    ps.forEach((q, i) => { const x = (X[i] - x0) * c, y = (Y[i] - y0) * c, f = X[i]; box += `M${x} ${y}h${c}v${c}h${-c}z`;
+      if (!P.has(q - n)) line += `M${x} ${y}h${c}`; if (!P.has(q + n)) line += `M${x} ${y + c}h${c}`; if (!f || !P.has(q - 1)) line += `M${x} ${y}v${c}`; if (f === n - 1 || !P.has(q + 1)) line += `M${x + c} ${y}v${c}`; });
+    const o = this.spawn('jline ck' + k + (soft ? ' soft' : ''), x0 * c, y0 * c, '', 620); o.innerHTML = `<svg width="${W}" height="${H}" aria-hidden="true"><path d="${line}"/><path d="${line}"/></svg>`;
+    const s = this.spawn('jshine' + (soft ? ' soft' : ''), x0 * c, y0 * c, '', 760); s.style.cssText += `;width:${W}px;height:${H}px;clip-path:path("${box}")`; s.append(document.createElement('b'));
+  }
+  // Temas çizgisinden iki yana sıçrayan kıvılcımlar
+  chips(cx, cy, v, c, k, many) {
+    for (let i = 0; i < many * 2; i++) { const s = i % 2 ? 1 : -1, a = (Math.random() - .5) * c * .85, r = c * (.16 + Math.random() * .26) * s, w = (Math.random() - .5) * c * .2, e = this.spawn('jchip ck' + k, cx + (v ? a : 0), cy + (v ? 0 : a), '', 560); e.style.setProperty('--x', (v ? w : r) + 'px'); e.style.setProperty('--y', (v ? r : w) + 'px'); e.style.animationDelay = Math.random() * 50 + 'ms'; }
   }
   // --- efektler ---
   spawn(cls, x, y, text, ms = 900) { const d = document.createElement('div'); d.className = cls; d.style.left = x + 'px'; d.style.top = y + 'px'; if (text) d.textContent = T(text); this.fx.append(d); setTimeout(() => d.remove(), ms); return d; }
@@ -141,7 +194,8 @@ class BoardView {
       const [a, b] = Engine.ends(k, n), [x, y] = this.xy(pos[a]), v = k & 1, cx = v ? x + c / 2 : x + c, cy = v ? y + c : y + c / 2;
       const s = this.spawn('seam' + (v ? ' h' : ''), cx, cy, '', 700); s.style.setProperty('--c', c + 'px'); sx += cx; sy += cy; lit.add(a); lit.add(b);
     }
-    this.pulse([...lit]); this.snap(pos[[...lit][0]]);
+    this.pulse([...lit]); const T0 = !res.calm && res.fresh.length ? CFG.tier(res.combo).k : 1; this.snap(res, T0);
+    if (!res.soft && FXON()) res.made.slice(0, 4).forEach(k => { const [a, b] = Engine.ends(k, n).map(v => this.xy(pos[v])); this.chips((a[0] + b[0] + c) / 2, (a[1] + b[1] + c) / 2, k & 1, c, T0, store.S.set.fx > 1 ? 5 : 3); });
     if (res.calm || !res.fresh.length) return;
     const m = res.made.length, S = c * n, x = Math.max(60, Math.min(S - 60, sx / m)), y = Math.max(40, Math.min(S - 20, sy / m));
     const Q = CFG.tier(res.combo), up = tierUp(res.combo), fx = FXON() ? store.S.set.fx : 0, gap = this.el.getBoundingClientRect().top - (document.querySelector('.hwrap')?.getBoundingClientRect().bottom ?? 0), side = gap > 44 ? -26 : y < 90 ? S - 24 : 24;

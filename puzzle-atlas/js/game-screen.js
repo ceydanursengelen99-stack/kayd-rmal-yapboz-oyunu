@@ -136,10 +136,10 @@ function GameScreen(P) {
   const pick1 = i => { if (R.phase !== 'play' || R.look || !own()) return; const res = R.g.guess(i); if (!res) return; if (res.wrong) { Sound.play('bad'); Sound.buzz(60); setTip(R.g.free ? 'Bu değil. 5 saniye gitti.' : 'Bu değil. Bir hamle gitti.'); persist(); draw(); return check(); } setTip(''); react(res); later(() => view.current?.pulse([res.found]), 60); };
 
   const react = (res, still) => {            // geçerli bir hamlenin sesi ve görüntüsü
-    if (D || R.simple) res = { ...res, points: 0, calm: !!D?.zen || R.simple };
+    if (D || R.simple) res = { ...res, points: 0, calm: !!D?.zen || R.simple, soft: !!D?.zen };
     const v = view.current; v.guide(null); v.update(R.g.cells);
     if (res.made.length) {
-      later(() => { v.celebrate(res); Sound.play(D?.zen ? 'soft' : 'merge', res.made.length); const T = !D?.zen && !R.simple && res.fresh.length ? CFG.tier(res.combo) : null, up = T && tierUp(res.combo); if (T && res.combo > 1) Sound.play(up ? 'tier' : 'combo', up ? T.k : res.combo); if (up) quake(v.el.closest('.game'), T); else Sound.buzz(res.combo > 2 ? [14, 30, 20] : 14); }, 130);
+      v.attract(res); later(() => { v.celebrate(res); Sound.play(D?.zen ? 'soft' : 'merge', res.made.length, v.group(v.cells.indexOf(res.made[0] >> 1)).length); const T = !D?.zen && !R.simple && res.fresh.length ? CFG.tier(res.combo) : null, up = T && tierUp(res.combo); if (T && res.combo > 1) Sound.play(up ? 'tier' : 'combo', up ? T.k : res.combo); if (up) quake(v.el.closest('.game'), T); else Sound.buzz(res.combo > 2 ? [14, 30, 20] : 14); }, JOIN);
       if (mode === 'endless' && !R.passed && R.bar0 > 0 && R.g.score > R.bar0) { R.passed = 1; later(() => { Sound.play('record'); setPass(true); later(() => setPass(false), 2400); }, 700); }
       if (rkTop && !R.passed2 && R.g.score > rkTop.s) { R.passed2 = 1; later(() => { Sound.play('record'); setPass('r'); later(() => setPass(false), 2400); }, 700); }
       setTip(''); if (R.T !== null && R.T !== undefined) teach(R.T + 1);

@@ -65,7 +65,7 @@ const Sound = {
     g.gain.setValueAtTime(.0001, s); g.gain.linearRampToValueAtTime(v, s + Math.min(.02, d / 4)); g.gain.exponentialRampToValueAtTime(.0001, s + d);
     o.connect(g).connect(Sound.bus); o.start(s); o.stop(s + d + .02);
   },
-  play(k, x = 1) {
+  play(k, x = 1, y = 2) {
     if (!store.S.set.sfx || !Sound.ac) return; const n = Sound.note;
     const P = [523, 587, 659, 784, 880, 1047, 1175, 1319], dk = { win: 1.4, record: 1.2, league: 1.4, stamp: 1.2, tier: 1, chest: 1.1, fail: .9 }[k]; if (dk) Sound.duck(dk);
     try { ({
@@ -75,8 +75,8 @@ const Sound = {
       bad: () => n(180, 0, .14, .07, 'triangle', 130),
       turn: () => { n(340, 0, .06, .07, 'triangle', 520); n(700, .05, .05, .03); },
       open: () => { n(180, 0, .05, .1, 'square'); n(660, .07, .12, .06, 'triangle'); n(990, .13, .22, .06, 'triangle'); },
-      // Yerine oturan parça: tok bir tıkırtı ve üstüne yükselen tını
-      merge: () => { n(160, 0, .09, .16, 'sine', 90); for (let i = 0; i < Math.min(4, x); i++) { n(P[i + 1], .03 + i * .06, .34, .12); n(P[i + 1] * 2, .03 + i * .06, .18, .045); n(P[i + 1] * 1.5, .05 + i * .06, .3, .03, 'triangle'); } },
+      // Yerine oturan parça: kısa bir "tık", tok bir vuruş (y = grubun boyu, büyük grup daha pes) ve üstüne yükselen tını
+      merge: () => { const b = Math.min(12, y) / 12; n(2300, 0, .018, .05, 'square', 1100); n(1250, .004, .03, .06, 'triangle', 700); n(175 - 45 * b, 0, .1 + .05 * b, .17 + .05 * b, 'sine', 90 - 30 * b); for (let i = 0; i < Math.min(4, x); i++) { n(P[i + 1], .03 + i * .06, .34, .12); n(P[i + 1] * 2, .03 + i * .06, .18, .045); n(P[i + 1] * 1.5, .05 + i * .06, .3, .03, 'triangle'); } },
       soft: () => { for (let i = 0; i < Math.min(3, x); i++) n(P[i] / 2, i * .12, .9, .07); },
       // Kombo sesi her adımda bir nota yükselir, sekizincide bir üst oktava geçip orada kalır
       combo: () => { const i = Math.min(11, x - 1), f = P[i % 8] * (i > 7 ? 2 : 1); n(f, .1, .28, .09, 'triangle'); n(f * 1.26, .16, .26, .06, 'triangle'); if (x > 3) n(f / 2, .1, .22, .05); if (x > 8) [2, 2.52, 3].forEach((m, k) => n(f * m, .2 + k * .05, .3, .022)); },

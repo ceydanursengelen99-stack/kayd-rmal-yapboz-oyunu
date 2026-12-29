@@ -68,3 +68,10 @@
 @media(max-height:620px) and (orientation:portrait){.sheet .gzbig{width:min(100%,40vh)}}
 @media(max-height:479px) and (orientation:landscape){.sheet:has(>.gzbig){width:min(680px,calc(100vw - 24px));max-width:none;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}.sheet:has(>.gzbig)>.gzbig{grid-column:1;grid-row:1/3;width:min(300px,calc(100vh - 80px))}.sheet:has(>.gzbig)>h2{grid-column:2;grid-row:1;padding-right:48px;align-self:end}.sheet:has(>.gzbig)>.fact{grid-column:2;grid-row:2;align-self:start}}
 @media(max-height:479px) and (orientation:landscape){.cityf .cfb:has(.cfest){grid-template-rows:1fr auto auto 1fr}.cityf .cfb:has(.cfest)>.cpic{grid-row:1/5}.cityf .cfest{margin:0}}
+/* Birleşme: grubun dış çizgisi, üstünden geçen ışık, temas kıvılcımları. Yalnızca transform ve opacity canlanır. */
+.jline svg{display:block;overflow:visible}.jline path{fill:none;stroke:var(--jl,#ffe27a);stroke-width:9;stroke-linecap:round;opacity:.45}.jline path+path{stroke:#fff;stroke-width:3;opacity:1}
+.jline{animation:jline .58s ease-out both}@keyframes jline{0%{opacity:0}14%{opacity:1}40%{opacity:.85}100%{opacity:0}}.jline.soft{animation-duration:.62s;--jl:#fff}.jline.soft path+path{opacity:.6;stroke-width:2}
+.jline.ck2,.jchip.ck2{--jl:#ffc62e}.jline.ck3,.jchip.ck3{--jl:#7f95ff}.jline.ck4,.jchip.ck4{--jl:#ff6b98}.jline.ck5,.jchip.ck5{--jl:#ffb020}.jline.ck6,.jchip.ck6{--jl:#19d3ea}
+.jshine{overflow:hidden}.jshine b{position:absolute;top:-20%;bottom:-20%;left:0;width:55%;min-width:60px;background:linear-gradient(90deg,#fff0,#ffffff8c 45%,#ffffffb8 50%,#ffffff8c 55%,#fff0);animation:jshine .56s .06s cubic-bezier(.4,0,.5,1) both}.jshine.soft b{opacity:.55}@keyframes jshine{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
+.jchip{width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--jl,#ffe27a);animation:jchip .48s cubic-bezier(.15,.75,.4,1) both}@keyframes jchip{from{transform:scale(1.2)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.jline,.jshine,.jchip{display:none}}

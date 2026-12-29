@@ -477,3 +477,10 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 ## V6.7.3: Yunanistan 9. bölümün yeni görseli (29 Aralık 2026)
 - `yn-9` (Halk dansı) sonradan gönderilen 1254 piksellik görselle değişti; kırpılmadı, süzgeç uygulanmadı, 1440 piksele büyütüldü. Zorluk ölçümü eskisiyle aynı düzeyde (0,6 → 0,8), bölüm ayarı değişmedi. Artık paketteki 09 numaralı dosya kullanılmıyor.
 - Yeniden koşulan: Yunanistan (içerik, eski kayıt, oyun, ekran), kesim denetimi. Hepsi geçti. Denenmeyen: gerçek telefon.
+
+## V6.8: Birleşme hareketi (29 Aralık 2026)
+- Bırakılan parça ile komşusu bir an ayrılıp mıknatıs gibi çekilir, yaklaşık 0,14 sn'de çarpışır. O anda ses, titreşim, ek yeri ışığı ve kıvılcım başlar; grup yaylanır, dış çizgisi parlar, üstünden ışık geçer, çevredeki parçalar hafifçe itilir. Zen modunda hepsi daha yumuşaktır.
+- Bulunan eski hata: tarayıcı, bağı değişen parçayı yeniden çizerken 0,3 saniyeye kadar boş bırakabiliyordu. Parçaların altına son yerleşimin kopyası kondu. Aynı ölçümde boş parça görülen kare payı %19'dan %0'a indi (yazılımla çizen Chromium'da, 12 hamlelik denemeler).
+- Akıcılık: 390×844 ekranda en uzun kare 17 ms.
+- Yeni test: `tools/test-birles.js` (grup 12). Animasyon kapalı, hareketi azalt ve efekt kapalı ayarlarında süs çıkmaz, parçalar yalnızca yerine oturur.
+- Bütün test grupları yeniden koşuldu (161 komut ve kesim denetimi), hepsi geçti. Denenmeyen: gerçek telefon; sesin ve titreşimin hissi.
