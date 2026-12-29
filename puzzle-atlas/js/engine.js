@@ -180,8 +180,8 @@ class Game {
     const { n } = this, before = this.links(), grp = Engine.group(this.cells, n, from, before);
     const next = Engine.shift(this.cells, n, grp, dr, dc);
     if (!next || this.locks?.some(l => this.cells.indexOf(l.v) !== next.indexOf(l.v))) return null;   // kilitli parça yerinden oynamaz
-    const { cells, used, gift, score, combo, maxCombo, scored } = this;
-    this.hist.push({ cells, used, gift, score, combo, maxCombo, scored }); if (this.hist.length > 12) this.hist.shift();
+    const { cells, used, gift, score, combo, comboLeft, maxCombo, scored } = this;
+    this.hist.push({ cells, used, gift, score, combo, comboLeft, maxCombo, scored }); if (this.hist.length > 12) this.hist.shift();
     this.seen = [...this.seen, cells.join()].slice(-60); this.cells = next; if (!free) this.used++;
     return this.count(before, grp.length, true);
   }
@@ -218,7 +218,7 @@ class Game {
     this.miss = null; return { ...this.keep(this.count(before, 1, false)), found: m.v };
   }
   // Döndürme ve parça bulma geri alınmaz: kazandırdığı puan geri al jokerinde de kalır
-  keep(r) { if (r.fresh.length) this.hist = this.hist.map(h => ({ ...h, score: h.score + r.points, scored: h.scored.concat(r.fresh), combo: h.combo + 1, maxCombo: Math.max(h.maxCombo, h.combo + 1) })); return r; }
+  keep(r) { if (r.fresh.length) this.hist = this.hist.map(h => ({ ...h, score: h.score + r.points, scored: h.scored.concat(r.fresh), combo: h.combo + 1, comboLeft: this.pace, maxCombo: Math.max(h.maxCombo, h.combo + 1) })); return r; }
   undo() { const h = this.hist.pop(); if (!h) return false; Object.assign(this, h); this.seen = this.seen.slice(0, -1); this.assisted = true; return true; }
   hint() { const m = Engine.bestMove(this.cells, this.n); return m && (m.net <= 0 || this.seen.includes(m.next.join())) ? Engine.bestMove(this.cells, this.n, true, this.seen) : m; }
   // İpucu düğmesinin gösterdiği hamle: çözüme kalan yolu kesinlikle kısaltır. Mümkünse az parça taşıyan kolay hamle seçilir.

@@ -505,3 +505,13 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Yana doğru kayan iki yer bilerek kaldı: dünya haritasındaki ülke kartları ve albümün ülke seçme şeridi.
 - `test-ui.js rules` paralel koşuda iki satırda kaldı, yalnız koşunca üç kez üst üste geçti.
 - Denenmeyen: gerçek telefon. Denemeler masaüstü Chromium’un telefon taklidiyle yapıldı.
+
+## V7.1: Kombo ve enerji paneli (29 Aralık 2026)
+- Oyun ekranının üstünde lacivert panel: puan, büyük kombo rakamı, rekor, enerji çubuğu ve kalan süre; altında ayrı tamamlanma çubuğu.
+- Kural değişikliği: kombo artık boşa giden hamlede değil, süre bitince sıfırlanır. Puan tablosu ve ×5 çarpan sınırı aynı.
+- Ölçüm (gerçek saatle): 3×3 5,0 · 4×4 7,0 · 5×5 9,0 · 6×6 12 sn (sapma 0,75 sn'nin altında). 7×7 ve üstü 15 sn yalnızca kural testinde denendi.
+- Tahta, 10 ekran boyunun hiçbirinde V7.0'dan küçük değil. Eksik parçalı maraton etaplarında kullanılmayan bir satır kaldırılarak yer korundu.
+- Yeni kalıcı test: `tools/test-kombo.js` (grup 36): kural, akis, hiz, renk, adil, efekt, ekran (beş dil).
+- Tam koşu: 213 komut ve kesim denetimi. İlk koşuda bulunan üç kusur düzeltildi: geri alınan hamlede kombo süresi eski hâline dönmüyordu (yalnızca Zen'de geri alma var), kör etapta “Gizli görsel” yazısı kaybolmuştu, ×5'te ekran kıpırdamıyordu. Harita akıcılığı ve oda testi makine yükünde kalmıştı; yeniden koşunca ikisi de geçti. Düzeltmelerden sonra tam koşu yinelenmedi, etkilenen 21 komut yeniden koşuldu ve geçti.
+- Sonuç, rekor kaydı ve paylaşım kartı aynı mühürlü en uzun komboyu okur.
+- Denenmeyen: gerçek telefon; sesin ve titreşimin hissi.

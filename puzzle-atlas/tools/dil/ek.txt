@@ -158,3 +158,4 @@ Kusursuz Seri!|Flawless Streak!|Perfekte Serie!|¡Racha perfecta!|Série parfait
 En uzun|Longest|Längste|Más largo|Plus long
 Puan çarpanı|Score multiplier|Punktefaktor|Multiplicador|Multiplicateur
 Yeni: enerji bitmeden yeniden birleştir, kombon ve puanın büyüsün!|New: join again before the energy runs out to grow your combo and score!|Neu: Verbinde wieder, bevor die Energie leer ist, dann wachsen Kombo und Punkte!|Nuevo: une otra vez antes de que se acabe la energía y tu combo y tus puntos crecerán.|Nouveau : assemble à nouveau avant la fin de l’énergie pour augmenter ton combo et ton score !
+$. etap|Stage $|Etappe $|Etapa $|Étape $

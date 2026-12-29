@@ -56,10 +56,10 @@ const HOME = { daily: 'daily', marathon: 'marathon', tour: 'tour', event: 'event
 const TEACH = [['', 'Parıldayan parçayı tut, çerçeveli yere sürükle ve bırak.'], ['', 'Güzel! Birleşen parçalar artık birlikte hareket eder. Bir eşleşme daha yap.'],
   ['moves', 'Her taşıma bir hamle harcar. Hamlelerin bitmeden resmi tamamla.', 'Anladım'],
   ['', 'Sıra sende, resmi tamamla!']];
-// Büyük kutlamada (CFG.cheers, ×10'dan başlayarak) telefon titrer (destekliyorsa) ve ekran hafifçe kıpırdar. Şiddetli sarsıntı yoktur.
+// Büyük kutlamada (CFG.cheers: ×5, 10, 15, 20, 30) telefon titrer (destekliyorsa) ve ekran hafifçe kıpırdar. Şiddetli sarsıntı yoktur.
 const FXON = () => store.S.set.anim && store.S.set.fx > 0 && !matchMedia('(prefers-reduced-motion:reduce)').matches;
 const quake = (el, tier) => {
-  Sound.buzz(tier.vib); if (!FXON() || tier.at < 10) return;
+  Sound.buzz(tier.vib); if (!FXON()) return;
   const a = store.S.set.fx > 1 ? 4 : 2; el?.animate([0, -1, .8, -.5, .3, 0].map(k => ({ transform: `translateX(${k * a}px)` })), { duration: 300, easing: 'ease-out' });
 };
 // mode: 'level' | 'endless' | 'duel' (canlı yarış) ya da STAGED
@@ -252,7 +252,7 @@ function GameScreen(P) {
   return html`<section class=${'game gm-' + mode} data-teach=${T ? T[0] : ''}>
     <header class="gtop">
       <button class="round" id="back" onClick=${back} aria-label="Geri dön"><${Icon} k="back"/></button>
-      <div class="gname"><b>${!secret && l.country && html`<${Flag} c=${l.country}/> `}${mode === 'level' ? html`Bölüm ${l.no}${R.z !== 1 && html` <em class=${'zc z' + R.z} id="zc">${CFG.zorluk[R.z].name}</em>`}` : D ? D.mode === 'marathon' ? `${D.no}. etap` : stageName(D) : mode === 'duel' ? 'Yarış' : `${R.stage}. fotoğraf`}</b>${mech().length ? html`<button class="mchip" id="mchip" aria-label=${mech().map(m => MECH[m].name).join(' ve ') + ', nasıl oynanır?'} onClick=${() => open({ k: 'rules', list: mech() })}>${mech().map(m => html`<${I3} key=${m} k=${M3[m]} s=${20}/>`)}<b>${mech().length > 1 ? mech().length + ' kural' : MECH[mech()[0]].s}</b></button>` : html`<span>${secret ? 'Gizli görsel' : l.title}</span>`}</div>
+      <div class="gname"><b>${!secret && l.country && html`<${Flag} c=${l.country}/> `}${mode === 'level' ? html`Bölüm ${l.no}${R.z !== 1 && html` <em class=${'zc z' + R.z} id="zc">${CFG.zorluk[R.z].name}</em>`}` : D ? D.mode === 'marathon' ? `${D.no}. etap` : stageName(D) : mode === 'duel' ? 'Yarış' : `${R.stage}. fotoğraf`}</b>${mech().length ? html`<button class="mchip" id="mchip" aria-label=${mech().map(m => MECH[m].name).join(' ve ') + ', nasıl oynanır?'} onClick=${() => open({ k: 'rules', list: mech() })}>${mech().map(m => html`<${I3} key=${m} k=${M3[m]} s=${20}/>`)}<b>${D && secret ? 'Gizli görsel' : mech().length > 1 ? mech().length + ' kural' : MECH[mech()[0]].s}</b></button>` : html`<span>${secret ? 'Gizli görsel' : l.title}</span>`}</div>
       <${Clock} R=${R} toggle=${mode === 'level' && R.z === 1 && l.r <= CFG.gentle ? toggleTime : null}/>
       ${g.free ? html`<div class="left" role="status"><b>${g.used}</b><span>hamle</span></div>` : html`<div class=${'left' + (g.left <= 3 ? ' low' : '')} role="status"><b>${Math.max(0, g.left)}</b><span>hamle</span></div>`}
     </header>
