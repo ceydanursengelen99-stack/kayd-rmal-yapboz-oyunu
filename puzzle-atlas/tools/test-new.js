@@ -78,7 +78,7 @@ if(part==='turnuva'){
   ok(await V(p,()=>{const k='tur:2026-12-26',O=store.S.own;return O.trophy[k]>=2&&!!O.stamp[k]&&!!O.frame.turnuva}),'kupa, damga ve çerçeve');await p.waitForTimeout(300);await shot(p,'tur');await go(p,'profile');await p.locator('#o-frame [data-id=turnuva]').click();ok(await V(p,()=>store.S.prof.frame)==='turnuva','çerçeve takılır');
   // etkinlik
   await go(p,'events');ok((await p.textContent('.banner')).includes('Yılbaşı'),'takvimdeki etkinlik açık');await p.click('#ep-3');ok((await p.textContent('.toast')).includes('Önce'),'sıradaki bulmaca kilitli');for(let i=1;i<7;i++){await p.click('#ep-'+i);await start(p);ok(await solve(p),'etkinlik '+i);await end(p);await go(p,'events')}
-  ok(await V(p,()=>{const O=store.S.own;return !!O.cover['ev:'+Season.current().id]&&!!O.title.mevsim}),'etkinlik kapağı ve unvanı');await shot(p,'ev');await go(p,'passport');await V(p,()=>document.querySelector('#covers').scrollIntoView());await p.locator('#covers button:not(.off)').nth(1).click();await p.waitForTimeout(300);await shot(p,'kapak');ok(await V(p,()=>store.S.prof.cover!=='klasik'),'kapak değişir');
+  ok(await V(p,()=>{const O=store.S.own;return !!O.cover['ev:'+Season.current().id]&&!!O.title.mevsim}),'etkinlik kapağı ve unvanı');await shot(p,'ev');await go(p,'passport');await p.click('#sk-kapak');await p.locator('#covers button:not(.off)').nth(1).click();await p.waitForTimeout(300);await shot(p,'kapak');ok(await V(p,()=>store.S.prof.cover!=='klasik'),'kapak değişir');
   p=await mk({day:'2027-11-20T10:00:00'});await p.evaluate(()=>App.go('events'));await shot(p,'evyok');
 }
 if(part==='duello'){

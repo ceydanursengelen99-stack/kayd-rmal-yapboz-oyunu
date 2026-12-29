@@ -261,3 +261,4 @@ Arkadaşlarınla sıralamayı görmek için hesap gerekiyor.|You need an account
 Bölüm rekoru|Level record|Levelrekord|Récord de nivel|Record de niveau
 Alındı. Yarın yenisi gelecek.|Claimed. A new one arrives tomorrow.|Geholt. Morgen gibt es eine neue.|Recogido. Mañana habrá otro.|Récupérée. Une nouvelle arrive demain.
 Bugünkü mührün koleksiyonunda|Today’s seal is in your collection|Das heutige Siegel ist in deiner Sammlung|El lacre de hoy está en tu colección|Le sceau du jour est dans ta collection
+Lig|League|Liga|Liga|Ligue
