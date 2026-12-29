@@ -1,7 +1,7 @@
 # Ham 3B çıktıları oyun sayfalarına çevirir:
 #   python topla.py mini <minyatur.png> img/ui/mini.webp
 #   python topla.py sayfa <marka.png|canli.png> <çıktı.webp> · python topla.py logo <logo.png> img/ui/logo.webp · python topla.py zemin <dik.png> <çıktı.webp> <genişlik>
-#   python topla.py ulke <tr|gr> <ham klasör> img/ulke   → bölge resimleri; altlarına yumuşak geçiş verir, küçük önizlemeleri ekrana yazar (js/yol.js)
+#   python topla.py ulke <tr|gr|it> <ham klasör> img/ulke [bölgeler]   → bölge başına iki resim (telefon ve geniş ekran); altlarına yumuşak geçiş verir, küçük önizlemeleri ekrana yazar (js/yol.js)
 import sys,io,base64
 from PIL import Image
 import numpy as np
