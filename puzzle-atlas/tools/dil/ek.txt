@@ -31,7 +31,6 @@ Güzel!|Nice!|Schön!|¡Bien!|Bien !
 Harika!|Great!|Klasse!|¡Genial!|Super !
 Muhteşem!|Amazing!|Großartig!|¡Increíble!|Magnifique !
 Globix Ustası!|Globix Master!|Globix-Meister!|¡Maestría Globix!|As de Globix !
-Efsanevi Seri!|Legendary Streak!|Legendäre Serie!|¡Racha legendaria!|Série légendaire !
 $ görselini|$|$|$|$
 <> görselini|<>|<>|<>|<>
 Gizli görseli $ hamlede bitirdi$.|Finished the secret picture in $ moves$.|Hat das geheime Bild in $ Zügen geschafft$.|Terminó la imagen secreta en $ movimientos$.|A fini l’image secrète en $ coups$.
@@ -131,7 +130,6 @@ yeni|new|neu|nuevo|nouveau
 bugün tamam|done today|heute geschafft|hecho hoy|fait aujourd’hui
 Arkadaşın dokununca aynı resim hemen açılır.|When your friend taps it, the same picture opens right away.|Beim Antippen öffnet sich sofort dasselbe Bild.|Al tocarlo, se abre enseguida la misma imagen.|En touchant le lien, la même image s’ouvre tout de suite.
 Bağlantı eksik ya da bozuk. Bugünün resmini oynayabilirsin.|The link is incomplete or broken. You can play today’s picture.|Der Link ist unvollständig oder defekt. Du kannst das heutige Bild spielen.|El enlace está incompleto o dañado. Puedes jugar la imagen de hoy.|Le lien est incomplet ou abîmé. Tu peux jouer l’image d’aujourd’hui.
-Yeni: üst üste birleştir, kombon ve puanın büyüsün!|New: join pieces in a row to grow your combo and score!|Neu: Verbinde Teile in Folge, dann wachsen Kombo und Punkte!|Nuevo: ¡une piezas seguidas y suben tu combo y tus puntos!|Nouveau : assemble à la suite pour faire grimper ton combo et ton score !
 Birleşen parçalar birlikte taşınır. Büyük grubu taşımak da tek hamledir.|Joined pieces move together. Moving a big group is still one move.|Verbundene Teile bewegen sich gemeinsam. Auch eine große Gruppe zählt als ein Zug.|Las piezas unidas se mueven juntas. Mover un grupo grande también es un movimiento.|Les pièces assemblées bougent ensemble. Déplacer un grand groupe ne compte qu’un coup.
 İlk şehrin canlandı! Haritada gör.|Your first city came to life! See it on the map.|Deine erste Stadt lebt! Sieh sie auf der Karte.|¡Tu primera ciudad cobró vida! Mírala en el mapa.|Ta première ville s’anime ! Vois-la sur la carte.
 $ bölüm sonra canlanıyor|Comes to life in $ level~Comes to life in $ levels|Erwacht in $ Level~Erwacht in $ Levels|Cobra vida en $ nivel~Cobra vida en $ niveles|S’anime dans $ niveau~S’anime dans $ niveaux
@@ -152,3 +150,11 @@ Oyuna yeni başlayan biri ilk bölümü açtığında ve bir bölümü ilk kez b
 Sonraki sayfa|Next page|Nächste Seite|Página siguiente|Page suivante
 Yukarı git|Go up|Nach oben|Subir|Monter
 Aşağı git|Go down|Nach unten|Bajar|Descendre
+$ sn|$ s|$ s|$ s|$ s
+Kombo enerjisi|Combo energy|Kombo-Energie|Energía del combo|Énergie du combo
+İnanılmaz!|Incredible!|Unglaublich!|¡Asombroso!|Incroyable !
+Globix Ustası!|Globix Master!|Globix-Meister!|¡Maestro Globix!|Maître Globix !
+Kusursuz Seri!|Flawless Streak!|Perfekte Serie!|¡Racha perfecta!|Série parfaite !
+En uzun|Longest|Längste|Más largo|Plus long
+Puan çarpanı|Score multiplier|Punktefaktor|Multiplicador|Multiplicateur
+Yeni: enerji bitmeden yeniden birleştir, kombon ve puanın büyüsün!|New: join again before the energy runs out to grow your combo and score!|Neu: Verbinde wieder, bevor die Energie leer ist, dann wachsen Kombo und Punkte!|Nuevo: une otra vez antes de que se acabe la energía y tu combo y tus puntos crecerán.|Nouveau : assemble à nouveau avant la fin de l’énergie pour augmenter ton combo et ton score !

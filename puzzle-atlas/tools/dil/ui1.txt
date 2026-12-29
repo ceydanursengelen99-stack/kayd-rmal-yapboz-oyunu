@@ -134,7 +134,6 @@ $ tamamlandı|$ completed|$ geschafft|$ completado|$ terminé
 kapılarını açtı.|is now open.|ist jetzt offen.|ya está abierto.|est maintenant ouvert.
 sıradaki durak. Bölümleri hazırlanıyor.|is the next stop. Its levels are on the way.|ist der nächste Halt. Die Level sind in Arbeit.|es la próxima parada. Sus niveles están en preparación.|est la prochaine étape. Ses niveaux sont en préparation.
 Büyük görsel yüklenemedi, önizleme gösteriliyor|The full picture couldn’t load, showing a preview|Großes Bild nicht geladen, Vorschau wird gezeigt|No se cargó la imagen grande, se muestra la vista previa|Image non chargée, aperçu affiché
-$ kombo|$ combo|$ Kombo|$ combo|$ combo
 Kâşif|Explorer|Entdecker|Explorador|Explorateur
 Pilot|Pilot|Pilot|Piloto|Pilote
 Kaptan|Captain|Kapitän|Capitán|Capitaine

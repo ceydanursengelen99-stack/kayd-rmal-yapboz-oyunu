@@ -80,7 +80,9 @@ const Sound = {
       soft: () => { for (let i = 0; i < Math.min(3, x); i++) n(P[i] / 2, i * .12, .9, .07); },
       // Kombo sesi her adımda bir nota yükselir, sekizincide bir üst oktava geçip orada kalır
       combo: () => { const i = Math.min(11, x - 1), f = P[i % 8] * (i > 7 ? 2 : 1); n(f, .1, .28, .09, 'triangle'); n(f * 1.26, .16, .26, .06, 'triangle'); if (x > 3) n(f / 2, .1, .22, .05); if (x > 8) [2, 2.52, 3].forEach((m, k) => n(f * m, .2 + k * .05, .3, .022)); },
-      // Yeni kademe: kademe büyüdükçe uzayan kısa fanfar; 6. kademe (20 kombo) kendi bitişiyle ayrılır
+      // Enerji bitti: iki kısa, sönük nota
+      fade: () => { n(440, 0, .16, .045, 'sine', 370); n(330, .11, .26, .035, 'sine', 262); },
+      // Büyük kutlama: kademe büyüdükçe uzayan kısa fanfar; 6. basamak (30 kombo) kendi bitişiyle ayrılır
       tier: () => { const L = [392, 523, 659, 784, 1047, 1319, 1568].slice(0, 2 + x); L.forEach((f, i) => { n(f, .1 + i * .07, .34, .085, 'triangle'); n(f / 2, .1 + i * .07, .3, .04); }); if (x > 5) [1047, 1319, 1568, 2093].forEach(f => n(f, .1 + L.length * .07, .9, .05)); },
       win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => { n(f, i * .1, .6, .11); n(f / 2, i * .1, .6, .06, 'triangle'); }),
       record: () => [784, 1047, 1319, 1568, 1319, 1568].forEach((f, i) => n(f, i * .09, .4, .1, 'triangle')),

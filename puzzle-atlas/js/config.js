@@ -40,17 +40,27 @@ const CFG = {
   star2: (par, budget) => Math.ceil((CFG.star3(par) + budget) / 2),
   previewMs: 3000,
   tutorialLevels: 3,
-  // Kombo kademeleri. Puan çarpanından bağımsızdır: çarpan comboMax'ta durur, kombo ve kademe büyümeye devam eder.
-  // big: kademeye ilk girişte büyük kutlama; vib: titreşim deseni
-  combos: [
-    { from: 1, k: 1, t: 'Güzel!' },
-    { from: 4, k: 2, t: 'Harika!', big: 1, vib: [30, 30, 40] },
-    { from: 6, k: 3, t: 'Muhteşem!', big: 1, vib: [40, 40, 60] },
-    { from: 9, k: 4, t: 'Efsanevi!', big: 1, vib: [50, 40, 50, 40, 90] },
-    { from: 13, k: 5, t: 'Atlas Ustası!', big: 1, vib: [60, 40, 60, 40, 110] },
-    { from: 20, k: 6, t: 'Efsanevi Seri!', big: 1, vib: [70, 40, 70, 40, 130] },
-  ],
+  // Kombo enerjisi: iki doğru birleşme arasındaki süre (saniye), tahta boyuna göre. Bölüm süresinden bağımsızdır; dolunca kombo sıfırlanır.
+  comboTime: { 3: 5, 4: 7, 5: 9, 6: 12, big: 15 },
+  comboFor: n => CFG.comboTime[Math.max(3, n)] ?? CFG.comboTime.big,
+  // Enerji çubuğunun rengi: [kalan oran, renk]. Aradaki renkler yumuşakça karışır. 60-100 yeşil, 25-60 sarı, 1-25 mercan ve kırmızı
+  energy: [[.64, '#3fd04a'], [.56, '#ffd325'], [.32, '#ffc21a'], [.22, '#ff7845'], [.1, '#ff3d58']],
+  energyLow: 2,                       // son bu kadar saniyede çubuk hafifçe titrer
+  // Kombo kademeleri: rakamın rengi ve efektin gücü. Puan çarpanından bağımsızdır: çarpan comboMax'ta durur, kombo büyümeye devam eder.
+  // 1 turkuaz · 2 altın · 3 turuncu ve altın · 4 mor ve pembe · 5 altın, mor, turkuaz · 6 çok renkli · 7 özel renk geçişi
+  combos: [1, 4, 6, 9, 13, 20, 30].map((from, i) => ({ from, k: i + 1 })),
   tier: n => { let t = null; for (const c of CFG.combos) if (n >= c.from) t = c; return t; },
+  // Kutlama yazıları. s: büyük kutlamanın ses basamağı (yoksa yalnızca yazı çıkar), vib: titreşim deseni. 30'dan sonra her 10 komboda sonuncusu yinelenir
+  cheers: [
+    { at: 3, t: 'Güzel!' },
+    { at: 5, t: 'Harika!', s: 2, vib: [30, 30, 40] },
+    { at: 8, t: 'Muhteşem!' },
+    { at: 10, t: 'İnanılmaz!', s: 3, vib: [40, 40, 60] },
+    { at: 15, t: 'Efsanevi!', s: 4, vib: [50, 40, 50, 40, 90] },
+    { at: 20, t: 'Globix Ustası!', s: 5, vib: [60, 40, 60, 40, 110] },
+    { at: 30, t: 'Kusursuz Seri!', s: 6, vib: [70, 40, 70, 40, 130] },
+  ],
+  cheer: n => CFG.cheers.find(c => c.at === n) || (n > 30 && n % 10 === 0 ? CFG.cheers[CFG.cheers.length - 1] : null),
   // Puan rengi: [alt sınır, renk sınıfı]. Yalnızca görünüştür, lig ya da ödül anlamı taşımaz.
   tints: [[1000000, 5], [500000, 4], [100000, 3], [10000, 2], [1000, 1], [0, 0]],
   tint: n => 'tn' + CFG.tints.find(t => (n || 0) >= t[0])[1],

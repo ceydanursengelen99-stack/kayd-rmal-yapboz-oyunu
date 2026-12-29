@@ -147,8 +147,11 @@ class Game {
       mech: null,             // özel bölümün kuralları (js/modes.js Special)
       rot: null,              // rot[parça] = 0-3 çeyrek dönüş; 0 = düz
       miss: null,             // { v: eksik parça, opts: [{ x, y }], ok: doğru seçenek, bad: [denenmiş yanlışlar] }
+      pace: null,             // kombo süresi (saniye); 0 = kombo zamanla düşmez (Zen)
+      comboLeft: null,        // sıradaki birleşme için kalan kombo süresi
       locks: null, idle: 0,   // locks: [{ v: parça, need: açılması için gereken bağlantı }]
     }, o);   // time: kalan saniye, null = süresiz
+    this.pace ??= CFG.comboFor(this.n); this.comboLeft ??= this.combo ? this.pace : 0;
   }
   static create({ n, seed, factor, warm = 0, ...rest }) {
     const cells = Engine.warm(Engine.shuffle(n, Engine.rng(seed)), n, warm), par = Engine.solve(cells, n);
@@ -164,6 +167,12 @@ class Game {
   get timeUp() { return this.time !== null && this.time <= 0; }
   get lost() { return !this.won && (this.left <= 0 || this.timeUp); }
   tick(s) { if (!this.won) this.spent += s; if (this.time !== null && !this.won) this.time = Math.max(0, this.time - s); }
+
+  // Kombo süresini akıtır. Süre bittiyse yalnızca kombo sıfırlanır ve biten serinin uzunluğu döner; puan, ilerleme ve en uzun kombo kalır.
+  tickCombo(s) {
+    if (!this.combo || !this.pace || this.won) return 0; this.comboLeft = Math.max(0, this.comboLeft - Math.max(0, s)); if (this.comboLeft > 0) return 0;
+    const had = this.combo; this.combo = 0; return had;
+  }
 
   // from konumundaki grubu taşır. Geçersizse null döner ve hiçbir şey değişmez.
   move(from, dr, dc, free = false) {
@@ -182,11 +191,11 @@ class Game {
     const made = [...after].filter(k => !before.has(k)), had = new Set(scored), fresh = made.filter(k => !had.has(k));
     let points = 0, gifted = 0;
     if (fresh.length) {                       // her bağlantı oyun boyunca yalnızca bir kez puan verir
-      this.combo++; this.maxCombo = Math.max(this.maxCombo, this.combo);
+      this.combo++; this.comboLeft = this.pace; this.maxCombo = Math.max(this.maxCombo, this.combo);
       const T = CFG.score.links; points = T[Math.min(fresh.length, T.length - 1)] * this.mult;
       this.score += points; this.scored = scored.concat(fresh);
       if (this.endless && this.combo % CFG.score.comboMax === 0 && this.gift < CFG.endless.giftCap) { gifted = CFG.endless.comboGift; this.gift += gifted; }
-    } else if (!made.length && moved) this.combo = 0;  // eski bir bağlantıyı yeniden kurmak: puan yok, kombo da bozulmaz
+    } else if (!this.pace && !made.length && moved) this.combo = 0;   // komboyu süre bitirir; eski bir bağlantıyı yeniden kurmak ne puan ne kombo ne de süre verir
     let opened = [];
     if (this.locks?.length) {                 // yeterli bağlantı kurulunca, ya da 4 hamle sonuçsuz kalınca bir kilit açılır: tahta asla tıkanmaz
       if (made.length) this.idle = 0; else if (moved) this.idle++;

@@ -76,7 +76,7 @@ if(part==='rules'){
   a=await st(p);ok(a.left===s.left-1&&a.score===0&&a.combo===0,'dokun-dokun takas çalışır, başarısız hamle 1 hak alır, puan vermez');
   // kombo
   let m=await best(p);await drag(p,m.from,m.dr,m.dc);const s1=await st(p);m=await best(p);const pre=await p.evaluate(()=>PA_GAME.g.scored.length);await drag(p,m.from,m.dr,m.dc);const s2=await st(p);const fr=await p.evaluate(x=>PA_GAME.g.scored.length-x,pre);
-  ok(s1.combo===1&&s2.combo===(fr?2:0)&&s2.score-s1.score===[0,100,250,450,700][Math.min(4,fr)]*2,`kombo ×2 puanı doğru (${fr} bağ = ${s2.score-s1.score})`);
+  ok(s1.combo===1&&s2.combo===(fr?2:1)&&s2.score-s1.score===[0,100,250,450,700][Math.min(4,fr)]*2,`kombo ×2 puanı doğru (${fr} bağ = ${s2.score-s1.score})`);
   await p.waitForTimeout(250);await p.screenshot({path:'/tmp/pa-shots/r1.png'});
   if(!s2.won){const a1=await st(p);await p.click('#look');ok(await p.locator('img.peek').isVisible(),'resim gösteriliyor');await p.click('#look');const a2=await st(p);ok(await p.locator('img.peek').count()===0&&!a2.assisted&&a2.used===a1.used,'ikinci dokunuşta kapanıyor, yardımlı sayılmıyor')}
   // devam etme

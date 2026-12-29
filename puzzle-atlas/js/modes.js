@@ -113,7 +113,7 @@ const Modes = {
   // Aynı tarif herkes için aynı tahtayı üretir
   game(d) {
     const { n, seed } = d, r = Engine.rng(seed), cells = Engine.warm(Engine.shuffle(n, r), n, d.warm || 0), N = n * n, had = Engine.links(cells, n).size, o = { n, cells }, has = k => d.mech.includes(k), all = 2 * n * (n - 1);
-    if (d.zen) return new Game({ ...o, free: true });
+    if (d.zen) return new Game({ ...o, free: true, pace: 0 });
     if (has('rot')) { o.rot = cells.map(() => r() < .55 ? 1 + (r() * 3 | 0) : 0); while (o.rot.filter(Boolean).length < 2) o.rot[r() * N | 0] = 1 + (r() * 3 | 0); }
     if (has('miss')) {
       const v = r() * N | 0, x = v % n, y = v / n | 0, far = []; for (let a = 0; a <= n - 1; a += .5) for (let b = 0; b <= n - 1; b += .5) if ((a % 1 || b % 1) && Math.max(Math.abs(a - x), Math.abs(b - y)) >= 1) far.push({ x: a, y: b });

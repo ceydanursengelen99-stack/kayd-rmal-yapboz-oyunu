@@ -515,7 +515,6 @@ $ geride kaldı!|You passed $!|$ überholt!|¡Has superado a $!|$ est dépassé 
 $ önde kaldı|$ stays ahead|$ bleibt vorn|$ sigue por delante|$ reste devant
 Bu kez ilk fotoğraf tamamlanmadı. Köşe parçalarından başlamak işini kolaylaştırır.|The first photo wasn’t completed this time. Starting with the corners makes it easier.|Diesmal wurde das erste Foto nicht fertig. Mit den Ecken anzufangen hilft.|Esta vez no completaste la primera foto. Empezar por las esquinas ayuda.|La première photo n’est pas finie cette fois. Commencer par les coins aide.
 En iyi yarışların|Your best races|Deine besten Rennen|Tus mejores carreras|Tes meilleures courses
-Atlas Ustası!|Atlas Master!|Atlas-Meister!|¡Maestro del atlas!|Maître de l’atlas !
 Gizemli Yapbozlar|Mystery Puzzles|Rätselpuzzles|Puzles misteriosos|Puzzles mystères
 Gizemli parça!|Mystery piece!|Rätselteil!|¡Pieza misteriosa!|Pièce mystère !
 Gizem çözüldü!|Mystery solved!|Rätsel gelöst!|¡Misterio resuelto!|Mystère résolu !

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bütün testler, otuz iki grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-35>
+# Bütün testler, otuz iki grupta (sunucu: python3 -m http.server 8123). run-all.sh <kayıt klasörü> <1-36>
 cd "$(dirname "$0")/.."; L=${1:-/tmp/pa-log}/$2; mkdir -p "$L"
 r(){ n=$1; shift; (timeout 170 "$@" > "$L/$n" 2>&1; echo "çıkış $?" >> "$L/$n") & }
 ui(){ n=$1; shift; r $n node tools/test-ui.js "$@"; }
@@ -41,5 +41,6 @@ case "$2" in
 33) for k in icerik eski oyun ekran; do r yn-$k node tools/test-yunan.js $k; done;;
 34) for k in icerik eski oyun ekran; do r it-$k node tools/test-italya.js $k; done;;
 35) export ACIK=1; for s in 320\ 568\ de 360\ 640\ tr 375\ 667\ en 390\ 664\ tr 390\ 844\ fr 430\ 932\ es 768\ 1024\ tr 844\ 390\ de 1440\ 900\ tr; do for k in a b c d; do r s-${s// /-}-$k node tools/test-sayfa.js $s $k; [ $k = b ] && wait; done; wait; done;;
+36) for k in kural hiz renk adil efekt akis\ 0,2 akis\ 2,4 ekran\ tr ekran\ en ekran\ de ekran\ es ekran\ fr; do r "ko-${k// /-}" node tools/test-kombo.js $k; done;;
 esac
 wait; grep -IE 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/*; echo "geçen: $(cat $(grep -Il '' "$L"/*) | grep -c GEÇTİ)"
