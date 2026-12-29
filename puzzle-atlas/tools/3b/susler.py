@@ -309,3 +309,4 @@ def f(g):      # caretta caretta, mavi fenerler
     dizi(g,o_fener(ampul3('#4aa8e8','#8fd6ff','#ffe2a0')),7,amp=ampuller('#8fd0ff','#ffffff')); kb=nm('#8a5a2e',.35,1.8,.6,.5,c2='#c08a44'); dr=nm('#c9a56a',.25,2,.4,.6)
     for x,y,rz,sc in((-9,-18.4,20,1.35),(1,-19.6,-15,1.6),(11,-17.8,35,1.25)): k=Sub(g,x,y,rz,sc,.7); top(k.o,0,0,.3,1,kb,(1.9,1.45,.85)); top(k.o,2.2,0,.45,.55,dr,(1.2,.9,.9)); [top(k.o,a,b*1.6,.2,1,dr,(q,.42,.14),(0,0,b*r_)) for a,q,r_ in((1.1,1.3,125),(-1.4,.75,60)) for b in(-1,1)]; nokta(k,1,-3,4,80,(.8,.95,1))
     kayik(g,-17,-14.4,8,.8,FL[0],1); martilar(g)
+exec(compile(open(D+'/italya_sus.py').read(),'italya_sus.py','exec'))      # İtalya'nın şenlikleri

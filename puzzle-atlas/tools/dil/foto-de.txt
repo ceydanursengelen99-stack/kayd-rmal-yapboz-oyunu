@@ -74,6 +74,56 @@ yn-23|Osterbrauch|Am Donnerstag vor Ostern werden Eier rot gefärbt und später 
 yn-24|Berg Olymp|Er ist der höchste Berg Griechenlands. Der Gipfel Mytikas, rund 2.918 Meter hoch, wurde 1913 erstmals bestiegen.
 yn-25|Olympia|Hier fanden die antiken Olympischen Spiele statt. Das olympische Feuer wird noch heute hier mit Sonnenlicht entzündet.
 yn-26|Kastoria|Die Stadt am See ist für Pelzhandwerk und byzantinische Kirchen bekannt. Ihr Name soll von „kastori“, Biber, kommen.
+it-1|Kolosseum|Das Kolosseum wurde im Jahr 80 eröffnet. Rund 50.000 Zuschauer kamen durch Dutzende Bogentore schnell hinein und hinaus.
+it-2|Neapolitanische Pizza|Die Kunst der neapolitanischen Pizzabäcker gehört seit 2017 zum immateriellen Kulturerbe der UNESCO.
+it-3|Pragser Wildsee|Der See entstand, als ein Bergsturz den Bach im Tal aufstaute. Die Dolomiten sind UNESCO-Welterbe.
+it-4|Burano|Die kleine Insel in der Lagune von Venedig ist für bunte Häuser und Nadelspitze bekannt.
+it-5|Karnevalsmasken|Der Karneval von Venedig endete 1797. Fast zwei Jahrhunderte später, 1979, wurde er wiederbelebt.
+it-6|Schiefer Turm von Pisa|Der Bau begann 1173. Wegen des weichen Bodens neigte sich der Turm schon, bevor er fertig war.
+it-7|Espresso und Biscotti|„Biscotti“ heißt zweimal gebacken. Der Teig wird erst ganz gebacken, dann geschnitten und noch einmal in den Ofen geschoben.
+it-8|Ätna|Der Ätna ist der höchste aktive Vulkan Europas. Auf seinen fruchtbaren Hängen wachsen Zitrusfrüchte und Wein.
+it-9|Bologneser Arkaden|Die Arkaden der Stadt sind zusammen rund 62 Kilometer lang. Seit 2021 sind sie UNESCO-Welterbe.
+it-10|Mosaike von Ravenna|Ravennas Mosaike aus dem 5. und 6. Jahrhundert leuchten durch Blattgold zwischen Glasschichten.
+it-11|Olivenhain|Grüne und schwarze Oliven können am selben Baum wachsen. Oft unterscheidet sie nur die Reife: Reife Oliven werden dunkel.
+it-12|Canal Grande|Der Kanal in Form eines umgekehrten S ist rund 3,8 Kilometer lang. Nur vier Brücken führen über ihn.
+it-13|Handgemachte Pasta|Orecchiette, die Pasta aus Apulien, heißt „kleine Ohren“. Der Teig wird mit dem Daumen geformt.
+it-14|Comer See|Der See sieht aus wie ein umgedrehtes Y. An der tiefsten Stelle misst er mehr als 400 Meter.
+it-15|Positano|Bunte Majolikafliesen bedecken die Kuppel von Santa Maria Assunta. Die Amalfiküste ist seit 1997 Welterbe.
+it-16|Tag des Palio|Das Pferderennen Palio findet jedes Jahr am 2. Juli und 16. August statt. Zehn der 17 Stadtviertel treten an.
+it-17|Pompeji|Als der Vesuv im Jahr 79 ausbrach, begrub Asche die Stadt. In den Steinstraßen sieht man noch heute Wagenspuren.
+it-18|Arancini|Diese frittierten Reisbällchen sind nach der Orange benannt. „Arancini“ heißt kleine Orangen.
+it-19|Cinque Terre|Der Name bedeutet „fünf Länder“. Wanderwege und eine Bahn verbinden die fünf Dörfer an den Klippen.
+it-20|Mole Antonelliana|Der Bau begann 1863 als Synagoge. Heute ist hier das Nationale Filmmuseum zu Hause.
+it-21|Steineinlegekunst|„Pietra dura“ ist die Kunst, Bilder aus dünn geschnittenen bunten Steinen zu legen. Die Medici gründeten dafür 1588 eine Werkstatt.
+it-22|Weinberge im Piemont|Die Weinhügel der Langhe und des Monferrato gehören seit 2014 zum UNESCO-Welterbe.
+it-23|Dom von Florenz|Brunelleschis Kuppel wurde 1436 vollendet. Mit über vier Millionen Ziegeln ist sie bis heute die größte Ziegelkuppel der Welt.
+it-24|Cannoli|„Cannoli“ heißt kleine Röhren. Der Teig wird um ein Rohr gewickelt, frittiert und mit Ricotta gefüllt.
+it-25|Val d’Orcia|Schon die Maler der Renaissance hielten diese Hügel fest. Das Tal ist seit 2004 UNESCO-Welterbe.
+it-26|Alberobello|Diese Häuser heißen Trulli und sind ohne Mörtel aus Steinen geschichtet. Seit 1996 sind sie Welterbe.
+it-27|Lederwerkstatt|In der Toskana wird Leder traditionell mit pflanzlichen Stoffen wie Rinde gegerbt. Die Farbe wird mit den Jahren tiefer.
+it-28|Arena von Verona|In diesem römischen Amphitheater gibt es seit 1913 Opernfestspiele. Das erste Stück war „Aida“.
+it-29|Caprese-Salat|Der Salat ist nach der Insel Capri benannt. Tomate, Mozzarella und Basilikum zeigen die Farben der italienischen Flagge.
+it-30|Marmore-Wasserfälle|Die Römer schufen den Wasserfall 271 v. Chr., indem sie einen Fluss umleiteten. Er ist insgesamt 165 Meter hoch.
+it-31|Markt von Palermo|Ballarò, Capo und Vucciria sind die historischen Straßenmärkte der Stadt. Ihre Wurzeln reichen in die arabische Zeit.
+it-32|Mosaik aus Pompeji|Römische Mosaike bestehen aus kleinen Stein- und Glaswürfeln, den „Tesserae“. Ein Boden kann Tausende davon haben.
+it-33|Zitronen aus Sorrent|Die Zitronenbäume wachsen unter hölzernen Pergolen. Aus den Schalen entsteht der berühmte Likör Limoncello.
+it-34|Mailänder Dom|Der Bau begann 1386, die letzten Details wurden 1965 fertig. Das dauerte fast sechs Jahrhunderte.
+it-35|Gelato|Gelato enthält meist weniger Fett als Eiscreme und wird langsamer gerührt. Weil weniger Luft darin ist, ist es dichter.
+it-36|Cala Goloritzé|Die Bucht entstand 1962 durch einen Erdrutsch. Die 143 Meter hohe Felsnadel darüber ist bei Kletterern beliebt.
+it-37|Matera|Die Höhlenhäuser, Sassi genannt, sind seit 1993 Welterbe. 2019 war Matera Kulturhauptstadt Europas.
+it-38|Murano-Glas|Venedigs Glasmacher mussten 1291 auf die Insel Murano ziehen. So sollte die Stadt vor Bränden durch die Öfen geschützt werden.
+it-39|Paestum|Griechische Siedler bauten diese Tempel. Die Stadt hieß zuerst Poseidonia, nach dem Meeresgott Poseidon.
+it-40|Tiramisu|Der Name heißt so viel wie „zieh mich hoch“. Es besteht aus in Kaffee getränkten Biskuits und Mascarponecreme.
+it-41|Aostatal|Es ist die kleinste Region Italiens. Italienisch und Französisch sind hier Amtssprachen.
+it-42|Hafen von Genua|Die weißen Masten im Hafen heißen Bigo. Renzo Piano entwarf den Aufzug für 1992 nach dem Vorbild von Schiffskränen.
+it-43|Majolika|Majolika ist Keramik, die auf weiße Zinnglasur gemalt wird. Der Name kommt vermutlich von der Insel Mallorca.
+it-44|Sonnenblumenfeld|Junge Sonnenblumen folgen den ganzen Tag der Sonne. Ausgewachsene Blüten schauen meist nach Osten.
+it-45|San Gimignano|Im Mittelalter ließen reiche Familien Türme bauen, um ihre Macht zu zeigen. Heute stehen noch 14.
+it-46|Faraglioni-Felsen|Der mittlere Felsen hat einen natürlichen Bogen, durch den Boote fahren. Auf den Felsen lebt eine blaue Eidechse.
+it-47|Dom von Orvieto|Der Bau des Doms begann 1290. Die Stadt liegt auf einem Felsen aus vulkanischem Tuff.
+it-48|Scala dei Turchi|Die weiße Klippe, die „Treppe der Türken“, besteht aus weichem Mergel. Wind und Meer haben ihre Stufen geformt.
+it-49|Stadtmauer von Lucca|Die Renaissancemauer rund um die Stadt ist etwa 4,2 Kilometer lang. Oben verläuft heute ein Weg unter Bäumen.
+it-50|Ragusa Ibla|Nach dem großen Erdbeben von 1693 wurde die Stadt im Barockstil neu gebaut. Seit 2002 ist sie Welterbe.
 d-1|Laternen von Kyoto|Kyoto war über tausend Jahre lang die Hauptstadt Japans.
 d-2|Kanäle von Venedig|Venedig steht auf mehr als hundert kleinen Inseln, verbunden durch über 400 Brücken.
 d-3|Santorin|Die Sichelform der Insel blieb nach einem gewaltigen Vulkanausbruch vom eingestürzten Krater übrig.

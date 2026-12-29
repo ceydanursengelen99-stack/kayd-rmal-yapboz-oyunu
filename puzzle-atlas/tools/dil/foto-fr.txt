@@ -74,6 +74,56 @@ yn-23|Tradition de Pâques|Le jeudi avant Pâques, on teint des œufs en rouge, 
 yn-24|Mont Olympe|C’est la plus haute montagne de Grèce. Son sommet Mytikas, à environ 2 918 mètres, fut gravi pour la première fois en 1913.
 yn-25|Olympie|Les Jeux antiques avaient lieu ici. La flamme olympique y est encore allumée par le soleil.
 yn-26|Kastoria|Cette ville au bord du lac est connue pour ses fourrures et ses églises byzantines. Son nom viendrait de « kastori », castor.
+it-1|Colisée|Le Colisée ouvrit en l’an 80. Quelque 50 000 spectateurs entraient et sortaient vite par des dizaines d’arches.
+it-2|Pizza napolitaine|L’art des pizzaïolos napolitains est entré en 2017 au patrimoine immatériel de l’UNESCO.
+it-3|Lac de Braies|Le lac est né d’un éboulement qui a barré le cours d’eau. Les Dolomites sont inscrites au patrimoine mondial.
+it-4|Burano|Cette petite île de la lagune de Venise est connue pour ses maisons colorées et sa dentelle à l’aiguille.
+it-5|Masques de carnaval|Le carnaval de Venise prit fin en 1797. Il renaquit près de deux siècles plus tard, en 1979.
+it-6|Tour de Pise|Sa construction débuta en 1173. À cause du sol meuble, elle pencha avant même d’être achevée.
+it-7|Espresso et biscotti|« Biscotti » veut dire cuit deux fois. La pâte cuit entière, puis on la tranche et on la remet au four.
+it-8|Mont Etna|L’Etna est le plus haut volcan actif d’Europe. Agrumes et vignes poussent sur ses pentes fertiles.
+it-9|Portiques de Bologne|Les portiques de la ville totalisent environ 62 kilomètres. Ils sont au patrimoine mondial depuis 2021.
+it-10|Mosaïques de Ravenne|Les mosaïques de Ravenne, des Ve et VIe siècles, brillent grâce à la feuille d’or prise entre deux verres.
+it-11|Oliveraie|Olives vertes et noires peuvent pousser sur le même arbre. Souvent, seule la maturité change : en mûrissant, l’olive noircit.
+it-12|Grand Canal|Le canal, en forme de S inversé, mesure environ 3,8 kilomètres. Quatre ponts seulement le franchissent.
+it-13|Pâtes maison|Les orecchiette des Pouilles, ce sont de « petites oreilles ». On façonne la pâte en appuyant avec le pouce.
+it-14|Lac de Côme|Le lac a la forme d’un Y renversé. À son point le plus profond, il dépasse 400 mètres.
+it-15|Positano|La coupole de Santa Maria Assunta est couverte de majolique colorée. La côte amalfitaine est au patrimoine mondial depuis 1997.
+it-16|Jour du Palio|La course de chevaux du Palio a lieu chaque 2 juillet et 16 août. Dix des 17 quartiers y participent.
+it-17|Pompéi|Quand le Vésuve entra en éruption en 79, la cendre ensevelit la ville. On voit encore les ornières des chars.
+it-18|Arancini|Ces boulettes de riz frites doivent leur nom à l’orange. « Arancini » veut dire petites oranges.
+it-19|Cinque Terre|Le nom signifie « cinq terres ». Des sentiers et un train relient les cinq villages accrochés aux falaises.
+it-20|Mole Antonelliana|Commencée en 1863 comme synagogue, elle abrite aujourd’hui le Musée national du cinéma.
+it-21|Marqueterie de pierre|La « pietra dura » compose des images en fines pierres de couleur. Les Médicis lui ouvrirent un atelier en 1588.
+it-22|Vignobles du Piémont|Les collines viticoles des Langhe et du Montferrat sont au patrimoine mondial depuis 2014.
+it-23|Cathédrale de Florence|La coupole de Brunelleschi fut achevée en 1436. Avec plus de quatre millions de briques, elle reste la plus grande du genre.
+it-24|Cannoli|« Cannoli » veut dire petits tubes. On enroule la pâte autour d’un tube, on la frit, puis on la garnit de ricotta.
+it-25|Val d’Orcia|Les peintres de la Renaissance ont déjà représenté ces collines. La vallée est au patrimoine mondial depuis 2004.
+it-26|Alberobello|Ces maisons, les trulli, sont bâties en pierres empilées sans mortier. Elles sont au patrimoine mondial depuis 1996.
+it-27|Atelier de cuir|En Toscane, le cuir est traditionnellement tanné avec des matières végétales comme l’écorce. Il fonce avec les années.
+it-28|Arènes de Vérone|Cet amphithéâtre romain accueille un festival d’opéra depuis 1913. La première œuvre jouée fut « Aida ».
+it-29|Salade caprese|Elle doit son nom à l’île de Capri. Tomate, mozzarella et basilic réunissent les couleurs du drapeau italien.
+it-30|Cascade des Marmore|Les Romains l’ont créée en 271 av. J.-C. en détournant une rivière. Sa hauteur totale est de 165 mètres.
+it-31|Marché de Palerme|Ballarò, Capo et Vucciria sont les marchés de rue historiques de la ville. Leurs racines remontent à l’époque arabe.
+it-32|Mosaïque de Pompéi|Les mosaïques romaines sont faites de petits cubes de pierre et de verre, les « tesselles ». Un sol peut en compter des milliers.
+it-33|Citrons de Sorrente|Les citronniers poussent sous des pergolas en bois. Leur zeste donne la célèbre liqueur limoncello.
+it-34|Cathédrale de Milan|Commencée en 1386, elle ne fut achevée dans ses détails qu’en 1965. Il fallut près de six siècles.
+it-35|Gelato|Le gelato contient souvent moins de gras que la crème glacée et il est brassé plus lentement. Moins aéré, il est plus dense.
+it-36|Cala Goloritzé|La crique est née d’un glissement de terrain en 1962. Son aiguille rocheuse de 143 mètres attire les grimpeurs.
+it-37|Matera|Ses maisons troglodytes, les Sassi, sont au patrimoine mondial depuis 1993. Matera fut capitale européenne de la culture en 2019.
+it-38|Verre de Murano|Les verriers de Venise furent installés sur l’île de Murano en 1291, pour protéger la ville des incendies de fours.
+it-39|Paestum|Des colons grecs bâtirent ces temples. La ville s’appela d’abord Poseidonia, d’après Poséidon, dieu de la mer.
+it-40|Tiramisu|Son nom veut dire à peu près « remonte-moi ». Il réunit des biscuits imbibés de café et une crème au mascarpone.
+it-41|Vallée d’Aoste|C’est la plus petite région d’Italie. L’italien et le français y sont langues officielles.
+it-42|Port de Gênes|Les mâts blancs du port forment le Bigo. Renzo Piano a conçu cet ascenseur pour 1992 en s’inspirant des grues de navires.
+it-43|Majolique|La majolique est peinte sur un émail blanc à l’étain. Son nom viendrait de l’île de Majorque.
+it-44|Champ de tournesols|Les jeunes tournesols suivent le soleil toute la journée. Les fleurs adultes restent en général tournées vers l’est.
+it-45|San Gimignano|Au Moyen Âge, les familles riches élevaient des tours pour montrer leur puissance. Il en reste 14 debout.
+it-46|Rochers Faraglioni|Le rocher du milieu a une arche naturelle où passent les bateaux. Un lézard bleu vit sur ces rochers.
+it-47|Cathédrale d’Orvieto|La cathédrale fut commencée en 1290. La ville est perchée sur un rocher de tuf volcanique.
+it-48|Scala dei Turchi|Cette falaise blanche, « l’escalier des Turcs », est en marne tendre. Le vent et la mer ont sculpté ses marches.
+it-49|Remparts de Lucques|Les remparts Renaissance font le tour de la ville sur environ 4,2 kilomètres. On s’y promène aujourd’hui sous les arbres.
+it-50|Ragusa Ibla|La ville fut rebâtie en style baroque après le grand séisme de 1693. Elle est au patrimoine mondial depuis 2002.
 d-1|Lanternes de Kyoto|Kyoto fut la capitale du Japon pendant plus de mille ans.
 d-2|Canaux de Venise|Venise repose sur plus de cent îlots reliés par plus de 400 ponts.
 d-3|Santorin|Son croissant est le reste d’un cratère effondré après une énorme éruption.

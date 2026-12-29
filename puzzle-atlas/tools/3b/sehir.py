@@ -334,6 +334,7 @@ def f(g,q):
 def f(g,q): base(g); watr(g,-12); L_kizkulesi(Sub(g,0,-17,0,.0001)) if 0 else None; k=Sub(g,3,-17.4,0,.55,.4); L_kale(k); town(g,q,26,[(0,-20,40,13)],'pastel',fl=(2,4)); [green(g,q,a,-9.6,PALM,1,sc=.55) for a in(-20,-13,-6,6,13,20)]
 @C_('kefalonya')
 def f(g,q): base(g); watr(g,-13); L_can(Sub(g,-8,0,0,.95),'#ffffff'); town(g,q,26,[(-8,-2,5,6),(0,-20,40,12)],'beyaz',roof=(RED1,RED2),fl=(2,4)); green(g,q,0,10,TREE,6,18,sc=.7)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'italya.py')).read(),'italya.py','exec'))      # İtalya'nın şehirleri
 CTS=[]
 def city(x,v,n,sc=1,seed=0,dz=1.5):
     pad(x,v,31*sc,dz); CTS.append((x,v,29*sc))

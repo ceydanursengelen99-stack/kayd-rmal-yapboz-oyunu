@@ -4,7 +4,7 @@ const Duel = {
   me() { const D = store.S.duels; if (!D.uid) { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; D.uid = [...Array(6)].map(() => A[Math.random() * A.length | 0]).join(''); store.quiet(); } return D.uid; },
   code: () => 'PA-' + Duel.me(),
   clean: s => { const m = String(s).toUpperCase().match(/(?:PA-?)?([A-HJ-NP-Z2-9]{6})$/); return m ? m[1] : ''; },
-  pool: () => [...LEVELS.filter(l => store.done(l.id) || l.no <= 5), ...DAILY, ...PICS.filter(p => !['t'].includes(p.set) && !p.set.startsWith('ev'))],
+  pool: () => [...LEVELS.filter(l => store.done(l.id) || l.no <= 5 && l.country !== 'it'), ...DAILY, ...PICS.filter(p => !['t'].includes(p.set) && !p.set.startsWith('ev'))],
   // Benzersiz düello kimliği: zaman + 40 bit rastgele
   newId() { const b = new Uint8Array(5); (globalThis.crypto || { getRandomValues: a => a.forEach((_, i) => { a[i] = Math.random() * 256; }) }).getRandomValues(b); return Date.now().toString(36) + [...b].map(x => x.toString(36).padStart(2, '0')).join(''); },
   create(n, to = '', re = false) { const P = Duel.pool(), id = Duel.newId(), e = { id, lv: P[Math.random() * P.length | 0].id, n, seed: Math.random() * 2 ** 31 | 0, at: store.today(), from: 'me', to, me: null, them: null, ...(re && { re: 1 }) }; e.k = Duel.rules(e); store.S.duels.open[id] = e; store.save(); return e; },
@@ -61,8 +61,8 @@ const Duel = {
 // Bitince 8 haneli sonuç kodu (hamle, yüzde, kalan saniye, oyuncu izi, sağlama) karşılaştırılır. Kayıt Duel ile ortaktır.
 const Room = {
   A: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', SZ: [4, 5, 6, 3],     // SZ sırası kodun parçasıdır: 4 eski Kolay, 3 yenisi.
-  // Düello fotoğrafları dünyanın her yerinden gelir; Kolay'da yalnızca sade olanlar
-  P: {}, pics(n) { return Room.P[n] ||= n === 3 ? SADE.map(k => LEVELS.find(l => l.pic === k) || PIC(k)) : n === 4 ? LEVELS.filter(l => l.no <= 20) : (r => [...LEVELS.filter(l => n > 5 || ZOR[l.id] < 8), ...DAILY, ...PICS.filter(p => p.set !== 't' && !p.set.startsWith('ev'))].map(l => [r(), l]).sort((a, b) => a[0] - b[0]).map(x => x[1]))(Engine.rng(n)); },
+  // Düello fotoğrafları dünyanın her yerinden gelir; Kolay'da yalnızca sade olanlar. Liste kodun parçasıdır: değişirse eski kodlar başka fotoğraf açar, bu yüzden İtalya eklenmedi.
+  P: {}, pics(n) { return Room.P[n] ||= n === 3 ? SADE.map(k => LEVELS.find(l => l.pic === k) || PIC(k)) : n === 4 ? LEVELS.filter(l => l.no <= 20 && l.country !== 'it') : (r => [...LEVELS.filter(l => l.country !== 'it' && (n > 5 || ZOR[l.id] < 8)), ...DAILY, ...PICS.filter(p => p.set !== 't' && !p.set.startsWith('ev'))].map(l => [r(), l]).sort((a, b) => a[0] - b[0]).map(x => x[1]))(Engine.rng(n)); },
   enc(v, n) { let s = ''; for (; n--; v = Math.floor(v / 32)) s = Room.A[v % 32] + s; return s; }, dec: s => [...s].reduce((v, c) => v * 32 + Room.A.indexOf(c), 0),
   hash: (s, m) => Engine.hash('oda ' + s) % m,
   make(n, seed = Math.random() * 2 ** 23 | 0) { const v = Room.SZ.indexOf(+n) * 2 ** 23 + seed; return Room.enc(v * 32 + Room.hash(v, 32), 6); },

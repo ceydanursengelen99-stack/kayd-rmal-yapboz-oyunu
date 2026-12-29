@@ -120,3 +120,25 @@ Milos|Milos|Milos|Milos|Milos
 Argolis|Argolis|Argolis|Argólida|Argolide
 Elis|Elis|Elis|Élide|Élide
 Batı Makedonya|Western Macedonia|Westmakedonien|Macedonia Occidental|Macédoine-Occidentale
+Amalfi Kıyısı|Amalfi Coast|Amalfiküste|Costa Amalfitana|Côte amalfitaine
+Aosta Vadisi|Aosta Valley|Aostatal|Valle de Aosta|Vallée d’Aoste
+Basilicata|Basilicata|Basilikata|Basilicata|Basilicate
+Bologna|Bologna|Bologna|Bolonia|Bologne
+Capri|Capri|Capri|Capri|Capri
+Cenova|Genoa|Genua|Génova|Gênes
+Lombardiya|Lombardy|Lombardei|Lombardía|Lombardie
+Murano|Murano|Murano|Murano|Murano
+Napoli|Naples|Neapel|Nápoles|Naples
+Orvieto|Orvieto|Orvieto|Orvieto|Orvieto
+Palermo|Palermo|Palermo|Palermo|Palerme
+Piemonte|Piedmont|Piemont|Piamonte|Piémont
+Puglia|Puglia|Apulien|Apulia|Pouilles
+Ravenna|Ravenna|Ravenna|Rávena|Ravenne
+Sardinya|Sardinia|Sardinien|Cerdeña|Sardaigne
+Sicilya|Sicily|Sizilien|Sicilia|Sicile
+Sorrento|Sorrento|Sorrent|Sorrento|Sorrente
+Torino|Turin|Turin|Turín|Turin
+Toskana|Tuscany|Toskana|Toscana|Toscane
+Umbria|Umbria|Umbrien|Umbría|Ombrie
+Venedik Lagünü|Venetian Lagoon|Lagune von Venedig|Laguna de Venecia|Lagune de Venise
+Verona|Verona|Verona|Verona|Vérone

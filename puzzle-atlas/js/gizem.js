@@ -1,5 +1,5 @@
 // Gizemli Yapbozlar: her ülkede iki gizli dünya. Resimler bu oyun için 3B çizildi, gündüzü ve gecesi vardır (tools/3b/gizem.py). Bölümlerin ilk yarısı ilkini, ikinci yarısı ikincisini parça parça açar.
-// Yunanistan'ın iki gizemi yapay zekâ üretimi görseldir (cg: 0), gecesi yoktur. Parça sayısı ülkenin bölüm sayısının yarısıdır; tahtanın düzeni ROWS'tadır.
+// Yunanistan ve İtalya'nın gizemleri yapay zekâ üretimi görseldir (cg: 0), geceleri yoktur. Parça sayısı ülkenin bölüm sayısının yarısıdır; tahtanın düzeni ROWS'tadır.
 // Parça ayrıca saklanmaz, tamamlanan bölümden hesaplanır: aynı bölüm ikinci parça veremez, eski bölümlerin parçaları kendiliğinden gelir.
 // S.giz[id] yalnızca ödülün verildiği gündür; ödül bu yüzden bir kez verilir.
 const Gizem = {
@@ -11,6 +11,8 @@ const Gizem = {
     { id: 'g-tr-2', c: 'tr', k: 1, title: 'Karlı Anadolu', land: 'Türkiye', fact: 'Yedi şehir kar altında. Ortadaki turkuaz kubbe Konya’daki Mevlana Müzesi’dir. Geceye çevir, pencereler yansın.' },
     { id: 'g-gr-1', c: 'gr', k: 0, cg: 0, title: 'Santorini’de mavi saat', land: 'Yunanistan', fact: 'Güneş batınca gökyüzü kısa bir süre laciverte döner. Fotoğrafçılar buna mavi saat der.' },
     { id: 'g-gr-2', c: 'gr', k: 1, cg: 0, title: 'Meteora’da gün batımı', land: 'Yunanistan', fact: 'Meteora’daki altı manastır bugün hâlâ kullanılıyor. Eskiden yukarıya ip merdivenle ya da ağla çıkılırdı.' },
+    { id: 'g-it-1', c: 'it', k: 0, cg: 0, title: 'Venedik’te mavi saat', land: 'İtalya', fact: 'Gondolun iki yanı eşit değildir. Sol tarafı daha geniş yapılır, böylece tek kürekle düz gidebilir.' },
+    { id: 'g-it-2', c: 'it', k: 1, cg: 0, title: 'Dağ gölünde gün batımı', land: 'İtalya', fact: 'Kuzey İtalya’nın büyük gölleri, buzulların oyduğu vadileri doldurur. Göller kıyıların havasını yumuşatır.' },
   ].map(g => { const n = COUNTRIES.find(c => c.code === g.c).total / 2; return { cg: 1, ...g, n, country: g.c, img: `img/${g.id}.webp`, night: g.cg === 0 ? '' : `img/${g.id}n.webp`, small: `img/${g.id}k.webp`, from: g.k * n + 1, to: g.k * n + n }; }),
   // Tahtanın hücreleri, 0–1 arası: x, y, en, boy
   cells: n => { const R = Gizem.ROWS[n], h = 1 / R.length; return R.flatMap((m, r) => [...Array(m)].map((_, i) => ({ x: i / m, y: r * h, w: 1 / m, h }))); },

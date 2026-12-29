@@ -16,7 +16,7 @@ elif k=='sayfa': Image.open(sys.argv[2]).save(sys.argv[3],quality=88,method=6)
 elif k=='logo': a=Image.open(sys.argv[2]); a=a.crop(a.getbbox()); a=a.resize((960,round(a.height*960/a.width)),Image.LANCZOS); a.save(sys.argv[3],quality=90,method=6); print(a.size)
 elif k=='zemin': a=Image.open(sys.argv[2]).convert('RGB'); w=int(sys.argv[4]); a.resize((w,round(a.height*w/a.width)),Image.LANCZOS).save(sys.argv[3],quality=82,method=6)
 elif k=='ulke':
-    Z=5 if sys.argv[2]=='tr' else 3
+    Z=3 if sys.argv[2]=='gr' else 5
     for r in range(Z):
         a=np.array(Image.open(f'{sys.argv[3]}/{sys.argv[2]}{r}.png').convert('RGBA')).astype(float); q=a.shape[1]/200
         if r: n=int(16*q); a[-n:,:,3]*=np.linspace(1,0,n)[:,None]

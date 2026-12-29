@@ -74,6 +74,56 @@ yn-23|Tradición de Pascua|El jueves antes de Pascua se tiñen huevos de rojo y 
 yn-24|Monte Olimpo|Es la montaña más alta de Grecia. Su cima Mytikas, de unos 2918 metros, se coronó por primera vez en 1913.
 yn-25|Olimpia|Aquí se celebraban los Juegos antiguos. La llama olímpica todavía se enciende aquí con luz solar.
 yn-26|Kastoria|Esta ciudad junto al lago es conocida por su peletería y sus iglesias bizantinas. Su nombre vendría de «kastori», castor.
+it-1|Coliseo|El Coliseo se inauguró en el año 80. Unos 50 000 espectadores entraban y salían rápido por decenas de arcos.
+it-2|Pizza napolitana|El arte de los pizzeros napolitanos entró en 2017 en la lista del patrimonio inmaterial de la UNESCO.
+it-3|Lago di Braies|El lago nació cuando las rocas caídas de la montaña cerraron el paso al agua. Las Dolomitas son Patrimonio Mundial.
+it-4|Burano|Esta pequeña isla de la laguna de Venecia es famosa por sus casas de colores y su encaje de aguja.
+it-5|Máscaras de carnaval|El Carnaval de Venecia terminó en 1797. Casi dos siglos después, en 1979, volvió a celebrarse.
+it-6|Torre de Pisa|Su construcción empezó en 1173. Por el suelo blando, se inclinó antes de estar terminada.
+it-7|Espresso y biscotti|«Biscotti» significa cocido dos veces. La masa se hornea entera, se corta y vuelve al horno.
+it-8|Monte Etna|El Etna es el volcán activo más alto de Europa. En sus laderas fértiles crecen cítricos y uvas.
+it-9|Pórticos de Bolonia|Los pórticos de la ciudad suman unos 62 kilómetros. Son Patrimonio Mundial desde 2021.
+it-10|Mosaicos de Rávena|Los mosaicos de Rávena, de los siglos V y VI, brillan gracias al pan de oro colocado entre capas de vidrio.
+it-11|Olivar|Las aceitunas verdes y negras pueden crecer en el mismo árbol. A menudo solo cambia la madurez: al madurar se oscurecen.
+it-12|Gran Canal|El canal, con forma de S invertida, mide unos 3,8 kilómetros. Solo lo cruzan cuatro puentes.
+it-13|Pasta artesanal|Orecchiette, la pasta de Apulia, significa «orejitas». La masa se forma presionándola con el pulgar.
+it-14|Lago de Como|El lago parece una Y al revés. En su punto más hondo supera los 400 metros.
+it-15|Positano|Azulejos de mayólica cubren la cúpula de Santa Maria Assunta. La costa Amalfitana es Patrimonio Mundial desde 1997.
+it-16|Día del Palio|La carrera de caballos del Palio se corre cada 2 de julio y 16 de agosto. Participan diez de los 17 barrios.
+it-17|Pompeya|Cuando el Vesubio estalló en el año 79, la ceniza cubrió la ciudad. Aún se ven huellas de carros en las calles.
+it-18|Arancini|Estas bolas de arroz fritas deben su nombre a la naranja. «Arancini» significa naranjitas.
+it-19|Cinque Terre|El nombre significa «cinco tierras». Senderos y un tren unen los cinco pueblos de los acantilados.
+it-20|Mole Antonelliana|Se empezó en 1863 como sinagoga. Hoy alberga el Museo Nacional del Cine.
+it-21|Mosaico florentino|La «pietra dura» crea imágenes con piedras de color cortadas muy finas. Los Médici abrieron un taller en 1588.
+it-22|Viñedos del Piamonte|Las colinas de viñas de Langhe y Monferrato son Patrimonio Mundial desde 2014.
+it-23|Catedral de Florencia|La cúpula de Brunelleschi se terminó en 1436. Con más de cuatro millones de ladrillos, sigue siendo la mayor de ladrillo del mundo.
+it-24|Cannoli|«Cannoli» significa tubitos. La masa se enrolla en un tubo, se fríe y se rellena de ricota.
+it-25|Val d’Orcia|Los pintores del Renacimiento ya retrataron estas colinas. El valle es Patrimonio Mundial desde 2004.
+it-26|Alberobello|Estas casas, los trulli, se levantan apilando piedras sin argamasa. Son Patrimonio Mundial desde 1996.
+it-27|Taller de cuero|En la Toscana el cuero se curte tradicionalmente con materias vegetales como la corteza. El color se oscurece con los años.
+it-28|Arena de Verona|Este anfiteatro romano acoge un festival de ópera desde 1913. La primera obra fue «Aida».
+it-29|Ensalada caprese|Debe su nombre a la isla de Capri. Tomate, mozzarella y albahaca reúnen los colores de la bandera italiana.
+it-30|Cascada de Marmore|Los romanos la crearon en el 271 a. C. al desviar un río. Su altura total es de 165 metros.
+it-31|Mercado de Palermo|Ballarò, Capo y Vucciria son los mercados callejeros históricos de la ciudad. Sus raíces son de época árabe.
+it-32|Mosaico de Pompeya|Los mosaicos romanos se hacen con cubitos de piedra y vidrio llamados «teselas». Un suelo puede tener miles.
+it-33|Limones de Sorrento|Los limoneros crecen bajo pérgolas de madera. Con la piel se hace el famoso licor limoncello.
+it-34|Catedral de Milán|Se empezó en 1386 y los últimos detalles se acabaron en 1965. Duró casi seis siglos.
+it-35|Gelato|El gelato suele tener menos grasa que otros helados y se bate más despacio. Al llevar menos aire, es más denso.
+it-36|Cala Goloritzé|La cala se formó en 1962 por un desprendimiento. La aguja de roca de 143 metros atrae a los escaladores.
+it-37|Matera|Las casas cueva, los Sassi, son Patrimonio Mundial desde 1993. Matera fue Capital Europea de la Cultura en 2019.
+it-38|Cristal de Murano|Los vidrieros de Venecia se trasladaron a la isla de Murano en 1291, para proteger la ciudad de los incendios de los hornos.
+it-39|Paestum|Colonos griegos levantaron estos templos. La ciudad se llamó primero Poseidonia, por el dios del mar Poseidón.
+it-40|Tiramisú|El nombre significa algo así como «levántame el ánimo». Lleva bizcochos mojados en café y crema de mascarpone.
+it-41|Valle de Aosta|Es la región más pequeña de Italia. El italiano y el francés son aquí lenguas oficiales.
+it-42|Puerto de Génova|Los mástiles blancos del puerto son el Bigo. Renzo Piano diseñó este ascensor para 1992, inspirado en las grúas de barco.
+it-43|Cerámica mayólica|La mayólica se pinta sobre un esmalte blanco de estaño. Se cree que su nombre viene de la isla de Mallorca.
+it-44|Campo de girasoles|Los girasoles jóvenes siguen el sol todo el día. Las flores maduras suelen quedarse mirando al este.
+it-45|San Gimignano|En la Edad Media, las familias ricas levantaban torres para mostrar su poder. Hoy quedan 14 en pie.
+it-46|Rocas Faraglioni|La roca del medio tiene un arco natural por el que pasan barcos. En las rocas vive una lagartija azul.
+it-47|Catedral de Orvieto|La catedral se empezó en 1290. La ciudad se alza sobre un peñón de toba volcánica.
+it-48|Scala dei Turchi|Este acantilado blanco, la «Escalera de los Turcos», es de marga blanda. El viento y el mar tallaron sus peldaños.
+it-49|Murallas de Lucca|Las murallas renacentistas rodean la ciudad a lo largo de unos 4,2 kilómetros. Arriba hay hoy un paseo arbolado.
+it-50|Ragusa Ibla|La ciudad se reconstruyó en estilo barroco tras el gran terremoto de 1693. Es Patrimonio Mundial desde 2002.
 d-1|Faroles de Kioto|Kioto fue la capital de Japón durante más de mil años.
 d-2|Canales de Venecia|Venecia se levanta sobre más de cien islotes unidos por más de 400 puentes.
 d-3|Santorini|Su forma de media luna es lo que quedó de un cráter hundido tras una gran erupción.

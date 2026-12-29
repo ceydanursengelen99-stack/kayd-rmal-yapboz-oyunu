@@ -8,7 +8,7 @@ const Pic3 = ({ k, s }) => TO3[k] ? html`<${I3} k=${TO3[k]} s=${s}/>` : html`<${
 const M3 = { rot: 'spin', miss: 'puzzle', mem: 'brain', blind: 'orb', lock: 'lock', time: 'hour', perf: 'target' };
 const EV3 = { kis: 'snow', sakura: 'flower', festival: 'party', akdeniz: 'island', sonbahar: 'leaf', aurora: 'glow', yilbasi: 'bell' };
 // Ana menünün arka planı: oyuncunun bulunduğu ülke
-const HEROES = { tr: 'tr-1', gr: 'gr-4', it: 'daily-2', fr: 'daily-8', es: 'daily-14', pt: 'daily-15', de: 'daily-16', jp: 'daily-1' };
+const HEROES = { tr: 'tr-1', gr: 'gr-4', it: 'it-1', fr: 'daily-8', es: 'daily-14', pt: 'daily-15', de: 'daily-16', jp: 'daily-1' };
 // Geminin denizdeki rotası (Atlas Okyanusu – Doğu Akdeniz), harita birimiyle
 const SHIP = [[452, 262], [470, 253], [484, 250.6], [500, 249], [516, 245], [530, 247], [541, 253], [560, 255.5], [575, 258], [587, 255]];
 

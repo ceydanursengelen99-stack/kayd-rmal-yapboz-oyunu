@@ -1,4 +1,4 @@
-# Canlanan şehirlerin kademe resimleri: python kademe.py <tr|gr> <çıktı klasörü> <sıra,sıra|hepsi> [örnek=40]
+# Canlanan şehirlerin kademe resimleri: python kademe.py <tr|gr|it> <çıktı klasörü> <sıra,sıra|hepsi> [örnek=40]
 # Her şehir için iki şerit çıkar (js/yol.js CityArt, CityFx):
 # Şenliğin süsleri her şehirde ayrıdır: susler.py
 #   <ülke><sıra>.webp   akşam sahnesi, 4 kare: uykuda, ışıklar, şenlik, altın (pencere ve kutlama)
@@ -9,7 +9,7 @@ src=open(D+'/ulke.py').read(); sys.argv=['x','gr','0','x','2']; exec(compile(src
 ground=lambda x,y:0.
 C_K,OUT=ARG[1],ARG[2]; SMP=int(ARG[4]) if len(ARG)>4 else 40
 from PIL import Image
-L={'tr':'nevsehir denizli izmir bursa mardin trabzon istanbul antalya mugla ankara amasya rize sanliurfa konya canakkale','gr':'santorini hanya mikonos atina selanik delfi kalambaka olimpia'}[C_K].split()
+L={'tr':'nevsehir denizli izmir bursa mardin trabzon istanbul antalya mugla ankara amasya rize sanliurfa konya canakkale','gr':'santorini hanya mikonos atina selanik delfi kalambaka olimpia','it':'venedik cenova manarola floransa pisa siena napoli positano palermo roma alberobello matera verona torino milano'}[C_K].split()
 W_,H_,ALT=64.,70.,27.; AKS=(660,722); GUN=(400,437)
 P=lambda m:next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
 def isik(c,k): m=mat(c,.4,0,0,k); return m

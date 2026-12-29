@@ -74,6 +74,56 @@ yn-23|Easter traditions|Eggs are dyed red on the Thursday before Easter, then ta
 yn-24|Mount Olympus|It is the highest mountain in Greece. Its summit Mytikas, about 2,918 metres, was first climbed in 1913.
 yn-25|Olympia|The ancient Olympic Games were held here. The Olympic flame is still lit here with sunlight.
 yn-26|Kastoria|This lakeside town is known for its fur trade and Byzantine churches. Its name is said to come from “kastori”, beaver.
+it-1|Colosseum|The Colosseum opened in AD 80. About 50,000 spectators could enter and leave quickly through dozens of arched gates.
+it-2|Neapolitan pizza|The art of the Neapolitan pizza maker joined UNESCO’s list of intangible cultural heritage in 2017.
+it-3|Lake Braies|The lake formed when rocks fell from the mountain and blocked the valley stream. The Dolomites are a UNESCO World Heritage Site.
+it-4|Burano|This small island in the Venetian Lagoon is known for its bright houses and its needle lace.
+it-5|Carnival masks|The Carnival of Venice came to an end in 1797. It was revived almost two centuries later, in 1979.
+it-6|Leaning Tower of Pisa|Work on the tower began in 1173. Because of the soft ground, it started to lean before it was finished.
+it-7|Espresso and biscotti|“Biscotti” means twice baked. The dough is baked whole, then sliced and put back in the oven.
+it-8|Mount Etna|Etna is the highest active volcano in Europe. Citrus fruit and grapes grow in the rich soil on its slopes.
+it-9|Porticoes of Bologna|The city’s porticoes add up to about 62 kilometres. They joined the UNESCO World Heritage List in 2021.
+it-10|Mosaics of Ravenna|Ravenna’s mosaics from the 5th and 6th centuries shine with gold leaf set between layers of glass.
+it-11|Olive grove|Green and black olives can grow on the same tree. The difference is often ripeness: olives darken as they ripen.
+it-12|Grand Canal|The canal, shaped like a backwards S, is about 3.8 kilometres long. Only four bridges cross it.
+it-13|Handmade pasta|Orecchiette, the pasta of Puglia, means “little ears”. The dough is shaped by pressing it with the thumb.
+it-14|Lake Como|The lake looks like an upside-down Y. At its deepest point it is more than 400 metres deep.
+it-15|Positano|The dome of Santa Maria Assunta is covered with coloured majolica tiles. The Amalfi Coast has been a World Heritage Site since 1997.
+it-16|Palio day|The Palio horse race is held every year on 2 July and 16 August. Ten of the city’s 17 districts take part.
+it-17|Pompeii|When Vesuvius erupted in AD 79, ash buried the city. Cart ruts can still be seen in the stone streets.
+it-18|Arancini|These fried rice balls are named after the orange. “Arancini” means little oranges.
+it-19|Cinque Terre|The name means “five lands”. Hiking trails and a railway link the five villages built on the cliffs.
+it-20|Mole Antonelliana|It was begun in 1863 as a synagogue. Today it houses the National Museum of Cinema.
+it-21|Stone inlay|“Pietra dura” is the art of making pictures from thinly cut coloured stones. The Medici founded a workshop for it in 1588.
+it-22|Vineyards of Piedmont|The vine-covered hills of Langhe and Monferrato joined the UNESCO World Heritage List in 2014.
+it-23|Florence Cathedral|Brunelleschi’s dome was completed in 1436. Built with over four million bricks, it is still the largest brick dome in the world.
+it-24|Cannoli|“Cannoli” means little tubes. The dough is wrapped around a tube and fried, then filled with ricotta.
+it-25|Val d’Orcia|Renaissance artists painted these hills too. The valley has been a UNESCO World Heritage Site since 2004.
+it-26|Alberobello|These houses, called trulli, are built by stacking stones without mortar. They became World Heritage in 1996.
+it-27|Leather workshop|In Tuscany, leather is traditionally tanned with plant materials such as bark. Its colour deepens over the years.
+it-28|Verona Arena|This Roman amphitheatre has hosted an opera festival since 1913. The first work performed was “Aida”.
+it-29|Caprese salad|The salad is named after the island of Capri. Tomato, mozzarella and basil bring together the colours of the Italian flag.
+it-30|Marmore Falls|The Romans created the waterfall in 271 BC by diverting a river. Its total height is 165 metres.
+it-31|Palermo market|Ballarò, Capo and Vucciria are the city’s historic street markets. Their roots go back to the Arab period.
+it-32|Pompeii mosaic|Roman mosaics are made of small stone and glass cubes called “tesserae”. A single floor can hold thousands.
+it-33|Lemons of Sorrento|The lemon trees grow under wooden pergolas. The famous limoncello liqueur is made from their peel.
+it-34|Milan Cathedral|Work began in 1386 and the last details were finished in 1965. It took almost six centuries.
+it-35|Gelato|Gelato usually has less fat than ice cream and is churned more slowly. With less air inside, it is denser.
+it-36|Cala Goloritzé|The cove was formed by a landslide in 1962. Climbers love the 143-metre rock spire above it.
+it-37|Matera|The cave houses called Sassi became World Heritage in 1993. Matera was a European Capital of Culture in 2019.
+it-38|Murano glass|Venice’s glassmakers were moved to the island of Murano in 1291. The aim was to protect the city from furnace fires.
+it-39|Paestum|Greek settlers built these temples. The city was first called Poseidonia, after the sea god Poseidon.
+it-40|Tiramisu|The name means something like “pick me up”. It is made with coffee-soaked biscuits and mascarpone cream.
+it-41|Aosta Valley|It is Italy’s smallest region. Both Italian and French are official languages here.
+it-42|Port of Genoa|The white masts in the harbour are called the Bigo. Renzo Piano designed this lift for 1992, inspired by ships’ cranes.
+it-43|Majolica pottery|Majolica is pottery painted over a white tin glaze. Its name is thought to come from the island of Majorca.
+it-44|Sunflower field|Young sunflowers follow the sun all day. Once grown, the flowers usually stay facing east.
+it-45|San Gimignano|In the Middle Ages, rich families built towers to show their power. Today 14 are still standing.
+it-46|Faraglioni rocks|The middle rock has a natural arch that boats pass through. A blue-coloured lizard lives on the rocks.
+it-47|Orvieto Cathedral|Work on the cathedral began in 1290. The city stands on top of a cliff of volcanic tuff.
+it-48|Scala dei Turchi|This white cliff, the “Stair of the Turks”, is made of soft marl. Wind and sea have carved its steps.
+it-49|Walls of Lucca|The Renaissance walls around the city are about 4.2 kilometres long. The top is now a tree-lined walk.
+it-50|Ragusa Ibla|The town was rebuilt in the Baroque style after the great earthquake of 1693. It became World Heritage in 2002.
 d-1|Lanterns of Kyoto|Kyoto was the capital of Japan for more than a thousand years.
 d-2|Canals of Venice|Venice is built on more than a hundred small islands linked by over 400 bridges.
 d-3|Santorini|The island’s crescent shape is left from a crater that collapsed after a huge eruption.

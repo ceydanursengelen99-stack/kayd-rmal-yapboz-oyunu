@@ -619,3 +619,46 @@ Yunanistan yenilendi|Greece has a new look|Griechenland ist neu|Grecia se ha ren
 Yunanistan artık yepyeni görsellerle 26 bölüm. Bitirdiğin bölümler, yıldızların ve altının duruyor.|Greece now has 26 levels with brand-new pictures. Your finished levels, stars and gold are safe.|Griechenland hat jetzt 26 Level mit ganz neuen Bildern. Deine Level, Sterne und dein Gold bleiben erhalten.|Grecia tiene ahora 26 niveles con imágenes nuevas. Tus niveles, estrellas y oro siguen ahí.|La Grèce compte maintenant 26 niveaux avec de nouvelles images. Tes niveaux, étoiles et or sont conservés.
 Haritadan kalkan şehirlere harcadığın <> geri verildi.|The <> you spent on cities no longer on the map was returned.|Die <>, die du für entfernte Städte ausgegeben hast, hast du zurück.|Se te devolvió <> gastado en ciudades que ya no están en el mapa.|Les <> dépensés pour des villes retirées de la carte t’ont été rendus.
 Yunanistan yenilendi, bu bölüm artık yok. Arkadaşından yeni bir meydan okuma iste.|Greece was renewed and this level is gone. Ask your friend for a new challenge.|Griechenland wurde erneuert, dieses Level gibt es nicht mehr. Bitte um eine neue Herausforderung.|Grecia se renovó y este nivel ya no existe. Pide a tu amigo un nuevo reto.|La Grèce a été renouvelée, ce niveau n’existe plus. Demande un nouveau défi à ton ami.
+Kanallar ve Kıyılar|Canals and Coasts|Kanäle und Küsten|Canales y costas|Canaux et rivages
+Toskana Tepeleri|Tuscan Hills|Hügel der Toskana|Colinas toscanas|Collines toscanes
+Güneşli Güney|Sunny South|Sonniger Süden|Sur soleado|Sud ensoleillé
+Taş ve Zeytin|Stone and Olives|Stein und Oliven|Piedra y olivos|Pierre et oliviers
+Alplere Doğru|Towards the Alps|Zu den Alpen|Hacia los Alpes|Vers les Alpes
+Kanallar ve kıyılar|Canals and coasts|Kanäle und Küsten|Canales y costas|Canaux et rivages
+Toskana tepeleri|Tuscan hills|Hügel der Toskana|Colinas toscanas|Collines toscanes
+Güneşli güney|Sunny south|Sonniger Süden|Sur soleado|Sud ensoleillé
+Taş ve zeytin|Stone and olives|Stein und Oliven|Piedra y olivos|Pierre et oliviers
+Alplere doğru|Towards the Alps|Zu den Alpen|Hacia los Alpes|Vers les Alpes
+Brunelleschi’nin kubbesi|Brunelleschi’s dome|Brunelleschis Kuppel|Cúpula de Brunelleschi|Coupole de Brunelleschi
+Eğik kule|Leaning tower|Schiefer Turm|Torre inclinada|Tour penchée
+Campo Meydanı|Piazza del Campo|Piazza del Campo|Piazza del Campo|Piazza del Campo
+Vezüv ve körfez|Vesuvius and the bay|Vesuv und Golf|El Vesubio y la bahía|Le Vésuve et la baie
+Arap-Norman kubbeleri|Arab-Norman domes|Arabisch-normannische Kuppeln|Cúpulas árabe-normandas|Coupoles arabo-normandes
+Trullo evleri|Trulli houses|Trulli-Häuser|Casas trulli|Maisons trulli
+Sassi mağara evleri|Sassi cave houses|Höhlenhäuser der Sassi|Casas cueva de los Sassi|Maisons troglodytes des Sassi
+Arena|Arena|Arena|Arena|Arènes
+Duomo|Duomo|Duomo|Duomo|Duomo
+Karnaval maskeleri asılır, gondolcular gelir.|Carnival masks go up and the gondoliers arrive.|Karnevalsmasken werden aufgehängt, die Gondolieri kommen.|Se cuelgan máscaras de carnaval y llegan los gondoleros.|On accroche des masques de carnaval, les gondoliers arrivent.
+Kırmızı haçlı bayraklar asılır, fener yanar.|Red-cross flags go up and the lighthouse shines.|Flaggen mit rotem Kreuz wehen, der Leuchtturm leuchtet.|Ondean banderas con la cruz roja y se enciende el faro.|Les drapeaux à croix rouge flottent, le phare s’allume.
+Renkli çamaşırlar asılır, fenerli kayıklar gelir.|Colourful washing goes up and lantern boats arrive.|Bunte Wäsche hängt aus, Boote mit Laternen kommen.|Se tiende ropa de colores y llegan barcas con faroles.|Le linge coloré sèche, les barques à lanternes arrivent.
+Zambaklı sancaklar asılır, davullar çalar.|Lily banners go up and the drums play.|Lilienbanner werden gehisst, Trommeln erklingen.|Se izan estandartes con lirios y suenan los tambores.|On hisse les bannières au lys, les tambours résonnent.
+Nehir boyunda binlerce mum yanar.|Thousands of candles glow along the river.|Tausende Kerzen leuchten am Fluss.|Miles de velas brillan junto al río.|Des milliers de bougies brillent le long du fleuve.
+Mahalle bayrakları asılır, Palio atları gelir.|District flags go up and the Palio horses arrive.|Die Fahnen der Viertel wehen, die Palio-Pferde kommen.|Ondean las banderas de los barrios y llegan los caballos del Palio.|Les drapeaux des quartiers flottent, les chevaux du Palio arrivent.
+Pizza fırını yanar, kırmızı uğur boynuzları asılır.|The pizza oven is lit and red lucky horns go up.|Der Pizzaofen brennt, rote Glückshörnchen hängen.|Se enciende el horno de pizza y se cuelgan cuernos rojos de la suerte.|Le four à pizza s’allume, on accroche les cornes rouges porte-bonheur.
+Limonlar asılır, plaj şemsiyeleri açılır.|Lemons go up and beach umbrellas open.|Zitronen werden aufgehängt, Sonnenschirme gehen auf.|Se cuelgan limones y se abren las sombrillas.|On accroche des citrons, les parasols s’ouvrent.
+Boyalı Sicilya arabası gelir, portakallar asılır.|The painted Sicilian cart arrives and oranges go up.|Der bemalte sizilianische Karren kommt, Orangen werden aufgehängt.|Llega el carro siciliano pintado y se cuelgan naranjas.|La charrette sicilienne peinte arrive, on accroche des oranges.
+Lejyonerler dizilir, meşaleler yanar.|Legionaries line up and torches burn.|Legionäre treten an, Fackeln brennen.|Forman los legionarios y arden las antorchas.|Les légionnaires s’alignent, les torches brûlent.
+Işıktan kapılar kurulur, zeytin dalları asılır.|Arches of light go up with olive branches.|Lichterbögen und Olivenzweige schmücken die Gassen.|Se levantan arcos de luz y se cuelgan ramas de olivo.|On dresse des arches de lumière, on accroche des rameaux d’olivier.
+Mağara evlerinde ışık yanar, kerkenezler uçar.|The cave houses light up and kestrels fly.|In den Höhlenhäusern brennt Licht, Falken fliegen.|Se iluminan las casas cueva y vuelan los cernícalos.|Les maisons troglodytes s’illuminent, les faucons volent.
+Opera gecesi başlar, kırmızı kalpler asılır.|Opera night begins and red hearts go up.|Der Opernabend beginnt, rote Herzen hängen.|Empieza la noche de ópera y se cuelgan corazones rojos.|La soirée d’opéra commence, on accroche des cœurs rouges.
+Mole ışıldar, film kamerası kurulur.|The Mole glows and the film camera is set up.|Die Mole leuchtet, die Filmkamera steht bereit.|La Mole brilla y se monta la cámara de cine.|La Mole s’illumine, la caméra de cinéma est prête.
+Sarı tramvay gelir, ipek eşarplar asılır.|The yellow tram arrives and silk scarves go up.|Die gelbe Straßenbahn kommt, Seidentücher hängen.|Llega el tranvía amarillo y se cuelgan pañuelos de seda.|Le tramway jaune arrive, on accroche des foulards de soie.
+Toskana Yeşili|Tuscan Green|Toskanagrün|Verde toscano|Vert toscan
+İtalya’yı tamamla|Complete Italy|Italien abschließen|Completa Italia|Termine l’Italie
+Mavi Saat|Blue Hour|Blaue Stunde|Hora azul|Heure bleue
+İtalya’nın ikinci gizemini çöz|Solve Italy’s second mystery|Löse Italiens zweites Rätsel|Resuelve el segundo misterio de Italia|Résous le deuxième mystère d’Italie
+Venedik’te mavi saat|Blue hour in Venice|Blaue Stunde in Venedig|Hora azul en Venecia|Heure bleue à Venise
+Gondolun iki yanı eşit değildir. Sol tarafı daha geniş yapılır, böylece tek kürekle düz gidebilir.|The two sides of a gondola are not equal. The left side is made wider, so it can go straight with a single oar.|Die beiden Seiten einer Gondel sind nicht gleich. Die linke ist breiter, so fährt sie mit nur einem Ruder geradeaus.|Los dos lados de la góndola no son iguales. El izquierdo es más ancho y así avanza recta con un solo remo.|Les deux côtés d’une gondole ne sont pas égaux. Le gauche est plus large : elle va droit avec une seule rame.
+Dağ gölünde gün batımı|Sunset on a mountain lake|Sonnenuntergang am Bergsee|Atardecer en un lago de montaña|Coucher de soleil sur un lac de montagne
+Kuzey İtalya’nın büyük gölleri, buzulların oyduğu vadileri doldurur. Göller kıyıların havasını yumuşatır.|The great lakes of northern Italy fill valleys carved by glaciers. They keep the weather on their shores mild.|Die großen Seen Norditaliens füllen von Gletschern geformte Täler. Sie machen das Klima am Ufer milder.|Los grandes lagos del norte de Italia llenan valles tallados por glaciares. Suavizan el clima de sus orillas.|Les grands lacs du nord de l’Italie remplissent des vallées creusées par les glaciers. Ils adoucissent le climat de leurs rives.
+Başkenti Roma. Sınırları içinde iki küçük ülke daha vardır: Vatikan ve San Marino.|The capital is Rome. Two small countries lie within its borders: Vatican City and San Marino.|Die Hauptstadt ist Rom. Innerhalb der Grenzen liegen zwei kleine Staaten: die Vatikanstadt und San Marino.|La capital es Roma. Dentro de sus fronteras hay dos países pequeños: la Ciudad del Vaticano y San Marino.|La capitale est Rome. Deux petits pays se trouvent dans ses frontières : le Vatican et Saint-Marin.

@@ -73,6 +73,7 @@ const Special = {
     tr: { 13: ['lock'], 16: ['miss'], 19: ['mem'], 22: ['rot'], 24: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
     // Kuralları Türkiye'de öğrenen oyuncu için: özel bölümler baştan başlar, ikili kurallar daha sıktır; 6×6'larda en çok bir kural
     gr: { 3: ['rot'], 5: ['lock'], 8: ['mem'], 10: ['miss'], 12: ['rot', 'lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'miss'], 22: ['lock'], 24: ['blind'], 26: ['rot'] },
+    it: { 3: ['rot'], 6: ['lock'], 9: ['mem'], 12: ['miss'], 15: ['rot', 'lock'], 18: ['blind'], 20: ['lock'], 23: ['rot', 'miss'], 25: ['lock'], 28: ['mem'], 30: ['rot'], 33: ['miss'], 35: ['mem'], 37: ['blind'], 40: ['rot'], 42: ['rot', 'lock'], 45: ['miss'], 47: ['lock'], 50: ['rot'] },
   },
   of: l => Special.MAP[l.country]?.[l.no] || [],
   // Eski sürümlerin kuralları, o sürümde gönderilmiş meydan okuma bağlantıları için: o51 V5.1, was daha öncesi

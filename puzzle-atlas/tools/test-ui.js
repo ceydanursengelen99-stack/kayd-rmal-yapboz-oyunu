@@ -31,7 +31,7 @@ if(part==='levels'){ // node tools/test-ui.js levels 1 13 : bu aralığı sıray
     ok((await p.evaluate(()=>[store.countryDone(COUNTRIES[0]),store.countryOpen(COUNTRIES[1]),store.countryOpen(COUNTRIES[2])]))+''==='true,true,false','50 bitince yalnızca Yunanistan açılır');
     await p.click('#tomap');await p.waitForTimeout(500);await p.screenshot({path:'/tmp/pa-shots/w2.png'});await p.click('#back');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/pa-shots/w3x.png'});await p.click('#back');
     await p.evaluate(()=>App.go('album'));ok(await p.textContent('#have')==='50/50','koleksiyon 50/50');await p.waitForTimeout(600);await p.screenshot({path:'/tmp/pa-shots/w4.png'});await p.locator('.album button').nth(23).click();await p.waitForTimeout(400);await p.click('#close');await p.click('#back');
-    await p.click('#n-passport');ok((await p.textContent('.pp')).includes('50/76')&&await p.locator('#cstamps .got').count()===1&&await p.locator('#sstamps .got').count()===5,'pasaport 50/50, Türkiye damgası verildi');await p.click('#back');
+    await p.click('#n-passport');ok((await p.textContent('.pp')).includes('50/126')&&await p.locator('#cstamps .got').count()===1&&await p.locator('#sstamps .got').count()===5,'pasaport 50/50, Türkiye damgası verildi');await p.click('#back');
     const t=await p.evaluate(()=>store.totalScore()+'');await p.reload();await p.waitForSelector('#play');ok(await p.evaluate(()=>store.totalScore()+'')===t,'yeniden açılışta kayıt duruyor')}
   else ok(await p.evaluate(()=>!store.countryOpen(COUNTRIES[1])),'50 bitmeden Yunanistan kilitli');
 }

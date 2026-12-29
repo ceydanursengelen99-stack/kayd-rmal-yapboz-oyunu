@@ -34,6 +34,67 @@ STOPS.push(
   { id: 'gr-d2', c: 'gr', from: 11, to: 20, name: 'Tapınaklar ve Kumsallar', gold: 190 },
   { id: 'gr-d3', c: 'gr', from: 21, to: 26, name: 'Dağlar ve Efsaneler', gold: 350 },
 );
+// İtalya'nın 50 bölümü. Görseller yapay zekâ üretimi temsili görsellerdir: img/it-1.jpg … it-50.jpg. Sıra, görsel paketindeki dosya numarasıdır.
+const I = (no, title, place, cats, fact) => ({ id: 'it-' + no, pic: 'it-' + no, img: `img/it-${no}.jpg`, country: 'it', no, title, place, cats, fact });
+LEVELS.push(
+  I(1, "Kolezyum", "Roma", ["mimari", "tarih"], "Kolezyum 80 yılında açıldı. Yaklaşık 50.000 seyirci, kemerli onlarca kapıdan kısa sürede girip çıkabiliyordu."),
+  I(2, "Napoli pizzası", "Napoli", ["gastronomi", "kultur"], "Napoli’nin pizza ustalığı 2017’de UNESCO’nun somut olmayan kültürel miras listesine girdi."),
+  I(3, "Braies Gölü", "Dolomitler", ["doga"], "Göl, dağdan kopan kayaların vadideki suyun önünü kapatmasıyla oluştu. Dolomitler UNESCO Dünya Mirası’dır."),
+  I(4, "Burano", "Venedik Lagünü", ["sehir", "kultur"], "Venedik Lagünü’ndeki bu küçük ada, rengârenk evleri ve iğneyle işlenen danteliyle tanınır."),
+  I(5, "Karnaval maskeleri", "Venedik", ["sanat", "kultur"], "Venedik Karnavalı 1797’de sona erdi. Yaklaşık iki yüzyıl sonra, 1979’da yeniden canlandırıldı."),
+  I(6, "Pisa Kulesi", "Pisa", ["mimari", "tarih"], "Kulenin yapımına 1173’te başlandı. Yumuşak zemin yüzünden, daha bitmeden yana yatmaya başladı."),
+  I(7, "Espresso ve biscotti", "İtalya", ["gastronomi", "kultur"], "“Biscotti” iki kez pişmiş demektir. Hamur önce bütün pişirilir, sonra dilimlenip yeniden fırına verilir."),
+  I(8, "Etna Yanardağı", "Sicilya", ["doga"], "Etna, Avrupa’nın en yüksek etkin yanardağıdır. Eteklerindeki verimli toprakta narenciye ve üzüm yetişir."),
+  I(9, "Bologna revakları", "Bologna", ["sehir", "mimari"], "Kentteki revakların toplam uzunluğu 62 kilometreyi bulur. 2021’de UNESCO Dünya Mirası listesine girdiler."),
+  I(10, "Ravenna mozaikleri", "Ravenna", ["sanat", "tarih"], "Ravenna’nın 5. ve 6. yüzyıldan kalma mozaikleri, cam arasına konmuş altın varakla ışıldar."),
+  I(11, "Zeytin bahçesi", "İtalya", ["gastronomi", "kultur"], "Yeşil ve siyah zeytin aynı ağaçta yetişebilir. Aradaki fark çoğu zaman olgunluktur: Zeytin olgunlaştıkça kararır."),
+  I(12, "Büyük Kanal", "Venedik", ["sehir", "mimari"], "Ters S biçimindeki kanal yaklaşık 3,8 kilometre uzunluğundadır. Üzerinden yalnızca dört köprü geçer."),
+  I(13, "El yapımı makarna", "İtalya", ["gastronomi", "kultur"], "Puglia’nın makarnası orecchiette’nin adı “küçük kulaklar” demektir. Hamur başparmakla bastırılarak biçimlenir."),
+  I(14, "Como Gölü", "Lombardiya", ["doga", "mimari"], "Göl, ters çevrilmiş bir Y harfine benzer. En derin yeri 400 metreyi aşar."),
+  I(15, "Positano", "Amalfi Kıyısı", ["sehir", "doga"], "Santa Maria Assunta Kilisesi’nin kubbesi renkli majolika çinilerle kaplıdır. Amalfi Kıyısı 1997’den beri Dünya Mirası’dır."),
+  I(16, "Palio günü", "Siena", ["kultur", "sehir"], "Palio at yarışı her yıl 2 Temmuz ve 16 Ağustos’ta yapılır. Kentin 17 mahallesinden onu yarışa katılır."),
+  I(17, "Pompeii", "Campania", ["tarih", "mimari"], "Vezüv 79 yılında patlayınca kent külün altında kaldı. Taş yollardaki araba izleri bugün de görülür."),
+  I(18, "Arancini", "Sicilya", ["gastronomi"], "Bu kızarmış pirinç topları adını portakaldan alır. “Arancini” küçük portakallar demektir."),
+  I(19, "Cinque Terre", "Ligurya", ["doga", "sehir"], "Adı “beş toprak” demektir. Kayalıklara kurulmuş beş köyü yürüyüş yolları ve tren birbirine bağlar."),
+  I(20, "Mole Antonelliana", "Torino", ["mimari", "sehir"], "Yapımına 1863’te sinagog olarak başlandı. Bugün içinde Ulusal Sinema Müzesi var."),
+  I(21, "Taş kakma sanatı", "Floransa", ["sanat", "kultur"], "“Pietra dura” ince kesilmiş renkli taşlarla resim yapma sanatıdır. Medici ailesi 1588’de bunun için bir atölye kurdu."),
+  I(22, "Piemonte bağları", "Piemonte", ["doga", "gastronomi"], "Langhe ve Monferrato’nun bağlı tepeleri 2014’te UNESCO Dünya Mirası listesine girdi."),
+  I(23, "Floransa Katedrali", "Floransa", ["mimari", "tarih"], "Brunelleschi’nin kubbesi 1436’da tamamlandı. Dört milyondan fazla tuğlayla örüldü, hâlâ dünyanın en büyük tuğla kubbesidir."),
+  I(24, "Cannoli", "Sicilya", ["gastronomi"], "“Cannoli” küçük borular demektir. Hamur bir borunun etrafına sarılıp kızartılır, içi ricotta peyniriyle doldurulur."),
+  I(25, "Val d’Orcia", "Toskana", ["doga"], "Bu tepeleri Rönesans ressamları da tablolarına taşıdı. Vadi 2004’ten beri UNESCO Dünya Mirası’dır."),
+  I(26, "Alberobello", "Puglia", ["mimari", "kultur"], "Trullo denen bu evler harç kullanılmadan, taşlar üst üste dizilerek yapılır. 1996’da Dünya Mirası oldular."),
+  I(27, "Deri atölyesi", "Toskana", ["sanat", "kultur"], "Toskana’da deri geleneksel olarak ağaç kabuğu gibi bitkisel maddelerle tabaklanır. Renk yıllar içinde koyulaşır."),
+  I(28, "Verona Arenası", "Verona", ["mimari", "tarih"], "Bu Roma amfitiyatrosunda 1913’ten beri opera festivali düzenlenir. İlk oynanan eser “Aida”ydı."),
+  I(29, "Caprese salatası", "Capri", ["gastronomi"], "Salata adını Capri Adası’ndan alır. Domates, mozzarella ve fesleğen İtalyan bayrağının renklerini bir araya getirir."),
+  I(30, "Marmore Şelalesi", "Umbria", ["doga", "tarih"], "Şelaleyi MÖ 271’de Romalılar, bir nehrin yatağını değiştirerek oluşturdu. Toplam yüksekliği 165 metredir."),
+  I(31, "Palermo pazarı", "Palermo", ["kultur", "gastronomi"], "Ballarò, Capo ve Vucciria kentin tarihî sokak pazarlarıdır. Kökleri Arap dönemine uzanır."),
+  I(32, "Pompeii mozaiği", "Campania", ["sanat", "tarih"], "Roma mozaikleri “tessera” denen küçük taş ve cam küplerinden oluşur. Bir zeminde binlercesi bulunabilir."),
+  I(33, "Sorrento limonları", "Sorrento", ["gastronomi", "doga"], "Limon ağaçları ahşap çardakların altında yetişir. Ünlü limoncello likörü bu limonların kabuğundan yapılır."),
+  I(34, "Milano Katedrali", "Milano", ["mimari", "tarih"], "Yapımına 1386’da başlandı, son ayrıntıları 1965’te bitti. Neredeyse altı yüzyıl sürdü."),
+  I(35, "Gelato", "İtalya", ["gastronomi"], "Gelato genellikle dondurmadan daha az yağlıdır ve daha yavaş karıştırılır. İçinde az hava kaldığı için yoğundur."),
+  I(36, "Cala Goloritzé", "Sardinya", ["doga"], "Koy, 1962’deki bir heyelanla oluştu. Tepesindeki 143 metrelik kaya kulesi tırmanıcıların gözdesidir."),
+  I(37, "Matera", "Basilicata", ["tarih", "sehir"], "Sassi denen mağara evleri 1993’te Dünya Mirası oldu. Matera 2019’da Avrupa Kültür Başkenti’ydi."),
+  I(38, "Murano camı", "Murano", ["sanat", "kultur"], "Venedik’in cam ustaları 1291’de Murano Adası’na taşındı. Amaç, kenti fırınların yangın tehlikesinden korumaktı."),
+  I(39, "Paestum", "Campania", ["tarih", "mimari"], "Bu tapınakları Yunan göçmenler yaptı. Kentin ilk adı, deniz tanrısı Poseidon’dan gelen Poseidonia’ydı."),
+  I(40, "Tiramisu", "İtalya", ["gastronomi"], "Adı “beni canlandır” gibi bir anlama gelir. Kahveye batırılmış bisküvi ve mascarpone kremasıyla yapılır."),
+  I(41, "Aosta Vadisi", "Aosta Vadisi", ["doga"], "İtalya’nın en küçük bölgesidir. İtalyanca ve Fransızca burada resmî dildir."),
+  I(42, "Cenova Limanı", "Cenova", ["sehir", "mimari"], "Limandaki beyaz direklerin adı Bigo’dur. Renzo Piano bu asansörü, gemi vinçlerinden esinlenerek 1992 için tasarladı."),
+  I(43, "Majolika seramikleri", "İtalya", ["sanat", "kultur"], "Majolika, beyaz kalay sırının üstüne boyanan seramiktir. Adının Mallorca Adası’ndan geldiği kabul edilir."),
+  I(44, "Ayçiçeği tarlası", "Umbria", ["doga"], "Genç ayçiçekleri gün boyu güneşi izler. Büyüyen çiçekler ise genellikle doğuya dönük kalır."),
+  I(45, "San Gimignano", "Toskana", ["tarih", "sehir"], "Orta Çağ’da zengin aileler, güçlerini göstermek için kuleler diktirdi. Bugün 14 kule ayakta."),
+  I(46, "Faraglioni kayaları", "Capri", ["doga"], "Ortadaki kayanın altında doğal bir kemer vardır, tekneler içinden geçer. Kayalarda mavi renkli bir kertenkele yaşar."),
+  I(47, "Orvieto Katedrali", "Orvieto", ["mimari", "sanat"], "Katedralin yapımına 1290’da başlandı. Kent, volkanik tüf bir kayalığın tepesinde kuruludur."),
+  I(48, "Türk Merdiveni", "Sicilya", ["doga"], "“Scala dei Turchi” denen beyaz yamaç, yumuşak marn taşından oluşur. Basamaklarını rüzgâr ve deniz yontmuştur."),
+  I(49, "Lucca surları", "Toskana", ["tarih", "sehir"], "Kenti çevreleyen Rönesans surları yaklaşık 4,2 kilometredir. Üstü bugün ağaçlı bir yürüyüş yoludur."),
+  I(50, "Ragusa Ibla", "Sicilya", ["mimari", "sehir"], "Kent 1693’teki büyük depremden sonra barok üslupta yeniden kuruldu. 2002’de Dünya Mirası oldu."),
+);
+STOPS.push(
+  { id: 'it-d1', c: 'it', from: 1, to: 10, name: 'Kanallar ve Kıyılar', gold: 170 },
+  { id: 'it-d2', c: 'it', from: 11, to: 20, name: 'Toskana Tepeleri', gold: 190 },
+  { id: 'it-d3', c: 'it', from: 21, to: 30, name: 'Güneşli Güney', gold: 210 },
+  { id: 'it-d4', c: 'it', from: 31, to: 40, name: 'Taş ve Zeytin', gold: 230 },
+  { id: 'it-d5', c: 'it', from: 41, to: 50, name: 'Alplere Doğru', gold: 400 },
+);
 // Bölümlerde bulunmayan özel görseller. set: m = maraton, t = turnuva, ev:… = etkinlik, z:… = Zen
 const X = (set, id, country, land, title, city, tags, fact) => ({ ...pic(id), set, country, land, title, place: [city, land].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), tags, fact, no: 0, n: 4, cats: [] });
 const PICS = [
@@ -659,7 +720,7 @@ const TEAMS = [
   'bled-2 canyon-5 tower-10 giza-7 sthlm-4 tulip-1 geir-2 dubro-0 havana-3 yellow-2 neus-2 masai-6 niagara-9 marina-2 dubro-8 sydney-4 yosem-8 petronas-8 alham-2 watarun-8 cristo-6 watarun-5 nyc-1 taj-10 matter-7 mont-7 skoga-5 bigben-2 bigben-0 carta-4 iguazu-1 galap-2 sofia-7 bran-2 udaip-10 vegas-9 alcat-9 guana-3 salvad-7 nyhavn-6 sintra-0 eltz-0 bran-0 phiphi-7 manil-7 nara-6 ushuai-10 faroe-5 table-10 tulum-5'
 ].map(t => t.split(' ').map(k => 'x-' + k));
 // Küçük görseller 50'şerlik tabakalardadır (img/t/<tabaka>.jpg, 10×5). tools/kucuk.py aynı sırayla üretir.
-const SHEETS = [['tr', LEVELS.filter(l => l.country === 'tr')], ['gr', LEVELS.filter(l => l.country === 'gr').map(l => ({ id: l.pic }))], ['daily', DAILY], ...TEAMS.map((t, i) => ['m' + i, t.map(id => ({ id }))])];
+const SHEETS = [['tr', LEVELS.filter(l => l.country === 'tr')], ['gr', LEVELS.filter(l => l.country === 'gr').map(l => ({ id: l.pic }))], ['it', LEVELS.filter(l => l.country === 'it')], ['daily', DAILY], ...TEAMS.map((t, i) => ['m' + i, t.map(id => ({ id }))])];
 { const o = PICS.filter(p => p.set !== 'm'); for (let i = 0; i < o.length; i += 50) SHEETS.push(['x' + i / 50, o.slice(i, i + 50)]); }
 const CELL = {}; for (const [s, L] of SHEETS) L.forEach((l, i) => CELL[l.id] = [s, i % 10, i / 10 | 0]);
 // Tek bir küçük görsel: <img src=${BLANK} style=${mini(l)}/>
@@ -682,7 +743,7 @@ const SWAP = {"x-eiffel-7": "x-eiffel-2",
 for (let i = 27; i <= 50; i++) SWAP['gr-' + i] = 'gr-' + (i - 26);
 
 // Görselin kendi zorluğu (0 kolay, 9 zor): parçaların renkçe benzerliği ve ayrıntı azlığından ölçüldü. Bölüm sırasında, hamle hakkında ve Sonsuz Mod’da kullanılır. Tekrar eden desenler (çini, halı) elle yükseltildi.
-const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":8,"tr-6":5,"tr-7":1,"tr-8":0,"tr-9":5,"tr-10":6,"tr-11":7,"tr-12":3,"tr-13":1,"tr-14":2,"tr-15":2,"tr-16":6,"tr-17":3,"tr-18":3,"tr-19":5,"tr-20":9,"tr-21":2,"tr-22":7,"tr-23":7,"tr-24":8,"tr-25":7,"tr-26":3,"tr-27":5,"tr-28":8,"tr-29":1,"tr-30":8,"tr-31":4,"tr-32":9,"tr-33":1,"tr-34":4,"tr-35":5,"tr-36":1,"tr-37":3,"tr-38":3,"tr-39":2,"tr-40":5,"tr-41":3,"tr-42":5,"tr-43":8,"tr-44":0,"tr-45":6,"tr-46":9,"tr-47":4,"tr-48":6,"tr-49":0,"tr-50":5,"gr-1":3,"gr-2":3,"gr-3":3,"gr-4":4,"gr-5":3,"gr-6":3,"gr-7":4,"gr-8":3,"gr-9":3,"gr-10":4,"gr-11":4,"gr-12":3,"gr-13":4,"gr-14":3,"gr-15":4,"gr-16":6,"gr-17":4,"gr-18":3,"gr-19":3,"gr-20":4,"gr-21":6,"gr-22":3,"gr-23":3,"gr-24":3,"gr-25":3,"gr-26":3};
+const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":8,"tr-6":5,"tr-7":1,"tr-8":0,"tr-9":5,"tr-10":6,"tr-11":7,"tr-12":3,"tr-13":1,"tr-14":2,"tr-15":2,"tr-16":6,"tr-17":3,"tr-18":3,"tr-19":5,"tr-20":9,"tr-21":2,"tr-22":7,"tr-23":7,"tr-24":8,"tr-25":7,"tr-26":3,"tr-27":5,"tr-28":8,"tr-29":1,"tr-30":8,"tr-31":4,"tr-32":9,"tr-33":1,"tr-34":4,"tr-35":5,"tr-36":1,"tr-37":3,"tr-38":3,"tr-39":2,"tr-40":5,"tr-41":3,"tr-42":5,"tr-43":8,"tr-44":0,"tr-45":6,"tr-46":9,"tr-47":4,"tr-48":6,"tr-49":0,"tr-50":5,"gr-1":3,"gr-2":3,"gr-3":3,"gr-4":4,"gr-5":3,"gr-6":3,"gr-7":4,"gr-8":3,"gr-9":3,"gr-10":4,"gr-11":4,"gr-12":3,"gr-13":4,"gr-14":3,"gr-15":4,"gr-16":6,"gr-17":4,"gr-18":3,"gr-19":3,"gr-20":4,"gr-21":6,"gr-22":3,"gr-23":3,"gr-24":3,"gr-25":3,"gr-26":3,"it-1":5,"it-2":3,"it-3":3,"it-4":4,"it-5":4,"it-6":7,"it-7":5,"it-8":4,"it-9":6,"it-10":4,"it-11":3,"it-12":4,"it-13":3,"it-14":5,"it-15":3,"it-16":4,"it-17":4,"it-18":3,"it-19":4,"it-20":9,"it-21":4,"it-22":3,"it-23":4,"it-24":3,"it-25":4,"it-26":3,"it-27":4,"it-28":4,"it-29":3,"it-30":3,"it-31":4,"it-32":9,"it-33":3,"it-34":7,"it-35":3,"it-36":3,"it-37":4,"it-38":4,"it-39":4,"it-40":5,"it-41":4,"it-42":4,"it-43":3,"it-44":6,"it-45":4,"it-46":3,"it-47":4,"it-48":5,"it-49":4,"it-50":4};
 
 // Bölümlerin fotoğraf sırası: kolaydan zora (parçaların birbirine benzerliği, ayrıntı azlığı ve tekrar eden desen; tools/zorluk-foto.py).
 // Bölüm kimliği (tr-5) yerinde kalır, yalnızca hangi fotoğrafın geldiği değişir; böylece yıldızlar ve ilerleme korunur. l.pic: fotoğrafın kimliği.
