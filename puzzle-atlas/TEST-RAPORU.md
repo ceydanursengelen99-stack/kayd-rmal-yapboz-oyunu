@@ -529,3 +529,14 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 ## V8.0.1: Rekor Yarışı ve Zen yeniden tek düğmede (30 Aralık 2026)
 - Menüde tek “Sonsuz” düğmesi var; Rekor Yarışı ve Zen aynı sayfanın sekmeleri. Yarım kalan yarış varsa onu, yoksa son kullanılan sekmeyi açar. Zen görevinin Git düğmesi doğrudan Zen sekmesine gider.
 - Yeniden koşulan: menü, Sonsuz, Zen, görevler, beş dil ve üç ekran boyunda sayfa denetimi (20 komut). Hepsi geçti. Denenmeyen: gerçek telefon.
+
+## V8.1: Tam ekran haritalar, başkent minyatürü, sade telefon menüsü (30 Aralık 2026)
+- Dünya haritası bütün ekranı kaplıyor: kenarlar dokulu okyanus, uzakta yalnız bayrak ve kilit, yaklaştıkça ülke minyatürleri. Kartlar küçüldü, kilit koşulu ayrı satırda.
+- Tamamlanan ülkenin başkenti haritaya kalıcı yerleşir (Ankara, Atina, Roma). İlk görünüşü bir kez kutlanır (`S.bas`). Eski kayıtta ülke zaten bitmişse başkent hemen gelir.
+- Bölüm haritası kesilmiş ada değil, kesintisiz manzara: 13 bölge resmi yeniden çizildi, her biri telefon ve geniş ekran için iki boyda. Havada duran süs minyatürleri kalktı. Sıradaki bölüm fotoğraflı ve ışıklı kare taş, bitenler fotoğraf ve yıldızlı, kilitliler gri. Gizli görselli bölümün fotoğrafı haritada görünmez. Şehirler canlandıkça bölgenin renkleri belirginleşir.
+- Telefon menüsü: büyük Oyna, tek sıra oyun düğmesi, dört sekme. Pasaport telefonda Profil içinde. Geniş ekranda alt menü aynı.
+- Bölümler, sıra, kurallar, ödüller, fiyatlar ve kayıtlar değişmedi.
+- Testlerin bulduğu ve düzeltilen kusurlar: pusula düğmesi haritayı bozuyordu, 320 px'te Portekiz ve harita uçları kesiliyordu, ülke adı bazı genişliklerde sayıya değiyordu.
+- Yeni kalıcı test: `tools/test-manzara.js` (grup 38): dunya, baskent, bolum, menu; sekiz ekran boyu.
+- Tam koşu: 250 ayrı komut ve kesim denetimi. Bir komut kaldı: uzak görünümde simgeler üst üste biniyordu. Düzeltildi (sığmayan simge gizlenir, yaklaşınca döner). Düzeltmeden sonra tam koşu yinelenmedi; haritaya, menüye ve dillere dokunan 56 komut yeniden koşuldu, hepsi geçti.
+- Denenmeyen: gerçek telefon ve tablet, Safari.
