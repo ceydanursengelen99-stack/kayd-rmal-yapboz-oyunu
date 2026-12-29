@@ -2,7 +2,7 @@
 // id: Natural Earth sayısal ülke kodu, haritadaki şekille eşleşir. Bir ülke, öncekinin `total` bölümü bitince açılır.
 const COUNTRIES = [
   { id: '792', code: 'tr', name: 'Türkiye', total: 50 },
-  { id: '300', code: 'gr', name: 'Yunanistan', total: 50 },
+  { id: '300', code: 'gr', name: 'Yunanistan', total: 26 },
   { id: '380', code: 'it', name: 'İtalya', total: 50 },
   { id: '250', code: 'fr', name: 'Fransa', total: 50 },
   { id: '724', code: 'es', name: 'İspanya', total: 50 },

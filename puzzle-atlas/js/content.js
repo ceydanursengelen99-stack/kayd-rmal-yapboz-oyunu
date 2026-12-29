@@ -1,63 +1,38 @@
-// Metinlerin kaynağı tools/icerik.txt. Gerçek fotoğraflar, Creative Commons BY 2.0; çekenler BY içinde ve oyunda gösterilir.
-const G = (no, n, title, place, cats, fact) => ({ ...pic('gr-' + no), country: 'gr', no, n, title, place, cats, fact });
+// Yunanistan'ın 26 bölümü. Görseller yapay zekâ üretimi temsili görsellerdir: img/yn-1.jpg … yn-26.jpg. Sıra, görsel paketindeki dosya numarasıdır.
+// Bölüm kimliği (gr-5) kayıtlarda kullanılır, değiştirme; l.pic görselin kimliğidir. Bölüm eklenirse CFG.sizes.gr ve COUNTRIES total da uzamalı.
+const G = (no, title, place, cats, fact) => ({ id: 'gr-' + no, pic: 'yn-' + no, img: `img/yn-${no}.jpg`, country: 'gr', no, title, place, cats, fact });
 LEVELS.push(
-  G(1, 3, "Parthenon", "Atina", ["mimari", "tarih"], "Parthenon’un sütunları dümdüz değildir. Ortaya doğru hafifçe şişkin yapıldıkları için uzaktan düzgün görünürler."),
-  G(2, 3, "Oia yel değirmeni", "Santorini", ["mimari", "sehir"], "Adadaki evler geleneksel olarak kireçle beyaza boyanır. Beyaz, yaz güneşini yansıtıp içeriyi serin tutar."),
-  G(3, 3, "Köylü salatası", "Yunanistan", ["gastronomi", "kultur"], "“Horiatiki” denen köylü salatasında marul olmaz. Domates, salatalık, soğan, zeytin ve kalın bir dilim beyaz peynir yeter."),
-  G(4, 3, "Mavi kubbeler", "Naksos", ["mimari", "kultur"], "Naksos, Kiklad Adaları’nın en büyüğüdür."),
-  G(5, 3, "Hanya Feneri", "Girit", ["mimari", "tarih"], "Limanın ilk fenerini Venedikliler yaptı. Fener bugünkü biçimini 19. yüzyılda aldı."),
-  G(6, 4, "Rousanu Manastırı", "Meteora", ["mimari", "tarih"], "Meteora “havada asılı” demektir. Kayaların tepesindeki altı manastır bugün hâlâ kullanılıyor."),
-  G(7, 4, "Küçük Venedik", "Mikonos", ["sehir", "mimari"], "Evlerin balkonları doğrudan denizin üstüne uzanır. Mahalle adını bu görüntüden alır."),
-  G(8, 4, "Karyatidler", "Atina", ["sanat", "tarih"], "Erekhtheion’un sundurmasını sütun yerine altı kadın heykeli taşır. Yerindekiler kopyadır, asılları müzelerde korunur."),
-  G(9, 4, "Ada kedisi", "Yunanistan", ["kultur"], "Yunan adalarında liman ve taverna çevresindeki kediler, günlük yaşamın alışılmış bir parçasıdır."),
-  G(10, 4, "Beyaz Kule", "Selanik", ["mimari", "tarih", "sehir"], "Kule 15. yüzyılda, Osmanlı döneminde surların parçası olarak yapıldı. Bugün Selanik’in simgesi ve bir müzedir."),
-  G(11, 4, "Oia’da gün batımı", "Santorini", ["sehir", "doga"], "Oia adanın kuzey ucundadır. Gün batımını izlemek isteyenler her akşam eski kalenin çevresinde toplanır."),
-  G(12, 4, "Hephaistos Tapınağı", "Atina", ["mimari", "tarih"], "Antik Agora’daki bu tapınak, Yunanistan’ın en iyi korunmuş antik tapınaklarındandır."),
-  G(13, 4, "Balıkçı teknesi", "Paros", ["kultur"], "Paros’un ışığı içine alan ince taneli mermeri antik çağda çok aranırdı. Milo Venüsü de Paros mermerindendir."),
-  G(14, 4, "Elafonisi", "Girit", ["doga"], "Kumsalın pembeye çalan rengi, kuma karışan kırık kabuk parçacıklarından gelir."),
-  G(15, 5, "Poseidon Tapınağı", "Sounion", ["mimari", "tarih"], "Denize bakan tapınağın taşlarından birinde şair Lord Byron’ın kazınmış adı durur."),
-  G(16, 5, "Kefalonya koyu", "Kefalonya", ["doga"], "Kefalonya, İyon Denizi’ndeki adaların en büyüğüdür. Çam kaplı yamaçları duru koylara iner."),
-  G(17, 5, "Delfi", "Fokida", ["tarih", "mimari"], "Antik Yunanlar Delfi’yi dünyanın merkezi sayardı. Yuvarlak Tholos’un üç sütunu 20. yüzyılda yeniden ayağa kaldırıldı."),
-  G(18, 5, "Epidauros Tiyatrosu", "Argolis", ["mimari", "tarih"], "Tiyatro yaklaşık 14.000 kişiliktir. Akustiğiyle ünlüdür: sahnedeki ses en üst sıralardan duyulur."),
-  G(19, 5, "Monemvasia sokakları", "Lakonya", ["sehir", "tarih"], "Kasabanın adı “tek giriş” demektir. Karadan ulaşan yalnızca bir yol vardır."),
-  G(20, 5, "Evzonlar", "Atina", ["kultur"], "Tören nöbeti tutan evzonların ponponlu ayakkabısına “tsaruhi” denir. Tabanı metal çivilerle kaplıdır."),
-  G(21, 5, "Knossos Sarayı", "Girit", ["tarih", "mimari"], "Knossos, Minos uygarlığının en büyük sarayıydı. Kırmızı sütunlar 20. yüzyıl başındaki onarımdan kalmadır."),
-  G(22, 5, "Phaistos Diski", "Girit", ["tarih", "sanat"], "Kile damgalarla basılmış işaretlerin ne anlattığı hâlâ kesin olarak çözülemedi."),
-  G(23, 5, "Rodos surları", "Rodos", ["mimari", "tarih"], "Surları Saint Jean Şövalyeleri güçlendirdi. Orta Çağ kenti 1988’den beri UNESCO Dünya Mirası’dır."),
-  G(24, 5, "Hidra", "Saronik Adaları", ["sehir", "kultur"], "Hidra’da özel otomobil yasaktır. Yükleri katırlar ve deniz taksileri taşır."),
-  G(25, 5, "Kutsal Havariler Kilisesi", "Atina", ["mimari", "tarih"], "Antik Agora’nın içindeki bu Bizans kilisesi yaklaşık bin yaşındadır."),
-  G(26, 5, "Kavala", "Doğu Makedonya", ["sehir", "tarih"], "Mısır’da kendi hanedanını kuran Kavalalı Mehmet Ali Paşa bu kentte doğdu."),
-  G(27, 5, "Altın mezar maskesi", "Miken", ["sanat", "tarih"], "Miken’deki kuyu mezarlarda bulunan altın maskeler yaklaşık 3.500 yaşındadır."),
-  G(28, 5, "Liston", "Korfu", ["mimari", "sehir"], "Liston’un kemerli yapıları, 19. yüzyıl başında adayı yöneten Fransızlar döneminden kalmadır."),
-  G(29, 5, "Vikos Kanyonu", "Epir", ["doga"], "Vikos, genişliğine göre derinliğiyle dünyanın en derin kanyonlarından sayılır."),
-  G(30, 5, "Simi Limanı", "Oniki Ada", ["sehir", "mimari"], "Ada, sünger avcılığı ve gemi yapımıyla zenginleşti. Renkli evlerin çoğu 19. yüzyıldandır."),
-  G(31, 5, "Delos aslanı", "Delos", ["tarih", "sanat"], "Aslanları MÖ 7. yüzyılda Naksoslular Apollon’a adadı. Açıkta duranlar kopyadır, asılları müzededir."),
-  G(32, 5, "Tzistarakis Camii", "Atina", ["mimari", "tarih"], "Monastiraki Meydanı’ndaki yapı 1759’dan kalma bir Osmanlı camisidir. Sonradan müze olarak kullanıldı."),
-  G(33, 5, "Arkadi Manastırı", "Girit", ["mimari", "tarih"], "Manastır kilisesinin ön cephesi 1587’de tamamlandı. Rönesans ve Barok izleri taşır."),
-  G(34, 5, "Akropolis Müzesi", "Atina", ["sanat", "mimari"], "2009’da açılan müzenin cam zemininden, altındaki antik mahallenin kalıntıları görülür."),
-  G(35, 5, "Meteora kayaları", "Tesalya", ["doga"], "Manastırlara eskiden ip merdivenlerle ya da vinçle çekilen ağlarla çıkılırdı."),
-  G(36, 6, "Skopelos", "Sporad Adaları", ["sehir", "doga"], "“Mamma Mia!” filminin birçok sahnesi Skopelos’ta çekildi."),
-  G(37, 6, "Mistra", "Lakonya", ["tarih", "mimari"], "Bizans’ın son imparatoru XI. Konstantinos, 1449’da Mistra’da imparator ilan edildi."),
-  G(38, 6, "Likavitos Tepesi", "Atina", ["sehir", "doga"], "Yaklaşık 277 metrelik tepe, Atina’nın merkezindeki en yüksek noktadır. Zirvesine füniküler çıkar."),
-  G(39, 6, "Achilleion Sarayı", "Korfu", ["mimari", "tarih"], "Avusturya İmparatoriçesi Elisabeth için 1890’larda yapıldı. Adını Akhilleus’tan alır."),
-  G(40, 6, "Olympia", "Elis", ["tarih"], "Antik Olimpiyat Oyunları burada yapılırdı. Olimpiyat meşalesi bugün de burada, güneş ışığıyla yakılır."),
-  G(41, 6, "Taht Odası", "Girit", ["tarih", "sanat"], "Knossos’taki taş taht, bulunduğu yerde duran Avrupa’nın en eski tahtı kabul edilir."),
-  G(42, 6, "Adamas Limanı", "Milos", ["sehir"], "Louvre’daki ünlü Milo Venüsü heykeli 1820’de bu adada bulundu."),
-  G(43, 6, "Plaka merdivenleri", "Atina", ["sehir", "kultur"], "Akropolis’in eteğindeki Plaka, Atina’nın en eski mahallelerindendir. “Tanrıların mahallesi” diye de anılır."),
-  G(44, 6, "Liman katırı", "Santorini", ["kultur"], "Eski limandan Fira’ya 500’den fazla basamakla çıkılır. Teleferikten önce yükleri katırlar taşırdı."),
-  G(45, 6, "Galerius Kemeri", "Selanik", ["tarih", "sanat"], "Yaklaşık 1.700 yıllık kemer, Roma imparatoru Galerius’un Perslere karşı zaferini anlatır."),
-  G(46, 6, "Attalos Stoası", "Atina", ["mimari", "tarih"], "Bu galeriyi Bergama Kralı II. Attalos Atina’ya armağan etti. Yapı 1950’lerde yeniden kuruldu."),
-  G(47, 6, "Nafplion", "Argolis", ["sehir", "tarih"], "Nafplion, modern Yunanistan’ın ilk başkentiydi. 1834’te başkent Atina’ya taşındı."),
-  G(48, 6, "Mikonos yel değirmeni", "Mikonos", ["mimari", "sehir"], "Kiklad Adaları’nın hiç dinmeyen rüzgârı, yüzyıllarca buğday öğüten değirmenleri döndürdü."),
-  G(49, 6, "Monemvasia çatıları", "Lakonya", ["sehir", "tarih"], "Kasaba, dar bir geçitle anakaraya bağlanan dev bir kayanın denize bakan eteğinde saklanır."),
-  G(50, 6, "Kefalonya kilisesi", "Kefalonya", ["sanat", "kultur"], "Ortodoks kiliselerinde ikonların dizildiği bölmeye ikonostasis denir."),
+  G(1, "Santorini", "Kiklad Adaları", ["sehir", "mimari"], "Adadaki evler geleneksel olarak kireçle beyaza boyanır. Beyaz, yaz güneşini yansıtıp içeriyi serin tutar."),
+  G(2, "Yunan sofrası", "Yunanistan", ["gastronomi", "kultur"], "“Horiatiki” denen köylü salatasında marul olmaz. Domates, salatalık, soğan, zeytin ve kalın bir dilim beyaz peynir yeter."),
+  G(3, "Meteora", "Tesalya", ["doga", "mimari"], "Meteora “havada asılı” demektir. Kayaların tepesindeki altı manastır bugün hâlâ kullanılıyor."),
+  G(4, "Korfu sokakları", "Korfu", ["sehir", "mimari"], "Korfu’nun eski kenti 2007’de UNESCO Dünya Mirası listesine girdi. Yapılarında Venedik döneminin izleri görülür."),
+  G(5, "Navagio Koyu", "Zakintos", ["doga"], "“Navagio” Yunancada batık gemi demektir. Kumsaldaki Panagiotis gemisi 1980’de fırtınada karaya oturdu."),
+  G(6, "Spanakopita", "Yunanistan", ["gastronomi"], "Adı ıspanak ve börek sözcüklerinden gelir. İncecik “filo” hamurunun adı ise Yunancada yaprak demektir."),
+  G(7, "Akropolis", "Atina", ["mimari", "tarih"], "Parthenon’un sütunları dümdüz değildir. Ortaya doğru hafifçe şişkin yapıldıkları için uzaktan düzgün görünürler."),
+  G(8, "Sarakiniko", "Milos", ["doga"], "Rüzgâr ve deniz, beyaz volkanik kayaları yumuşak kıvrımlarla oymuştur. Adının Sarazen korsanlarından geldiği anlatılır."),
+  G(9, "Halk dansı", "Yunanistan", ["kultur", "sanat"], "Ünlü sirtaki sanıldığı kadar eski değildir. 1964 yapımı “Zorba” filmi için, hasapiko dansından esinlenerek hazırlandı."),
+  G(10, "Şövalyeler Sokağı", "Rodos", ["tarih", "mimari", "sehir"], "Sokakta Saint Jean Şövalyeleri’nin, geldikleri yörelere göre kaldıkları hanlar sıralanır. Hanların çoğu 15. ve 16. yüzyıldandır."),
+  G(11, "Delfi", "Fokida", ["tarih", "mimari"], "Antik Yunanlar Delfi’yi dünyanın merkezi sayardı. Yuvarlak Tholos’un üç sütunu 20. yüzyılda yeniden ayağa kaldırıldı."),
+  G(12, "Zeytin hasadı", "Yunanistan", ["kultur", "gastronomi"], "Zeytin ağacı yüzlerce yıl yaşayabilir. Efsaneye göre Atina’nın ilk zeytin ağacı tanrıça Athena’nın armağanıdır."),
+  G(13, "Plastiras Gölü", "Tesalya", ["doga"], "Bu bir baraj gölüdür. 1950’lerin sonunda Tavropos Nehri’nin önü kesilince oluştu. Adını, barajı öneren Nikolaos Plastiras’tan alır."),
+  G(14, "Nafplion", "Argolis", ["sehir", "tarih"], "Nafplion, modern Yunanistan’ın ilk başkentiydi. 1834’te başkent Atina’ya taşındı."),
+  G(15, "Loukoumades", "Yunanistan", ["gastronomi"], "Ballı hamur toplarının adı, Türkçedeki lokma gibi, Arapça “luqma” sözcüğünden gelir."),
+  G(16, "Beyaz Kule", "Selanik", ["mimari", "tarih", "sehir"], "Kule 15. yüzyılda, Osmanlı döneminde surların parçası olarak yapıldı. Bugün Selanik’in simgesi ve bir müzedir."),
+  G(17, "Knossos Sarayı", "Girit", ["tarih", "mimari"], "Knossos, Minos uygarlığının en büyük sarayıydı. Kırmızı sütunlar 20. yüzyıl başındaki onarımdan kalmadır."),
+  G(18, "Balıkçı teknesi", "Yunanistan", ["kultur"], "Ahşap balıkçı teknelerine Yunancada “kaiki” denir. Sözcük Türkçedeki kayıktan gelir."),
+  G(19, "Samaria Kanyonu", "Girit", ["doga"], "Yaklaşık 16 kilometrelik kanyon, Girit’in yabani keçisi kri-kriyi korumak için 1962’de millî park ilan edildi."),
+  G(20, "Seramik atölyesi", "Yunanistan", ["sanat", "kultur"], "Kiklad Adaları’ndan Sifnos çömlekçiliğiyle tanınır. Adanın en eski çömlekleri Tunç Çağı’ndan kalmadır."),
+  G(21, "Epidauros Tiyatrosu", "Argolis", ["mimari", "tarih"], "Tiyatro yaklaşık 14.000 kişiliktir. Akustiğiyle ünlüdür: sahnedeki ses en üst sıralardan duyulur."),
+  G(22, "Zagori köprüsü", "Epir", ["mimari", "doga"], "Zagori köylerini birbirine, derelerin üstünden geçen bu kemerli taş köprüler bağlardı."),
+  G(23, "Paskalya geleneği", "Yunanistan", ["kultur", "gastronomi"], "Yumurtalar Paskalya’dan önceki perşembe kırmızıya boyanır, sonra tokuşturulur. Yumurtası kırılmayan o yıl şanslı sayılır."),
+  G(24, "Olimpos Dağı", "Yunanistan", ["doga"], "Yunanistan’ın en yüksek dağıdır. Yaklaşık 2.918 metrelik Mitikas zirvesine ilk kez 1913’te çıkıldı."),
+  G(25, "Olympia", "Elis", ["tarih"], "Antik Olimpiyat Oyunları burada yapılırdı. Olimpiyat meşalesi bugün de burada, güneş ışığıyla yakılır."),
+  G(26, "Kestorya", "Batı Makedonya", ["sehir", "doga"], "Göl kıyısındaki kent, kürkçülüğü ve Bizans kiliseleriyle tanınır. Adının kunduz anlamına gelen “kastori”den geldiği söylenir."),
 );
 STOPS.push(
   { id: 'gr-d1', c: 'gr', from: 1, to: 10, name: 'Beyaz ve Mavi', gold: 160 },
   { id: 'gr-d2', c: 'gr', from: 11, to: 20, name: 'Tapınaklar ve Kumsallar', gold: 190 },
-  { id: 'gr-d3', c: 'gr', from: 21, to: 30, name: 'Efsaneler', gold: 250 },
-  { id: 'gr-d4', c: 'gr', from: 31, to: 40, name: 'Adalardan Kayalara', gold: 350 },
-  { id: 'gr-d5', c: 'gr', from: 41, to: 50, name: 'Son Liman', gold: 380 },
+  { id: 'gr-d3', c: 'gr', from: 21, to: 26, name: 'Dağlar ve Efsaneler', gold: 350 },
 );
 // Bölümlerde bulunmayan özel görseller. set: m = maraton, t = turnuva, ev:… = etkinlik, z:… = Zen
 const X = (set, id, country, land, title, city, tags, fact) => ({ ...pic(id), set, country, land, title, place: [city, land].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), tags, fact, no: 0, n: 4, cats: [] });
@@ -370,57 +345,7 @@ const PICS = [
   X("m", "x-faroe-5", "fo", "Faroe Adaları", "Suðuroy", "Faroe Adaları", ["deniz", "doga"], "Faroe Adaları’nda koyun sayısı insan sayısından fazladır."),
 ];
 // görsel -> [çeken, Flickr adresinin sonu]
-const BY = {"gr-1": ["Δημήτρης Αλωπούδης", "alopoudis/6609877813"],
-"gr-2": ["Peter", "grosz3city/2072521796"],
-"gr-3": ["Mighty Travels", "96223380@N02/19547175033"],
-"gr-4": ["Forbes Johnston", "ambabheg/6238434506"],
-"gr-5": ["Trip & Travel Blog", "tripandtravelblog/20400383036"],
-"gr-6": ["2il org", "78134895@N03/12964152455"],
-"gr-7": ["Julia Maudlin", "juliamaudlin/14878400391"],
-"gr-8": ["peuplier", "peuplier/517595385"],
-"gr-9": ["Dimitri Biemond", "dimitribiemond/16436352966"],
-"gr-10": ["kishjar?", "kishjar/13904587782"],
-"gr-11": ["karol m", "byrdiegyrl/2943710927"],
-"gr-12": ["Sharon Mollerus", "clairity/3357326471"],
-"gr-13": ["ethan lindsey", "ethanlindsey/449851234"],
-"gr-14": ["Oliver Clarke", "oliver_clarke/14182004303"],
-"gr-15": ["psyberartist", "psyberartist/10079771004"],
-"gr-16": ["Michael Button", "michaeljohnbutton/9458934623"],
-"gr-17": ["William Neuheisel", "wneuheisel/5216358369"],
-"gr-18": ["peuplier", "peuplier/531617975"],
-"gr-19": ["Karl Baron", "kalleboo/6700236303"],
-"gr-20": ["Leandro Neumann Ciuffo", "leandrociuffo/2042296803"],
-"gr-21": ["Richard Martin", "bevrichardmartin/4819639634"],
-"gr-22": ["Shadowgate", "shadowgate/3844098358"],
-"gr-23": ["Paul Stephenson", "paul_stephenson/5679202073"],
-"gr-24": ["Sharon Mollerus", "clairity/9620020426"],
-"gr-25": ["David Evers", "31216636@N00/14195321968"],
-"gr-26": ["Carlos O.Y.", "colivery/10698313706"],
-"gr-27": ["Xuan Che", "rosemania/5705122032"],
-"gr-28": ["rob.sandbach", "robsandbach/4881989350"],
-"gr-29": ["Jason Hollinger", "7147684@N03/909610242"],
-"gr-30": ["stomas", "stomas/15327838210"],
-"gr-31": ["Trevor Owens", "trevorandmarjee/2993906320"],
-"gr-32": ["psyberartist", "psyberartist/9958119954"],
-"gr-33": ["Robert Young", "robertpaulyoung/242558440"],
-"gr-34": ["Mike Norton", "mtnorton/21818014529"],
-"gr-35": ["Robbie Shade", "rjshade/7979470519"],
-"gr-36": ["Son of Groucho", "sonofgroucho/4845854284"],
-"gr-37": ["giasco", "giasco/1249789818"],
-"gr-38": ["Zaldy Camerino", "donblimey/3958171497"],
-"gr-39": ["Vince Smith", "vsmithuk/8716991298"],
-"gr-40": ["wiredtourist.com", "wiredtourist/5085040837"],
-"gr-41": ["Tyler Bell", "tylerbell/2687325824"],
-"gr-42": ["pastitio", "baklava/5113930142"],
-"gr-43": ["inyucho", "inyucho/372245275"],
-"gr-44": ["Benjamin Vander Steen", "bjvs/299471097"],
-"gr-45": ["Tilemahos Efthimiadis", "telemax/3333722344"],
-"gr-46": ["Dimitris Kamaras", "127226743@N02/15382534681"],
-"gr-47": ["Pug Girl", "pug_girl/6200654674"],
-"gr-48": ["Richard Martin", "bevrichardmartin/4819005765"],
-"gr-49": ["Nikos Moumouris", "53095491@N06/4898661079"],
-"gr-50": ["Berit Watkin", "ben124/8184484661"],
-"x-taj-10": ["Tom Thai", "eviltomthai/2133922190"],
+const BY = {"x-taj-10": ["Tom Thai", "eviltomthai/2133922190"],
 "x-angkor-6": ["Karl Baron", "kalleboo/9397657121"],
 "x-wall-10": ["Travis Wise", "photographingtravis/15420575789"],
 "x-tower-10": ["jans canon", "43158397@N02/7707573906"],
@@ -734,7 +659,7 @@ const TEAMS = [
   'bled-2 canyon-5 tower-10 giza-7 sthlm-4 tulip-1 geir-2 dubro-0 havana-3 yellow-2 neus-2 masai-6 niagara-9 marina-2 dubro-8 sydney-4 yosem-8 petronas-8 alham-2 watarun-8 cristo-6 watarun-5 nyc-1 taj-10 matter-7 mont-7 skoga-5 bigben-2 bigben-0 carta-4 iguazu-1 galap-2 sofia-7 bran-2 udaip-10 vegas-9 alcat-9 guana-3 salvad-7 nyhavn-6 sintra-0 eltz-0 bran-0 phiphi-7 manil-7 nara-6 ushuai-10 faroe-5 table-10 tulum-5'
 ].map(t => t.split(' ').map(k => 'x-' + k));
 // Küçük görseller 50'şerlik tabakalardadır (img/t/<tabaka>.jpg, 10×5). tools/kucuk.py aynı sırayla üretir.
-const SHEETS = [['tr', LEVELS.filter(l => l.country === 'tr')], ['gr', LEVELS.filter(l => l.country === 'gr')], ['daily', DAILY], ...TEAMS.map((t, i) => ['m' + i, t.map(id => ({ id }))])];
+const SHEETS = [['tr', LEVELS.filter(l => l.country === 'tr')], ['gr', LEVELS.filter(l => l.country === 'gr').map(l => ({ id: l.pic }))], ['daily', DAILY], ...TEAMS.map((t, i) => ['m' + i, t.map(id => ({ id }))])];
 { const o = PICS.filter(p => p.set !== 'm'); for (let i = 0; i < o.length; i += 50) SHEETS.push(['x' + i / 50, o.slice(i, i + 50)]); }
 const CELL = {}; for (const [s, L] of SHEETS) L.forEach((l, i) => CELL[l.id] = [s, i % 10, i / 10 | 0]);
 // Tek bir küçük görsel: <img src=${BLANK} style=${mini(l)}/>
@@ -753,18 +678,19 @@ const SWAP = {"x-eiffel-7": "x-eiffel-2",
   "x-mim6-9": "x-pantheon-6",
   "x-mim8-6": "x-bath-0",
   "x-tur9-6": "x-lofot-0"};
+// Yunanistan 50 bölümden 26'ya indi: eski 27-50 kimlikleri kayıtlarda ve düello kodlarında geçerli kalır, ilk 24 bölümü açar
+for (let i = 27; i <= 50; i++) SWAP['gr-' + i] = 'gr-' + (i - 26);
 
 // Görselin kendi zorluğu (0 kolay, 9 zor): parçaların renkçe benzerliği ve ayrıntı azlığından ölçüldü. Bölüm sırasında, hamle hakkında ve Sonsuz Mod’da kullanılır. Tekrar eden desenler (çini, halı) elle yükseltildi.
-const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":8,"tr-6":5,"tr-7":1,"tr-8":0,"tr-9":5,"tr-10":6,"tr-11":7,"tr-12":3,"tr-13":1,"tr-14":2,"tr-15":2,"tr-16":6,"tr-17":3,"tr-18":3,"tr-19":5,"tr-20":9,"tr-21":2,"tr-22":7,"tr-23":7,"tr-24":8,"tr-25":7,"tr-26":3,"tr-27":5,"tr-28":8,"tr-29":1,"tr-30":8,"tr-31":4,"tr-32":9,"tr-33":1,"tr-34":4,"tr-35":5,"tr-36":1,"tr-37":3,"tr-38":3,"tr-39":2,"tr-40":5,"tr-41":3,"tr-42":5,"tr-43":8,"tr-44":0,"tr-45":6,"tr-46":9,"tr-47":4,"tr-48":6,"tr-49":0,"tr-50":5,"gr-1":0,"gr-2":0,"gr-3":0,"gr-4":4,"gr-5":8,"gr-6":0,"gr-7":4,"gr-8":2,"gr-9":6,"gr-10":0,"gr-11":6,"gr-12":9,"gr-13":4,"gr-14":1,"gr-15":2,"gr-16":3,"gr-17":2,"gr-18":8,"gr-19":1,"gr-20":7,"gr-21":6,"gr-22":7,"gr-23":1,"gr-24":6,"gr-25":4,"gr-26":8,"gr-27":7,"gr-28":2,"gr-29":1,"gr-30":8,"gr-31":5,"gr-32":1,"gr-33":4,"gr-34":9,"gr-35":2,"gr-36":9,"gr-37":6,"gr-38":9,"gr-39":6,"gr-40":7,"gr-41":7,"gr-42":9,"gr-43":8,"gr-44":7,"gr-45":8,"gr-46":9,"gr-47":5,"gr-48":9,"gr-49":4,"gr-50":3};
+const ZOR = {"tr-1":0,"tr-2":0,"tr-3":2,"tr-4":6,"tr-5":8,"tr-6":5,"tr-7":1,"tr-8":0,"tr-9":5,"tr-10":6,"tr-11":7,"tr-12":3,"tr-13":1,"tr-14":2,"tr-15":2,"tr-16":6,"tr-17":3,"tr-18":3,"tr-19":5,"tr-20":9,"tr-21":2,"tr-22":7,"tr-23":7,"tr-24":8,"tr-25":7,"tr-26":3,"tr-27":5,"tr-28":8,"tr-29":1,"tr-30":8,"tr-31":4,"tr-32":9,"tr-33":1,"tr-34":4,"tr-35":5,"tr-36":1,"tr-37":3,"tr-38":3,"tr-39":2,"tr-40":5,"tr-41":3,"tr-42":5,"tr-43":8,"tr-44":0,"tr-45":6,"tr-46":9,"tr-47":4,"tr-48":6,"tr-49":0,"tr-50":5,"gr-1":3,"gr-2":3,"gr-3":3,"gr-4":4,"gr-5":3,"gr-6":3,"gr-7":4,"gr-8":3,"gr-9":3,"gr-10":4,"gr-11":4,"gr-12":3,"gr-13":4,"gr-14":3,"gr-15":4,"gr-16":6,"gr-17":4,"gr-18":3,"gr-19":3,"gr-20":4,"gr-21":6,"gr-22":3,"gr-23":3,"gr-24":3,"gr-25":3,"gr-26":3};
 
 // Bölümlerin fotoğraf sırası: kolaydan zora (parçaların birbirine benzerliği, ayrıntı azlığı ve tekrar eden desen; tools/zorluk-foto.py).
 // Bölüm kimliği (tr-5) yerinde kalır, yalnızca hangi fotoğrafın geldiği değişir; böylece yıldızlar ve ilerleme korunur. l.pic: fotoğrafın kimliği.
 const SIRA = {
   tr: '1 15 7 50 3 6 31 2 49 36 26 13 33 39 18 44 12 37 34 17 21 29 35 8 47 14 27 38 4 42 41 19 40 22 48 9 30 20 45 10 24 25 43 16 28 23 11 46 32 5',
-  gr: '3 4 2 44 25 13 10 6 14 9 1 23 19 28 32 33 35 29 15 16 50 17 20 7 41 49 8 47 18 27 21 34 11 45 24 39 31 26 37 43 40 30 48 22 46 36 5 38 42 12',
 };
 { const P = Object.fromEntries(LEVELS.map(l => [l.id, { img: l.img, title: l.title, place: l.place, cats: l.cats, fact: l.fact, pic: l.id, z: ZOR[l.id] }]));
   for (const c in SIRA) SIRA[c].split(' ').forEach((k, i) => { const { z, ...p } = P[c + '-' + k], l = LEVELS.find(l => l.id === `${c}-${i + 1}`); Object.assign(l, p); ZOR[l.id] = z; }); }
 // Kolay düellonun fotoğrafları: tek konulu, parçaları kolay ayırt edilen, farklı ülkelerden (gözle seçildi)
-const SADE = 'x-cic7-1 x-golden-3 tr-1 x-hay11-1 x-mim9-7 daily-26 x-bigben-0 gr-3 x-havana-3 x-hay9-4 daily-22 x-brand-0 x-cic1-3 x-isle-11 tr-7 x-nyc-1 x-hay10-4 daily-28 x-samark-2 x-toledo-6 gr-2 x-galap-2 x-colos-0 daily-30 x-doga9-0 x-vegas-9 tr-15 x-carcas-9 x-san9-6 daily-3 x-abusim-0 x-tallinn-2 daily-19 x-rothen-0 gr-44 x-durdle-3 x-oxford-3 tr-50 x-nara-6 daily-10 x-luzern-4'.split(' ');
+const SADE = 'x-cic7-1 x-golden-3 tr-1 x-hay11-1 x-mim9-7 daily-26 x-bigben-0 yn-2 x-havana-3 x-hay9-4 daily-22 x-brand-0 x-cic1-3 x-isle-11 tr-7 x-nyc-1 x-hay10-4 daily-28 x-samark-2 x-toledo-6 yn-16 x-galap-2 x-colos-0 daily-30 x-doga9-0 x-vegas-9 tr-15 x-carcas-9 x-san9-6 daily-3 x-abusim-0 x-tallinn-2 daily-19 x-rothen-0 yn-18 x-durdle-3 x-oxford-3 tr-50 x-nara-6 daily-10 x-luzern-4'.split(' ');
 LEVELS.forEach(l => { l.n = CFG.size(l.no, l.country); l.r = CFG.rank(l.no, l.country); });       // tahta boyu yalnızca CFG.sizes'tan gelir

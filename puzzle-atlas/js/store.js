@@ -70,7 +70,8 @@ const store = {
 
   // --- ilerleme ---
   done: id => !!store.S.levels[id],
-  cleared: code => Object.keys(store.S.levels).filter(k => k.startsWith(code + '-')).length,
+  // Yalnızca oyunda olan bölümler sayılır: Yunanistan'ın eski 27-50 kayıtları durur ama ilerlemeyi taşırmaz
+  cleared: code => LEVELS.filter(l => l.country === code && store.done(l.id)).length,
   countryDone: c => store.cleared(c.code) >= c.total,
   countryOpen(c) { const i = COUNTRIES.indexOf(c); return i === 0 || store.countryDone(COUNTRIES[i - 1]); },
   level: (code, no) => LEVELS.find(l => l.country === code && l.no === no),
@@ -82,10 +83,10 @@ const store = {
   },
   current: () => LEVELS.find(l => store.status(l.country, l.no) === 'open') || null,
   best: (id, clean) => { const r = store.S.levels[id]; return !r ? 0 : clean === undefined ? Math.max(r.best, r.assisted) : clean ? r.best : r.assisted; },
-  totalScore: () => LEVELS.reduce((s, l) => s + store.best(l.id), 0),
-  totalStars: c => Object.entries(store.S.levels).reduce((s, [k, r]) => s + (!c || k.startsWith(c + '-') ? r.stars : 0), 0),
+  totalScore: () => Object.keys(store.S.levels).reduce((s, k) => s + store.best(k), 0),
+  totalStars: c => c ? LEVELS.reduce((s, l) => s + (l.country === c && store.S.levels[l.id]?.stars || 0), 0) : Object.values(store.S.levels).reduce((s, r) => s + r.stars, 0),
   maxCombo: () => Math.max(store.S.endless.cb || 0, ...Object.values(store.S.levels).map(r => r.cb || 0), 0),   // yardımsız oyunlardaki en uzun kombo
-  record: () => Math.max(0, ...LEVELS.map(l => store.best(l.id, true))),   // genel rekor: yardımsız
+  record: () => Math.max(0, ...Object.keys(store.S.levels).map(k => store.best(k, true))),   // genel rekor: yardımsız
 
   winLevel(l, r, z = 1, n = l.n) {
     const news = store.personal(l, r, n), S = store.S, G = CFG.gold, old = S.levels[l.id], first = !old, key = r.assisted ? 'assisted' : 'best';
@@ -119,7 +120,7 @@ const store = {
   stopReady: s => store.stopDone(s) === s.to - s.from + 1 && !store.S.claims[s.id],
   claimStop(s) { if (!store.stopReady(s)) return false; const S = store.S; S.claims[s.id] = store.today(); S.gold += s.gold; store.save(); return true; },
   countryReady: c => store.countryDone(c) && !store.S.claims[c.code],
-  claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold; store.save(); return true; },
+  claimCountry(c) { if (!store.countryReady(c)) return false; const S = store.S; S.claims[c.code] = store.today(); S.gold += CFG.countryGold(c); store.save(); return true; },
   rewards: () => STOPS.filter(store.stopReady).length + COUNTRIES.filter(store.countryReady).length,
   // r: Game.result({ score, stage }) — bitmiş oyunun değişmez sonucu
   endEndless(r, key = 'endless') {

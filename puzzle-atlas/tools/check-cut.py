@@ -18,4 +18,4 @@ for f in glob.glob(d+'/b*.json'):
             if t.std()>6 and (max(map(abs,k))>2 or r<.75): bad+=1;print('KALDI',x['id'],x['title'],'parça',v,k,round(r,2))
         o=np.asarray(Image.fromarray(out.astype('uint8')).resize((48,48),Image.BOX),float);w=max(small,key=lambda k:co(o,small[k]))
         if w!=x['id'] or not M[w]['title'].endswith(x['title']): bad+=1;print('KALDI yanlış görsel',x['id'],w)
-print('GEÇTİ' if n==130 and not bad else 'KALDI',f'{n} görsel doğru bölümde, {T} parça doğru kesilmiş; en büyük kayma {shift}/720, en düşük benzerlik {low:.2f}')
+print('GEÇTİ' if n==106 and not bad else 'KALDI',f'{n} görsel doğru bölümde, {T} parça doğru kesilmiş; en büyük kayma {shift}/720, en düşük benzerlik {low:.2f}')

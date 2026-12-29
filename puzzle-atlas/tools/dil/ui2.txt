@@ -124,7 +124,7 @@ Yeni bölüm rekoru|New level record|Neuer Level-Rekord|Nuevo récord del nivel|
 Süresiz oyun|No timer|Ohne Zeitlimit|Sin tiempo|Sans chrono
 $ kilidi açıldı.|$ unlocked.|$ freigeschaltet.|$ desbloqueado.|$ débloqué.
 Sıradaki durak $, bölümleri hazırlanıyor.|Next stop: $. Its levels are on the way.|Nächster Halt: $. Die Level sind in Arbeit.|Próxima parada: $. Sus niveles están en preparación.|Prochaine étape : $. Ses niveaux sont en préparation.
-$: 50 bölümünü tamamladın! Damgan pasaportunda.|$: you finished all 50 levels! Your stamp is in your passport.|$: alle 50 Level geschafft! Dein Stempel ist im Pass.|$: ¡has completado los 50 niveles! Tu sello está en el pasaporte.|$ : les 50 niveaux sont finis ! Ton tampon est dans le passeport.
+$: $ bölümünü tamamladın! Damgan pasaportunda.|$: you finished all $ levels! Your stamp is in your passport.|$: alle $ Level geschafft! Dein Stempel ist im Pass.|$: ¡has completado los $ niveles! Tu sello está en el pasaporte.|$ : les $ niveaux sont finis ! Ton tampon est dans le passeport.
 Bu, ülkenin son bölümü. Eksik kalan bölümleri haritadan tamamlayabilirsin.|This is the country’s last level. You can finish the missing ones from the map.|Das ist das letzte Level des Landes. Fehlende Level findest du auf der Karte.|Es el último nivel del país. Puedes completar los que faltan desde el mapa.|C’est le dernier niveau du pays. Termine ceux qui manquent depuis la carte.
 Meydan oku|Challenge|Herausfordern|Retar|Défier
 Süre ve hamle|Time and moves|Zeit und Züge|Tiempo y movimientos|Temps et coups
@@ -174,7 +174,7 @@ $ bölüm tamamla|Complete $ levels|$ Level schaffen|Completa $ niveles|Termine 
 Dünya Gezgini|Globetrotter|Weltenbummler|Trotamundos|Globe-trotteur
 $ farklı ülkeyi keşfet|Discover $ different countries|$ verschiedene Länder entdecken|Descubre $ países distintos|Découvre $ pays différents
 Globix Ustası|Globix Master|Globix-Meister|Maestro Globix|Maître Globix
-Bir ülkenin 50 bölümünü bitir ve 20. seviyeye ulaş|Finish a country’s 50 levels and reach player level 20|50 Level eines Landes schaffen und Stufe 20 erreichen|Termina los 50 niveles de un país y llega al rango 20|Termine les 50 niveaux d’un pays et atteins le rang 20
+Bir ülkenin bütün bölümlerini bitir ve 20. seviyeye ulaş|Finish every level of a country and reach player level 20|Alle Level eines Landes schaffen und Stufe 20 erreichen|Termina todos los niveles de un país y llega al rango 20|Termine tous les niveaux d’un pays et atteins le rang 20
 Maratoncu|Marathoner|Marathonläufer|Maratonista|Marathonien
 Bir maratonda $ etap tamamla|Complete $ stages in one marathon|$ Etappen in einem Marathon schaffen|Completa $ etapas en un maratón|Termine $ étapes d’un marathon
 Hafta Sonu Şampiyonu|Weekend Champion|Wochenend-Champion|Campeón del fin de semana|Champion du week-end

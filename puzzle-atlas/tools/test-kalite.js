@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),part=process.argv[2];let bad=0;const ok=(
 const b=await chromium.launch(),U='http://127.0.0.1:8123/';
 const mk=async(o={})=>{const {day,save,url=U,sync,...r}=o,c=await b.newContext({viewport:{width:390,height:844},...r}),p=await c.newPage();if(day)await p.clock.install({time:new Date(day)});if(!sync)await p.route('**/LISANSLAR.txt*',r=>r.abort());
   p.on('pageerror',e=>{console.log('SAYFA HATASI',e.message.slice(0,200));bad++});p.on('console',m=>{if(m.type()==='error'&&!/ERR_|404/.test(m.text())){console.log('KONSOL',m.text().slice(0,200));bad++}});
-  if(save)await p.addInitScript(s=>{if(!localStorage.getItem('puzzle-atlas-v1'))localStorage.setItem('puzzle-atlas-v1',s)},JSON.stringify({v:1,...save}));
+  if(save)await p.addInitScript(s=>{if(!localStorage.getItem('puzzle-atlas-v1'))localStorage.setItem('puzzle-atlas-v1',s)},JSON.stringify({v:1,sv:3,...save}));
   await p.goto(url);await p.waitForSelector('#play');return p};
 const V=(p,f,a)=>p.evaluate(f,a),wait=(p,ms)=>p.waitForTimeout(ms);
 const start=async p=>{await p.waitForFunction(()=>window.PA_GAME&&['preview','play'].includes(PA_GAME.phase),null,{timeout:15000});if(await V(p,()=>PA_GAME.phase)==='preview')await p.click('.board');await p.waitForFunction(()=>PA_GAME.phase==='play',null,{timeout:9000})};

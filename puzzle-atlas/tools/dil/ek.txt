@@ -6,6 +6,7 @@ $. etap, $|Stage $, $|Etappe $, $|Etapa $, $|Étape $, $
 $ gün sonra|in $ day~in $ days|in $ Tag~in $ Tagen|en $ día~en $ días|dans $ jour~dans $ jours
 Zen: $|Zen: $|Zen: $|Zen: $|Zen : $
 $ $/50|$ $/50|$ $/50|$ $/50|$ $/50
+$ $/26|$ $/26|$ $/26|$ $/26|$ $/26
 Işıklı Geceler $|Nights of Light $|Lichternächte $|Noches de luz $|Nuits de lumière $
 Karadeniz|Black Sea|Schwarzes Meer|Mar Negro|Mer Noire
 Akdeniz|Mediterranean Sea|Mittelmeer|Mar Mediterráneo|Mer Méditerranée

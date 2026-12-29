@@ -8,12 +8,12 @@ const CFG = {
     perMoveLeft: 100,
     perSecond: 5,                     // kalan her saniye
   },
-  // Bölümlerin tahta boyu, sırayla 1-50. Türkiye 3×3 ile başlar, 5×5'e kadar yavaşça çıkar; büyük tahtadan sonra küçüğü dinlendirir.
-  // Yunanistan'a 50 bölüm oynamış oyuncu gelir: orta zorlukla başlar, 3×3 yoktur, ikinci yarıda dört 6×6 vardır (yalnızca düz alanı az fotoğraflarda; çok gökyüzü olan 6×6'da parçalar birbirinin aynısı olur).
-  sizes: { tr: '3334443444' + '4543454354' + '4543545435' + '5453545545' + '5545355455', gr: '4454545455' + '5455455455' + '5545545455' + '5554655465' + '5646545545' },
+  // Bölümlerin tahta boyu, sırayla. Türkiye 3×3 ile başlar, 5×5'e kadar yavaşça çıkar; büyük tahtadan sonra küçüğü dinlendirir.
+  // Yunanistan'a 50 bölüm oynamış oyuncu gelir: orta zorlukla başlar, 3×3 yoktur, sonlara doğru dört 6×6 vardır (yalnızca düz alanı az fotoğraflarda; çok gökyüzü olan 6×6'da parçalar birbirinin aynısı olur).
+  sizes: { tr: '3334443444' + '4543454354' + '4543545435' + '5453545545' + '5545355455', gr: '4454545455' + '4555455565' + '565656' },
   size: (no, c = 'tr') => +(CFG.sizes[c] || CFG.sizes.gr)[no - 1],
   // Zorluk basamağı (l.r): hamle hakkı, süre ve kolaylıklar bölüm numarasına değil buna bakar. Yunanistan, Türkiye'nin 30. bölümünün zorluğunda başlar, finalini geçer.
-  rank: (no, c = 'tr') => c === 'tr' ? no : 30 + no * .6,
+  rank: (no, c = 'tr') => c === 'tr' ? no : 30 + no * 30 / CFG.sizes.gr.length,
   was: no => no <= 5 ? 3 : no <= 14 ? 4 : no <= 35 ? 5 : 6,      // V5.1 öncesi boylar: eski rekorlar ve eski meydan okuma bağlantıları için
   gentle: 10,                         // bu basamağa kadar hak bol, süre isteğe bağlı, fotoğraflar sade, özel kural yok
   ease: no => no <= 10 ? .6 : no <= 20 ? .3 : 0,      // puana çevrilmeyen ek hamle payı
@@ -88,5 +88,5 @@ const CFG = {
   // Günlük yarış ve turnuva puanı: tamamlanma + kalan hamle + kalan süre
   race: { done: 5000, perMove: 100, perSecond: 10 },
   cineMs: 2600,                                 // biten görselin sinematik gösterimi
-  countryGold: 1700,          // ülke tamamlama ödülü
+  countryGold: c => Math.round(c.total * 3.4) * 10,          // ülke tamamlama ödülü: bölüm başına 34 altın (50 bölüm: 1.700)
 };

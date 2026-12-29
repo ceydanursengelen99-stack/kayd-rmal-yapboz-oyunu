@@ -72,7 +72,7 @@ const Special = {
   MAP: {
     tr: { 13: ['lock'], 16: ['miss'], 19: ['mem'], 22: ['rot'], 24: ['lock'], 26: ['mem'], 29: ['blind'], 31: ['rot', 'lock'], 33: ['miss'], 36: ['blind'], 38: ['rot'], 40: ['lock'], 42: ['mem'], 44: ['rot', 'lock'], 47: ['blind'], 50: ['rot', 'miss'] },
     // Kuralları Türkiye'de öğrenen oyuncu için: özel bölümler baştan başlar, ikili kurallar daha sıktır; 6×6'larda en çok bir kural
-    gr: { 3: ['rot'], 5: ['lock'], 8: ['mem'], 10: ['miss'], 12: ['rot', 'lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'miss'], 22: ['rot'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot', 'lock'], 37: ['mem'], 39: ['miss'], 41: ['rot', 'lock'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'lock'] },
+    gr: { 3: ['rot'], 5: ['lock'], 8: ['mem'], 10: ['miss'], 12: ['rot', 'lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'miss'], 22: ['lock'], 24: ['blind'], 26: ['rot'] },
   },
   of: l => Special.MAP[l.country]?.[l.no] || [],
   // Eski sürümlerin kuralları, o sürümde gönderilmiş meydan okuma bağlantıları için: o51 V5.1, was daha öncesi
@@ -80,6 +80,9 @@ const Special = {
   o51: l => l.no < 27 ? Special.O51[l.country]?.[l.no] || [] : Special.o64(l),
   // V6.4 ve öncesi: Yunanistan'ın eski kuralları
   O64: { gr: { 12: ['lock'], 14: ['mem'], 17: ['blind'], 20: ['miss'], 22: ['rot'], 25: ['mem'], 27: ['rot', 'miss'], 30: ['lock'], 32: ['blind'], 34: ['rot'], 37: ['miss'], 39: ['mem'], 41: ['rot', 'lock'], 43: ['rot'], 45: ['lock'], 47: ['mem'], 50: ['rot', 'miss'] } },
+  // V6.5: 50 bölümlü Yunanistan (ilk 26'sı hâlâ açılır). Zorluk sırası o günkü fotoğraflarındır.
+  O65: { 3: ['rot'], 5: ['lock'], 8: ['mem'], 10: ['miss'], 12: ['rot', 'lock'], 14: ['mem'], 17: ['blind'], 20: ['rot', 'miss'], 22: ['rot'], 25: ['mem'] }, Z65: '04074400160112142123327474',
+  o65: l => l.country === 'gr' ? Special.O65[l.no] || [] : Special.of(l),
   o64: l => Special.O64[l.country] ? Special.O64[l.country][l.no] || [] : Special.of(l),
   WAS: { 'tr-7': ['rot'], 'tr-8': [], 'gr-6': ['rot'], 'gr-8': [], 'gr-9': ['miss'], 'gr-10': [] }, was: l => Special.WAS[l.id] || Special.o51(l),
   // Fazladan düşünme payı: süre bu kadar uzar

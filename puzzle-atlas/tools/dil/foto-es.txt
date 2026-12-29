@@ -48,56 +48,32 @@ tr-11|Monte Nemrut|El rey Antíoco I de Comagene mandó hacer las estatuas en el
 tr-46|Lago Tuz|Es el segundo lago más grande de Turquía. Unos seres diminutos amantes de la sal lo tiñen de rosa en verano.
 tr-32|Palacio de Ishak Pasha|El palacio sobre Doğubayazıt tardó casi un siglo en construirse y se terminó en 1784.
 tr-5|Azulejos de Iznik|Su famoso rojo coral nació en el siglo XVI. El color queda un poco en relieve.
-gr-3|Ensalada griega|La «horiatiki» no lleva lechuga: tomate, pepino, cebolla, aceitunas y una buena loncha de feta.
-gr-4|Cúpulas azules|Naxos es la mayor de las Cícladas.
-gr-2|Molino de Oia|Las casas de la isla se encalan de blanco: refleja el sol y mantiene fresco el interior.
-gr-44|Mula del puerto|Más de 500 escalones suben del puerto viejo a Fira. Antes del teleférico, las mulas llevaban la carga.
-gr-25|Iglesia de los Santos Apóstoles|Esta iglesia bizantina del Ágora Antigua tiene unos mil años.
-gr-13|Barca de pesca|El fino mármol de Paros, que deja pasar la luz, era muy apreciado. De él es la Venus de Milo.
-gr-10|Torre Blanca|Se construyó en el siglo XV, en época otomana, como parte de la muralla. Hoy es museo y símbolo de Tesalónica.
-gr-6|Monasterio de Rousanou|Meteora significa «suspendido en el aire». Sus seis monasterios siguen en uso.
-gr-14|Elafonisi|El tono rosado de la playa viene de las conchas trituradas en la arena.
-gr-9|Gato de isla|Los gatos de puertos y tabernas son parte de la vida diaria en las islas griegas.
-gr-1|Partenón|Sus columnas no son rectas del todo. Un ligero abombamiento las hace parecer perfectas de lejos.
-gr-23|Murallas de Rodas|Los Caballeros de San Juan las reforzaron. La ciudad medieval es Patrimonio Mundial desde 1988.
-gr-19|Calles de Monemvasia|Su nombre significa «única entrada». Solo una carretera llega desde tierra.
-gr-28|Liston|Sus arcadas son de principios del siglo XIX, cuando los franceses gobernaban la isla.
-gr-32|Mezquita Tzistarakis|En la plaza Monastiraki, es una mezquita otomana de 1759 que después fue museo.
-gr-33|Monasterio de Arkadi|La fachada de la iglesia se terminó en 1587, con rasgos renacentistas y barrocos.
-gr-35|Rocas de Meteora|Antes se subía a los monasterios por escalas de cuerda o en redes izadas con poleas.
-gr-29|Garganta de Vikos|Por su anchura, se considera una de las gargantas más profundas del mundo.
-gr-15|Templo de Poseidón|En una de las piedras de este templo frente al mar está grabado el nombre de lord Byron.
-gr-16|Cala de Cefalonia|Cefalonia es la mayor de las islas Jónicas. Sus laderas de pinos bajan a calas claras.
-gr-50|Iglesia de Cefalonia|El panel de iconos de las iglesias ortodoxas se llama iconostasio.
-gr-17|Delfos|Para los antiguos griegos era el centro del mundo. Tres columnas del Tholos se levantaron de nuevo en el siglo XX.
-gr-20|Evzones|Los zapatos con pompón de la guardia se llaman tsaruchia. Sus suelas llevan clavos de metal.
-gr-7|Pequeña Venecia|Los balcones cuelgan sobre el mar, y de ahí viene el nombre del barrio.
-gr-41|Salón del Trono|El trono de piedra de Cnosos se considera el más antiguo de Europa aún en su sitio.
-gr-49|Tejados de Monemvasia|El pueblo se esconde al lado del mar de una roca enorme, unida a tierra por un paso estrecho.
-gr-8|Cariátides|Seis estatuas de mujer sostienen el pórtico del Erecteion. Son copias: las originales están en museos.
-gr-47|Nauplia|Fue la primera capital de la Grecia moderna. En 1834 pasó a ser Atenas.
-gr-18|Teatro de Epidauro|Caben unas 14.000 personas. Su acústica es famosa: la voz llega hasta la última fila.
-gr-27|Máscara funeraria de oro|Las máscaras de oro halladas en las tumbas de Micenas tienen unos 3.500 años.
-gr-21|Palacio de Cnosos|Fue el mayor palacio minoico. Las columnas rojas son de la restauración de principios del siglo XX.
-gr-34|Museo de la Acrópolis|Por el suelo de cristal del museo, abierto en 2009, se ven restos de un barrio antiguo.
-gr-11|Atardecer en Oia|Oia está en la punta norte de la isla. Cada tarde la gente se reúne para ver ponerse el sol.
-gr-45|Arco de Galerio|Con unos 1.700 años, cuenta la victoria del emperador Galerio sobre los persas.
-gr-24|Hidra|En Hidra no hay coches particulares. Mulas y taxis acuáticos llevan la carga.
-gr-39|Palacio Achilleion|Se construyó en la década de 1890 para la emperatriz Isabel de Austria. Lleva el nombre de Aquiles.
-gr-31|León de Delos|Los naxios dedicaron los leones a Apolo en el siglo VII a. C. Fuera hay copias; los originales, en el museo.
-gr-26|Kavala|Aquí nació Mehmet Alí, fundador de su propia dinastía en Egipto.
-gr-37|Mistra|Constantino XI, último emperador bizantino, fue proclamado en Mistra en 1449.
-gr-43|Escaleras de Plaka|Al pie de la Acrópolis, Plaka es uno de los barrios más viejos de Atenas, el «barrio de los dioses».
-gr-40|Olimpia|Aquí se celebraban los Juegos antiguos. La llama olímpica todavía se enciende aquí con luz solar.
-gr-30|Puerto de Simi|La isla se enriqueció con las esponjas y los barcos. Sus casas de colores son sobre todo del siglo XIX.
-gr-48|Molino de Miconos|El viento constante de las Cícladas movió estos molinos de trigo durante siglos.
-gr-22|Disco de Festo|Aún no se sabe con certeza qué dicen los signos estampados en la arcilla.
-gr-46|Estoa de Átalo|El rey Átalo II de Pérgamo regaló esta galería a Atenas. Se reconstruyó en los años 50.
-gr-36|Skopelos|Muchas escenas de «Mamma Mia!» se rodaron en Skopelos.
-gr-5|Faro de La Canea|El primer faro lo hicieron los venecianos. Su forma actual es del siglo XIX.
-gr-38|Monte Licabeto|Con unos 277 metros, es el punto más alto del centro de Atenas. Un funicular sube a la cima.
-gr-42|Puerto de Adamas|La famosa Venus de Milo del Louvre se encontró en esta isla en 1820.
-gr-12|Templo de Hefesto|En el Ágora Antigua, es uno de los templos mejor conservados de Grecia.
+yn-1|Santorini|Las casas de la isla se encalan de blanco: refleja el sol y mantiene fresco el interior.
+yn-2|Mesa griega|La «horiatiki» no lleva lechuga: tomate, pepino, cebolla, aceitunas y una buena loncha de feta.
+yn-3|Meteora|Meteora significa «suspendido en el aire». Sus seis monasterios siguen en uso.
+yn-4|Calles de Corfú|El casco antiguo de Corfú es Patrimonio Mundial de la UNESCO desde 2007. Sus edificios conservan huellas de la época veneciana.
+yn-5|Bahía de Navagio|«Navagio» significa naufragio en griego. El Panagiotis de la playa encalló en 1980 durante una tormenta.
+yn-6|Spanakopita|El nombre une espinaca y pastel. «Filo», la masa finísima, significa hoja en griego.
+yn-7|Acrópolis|Sus columnas no son rectas del todo. Un ligero abombamiento las hace parecer perfectas de lejos.
+yn-8|Sarakiniko|El viento y el mar tallaron la roca volcánica blanca en curvas suaves. Se cuenta que el nombre viene de los piratas sarracenos.
+yn-9|Danza popular|El famoso sirtaki es más joven de lo que parece. Se creó para la película «Zorba el griego» de 1964, inspirado en el hasapiko.
+yn-10|Calle de los Caballeros|En la calle se alinean las posadas de los Caballeros de San Juan, según su región de origen. La mayoría son de los siglos XV y XVI.
+yn-11|Delfos|Para los antiguos griegos era el centro del mundo. Tres columnas del Tholos se levantaron de nuevo en el siglo XX.
+yn-12|Cosecha de aceitunas|Los olivos pueden vivir cientos de años. Según la leyenda, el primer olivo de Atenas fue un regalo de la diosa Atenea.
+yn-13|Lago Plastiras|Es un embalse. Se formó a finales de los años cincuenta al represar el río Tavropos y lleva el nombre de Nikolaos Plastiras, que propuso la presa.
+yn-14|Nauplia|Fue la primera capital de la Grecia moderna. En 1834 pasó a ser Atenas.
+yn-15|Loukoumades|El nombre de estos buñuelos con miel, como el «lokma» turco, viene del árabe «luqma», bocado.
+yn-16|Torre Blanca|Se construyó en el siglo XV, en época otomana, como parte de la muralla. Hoy es museo y símbolo de Tesalónica.
+yn-17|Palacio de Cnosos|Fue el mayor palacio minoico. Las columnas rojas son de la restauración de principios del siglo XX.
+yn-18|Barca de pesca|Las barcas de pesca de madera se llaman «kaiki» en griego. La palabra viene del turco «kayık».
+yn-19|Garganta de Samaria|Esta garganta de unos 16 kilómetros es parque nacional desde 1962 para proteger al kri-kri, la cabra salvaje de Creta.
+yn-20|Taller de cerámica|Sifnos, en las Cícladas, es famosa por su cerámica. Las vasijas más antiguas de la isla son de la Edad del Bronce.
+yn-21|Teatro de Epidauro|Caben unas 14.000 personas. Su acústica es famosa: la voz llega hasta la última fila.
+yn-22|Puente de Zagori|Puentes de piedra como este, sobre los arroyos, unían antiguamente los pueblos de Zagori.
+yn-23|Tradición de Pascua|El jueves antes de Pascua se tiñen huevos de rojo y luego se chocan. Quien conserve el suyo entero tendrá, dicen, un año de suerte.
+yn-24|Monte Olimpo|Es la montaña más alta de Grecia. Su cima Mytikas, de unos 2918 metros, se coronó por primera vez en 1913.
+yn-25|Olimpia|Aquí se celebraban los Juegos antiguos. La llama olímpica todavía se enciende aquí con luz solar.
+yn-26|Kastoria|Esta ciudad junto al lago es conocida por su peletería y sus iglesias bizantinas. Su nombre vendría de «kastori», castor.
 d-1|Faroles de Kioto|Kioto fue la capital de Japón durante más de mil años.
 d-2|Canales de Venecia|Venecia se levanta sobre más de cien islotes unidos por más de 400 puentes.
 d-3|Santorini|Su forma de media luna es lo que quedó de un cráter hundido tras una gran erupción.

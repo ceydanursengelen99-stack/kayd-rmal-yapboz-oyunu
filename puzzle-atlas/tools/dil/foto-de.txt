@@ -48,56 +48,32 @@ tr-11|Berg Nemrut|König Antiochos I. von Kommagene ließ die Riesenstatuen im 1
 tr-46|Tuzsee|Er ist der zweitgrößte See der Türkei. Winzige salzliebende Lebewesen färben das Wasser im Sommer rosa.
 tr-32|İshak-Pascha-Palast|Der Bau des Palasts über Doğubayazıt dauerte etwa ein Jahrhundert und endete 1784.
 tr-5|İznik-Fliesen|Das berühmte Korallenrot der İznik-Fliesen entstand im 16. Jahrhundert. Die Farbe liegt leicht erhaben auf.
-gr-3|Bauernsalat|Im griechischen „Choriatiki“ ist kein Blattsalat: nur Tomate, Gurke, Zwiebel, Oliven und eine dicke Scheibe Feta.
-gr-4|Blaue Kuppeln|Naxos ist die größte Insel der Kykladen.
-gr-2|Windmühle von Oia|Die Häuser der Insel werden weiß gekalkt. Weiß wirft die Sonne zurück und hält die Räume kühl.
-gr-44|Hafen-Maultier|Über 500 Stufen führen vom alten Hafen nach Fira. Vor der Seilbahn trugen Maultiere die Lasten.
-gr-25|Kirche der Heiligen Apostel|Diese byzantinische Kirche in der antiken Agora ist etwa tausend Jahre alt.
-gr-13|Fischerboot|Der feine, lichtdurchlässige Marmor von Paros war in der Antike begehrt. Auch die Venus von Milo ist daraus.
-gr-10|Weißer Turm|Der Turm entstand im 15. Jahrhundert in osmanischer Zeit als Teil der Stadtmauer. Heute ist er Museum und Wahrzeichen.
-gr-6|Kloster Rousanou|Meteora bedeutet „in der Luft schwebend“. Die sechs Klöster auf den Felsen sind noch bewohnt.
-gr-14|Elafonisi|Der rosa Schimmer des Strands kommt von zerriebenen Muscheln im Sand.
-gr-9|Inselkatze|Katzen an Häfen und Tavernen gehören auf den griechischen Inseln zum Alltag.
-gr-1|Parthenon|Die Säulen des Parthenon sind nicht ganz gerade. Eine leichte Wölbung lässt sie von fern ebenmäßig wirken.
-gr-23|Mauern von Rhodos|Die Johanniter verstärkten diese Mauern. Die mittelalterliche Stadt ist seit 1988 Welterbe.
-gr-19|Gassen von Monemvasia|Der Ortsname bedeutet „einziger Eingang“. Vom Land führt nur eine Straße hierher.
-gr-28|Liston|Die Arkaden des Liston stammen vom Anfang des 19. Jahrhunderts, als Franzosen die Insel regierten.
-gr-32|Tzistarakis-Moschee|Das Gebäude am Monastiraki-Platz ist eine osmanische Moschee von 1759. Später war es ein Museum.
-gr-33|Kloster Arkadi|Die Kirchenfassade wurde 1587 fertig und zeigt Einflüsse von Renaissance und Barock.
-gr-35|Felsen von Meteora|Früher erreichte man die Klöster nur über Strickleitern oder in Netzen an Seilwinden.
-gr-29|Vikos-Schlucht|Gemessen an ihrer Breite gilt sie als eine der tiefsten Schluchten der Welt.
-gr-15|Poseidontempel|In einen Stein des Tempels über dem Meer ist der Name des Dichters Lord Byron geritzt.
-gr-16|Bucht auf Kefalonia|Kefalonia ist die größte der Ionischen Inseln. Kiefernhänge fallen zu klaren Buchten ab.
-gr-50|Kirche auf Kefalonia|Die Bilderwand in orthodoxen Kirchen heißt Ikonostase.
-gr-17|Delphi|Für die alten Griechen war Delphi der Mittelpunkt der Welt. Drei Säulen des runden Tholos stehen seit dem 20. Jahrhundert wieder.
-gr-20|Evzonen|Die Schuhe der Ehrenwache mit Bommeln heißen Tsarouchia. Ihre Sohlen sind mit Metallnägeln beschlagen.
-gr-7|Klein-Venedig|Die Balkone ragen direkt über das Meer. Daher hat das Viertel seinen Namen.
-gr-41|Thronsaal|Der Steinthron von Knossos gilt als ältester Thron Europas an seinem ursprünglichen Platz.
-gr-49|Dächer von Monemvasia|Der Ort liegt versteckt auf der Meerseite eines riesigen Felsens, den ein schmaler Damm mit dem Land verbindet.
-gr-8|Karyatiden|Sechs Frauenstatuen tragen die Vorhalle des Erechtheions. Hier stehen Kopien, die Originale sind in Museen.
-gr-47|Nafplio|Nafplio war die erste Hauptstadt des modernen Griechenland. 1834 wurde es Athen.
-gr-18|Theater von Epidauros|Das Theater fasst etwa 14.000 Menschen. Dank der Akustik hört man die Bühne bis in die letzte Reihe.
-gr-27|Goldene Totenmaske|Die Goldmasken aus den Schachtgräbern von Mykene sind etwa 3.500 Jahre alt.
-gr-21|Palast von Knossos|Knossos war der größte Palast der Minoer. Die roten Säulen stammen von Restaurierungen des frühen 20. Jahrhunderts.
-gr-34|Akropolismuseum|Durch den Glasboden des 2009 eröffneten Museums sieht man Reste eines antiken Viertels.
-gr-11|Sonnenuntergang in Oia|Oia liegt an der Nordspitze der Insel. Abends treffen sich hier alle zum Sonnenuntergang.
-gr-45|Galeriusbogen|Der rund 1.700 Jahre alte Bogen erzählt vom Sieg des Kaisers Galerius über die Perser.
-gr-24|Hydra|Private Autos sind auf Hydra verboten. Maultiere und Wassertaxis tragen die Lasten.
-gr-39|Achilleion|Der Palast wurde in den 1890ern für Kaiserin Elisabeth von Österreich gebaut und nach Achilles benannt.
-gr-31|Löwe von Delos|Die Naxier weihten die Löwen im 7. Jh. v. Chr. Apollon. Draußen stehen Kopien, die Originale im Museum.
-gr-26|Kavala|Muhammad Ali Pascha, Gründer einer ägyptischen Dynastie, wurde hier geboren.
-gr-37|Mystras|Konstantin XI., der letzte byzantinische Kaiser, wurde 1449 in Mystras ausgerufen.
-gr-43|Treppen der Plaka|Die Plaka am Fuß der Akropolis ist eines der ältesten Viertel Athens, auch „Viertel der Götter“ genannt.
-gr-40|Olympia|Hier fanden die antiken Olympischen Spiele statt. Das olympische Feuer wird noch heute hier mit Sonnenlicht entzündet.
-gr-30|Hafen von Symi|Schwammtaucher und Schiffbau machten die Insel reich. Die meisten bunten Häuser sind aus dem 19. Jahrhundert.
-gr-48|Windmühle auf Mykonos|Der stete Wind der Kykladen trieb jahrhundertelang diese Weizenmühlen an.
-gr-22|Diskos von Phaistos|Was die eingestempelten Zeichen bedeuten, ist bis heute nicht sicher geklärt.
-gr-46|Stoa des Attalos|König Attalos II. von Pergamon schenkte Athen diese Halle. In den 1950ern wurde sie wieder aufgebaut.
-gr-36|Skopelos|Viele Szenen des Films „Mamma Mia!“ wurden auf Skopelos gedreht.
-gr-5|Leuchtturm von Chania|Den ersten Leuchtturm des Hafens bauten die Venezianer. Seine heutige Form ist aus dem 19. Jahrhundert.
-gr-38|Lykabettus|Mit rund 277 Metern ist er der höchste Punkt im Zentrum Athens. Eine Standseilbahn fährt hinauf.
-gr-42|Hafen von Adamas|Die berühmte Venus von Milo im Louvre wurde 1820 auf dieser Insel gefunden.
-gr-12|Tempel des Hephaistos|Er gehört zu den besterhaltenen antiken Tempeln Griechenlands.
+yn-1|Santorin|Die Häuser der Insel werden weiß gekalkt. Weiß wirft die Sonne zurück und hält die Räume kühl.
+yn-2|Griechische Tafel|Im griechischen „Choriatiki“ ist kein Blattsalat: nur Tomate, Gurke, Zwiebel, Oliven und eine dicke Scheibe Feta.
+yn-3|Meteora|Meteora bedeutet „in der Luft schwebend“. Die sechs Klöster auf den Felsen sind noch bewohnt.
+yn-4|Gassen von Korfu|Die Altstadt von Korfu gehört seit 2007 zum UNESCO-Welterbe. Ihre Bauten zeigen Spuren der venezianischen Zeit.
+yn-5|Navagio-Bucht|„Navagio“ heißt auf Griechisch Schiffswrack. Die Panagiotis am Strand lief 1980 im Sturm auf Grund.
+yn-6|Spanakopita|Der Name verbindet Spinat und Pastete. „Filo“, der hauchdünne Teig, heißt auf Griechisch Blatt.
+yn-7|Akropolis|Die Säulen des Parthenon sind nicht ganz gerade. Eine leichte Wölbung lässt sie von fern ebenmäßig wirken.
+yn-8|Sarakiniko|Wind und Meer haben das weiße Vulkangestein in weiche Formen geschliffen. Der Name soll von sarazenischen Piraten stammen.
+yn-9|Volkstanz|Der berühmte Sirtaki ist jünger, als man denkt. Er entstand für den Film „Alexis Sorbas“ von 1964 nach dem Vorbild des Hasapiko.
+yn-10|Ritterstraße|Hier reihen sich die Herbergen der Johanniter, geordnet nach Herkunft der Ritter. Die meisten stammen aus dem 15. und 16. Jahrhundert.
+yn-11|Delphi|Für die alten Griechen war Delphi der Mittelpunkt der Welt. Drei Säulen des runden Tholos stehen seit dem 20. Jahrhundert wieder.
+yn-12|Olivenernte|Olivenbäume können Hunderte Jahre alt werden. Der Sage nach war der erste Olivenbaum Athens ein Geschenk der Göttin Athene.
+yn-13|Plastiras-See|Dies ist ein Stausee. Er entstand Ende der 1950er-Jahre, als der Tavropos gestaut wurde, und heißt nach Nikolaos Plastiras, der den Damm vorschlug.
+yn-14|Nafplio|Nafplio war die erste Hauptstadt des modernen Griechenland. 1834 wurde es Athen.
+yn-15|Loukoumades|Der Name dieser Teigbällchen mit Honig kommt wie das türkische „Lokma“ vom arabischen Wort „luqma“, Bissen.
+yn-16|Weißer Turm|Der Turm entstand im 15. Jahrhundert in osmanischer Zeit als Teil der Stadtmauer. Heute ist er Museum und Wahrzeichen.
+yn-17|Palast von Knossos|Knossos war der größte Palast der Minoer. Die roten Säulen stammen von Restaurierungen des frühen 20. Jahrhunderts.
+yn-18|Fischerboot|Hölzerne Fischerboote heißen auf Griechisch „Kaiki“. Das Wort kommt vom türkischen „kayık“.
+yn-19|Samaria-Schlucht|Die rund 16 Kilometer lange Schlucht wurde 1962 Nationalpark, um die Kri-Kri, Kretas Wildziege, zu schützen.
+yn-20|Töpferwerkstatt|Die Kykladeninsel Sifnos ist für ihre Töpferei bekannt. Die ältesten Gefäße der Insel stammen aus der Bronzezeit.
+yn-21|Theater von Epidauros|Das Theater fasst etwa 14.000 Menschen. Dank der Akustik hört man die Bühne bis in die letzte Reihe.
+yn-22|Zagori-Brücke|Solche steinernen Bogenbrücken über die Bäche verbanden einst die Dörfer von Zagori.
+yn-23|Osterbrauch|Am Donnerstag vor Ostern werden Eier rot gefärbt und später aneinandergeschlagen. Wessen Ei heil bleibt, dem soll das Jahr Glück bringen.
+yn-24|Berg Olymp|Er ist der höchste Berg Griechenlands. Der Gipfel Mytikas, rund 2.918 Meter hoch, wurde 1913 erstmals bestiegen.
+yn-25|Olympia|Hier fanden die antiken Olympischen Spiele statt. Das olympische Feuer wird noch heute hier mit Sonnenlicht entzündet.
+yn-26|Kastoria|Die Stadt am See ist für Pelzhandwerk und byzantinische Kirchen bekannt. Ihr Name soll von „kastori“, Biber, kommen.
 d-1|Laternen von Kyoto|Kyoto war über tausend Jahre lang die Hauptstadt Japans.
 d-2|Kanäle von Venedig|Venedig steht auf mehr als hundert kleinen Inseln, verbunden durch über 400 Brücken.
 d-3|Santorin|Die Sichelform der Insel blieb nach einem gewaltigen Vulkanausbruch vom eingestürzten Krater übrig.

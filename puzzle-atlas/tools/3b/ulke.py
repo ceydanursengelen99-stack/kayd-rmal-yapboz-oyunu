@@ -1,4 +1,4 @@
-# Ülke haritasının 3B arazisi: python ulke.py <tr|gr> <bölge 0-4> <çıktı.png> [ölçek] [örnek]
+# Ülke haritasının 3B arazisi: python ulke.py <tr|gr> <bölge: tr 0-4, gr 0-2> <çıktı.png> [ölçek] [örnek]
 # Arazi tek parça ve tohumludur; bölgeler ayrı ayrı çizilip tools/3b/topla.py ulke ile dikişsiz eklenir.
 # Ekran birimi: genişlik 200, bölüm aralığı 53. Aynı sayılar js/yol.js içindeki YOL.x / YOL.y'de de var; biri değişirse öteki de değişmeli.
 import sys,os,random,math; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -7,10 +7,12 @@ from scipy.ndimage import map_coordinates, gaussian_filter1d
 from scipy.spatial import cKDTree
 from ortak import *
 C,REG,OUT=sys.argv[1],int(sys.argv[2]),sys.argv[3]; Q=float(sys.argv[4]) if len(sys.argv)>4 else 4.2; SM=int(sys.argv[5]) if len(sys.argv)>5 else 56
-STEP,BOT,TOP=53,62,120; HT=BOT+49*STEP+TOP; A=math.radians(39); SA,CA=math.sin(A),math.cos(A); PAD=8
+# NB: bölüm sayısı, ZN: aşağıdan yukarıya bölgelerin manzara türü (SLO, renk ve bitki listelerinin sırası)
+NB=50 if C=='tr' else 26; ZN=[0,1,2,3,4] if C=='tr' else [0,1,4]; ZL=len(ZN)
+STEP,BOT,TOP=53,62,120; HT=BOT+(NB-1)*STEP+TOP; A=math.radians(39); SA,CA=math.sin(A),math.cos(A); PAD=8
 nx=lambda i:50*math.sin(i*.95)
 ny=lambda i:BOT+(i-1)*STEP
-CUT=[0]+[ny(10*k+.5)+STEP*.5 for k in range(1,5)]+[HT]          # bölge sınırları (alttan)
+CUT=[0]+[ny(10*k+.5)+STEP*.5 for k in range(1,ZL)]+[HT]          # bölge sınırları (alttan)
 V0,V1=max(-10,CUT[REG]-PAD),min(HT+10,CUT[REG+1]+PAD)
 RN=np.random.RandomState(5 if C=='tr' else 9); G=[RN.rand(64,64) for _ in range(12)]; R=random.Random(100*REG+(1 if C=='tr' else 2))
 def fbm(x,y,f,o=4,k=0):
@@ -20,27 +22,27 @@ def fbm(x,y,f,o=4,k=0):
     return s/t*2-1
 S=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 # ---- yükseliş: v (ekran yüksekliği) → z
-SLO=[.27,.36,0,.32,.36] if C=='tr' else [.2,.32,0,.3,.4]
-vv=np.arange(-400,HT+500,1.); sl=np.array([SLO[min(4,max(0,sum(v>=c for c in CUT[1:5])))] for v in vv]); sl=gaussian_filter1d(sl,26); zz=np.cumsum(sl); zz-=np.interp(0,vv,zz); yy=(vv-zz*CA)/SA
+SLO=[.27,.36,0,.32,.36] if C=='tr' else [.2,.32,0,.3,.4]; SLO=[SLO[z] for z in ZN]
+vv=np.arange(-400,HT+500,1.); sl=np.array([SLO[min(ZL-1,max(0,sum(v>=c for c in CUT[1:ZL])))] for v in vv]); sl=gaussian_filter1d(sl,26); zz=np.cumsum(sl); zz-=np.interp(0,vv,zz); yy=(vv-zz*CA)/SA
 v2z=lambda v:np.interp(v,vv,zz); v2y=lambda v:np.interp(v,vv,yy); y2v=lambda y:np.interp(y,yy,vv)
 # ---- yol: SVG'deki eğrinin aynısı
 P=[]
-for i in range(0,51):
-    a,b=(nx(max(i,1)) if i else nx(1)-14,ny(i) if i else -26),(nx(i+1),ny(i+1)) if i<50 else (nx(50)*.2,ny(50)+44); m=(a[1]+b[1])/2
+for i in range(0,NB+1):
+    a,b=(nx(max(i,1)) if i else nx(1)-14,ny(i) if i else -26),(nx(i+1),ny(i+1)) if i<NB else (nx(NB)*.2,ny(NB)+44); m=(a[1]+b[1])/2
     for t in np.linspace(0,1,40,endpoint=False): u=1-t; P.append((u**3*a[0]+3*u*u*t*a[0]+3*u*t*t*b[0]+t**3*b[0],u**3*a[1]+3*u*u*t*m+3*u*t*t*m+t**3*b[1]))
-P=np.array(P); PW=np.c_[P[:,0],v2y(P[:,1])]; TW=cKDTree(PW); TS=cKDTree(P); NS=cKDTree([(nx(i),ny(i)) for i in range(1,51)])
+P=np.array(P); PW=np.c_[P[:,0],v2y(P[:,1])]; TW=cKDTree(PW); TS=cKDTree(P); NS=cKDTree([(nx(i),ny(i)) for i in range(1,NB+1)])
 rx=lambda v:np.interp(v,P[:,1],P[:,0])
-chest=[(26 if nx(10*k+1)<nx(10*k) else -26)*2 for k in range(1,5)]+[46]; CH=[(c,ny(10*(k+1))+27) for k,c in enumerate(chest)]; CHT=cKDTree(CH)
+chest=[(26 if nx(10*k+1)<nx(10*k) else -26)*2 for k in range(1,ZL)]+[46]; CH=[(c,ny(min(NB,10*(k+1)))+27) for k,c in enumerate(chest)]; CHT=cKDTree(CH)
 # ---- arazi
 RES=.62; Y0,Y1=v2y(V0-70),v2y(V1+60); xs=np.arange(-108,108.1,RES); ys=np.arange(Y0,Y1,RES); X,Y=np.meshgrid(xs,ys); V=y2v(Y)
 sea=np.zeros_like(V); 
-SEA=[2] if C=='tr' else [0,2]
+SEA=[2] if C=='tr' else [0]
 for k in SEA: sea=np.maximum(sea,(lambda V:S(CUT[k]-(200 if k==0 else -26),CUT[k]+(-150 if k==0 else 40),V)*(1-S(CUT[k+1]-46,CUT[k+1]+4,V)))(V+20*fbm(X,Y,.02,3,1)))
 nz=fbm(X,Y,.021,4); n2=fbm(X,Y,.07,4,3); n3=fbm(X,Y,.3,3,6)
 d,_=TW.query(np.c_[X.ravel(),Y.ravel()]); d=d.reshape(X.shape)
 L=74; w=V+16*nz+7*n2; fq=np.floor(w/L); fr=w/L-fq; zs=v2z((fq+S(.62,.97,fr)+.16)*L-10); zr=v2z(V)
 Zt=np.where(True,zr+(zs-zr)*S(9,22,d),0)+1.4*n2*S(8,16,d)+.5*n3*S(7,12,d)
-rivv=[ny(i) for i in ((14.15,34.6) if C=='tr' else (15.1,36.4))]
+rivv=[ny(i) for i in ((14.15,34.6) if C=='tr' else (15.1,))]
 for v in rivv: k=1-S(20,52,np.abs(V-v)); Zt=Zt*(1-k)+(zr+1.2*n2*S(8,16,d))*k
 hill=np.maximum(0,fbm(X,Y,.028,3,5))*26*S(16,40,d)*(1-sea); Zt+=hill*np.prod([S(16,46,np.abs(V-v)) for v in rivv],0)
 RX=rx(V); side=-np.sign(RX+1e-6)
@@ -54,7 +56,7 @@ PADS=[]
 def pocket(k): i=(math.pi/2+k*math.pi)/.95; return (1 if math.sin(i*.95)<0 else -1),ny(i)      # yolun karşısındaki boşluk: yan, v
 def pad(x,v,r,dz=0,f=1): PADS.append((x,v,r,dz,f))
 # dere (bölge 1 ve 3): yolu taş köprüyle geçer
-RIV=[(14.15 if C=='tr' else 15.1),34.6 if C=='tr' else 36.4]; rivv=[ny(i) for i in RIV]
+RIV=[14.15,34.6] if C=='tr' else [15.1]; rivv=[ny(i) for i in RIV]
 rv=np.full_like(V,99.)
 for v in rivv:
     q=np.abs(V-v-9*np.sin(X*.045)-4*np.sin(X*.11)); h=v2z(v)-4.6; k=1-S(5.5,12,q); Zt=Zt*(1-k)+(h-3*(1-S(0,6,q)))*k; rv=np.minimum(rv,q)
@@ -62,7 +64,8 @@ E=lambda sg:(lambda a:np.clip(a,sg*RX+27,95))(83+34*fbm(np.full_like(V,sg*31.),Y
 edge=np.maximum(X-E(1),-X-E(-1)); 
 edge=np.maximum(edge,np.maximum((16-V)+10*nz,V-(HT-46)+12*nz+.004*X*X))
 CDV={3:4,6:8,9:12,12:16}                                        # şehirlerin altı hep kara: kıyı ve kenar şehri yutmasın
-for k_ in range(15): a_,b_=pocket(k_); edge=np.minimum(edge,np.hypot(X-52*a_,Y-float(v2y(b_+CDV.get(k_,0))))-49)
+NC=15 if C=='tr' else 8                                          # şehir sayısı
+for k_ in range(NC): a_,b_=pocket(k_); edge=np.minimum(edge,np.hypot(X-52*a_,Y-float(v2y(b_+CDV.get(k_,0))))-49)
 from scipy.ndimage import gaussian_filter as GF
 edge=GF(edge,1.6)+.5*fbm(X,Y,.35,3,11); seaE=edge+0
 Zt-=(S(-2.6,.2,edge)*11+S(.2,3.4,edge)*13)*(1-sea)+S(-2.4,.5,edge)*2.5*sea
@@ -400,7 +403,7 @@ def lighthouse(x,v,sc=1):
     def f(): g=Grp(x,v,0,sc); lathe(g,[(4.2,-3),(3.6,0),(2.5,17),(3.5,17.4),(3.5,18.2),(2,18.3),(2,21.4),(2.7,21.6),(0,24)],WHT); lathe(g,[(3.3,6),(2.95,10.4)],RDC); lathe(g,[(2.05,18.6),(2.05,21.2)],mat('#ffe27a',.2,0,.5,1.2)); lathe(g,[(2.8,21.5),(0,24.4)],RDC); villa(g,6.6,1,6,5,4)
     HER.append(f)
 for c in CH: pad(c[0],c[1],10)
-p=[pocket(k) for k in range(15)]; near=lambda v,m=110:V0-m<v<V1+m
+p=[pocket(k) for k in range(NC)]; near=lambda v,m=110:V0-m<v<V1+m
 def at(k,f,dx=54,dv=0,*a,**kw):
     if near(p[k][1]+dv): f(p[k][0]*dx,p[k][1]+dv,*a,**kw)
 SCL={'cappadocia':1.35,'galata':1.3,'temple':1.35,'theatre':1.4,'travertine':1.25,'wood':1.75,'white':1.35,'windmill':1.6,'boat':1.5,'stonecity':1.4,'mosque':1.35,'castle':1.25,'pillar':1.3,'heads':1.5,'lighthouse':1.5,'tea':1.15}
@@ -417,7 +420,7 @@ for _n,_k in SCL.items():
     globals()[_n]=_w(globals()[_n],_k)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sehir.py')).read(),'sehir.py','exec'))
 # Her cebe bir şehir: sıra js/yol.js içindeki CITIES ile aynı olmalı
-SEH={'tr':'nevsehir denizli izmir bursa mardin trabzon istanbul antalya mugla ankara amasya rize sanliurfa konya canakkale','gr':'santorini hanya mikonos atina selanik delfi rodos kandiye korfu yanya kavala olimpia kalambaka nafplio kefalonya'}[C].split()
+SEH={'tr':'nevsehir denizli izmir bursa mardin trabzon istanbul antalya mugla ankara amasya rize sanliurfa konya canakkale','gr':'santorini hanya mikonos atina selanik delfi kalambaka olimpia'}[C].split()
 for k_,n_ in enumerate(SEH): at(k_,lambda x,v:city(x,v,n_,1.55),52,CDV.get(k_,0))
 grn=lambda c1,c2:leafmat(c1,c2,sc=.25)
 if C=='tr':
@@ -429,9 +432,7 @@ if C=='tr':
 else:
     at(0,boat,76,60,1,20); near(20) and boat(80,12,.9,-20); at(1,windmill,72,64,.8); at(1,windmill,52,72,.7); at(1,boat,80,-52,.9,10); at(1,boat,56,-62,.8,-20); at(2,boat,76,58,1,10); at(2,boat,72,-58,.9,-15); at(2,white,44,74,.36,5,8)
     at(3,temple,70,-60,.55,-12); at(3,peak,56,78,28,34,0,3,grn('#66793a','#a5a860')); at(4,theatre,68,-62,.62,0); at(4,temple,70,66,.6,14); at(5,peak,56,78,32,50,.6,6); at(5,temple,70,-60,.55,-20)
-    at(6,boat,76,-46,1,20); at(6,boat,40,-50,.8,-30); at(6,boat,78,64,.9,10); at(7,boat,78,56,1,-20); at(7,umbrellas,66,-54,8); at(7,boat,84,-40,.8,30); at(8,lighthouse,76,58,.8); at(8,boat,64,-56,1.1,10)
-    at(9,peak,56,80,30,44,.5,3); at(10,tea,54,-76,.62,('#5a7533','#9fae55'),8,17); at(10,wood,70,64,.5,4); at(11,temple,70,-60,.55,-10); at(11,peak,58,80,30,42,0,3,grn('#566f38','#98a358'))
-    at(12,pillar,70,68,.6,1); at(13,pillar,74,-62,.5,4); at(13,peak,56,80,30,50,.5,5); near(HT-40) and temple(4,HT-64,.85,-48,0,6,5,24)
+    at(6,pillar,70,68,.6,1); at(7,pillar,74,-62,.5,4); at(7,peak,56,82,30,50,.5,5); near(HT-40) and temple(4,HT-64,.85,-48,0,6,5,24)
 for k_ in SEA:                                             # açık denizde rastgele yelkenliler
     if k_==REG:
         for _ in range(26):
@@ -448,10 +449,10 @@ cr=lambda *c:np.array([lin(x)[:3] for x in c])
 GRS=cr('#98a35a','#5b8240','#b3ad6c','#547d40','#99a357') if C=='tr' else cr('#aeae6c','#758f49','#b9b478','#6f8d48','#7b9450')
 GR2=cr('#6f9046','#7ba04c','#8b9d52','#739a4a','#84994e') if C=='tr' else cr('#8a9c54','#90a458','#949f58','#8aa054','#9aa65e')
 RCK=cr('#b48d66','#978a78','#c2ab84','#8a8272','#b2946c') if C=='tr' else cr('#b39a78','#a89a82','#bfab88','#9a907c','#968f86')
-wt=[S(CUT[i]-34,CUT[i]+34,V+26*nz) if i else np.ones_like(V) for i in range(5)]
+wt=[S(CUT[i]-34,CUT[i]+34,V+26*nz) if i else np.ones_like(V) for i in range(ZL)]
 def blend(T):
     c=np.zeros(V.shape+(3,))+T[0]
-    for i in range(1,5): c=c*(1-wt[i][...,None])+T[i]*wt[i][...,None]
+    for i in range(1,ZL): c=c*(1-wt[i][...,None])+T[ZN[i]]*wt[i][...,None]
     return c
 g1,g2,rk=blend(GRS),blend(GR2),blend(RCK); k=S(-.22,.3,fbm(X,Y,.05,5,7)+.25*n3)[...,None]; col3=g1*(1-k)+g2*k; col3*=(1+.22*n3+.16*n2)[...,None]
 rs=S(.78,1.35,slope+.25*n3)[...,None]; strat=(1+.12*np.sin(Zt*.55+4*nz+3*n2)+.34*n3+.2*n2)[...,None]; col3=col3*(1-rs)+rk*strat*rs
@@ -502,8 +503,8 @@ def put(kinds,n,sc,r,h,x0=-98,x1=98,ok=None,sink=.4):
         if ok and not ok(x,v,i,j): continue
         obj(R.choice(kinds),(x,y,float(Zt[i,j])-sink),R.random()*6.28,k); c+=1
 mixv=lambda x,v,i,j:fbm(x,float(y2v(ys[i])),.03,2,9)>-.15
-if C=='tr': SC=[[(TREE,70,.85,4,12),(FLOW,80,.8,3,3),(BUSH,110,.8,3,3),(CYP,34,.9,2,16)],[(PINE,190,.95,3.6,17),(TREE,60,.85,4,12),(BUSH,90,.8,3,3),(FLOW,30,.7,3,3)],[(PALM,46,.9,3,14),(OLV,60,.85,3,9),(FLOW,70,.8,3,3),(BUSH,70,.8,3,3),(CYP,30,.9,2,16)],[(PINE,230,1,3.6,17),(TREE,90,.9,4,12),(BUSH,110,.8,3,3),(FLOW,40,.7,3,3)],[(CYP,60,1,2,16),(OLV,80,.85,3,9),(TREE,50,.85,4,12),(FLOW,70,.8,3,3),(BUSH,90,.8,3,3)]][REG]
-else: SC=[[(FLOW,100,.8,3,3),(OLV,46,.85,3,9),(PALM,16,.8,3,14),(BUSH,80,.7,3,3),(CYP,20,.8,2,16)],[(CYP,80,1,2,16),(OLV,110,.9,3,9),(BUSH,100,.8,3,3),(FLOW,46,.75,3,3)],[(PALM,40,.9,3,14),(OLV,60,.85,3,9),(FLOW,80,.8,3,3),(BUSH,70,.8,3,3),(CYP,20,.9,2,16)],[(OLV,170,.9,3,9),(CYP,50,1,2,16),(TREE,40,.85,4,12),(BUSH,80,.8,3,3),(FLOW,50,.75,3,3)],[(PINE,130,.95,3.6,17),(CYP,50,1,2,16),(OLV,60,.85,3,9),(BUSH,90,.8,3,3),(FLOW,50,.75,3,3)]][REG]
+if C=='tr': SC=[[(TREE,70,.85,4,12),(FLOW,80,.8,3,3),(BUSH,110,.8,3,3),(CYP,34,.9,2,16)],[(PINE,190,.95,3.6,17),(TREE,60,.85,4,12),(BUSH,90,.8,3,3),(FLOW,30,.7,3,3)],[(PALM,46,.9,3,14),(OLV,60,.85,3,9),(FLOW,70,.8,3,3),(BUSH,70,.8,3,3),(CYP,30,.9,2,16)],[(PINE,230,1,3.6,17),(TREE,90,.9,4,12),(BUSH,110,.8,3,3),(FLOW,40,.7,3,3)],[(CYP,60,1,2,16),(OLV,80,.85,3,9),(TREE,50,.85,4,12),(FLOW,70,.8,3,3),(BUSH,90,.8,3,3)]][ZN[REG]]
+else: SC=[[(FLOW,100,.8,3,3),(OLV,46,.85,3,9),(PALM,16,.8,3,14),(BUSH,80,.7,3,3),(CYP,20,.8,2,16)],[(CYP,80,1,2,16),(OLV,110,.9,3,9),(BUSH,100,.8,3,3),(FLOW,46,.75,3,3)],[(PALM,40,.9,3,14),(OLV,60,.85,3,9),(FLOW,80,.8,3,3),(BUSH,70,.8,3,3),(CYP,20,.9,2,16)],[(OLV,170,.9,3,9),(CYP,50,1,2,16),(TREE,40,.85,4,12),(BUSH,80,.8,3,3),(FLOW,50,.75,3,3)],[(PINE,130,.95,3.6,17),(CYP,50,1,2,16),(OLV,60,.85,3,9),(BUSH,90,.8,3,3),(FLOW,50,.75,3,3)]][ZN[REG]]
 for k_,n_,*z_ in SC: put(k_,int(n_*1.75),*z_)
 put(GRASS,1500,1.25,.7,1,ok=lambda x,v,i,j:slope[i,j]<.7 and n2[i,j]>-.25)
 rk_=[mesh(*clump(70+i,[(0,0,.4,1.6),(1.4,.5,.1,1)],3,.5,.8),ROCK) for i in range(3)]; rm=[o.data for o in rk_]; [bpy.data.objects.remove(o) for o in rk_]; put(rm,70,.8,2,2)

@@ -9,6 +9,6 @@ for(const c of ['tr','gr']){const A=L.filter(l=>l.country===c),P=A.map(l=>pay(l,
   for(const w of [.2,.5])console.log(c,`%${w*100} savruk:`,A.map(l=>pay(l,w)).join(' '));
   ok(Math.min(...P)>=65,c+': sıradan oyuncu için en zor bölüm %'+Math.min(...P)+' (en az 65)');
   const d=P.slice(1).map((x,i)=>P[i]-x),m=Math.max(...d);ok(m<=15,c+`: art arda iki bölüm arasında en büyük düşüş ${m} puan (${d.indexOf(m)+1}→${d.indexOf(m)+2}, en çok 15)`);
-  ok(P.slice(35).reduce((a,b)=>a+b)/15<P.slice(5,14).reduce((a,b)=>a+b)/9-3,c+': son bölümler ilk bölümlerden hâlâ zor');
-  const h=A.slice(-1)[0];ok(pay(h,.5,.3)>=pay(h,.5)+20,c+`: çok zorlanan oyuncuda destek işe yarıyor (50. bölüm %${pay(h,.5)} → %${pay(h,.5,.3)})`)}
+  ok(P.slice(c==='tr'?35:18).reduce((a,b)=>a+b)/(c==='tr'?15:8)<P.slice(5,14).reduce((a,b)=>a+b)/9-3,c+': son bölümler ilk bölümlerden hâlâ zor');
+  const h=A.slice(-1)[0];ok(pay(h,.5,.3)>=pay(h,.5)+20,c+`: çok zorlanan oyuncuda destek işe yarıyor (son bölüm %${pay(h,.5)} → %${pay(h,.5,.3)})`)}
 process.exit(bad?1:0)

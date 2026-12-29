@@ -114,3 +114,9 @@ Patagonya|Patagonia|Patagonien|Patagonia|Patagonie
 Beagle Kanalı|Beagle Channel|Beagle-Kanal|Canal Beagle|Canal Beagle
 Mavi Dağlar|Blue Mountains|Blue Mountains|Montañas Azules|Montagnes Bleues
 Tenerife|Tenerife|Teneriffa|Tenerife|Tenerife
+Kiklad Adaları|Cyclades|Kykladen|Cícladas|Cyclades
+Zakintos|Zakynthos|Zakynthos|Zacinto|Zante
+Milos|Milos|Milos|Milos|Milos
+Argolis|Argolis|Argolis|Argólida|Argolide
+Elis|Elis|Elis|Élide|Élide
+Batı Makedonya|Western Macedonia|Westmakedonien|Macedonia Occidental|Macédoine-Occidentale

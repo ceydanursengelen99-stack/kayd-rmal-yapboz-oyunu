@@ -201,10 +201,10 @@ const Chal = {
   level: k => LEVELS.find(l => l.id === String(k).split('-').slice(0, 2).join('-')),
   key: (l, seed) => l.id + '-' + (seed >>> 0).toString(36),
   // Tohumun 2^32 üstü tahtayı anlatır: boy × 16 + hazır pay. Eski bağlantılarda boştur, onlar eski boy ve kurallarla açılır.
-  pack: (seed, n, w) => (seed >>> 0) + (128 + n * 16 + (w || 11)) * 2 ** 32,      // 128: V5.2 kuralları; pay 11: hazır pay yok, V6.5 kuralları
-  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32); return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 & 7 : CFG.was(l.no), warm: c % 16 > 10 ? 0 : c % 16, mech: c > 127 ? c % 16 > 10 ? Special.of(l) : Special.o64(l) : c ? Special.o51(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(c % 16 > 10 ? l.r : l.no, ZOR[l.id], c >> 4 & 7) * (c > 127 ? 1 : .8) : 1.68, budget: b, limit: null }); },
+  pack: (seed, n, w, c) => (seed >>> 0) + (128 + n * 16 + (w || (c === 'gr' ? 12 : 11))) * 2 ** 32,      // 128: V5.2 kuralları; pay 11: hazır pay yok, V6.5 kuralları; 12: 26 bölümlü Yunanistan
+  tile(l, seed, b) { const c = Math.floor(seed / 2 ** 32), v = c % 16, gr = l.country === 'gr', z = gr && v < 12 ? +Special.Z65[l.no - 1] : ZOR[l.id], r = v > 11 || !gr ? l.r : v > 10 ? 30 + l.no * .6 : l.no; return Modes.make({ mode: 'meydan', key: 'meydan:' + Chal.key(l, seed), ch: Chal.key(l, seed), level: l, n: c ? c >> 4 & 7 : CFG.was(l.no), warm: c % 16 > 10 ? 0 : c % 16, mech: c > 127 ? v > 11 ? Special.of(l) : v > 10 ? Special.o65(l) : Special.o64(l) : c ? Special.o51(l) : Special.was(l), seed, factor: c ? CFG.moveFactor(r, z, c >> 4 & 7) * (c > 127 ? 1 : .8) : 1.68, budget: b, limit: null }); },
   def(k) { const e = store.S.ch[k], l = Chal.level(k); return e && l ? Chal.tile(l, e.seed, e.b) : null; },
-  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4 & 7; return Number.isSafeInteger(s) && c < 256 && (!c || n > 2 && n < 7 && c % 16 <= (c > 127 ? 11 : 10)); },
+  okSeed(s) { const c = Math.floor(s / 2 ** 32), n = c >> 4 & 7; return Number.isSafeInteger(s) && c < 256 && (!c || n > 2 && n < 7 && c % 16 <= (c > 127 ? 12 : 10)); },
   sign: g => (Engine.hash([g.cells, g.rot, g.miss?.ok, g.locks?.map(x => x.v)].join('|')) % 46656).toString(36),
   sum: s => (Engine.hash('meydan ' + s) % 1679616).toString(36).padStart(4, '0'),
   name: { to: s => BigInt('0x' + [...new TextEncoder().encode(s)].map(x => x.toString(16).padStart(2, '0')).join('')).toString(36), from: s => { let v = 0n; for (const c of s) v = v * 36n + BigInt(parseInt(c, 36)); let h = v.toString(16); if (h.length % 2) h = '0' + h; return new TextDecoder().decode(Uint8Array.from(h.match(/../g), x => parseInt(x, 16))); } },
@@ -217,6 +217,7 @@ const Chal = {
     const m = String(text).toLowerCase().match(/(?:^|[^a-z0-9])(m-([a-z]{2})(\d{1,2})((?:-[a-z0-9]{1,48}){8}))-([a-z0-9]{4})(?![a-z0-9])/); if (!m) return null; if (Chal.sum(m[1]) !== m[5]) return { err: 'Bağlantı eksik ya da bozuk. Arkadaşından yeniden göndermesini iste.' };
     try {
       const [sd, b, mv, tm, fl, sg, u, nm] = m[4].slice(1).split('-'), n = s => parseInt(s, 36), l = LEVELS.find(l => l.id === m[2] + '-' + m[3]), x = { l, seed: n(sd), b: n(b), u: u.toUpperCase(), n: Chal.name.from(nm).replace(/[\u0000-\u001f\u007f\ufffd]/g, '').trim().slice(0, 20) || 'Arkadaşın', r: { mv: n(mv), tm: n(tm), a: Math.max(1, n(fl) >> 1), j: n(fl) & 1 } };
+      if (!l && m[2] === 'gr') return { err: 'Yunanistan yenilendi, bu bölüm artık yok. Arkadaşından yeni bir meydan okuma iste.' };
       if (!l || !Chal.okSeed(x.seed) || !/^[A-Z2-9]{6}$/.test(x.u) || x.r.mv < 1 || x.r.mv > 500 || x.r.tm > 86400 || x.r.a > 999) return { err: 'Bu meydan okuma açılamadı.' };
       const low = Modes.game({ ...Chal.tile(l, x.seed), budget: 0 }); if (Chal.sign(low) !== sg) return { err: 'Oyunun sürümleri farklı. İkiniz de sayfayı yenileyip yeni bir meydan okuma başlatın.' };
       if (x.b < low.budget || x.b > low.budget * 2.6 + CFG.help.least) return { err: 'Bu meydan okuma açılamadı.' }; return x;

@@ -48,56 +48,32 @@ tr-11|Mount Nemrut|King Antiochus I of Commagene had these giant statues made in
 tr-46|Lake Tuz|It is Türkiye’s second largest lake. Tiny salt-loving creatures turn the water pink in summer.
 tr-32|Ishak Pasha Palace|The palace overlooking Doğubayazıt took about a century to build and was finished in 1784.
 tr-5|Iznik tiles|The famous coral red of Iznik tiles was developed in the 16th century. The colour stands slightly raised on the surface.
-gr-3|Village salad|A Greek “horiatiki” has no lettuce: just tomato, cucumber, onion, olives and a thick slice of feta.
-gr-4|Blue domes|Naxos is the largest of the Cyclades.
-gr-2|Oia windmill|Houses on the island are traditionally whitewashed. White reflects the summer sun and keeps rooms cool.
-gr-44|Harbour mule|More than 500 steps climb from the old harbour to Fira. Before the cable car, mules carried the loads.
-gr-25|Church of the Holy Apostles|This Byzantine church inside the Ancient Agora is about a thousand years old.
-gr-13|Fishing boat|Paros’s fine marble, which lets light in, was prized in antiquity. The Venus de Milo is made of it.
-gr-10|White Tower|The tower was built in the 15th century, in Ottoman times, as part of the walls. Today it is a museum and the symbol of Thessaloniki.
-gr-6|Rousanou Monastery|Meteora means “suspended in the air”. The six monasteries on top of the rocks are still in use.
-gr-14|Elafonisi|The beach owes its pinkish colour to crushed shells mixed into the sand.
-gr-9|Island cat|Cats around harbours and tavernas are a familiar part of daily life on the Greek islands.
-gr-1|Parthenon|The Parthenon’s columns are not perfectly straight. A slight bulge in the middle makes them look even from afar.
-gr-23|Walls of Rhodes|The Knights of Saint John strengthened these walls. The medieval city has been World Heritage since 1988.
-gr-19|Streets of Monemvasia|The town’s name means “single entrance”. Only one road reaches it from the land.
-gr-28|Liston|Liston’s arcades date from the early 19th century, when the French ruled the island.
-gr-32|Tzistarakis Mosque|This building on Monastiraki Square is an Ottoman mosque from 1759. It later served as a museum.
-gr-33|Arkadi Monastery|The church façade was finished in 1587 and shows Renaissance and Baroque influences.
-gr-35|Rocks of Meteora|People once reached the monasteries by rope ladders or in nets pulled up by winches.
-gr-29|Vikos Gorge|For its width, Vikos is considered one of the deepest gorges in the world.
-gr-15|Temple of Poseidon|The poet Lord Byron’s name is carved into one of the stones of this temple facing the sea.
-gr-16|Kefalonia bay|Kefalonia is the largest of the Ionian Islands. Its pine-covered slopes drop to clear bays.
-gr-50|Kefalonia church|The screen of icons in an Orthodox church is called an iconostasis.
-gr-17|Delphi|The ancient Greeks saw Delphi as the centre of the world. Three columns of the round Tholos were raised again in the 20th century.
-gr-20|Evzones|The pompom shoes of the ceremonial guards are called tsarouhia. Their soles are covered in metal nails.
-gr-7|Little Venice|The balconies hang right over the sea, which gave the quarter its name.
-gr-41|Throne Room|The stone throne at Knossos is considered the oldest in Europe still standing in its place.
-gr-49|Roofs of Monemvasia|The town hides on the seaward side of a huge rock joined to the mainland by a narrow causeway.
-gr-8|Caryatids|Six female statues hold up the porch of the Erechtheion instead of columns. These are copies; the originals are in museums.
-gr-47|Nafplio|Nafplio was the first capital of modern Greece. The capital moved to Athens in 1834.
-gr-18|Theatre of Epidaurus|The theatre seats about 14,000 and is famous for its acoustics: a voice on stage carries to the top rows.
-gr-27|Golden death mask|The gold masks found in the shaft graves of Mycenae are about 3,500 years old.
-gr-21|Palace of Knossos|Knossos was the largest Minoan palace. The red columns date from repairs in the early 20th century.
-gr-34|Acropolis Museum|Through the glass floor of the museum, opened in 2009, you can see the remains of an ancient neighbourhood.
-gr-11|Sunset in Oia|Oia is at the island’s northern tip. Every evening people gather around the old castle to watch the sunset.
-gr-45|Arch of Galerius|About 1,700 years old, the arch tells of the Roman emperor Galerius’s victory over the Persians.
-gr-24|Hydra|Private cars are banned on Hydra. Mules and water taxis carry the loads.
-gr-39|Achilleion Palace|Built in the 1890s for Empress Elisabeth of Austria. It is named after Achilles.
-gr-31|Lion of Delos|The people of Naxos dedicated the lions to Apollo in the 7th century BC. Those outside are copies; the originals are in the museum.
-gr-26|Kavala|Muhammad Ali Pasha, who founded his own dynasty in Egypt, was born in this town.
-gr-37|Mystras|Constantine XI, the last Byzantine emperor, was proclaimed at Mystras in 1449.
-gr-43|Plaka steps|Plaka, at the foot of the Acropolis, is one of Athens’s oldest districts, also called the “Neighbourhood of the Gods”.
-gr-40|Olympia|The ancient Olympic Games were held here. The Olympic flame is still lit here with sunlight.
-gr-30|Symi Harbour|The island grew rich from sponge diving and shipbuilding. Most of the colourful houses are from the 19th century.
-gr-48|Mykonos windmill|The endless wind of the Cyclades turned these wheat mills for centuries.
-gr-22|Phaistos Disc|The meaning of the signs stamped into the clay has still not been solved for certain.
-gr-46|Stoa of Attalos|King Attalos II of Pergamon gave this gallery to Athens. It was rebuilt in the 1950s.
-gr-36|Skopelos|Many scenes of the film “Mamma Mia!” were shot on Skopelos.
-gr-5|Chania Lighthouse|The Venetians built the harbour’s first lighthouse. It took its present form in the 19th century.
-gr-38|Mount Lycabettus|At about 277 metres, this hill is the highest point in central Athens. A funicular runs to the top.
-gr-42|Adamas Harbour|The famous Venus de Milo, now in the Louvre, was found on this island in 1820.
-gr-12|Temple of Hephaestus|This temple in the Ancient Agora is one of the best-preserved ancient temples in Greece.
+yn-1|Santorini|Houses on the island are traditionally whitewashed. White reflects the summer sun and keeps rooms cool.
+yn-2|Greek table|A Greek “horiatiki” has no lettuce: just tomato, cucumber, onion, olives and a thick slice of feta.
+yn-3|Meteora|Meteora means “suspended in the air”. The six monasteries on top of the rocks are still in use.
+yn-4|Streets of Corfu|Corfu’s Old Town joined the UNESCO World Heritage List in 2007. Its buildings still show the Venetian era.
+yn-5|Navagio Bay|“Navagio” is Greek for shipwreck. The Panagiotis on the beach ran aground in a storm in 1980.
+yn-6|Spanakopita|The name combines spinach and pie. “Filo”, the paper-thin pastry, comes from the Greek word for leaf.
+yn-7|Acropolis|The Parthenon’s columns are not perfectly straight. A slight bulge in the middle makes them look even from afar.
+yn-8|Sarakiniko|Wind and sea have carved the white volcanic rock into soft curves. The name is said to come from Saracen pirates.
+yn-9|Folk dance|The famous sirtaki is younger than it seems. It was created for the 1964 film “Zorba the Greek”, inspired by the hasapiko.
+yn-10|Street of the Knights|The street is lined with inns where the Knights of Saint John lodged by region of origin. Most date from the 15th and 16th centuries.
+yn-11|Delphi|The ancient Greeks saw Delphi as the centre of the world. Three columns of the round Tholos were raised again in the 20th century.
+yn-12|Olive harvest|Olive trees can live for hundreds of years. In legend, the first olive tree of Athens was a gift from the goddess Athena.
+yn-13|Lake Plastiras|This is a reservoir. It formed in the late 1950s when the Tavropos River was dammed, and is named after Nikolaos Plastiras, who proposed the dam.
+yn-14|Nafplio|Nafplio was the first capital of modern Greece. The capital moved to Athens in 1834.
+yn-15|Loukoumades|The name of these honeyed dough balls, like Turkish “lokma”, comes from the Arabic word “luqma”, a morsel.
+yn-16|White Tower|The tower was built in the 15th century, in Ottoman times, as part of the walls. Today it is a museum and the symbol of Thessaloniki.
+yn-17|Palace of Knossos|Knossos was the largest Minoan palace. The red columns date from repairs in the early 20th century.
+yn-18|Fishing boat|Wooden fishing boats are called “kaiki” in Greek. The word comes from the Turkish “kayık”.
+yn-19|Samaria Gorge|This gorge, about 16 kilometres long, became a national park in 1962 to protect the kri-kri, Crete’s wild goat.
+yn-20|Pottery workshop|Sifnos in the Cyclades is known for its pottery. The island’s oldest pots date from the Bronze Age.
+yn-21|Theatre of Epidaurus|The theatre seats about 14,000 and is famous for its acoustics: a voice on stage carries to the top rows.
+yn-22|Zagori bridge|Arched stone bridges like this one, spanning the streams, used to link the villages of Zagori.
+yn-23|Easter traditions|Eggs are dyed red on the Thursday before Easter, then tapped together. Whoever’s egg stays whole is said to have a lucky year.
+yn-24|Mount Olympus|It is the highest mountain in Greece. Its summit Mytikas, about 2,918 metres, was first climbed in 1913.
+yn-25|Olympia|The ancient Olympic Games were held here. The Olympic flame is still lit here with sunlight.
+yn-26|Kastoria|This lakeside town is known for its fur trade and Byzantine churches. Its name is said to come from “kastori”, beaver.
 d-1|Lanterns of Kyoto|Kyoto was the capital of Japan for more than a thousand years.
 d-2|Canals of Venice|Venice is built on more than a hundred small islands linked by over 400 bridges.
 d-3|Santorini|The island’s crescent shape is left from a crater that collapsed after a huge eruption.

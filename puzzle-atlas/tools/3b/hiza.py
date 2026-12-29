@@ -1,16 +1,16 @@
 # python hiza.py img/sehir — şehir gündüz karesini bölge resmine oturtur: dikey/yatay kayma (birim)
 import sys,re,json,numpy as np
 from PIL import Image
-from scipy.signal import fftconvolve
 S,R=sys.argv[1],__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../../'
 import math
-STEP,BOT,TOP,PAD=53,62,120,8; H=BOT+49*STEP+TOP; v=lambda i:BOT+(i-1)*STEP; cut=[-10+PAD]+[v(10*k+.5)+STEP*.5 for k in(1,2,3,4)]+[H+10-PAD]
+STEP,BOT,TOP,PAD=53,62,120,8; v=lambda i:BOT+(i-1)*STEP
 DV={3:4,6:8,9:12,12:16}
 out={}
-for c in('tr','gr'):
-    L=[Image.open(f'{R}img/ulke/{c}{r}.webp').convert('RGBA') for r in range(5)]; q=L[0].width/200
+for c,N in(('tr',50),('gr',26)):
+    Z=5 if N==50 else 3; H=BOT+(N-1)*STEP+TOP; cut=[-10+PAD]+[v(10*k+.5)+STEP*.5 for k in range(1,Z)]+[H+10-PAD]
+    L=[Image.open(f'{R}img/ulke/{c}{r}.webp').convert('RGBA') for r in range(Z)]; q=L[0].width/200
     W=Image.new('RGBA',(int(200*q),int((H+30)*q)),(60,110,60,255))
-    for r in (4,3,2,1,0): a=max(-10,cut[r]-PAD); b=min(H+10,cut[r+1]+PAD); W.alpha_composite(L[r],(0,round((H-b+15)*q)))
+    for r in reversed(range(Z)): a=max(-10,cut[r]-PAD); b=min(H+10,cut[r+1]+PAD); W.alpha_composite(L[r],(0,round((H-b+15)*q)))
     out[c]=[]
     for k in range(15):
         import os

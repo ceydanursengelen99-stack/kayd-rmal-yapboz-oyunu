@@ -2,9 +2,18 @@
 // S.v (=1) kaydın genel biçimidir ve değişmez; S.sv içerik sürümüdür. Yeni alanlar Meta.fill ile kendiliğinden tamamlanır,
 // anlamı değişen bir alan için GOC listesine bir adım eklenir. Yükseltmeden önceki kayıt '-surum' anahtarında durur.
 const Kayit = {
-  SV: 2,
+  SV: 3,
   GOC: { // eski sürüm → yeni sürüm adımı
     1: S => S,      // 2: Rekor Yarışı (rk) ve Gizemli Yapbozlar (giz) eklendi; ikisi de boş başlar, gizem parçaları tamamlanan bölümlerden hesaplanır
+    // 3: Yunanistan 50 bölümden 26'ya, haritası 15 şehirden 8'e indi. Bölüm kayıtları (gr-27…50 da) durur.
+    // Kalambaka ve Olimpia yeni sıralarına geçer; haritadan kalkan şehirlere harcanan altın geri verilir (S.iade: bir kez gösterilir).
+    2: S => {
+      const o = S.city && typeof S.city === 'object' ? S.city : {}, C = { ...o }, F = CFG.city; let g = 0;
+      for (let i = 6; i < 15; i++) { const k = Math.min(3, C['gr:' + i] | 0); delete C['gr:' + i]; if (i !== 11 && i !== 12) for (let j = 0; j < k; j++) g += Math.round((F.base + i * F.step + F.land) * F.mul[j] / 10) * 10; }
+      if (o['gr:12']) C['gr:6'] = o['gr:12']; if (o['gr:11']) C['gr:7'] = o['gr:11'];
+      const R = { ...S.runs }; if (/^gr-(2[7-9]|[345]\d)$/.test(R.level?.level)) R.level = null; const played = Object.keys(S.levels || {}).some(k => k.startsWith('gr-'));
+      return { ...S, city: C, runs: R, gold: (Number.isFinite(S.gold) ? S.gold : 0) + g, ...(played && { iade: g || -1 }) };
+    },
   },
   set(k, v) { try { localStorage.setItem(store.KEY + k, v); return true; } catch { return false; } },
   get(k) { try { return localStorage.getItem(store.KEY + k); } catch { return null; } },

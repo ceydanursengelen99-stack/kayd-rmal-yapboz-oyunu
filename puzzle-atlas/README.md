@@ -5,7 +5,7 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - Bölüm zorluğu: `CFG.sizes` tahta boyu (ülkeye göre), `CFG.rank` zorluk basamağı (`l.r`; hamle, süre ve kolaylıklar buna bakar), `Special.MAP` özel kurallar. Yunanistan orta-zor başlar, öğretici yalnızca Türkiye’dedir. Yeni 6×6 için düz alanı az fotoğraf seç
 - `js/levels.js` ülkeler ve bölümler (yeni içerik yalnızca buraya eklenir)
 - `js/engine.js` saf oyun kuralları, `js/board.js` tahta ve sürükleme, `js/game-screen.js` oyun ekranı, `js/app.js` diğer ekranlar
-- `js/content.js` Yunanistan bölümleri, maraton/turnuva/etkinlik/Zen görselleri ve fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
+- `js/content.js` Yunanistan'ın 26 bölümü (`yn-1`…`yn-26` yapay zekâ üretimi), maraton/turnuva/etkinlik/Zen görselleri ve onların fotoğraf kaynakları (CC BY 2.0; kaynak metin `tools/icerik.txt`)
 - `js/meta.js` seviye, lig, görev, unvan, kapak, mühür; `js/modes.js` takvim ve bütün yarış tarifleri; `js/duel.js` düello: kodla, canlı oda (`Live`) ve bilgisayara karşı (`Bot`; hızı `PACE`)
 - `css/style.css` yerleşim, `css/tema.css` renk ve 3D görünüm, `js/cizim.js` logo, gezgin avatarları ve 3D simgeler (`img/ui/ikon.webp`)
 - `css/globix.css` GLOBIX görünümü (başında menü, pasaport ve lig kuralları); `js/yol.js` ülke yolundaki bölge çizimleri; simgeleri üretme `tools/ikon.js`
@@ -20,11 +20,13 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - `js/tabs.js` aynı oyunun iki sekmede açılması ve ödüllerin bir kez verilmesi; kayıt birleştirme `js/store.js` içinde (`join`)
 - Dil: kodda bütün yazılar Türkçedir. `js/i18n.js` başka dil seçiliyse yazıyı ekrana çıkarken çevirir. Bu dosya üretilir: çeviriler `tools/dil/*.txt` (`Türkçe|İngilizce|Almanca|İspanyolca|Fransızca`; `$` değişen parça, `<>` araya giren öğe, `tekil~çoğul`), üreten `node tools/dil.js`. Yeni bir yazı ekleyince satırını da ekle; eksikleri `node tools/test-dil.js kural|ilk|ekran|oyun` bulur. Kayıt: `js/store.js`
 - `js/daily.js` Günün Resmi sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
-- Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, daily-1…daily-30 yapay zekâ üretimi; gr-1…gr-50 ve x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Hepsi 1440 px: `tools/buyut.py` Real-ESRGAN ile büyütür (ücretsiz, işlemcide). Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
+- Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, yn-1…yn-26 (Yunanistan), g-gr-1, g-gr-2 ve daily-1…daily-30 yapay zekâ üretimi; x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Hepsi 1440 px: `tools/buyut.py` Real-ESRGAN ile büyütür (ücretsiz, işlemcide). Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
 Beş oyuncu denemesi: `node tools/test-oyuncu.js 1` … `6`
-Test: `bash tools/run-all.sh /tmp/pa-log 1` … `32` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
+Bölüm sayısı değişirse: `COUNTRIES` total, `STOPS`, `CFG.sizes`, `Special.MAP`, `ZOR` ve (gizem için) `Gizem.ROWS` birlikte değişir; harita resmi `tools/3b/ulke.py` + `topla.py` ile yeniden çizilir. Yunanistan’ın eski gr-27…50 kayıtları silinmez, puana ve toplam yıldıza sayılır (`SWAP`, `Kayit.GOC[2]`).
+
+Test: `bash tools/run-all.sh /tmp/pa-log 1` … `33` (4. grup için sona açılmış görsel paketinin yolu). Sonsuz mod ekonomisi: `node tools/sim-endless.js`. Bölüm zorluğu: `node tools/sim-zorluk.js`. Harita: `tools/world.js`.
 
 ## Çevrimiçi kısım
 Hesap, arkadaş ve yarış `js/net.js` + `js/social.js` içinde, ayarı `js/online.js` (null iken kapalı). Sunucu: Firebase ücretsiz plan; E-posta/Şifre girişi açık, Firestore kuralları `server/firestore.rules`.

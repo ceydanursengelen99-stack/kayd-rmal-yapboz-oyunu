@@ -446,3 +446,10 @@ Bütün takım (32 grup) çalıştırıldı. Makine yoğunken süre aşımına d
 ## Devam fiyatı (29 Aralık 2026)
 
 Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yeniden başlayınca 90’a döner; yarım oyun sayfa yenilenince fiyat başa dönmez. Testler: `test-devam.js pencere`.
+
+## V6.6: 26 bölümlü yeni Yunanistan (29 Aralık 2026)
+- Yeni testler: `tools/test-yunan.js` (içerik, eski kayıt, oyun, ekran) ve grup 33.
+- Denenen: 26 + 2 görselin yüklenmesi; 1., 13. ve 26. bölümün baştan sona çözülmesi; iki 13 parçalık gizem; ülke ödülü; 8 ekran boyunda harita; beş dil.
+- Eski kayıt: 30 Yunanistan bölümü bitmiş kayıtta 80 bölüm, puan ve yıldız duruyor; kalkan şehirlerin altını bir kez geri geliyor.
+- Test sırasında bulunan ve düzeltilen: harita yüksekliği 50 bölüme göre kalmıştı, altın yol kayıyordu; ülke adı ilerleme sayısına değiyordu.
+- Denenmeyen: gerçek telefon.

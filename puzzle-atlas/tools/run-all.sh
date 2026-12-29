@@ -38,5 +38,6 @@ case "$2" in
 30) for k in gun bag sehir ilk sayac; do r g-$k node tools/test-gun.js $k; done; wait; for k in tr en de; do r g-e-$k node tools/test-gun.js ekran $k; done; wait; for k in es fr; do r g-e-$k node tools/test-gun.js ekran $k; done;;
 31) for k in ana yedek ekran; do r d3-$k node tools/test-derin.js $k; done;;
 32) for k in kural akis ekran; do r rk-$k node tools/test-rekor.js $k; done; for k in kazan gecmis ekran yedek; do r gz-$k node tools/test-gizem.js $k; done;;
+33) for k in icerik eski oyun ekran; do r yn-$k node tools/test-yunan.js $k; done;;
 esac
 wait; grep -IE 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/*; echo "geçen: $(cat $(grep -Il '' "$L"/*) | grep -c GEÇTİ)"
