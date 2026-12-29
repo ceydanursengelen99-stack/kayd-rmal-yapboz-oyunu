@@ -37,9 +37,16 @@ const GizBoard = ({ g, neu = -1, big }) => { const H = Gizem.have(g), full = H.s
 // Başarı ekranındaki parça
 const GizWin = ({ p, open }) => { const g = Gizem.of(p.id); return html`<button class="gzwin" id="gzwin" onClick=${() => open({ k: 'gizem', id: g.id })}><${GizBoard} g=${g} neu=${p.at}/><span><b>${p.n === g.n ? 'Gizem çözüldü!' : 'Gizemli parça!'}</b><small>${p.n}/${g.n}</small></span></button>`; };
 // Koleksiyon ekranındaki bölüm
-function GizemSection({ open }) {
-  return html`<section class="gzsec" id="gzsec"><h2 class="sech">Gizemli Yapbozlar <small>${Gizem.ALL.filter(Gizem.full).length}/${Gizem.ALL.length}</small></h2><p class="lead">Her yeni bölüm bir parça açar. Bütün parçalar gizli bir dünyayı ortaya çıkarır.</p>
-    <div class="gzgrid">${Gizem.ALL.map(g => { const c = COUNTRIES.find(c => c.code === g.c), on = store.countryOpen(c), n = Gizem.count(g), full = n === g.n; return html`<button key=${g.id} id=${'gz-' + g.id} class=${full ? 'don' : on ? '' : 'lk'} onClick=${() => open({ k: 'gizem', id: g.id })}><${GizBoard} g=${g}/><b>${full ? g.title : `${c.name}, ${g.k + 1}. gizem`}</b><small>${full ? 'Koleksiyonunda' : `${n}/${g.n} parça`}</small></button>`; })}</div></section>`;
+// Etkin gizem: açık ülkelerde bitmemiş ilk yapboz. Hepsi bittiyse sonuncusu.
+Gizem.active = () => { const L = Gizem.ALL.filter(g => store.countryOpen(COUNTRIES.find(c => c.code === g.c))); return L.find(g => !Gizem.full(g)) || L.at(-1) || Gizem.ALL[0]; };
+const gzOdul = g => `${Gizem.GOLD[g.k]} altın, ${Gizem.XP[g.k]} deneyim${g.k ? ', özel pasaport kapağı' : ''}`;
+function GizemSection({ open, go }) {
+  const a = Gizem.active(), ac = COUNTRIES.find(c => c.code === a.c), an = Gizem.count(a), af = an === a.n, nx = Gizem.levels(a).find(l => store.status(a.c, l.no) === 'open');
+  return html`<section class="gzsec" id="gzsec"><div class="gzana krem"><button class="gzb0" id=${'gz-' + a.id} aria-label=${`${ac.name}, ${a.k + 1}. gizem`} onClick=${() => open({ k: 'gizem', id: a.id })}><${GizBoard} g=${a}/></button>
+      <div><h2 class="kh"><${Flag} c=${a.c}/> ${af ? a.title : `${ac.name}, ${a.k + 1}. gizem`}</h2><div class="bar"><i style=${{ width: an / a.n * 100 + '%' }}/><b>${an}/${a.n} parça</b></div>
+        <p class="gzod"><${I3} k=${af ? 'chesto' : 'chest'} s=${46}/><span><small>${af ? 'Ödül alındı' : 'Tamamlanınca'}</small><b>${gzOdul(a)}</b></span></p>${nx ? html`<button class="cta" id="gzoyna" onClick=${() => playLevel(nx, open, go)}><${Icon} k="play"/> ${nx.no}. bölümü oyna</button>` : ''}</div></div>
+    <h2 class="sech">Bütün gizemler <small>${Gizem.ALL.filter(Gizem.full).length}/${Gizem.ALL.length}</small></h2><p class="lead">Her yeni bölüm bir parça açar. Bölümü yeniden oynamak parça kazandırmaz.</p>
+    <div class="gzgrid">${Gizem.ALL.filter(g => g !== a).map(g => { const c = COUNTRIES.find(c => c.code === g.c), on = store.countryOpen(c), n = Gizem.count(g), full = n === g.n; return html`<button key=${g.id} id=${'gz-' + g.id} class=${full ? 'don' : on && n ? '' : 'lk'} onClick=${() => open({ k: 'gizem', id: g.id })}><span class="gzk"><${GizBoard} g=${g}/>${!full && !n && html`<em><${I3} k="lock" s=${34}/></em>`}</span><b><${Flag} c=${g.c}/> ${full ? g.title : `${c.name}, ${g.k + 1}. gizem`}</b><small>${full ? 'Koleksiyonunda' : `${n}/${g.n} parça`}</small></button>`; })}</div></section>`;
 }
 function GizemModal({ m, open, go, W }) {
   const g = Gizem.of(m.id), c = COUNTRIES.find(c => c.code === g.c), n = Gizem.count(g), nx = Gizem.levels(g).find(l => store.status(g.c, l.no) === 'open'), prev = Gizem.ALL.find(x => x.c === g.c && x.k === g.k - 1);

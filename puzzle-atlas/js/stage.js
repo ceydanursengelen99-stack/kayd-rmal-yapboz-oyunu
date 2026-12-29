@@ -60,7 +60,8 @@ function ChalSheet({ r, out, d, url, go, open, again }) {
 const playLevel = (l, open, go) => (go || App.go)('game', { mode: 'level', levelId: l.id });
 const Pick3 = ({ list, now, pre, on }) => html`<div class="pick3">${list.map(([id, n, d], i) => html`<button key=${id} id=${pre + id} class=${'p3 p3' + i} aria-pressed=${now === undefined ? null : now === id} onClick=${() => on(id)}><b>${n}</b><span>${d}</span></button>`)}</div>`;
 // ---------- Kısa kodla düello ----------
-function RoomNew({ open, W }) { return W('Düello zorluğu', html`<p>Seçimin iki tarafta da aynı olur.</p><${Pick3} pre="rn-" list=${LEV.map(n => [n, SIZES[n][0], n === 3 ? CANLI ? '3×3 ve rahat 5×5, sade fotoğraflar' : `3×3, ${mmss(CFG.duel[3].time)}, sade fotoğraflar` : `${n}×${n}, ${mmss(CFG.duel[n].time)}`])} on=${n => CANLI ? open({ k: 'oda', code: Room.make(n), host: true }) : open({ k: 'room', id: Room.open(Room.make(n)).id })}/>`); }
+const yeniOda = (n, open) => CANLI ? open({ k: 'oda', code: Room.make(n), host: true }) : open({ k: 'room', id: Room.open(Room.make(n)).id });
+function RoomNew({ open, W }) { return W('Düello zorluğu', html`<p>Seçimin iki tarafta da aynı olur.</p><${Pick3} pre="rn-" list=${LEV.map(n => [n, SIZES[n][0], n === 3 ? CANLI ? '3×3 ve rahat 5×5, sade fotoğraflar' : `3×3, ${mmss(CFG.duel[3].time)}, sade fotoğraflar` : `${n}×${n}, ${mmss(CFG.duel[n].time)}`])} on=${n => yeniOda(n, open)}/>`); }
 function RoomSend({ text: t0, id }) {
   const text = T(t0), box = useRef(), [cp, set] = useState('');
   return html`<div class="row"><a class="cta wa" id=${id} href=${'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener"><${Icon} k="share"/> WhatsApp</a><button class="sec" id=${id + 'c'} onClick=${async () => set(await copyText(box.current, text))}>Kopyala</button></div><textarea class="rtext" ref=${box} readonly rows="2" aria-label="Gönderilecek mesaj" value=${text}/>${cp && html`<p class="muted" role="status">${cp === 'no' ? 'Kopyalanamadı. Kutudaki metne basılı tutup kopyala.' : 'Kopyalandı, mesaja yapıştır.'}</p>`}`;
@@ -93,7 +94,7 @@ function useStart(i, go, code) {
 }
 // İki oyuncu yan yana: avatar, ad, seviye
 const isBot = p => p?.bot >= 0;
-const BotFace = ({ s }) => html`<s class="face botf" aria-hidden="true" style=${{ width: s + 'px', height: s + 'px', background: 'none' }}><svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="32" fill="#7fd8ff"/><path d="M32 8v9" stroke="#14215d" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="8.5" r="4" fill="#ff477e"/><rect x="5" y="29" width="8" height="13" rx="4" fill="#ffd325"/><rect x="51" y="29" width="8" height="13" rx="4" fill="#ffd325"/><rect x="10" y="16" width="44" height="37" rx="13" fill="#fff"/><rect x="15" y="22" width="34" height="22" rx="9" fill="#14215d"/><circle cx="25" cy="31" r="4.2" fill="#00e5f5"/><circle cx="39" cy="31" r="4.2" fill="#00e5f5"/><path d="M27 38q5 4 10 0" stroke="#00e5f5" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></s>`;
+const BotFace = ({ s }) => html`<s class="face botf" aria-hidden="true" style=${{ width: s + 'px', height: s + 'px' }}/>`;
 const PFace = ({ p, s }) => isBot(p) ? html`<${BotFace} s=${s}/>` : html`<${Face} i=${p.av} s=${s}/>`;
 const OdaSide = ({ p, s = 72, w }) => html`<div class=${'os' + (w ? ' w' : '')}>${w && html`<${I3} k="crown" s=${34}/>`}${p ? html`<${PFace} p=${p} s=${s}/>` : html`<${Initial} n="?" s=${s}/>`}<b>${p ? p.n : 'Bekleniyor'}</b><small>${isBot(p) ? Bot.NAME[p.bot] + ' rakip' : p ? `Seviye ${p.lv}` : 'Kodu gönder'}</small></div>`;
 const odaMe = () => ({ n: store.S.name, av: store.S.prof.av, lv: Meta.level() });

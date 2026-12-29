@@ -13,20 +13,11 @@ const HEROES = { tr: 'tr-1', gr: 'gr-4', it: 'it-1', fr: 'daily-8', es: 'daily-1
 const SHIP = [[452, 262], [470, 253], [484, 250.6], [500, 249], [516, 245], [530, 247], [541, 253], [560, 255.5], [575, 258], [587, 255]];
 
 // ---------- Gezginler ----------
-// Bütün avatarlar bu tarifle çizilir: zemin, ten, saç, kıyafet, başlık. Gerçek kişi değildir.
-const AV = [
-  ['Kâşif', '#5fd3ff', '#2f7df0', '#f3b98a', '#5a2f1c', '#c98a3f', 'bob', 'fedora'], ['Pilot', '#ffc56b', '#ff7a3d', '#e8a273', '#2b1b16', '#7a4a2a', 'short', 'pilot'],
-  ['Kaptan', '#7ee6e0', '#149aa8', '#f6c7a0', '#8a8f9c', '#1f3f8f', 'beard', 'captain'], ['Dağcı', '#c9b7ff', '#7a5cf0', '#c98255', '#1f1512', '#e2453f', 'curly', 'helmet'],
-  ['Fotoğrafçı', '#ffb3c4', '#f0567a', '#f3b98a', '#7b2d1d', '#2b8f7a', 'long', 'beret'], ['Kampçı', '#b9ec8f', '#4fae4a', '#a9683f', '#17110f', '#d98a1f', 'short', 'beanie'],
-  ['Rehber', '#ffe27a', '#f5a623', '#f3c39c', '#3b2417', '#9674f5', 'scarf', ''], ['Denizci', '#8fd0ff', '#2a62d8', '#8d5533', '#120d0c', '#ffffff', 'curly', 'band'],
-  ['Ressam', '#ffc9e6', '#c95bc7', '#f7cfae', '#d98a2f', '#3a7de0', 'bun', ''], ['Dalgıç', '#7fe3f0', '#1577c9', '#dd9a68', '#2a1a14', '#17306b', 'short', 'mask'],
-  ['Bisikletçi', '#d8f07a', '#6fb52e', '#f3b98a', '#b5532a', '#ff5a5f', 'long', 'bike'], ['Arkeolog', '#ffd9a0', '#d9813a', '#b8754a', '#231612', '#a58a5a', 'beard', 'fedora'],
-  ['Müzisyen', '#b7a4ff', '#5b3fd0', '#7a4629', '#0f0b0a', '#ffb31f', 'curly', 'phones'], ['Botanikçi', '#c8f5c0', '#2f9c6b', '#f7cfae', '#6b3a20', '#57a84a', 'bun', 'sunhat'],
-  ['Gözlemci', '#6f86ff', '#2a2f8f', '#e8a273', '#40302a', '#26dcc4', 'bob', 'glasses'], ['Sörfçü', '#ffd1a3', '#ff6f91', '#d08c5c', '#f0c35a', '#26b7c9', 'long', 'shades']];
-const AVN = AV.map(a => a[0]);
-const mixc = (h, k) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16); return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)).toString(16).padStart(2, '0'); }).join('');
-// 3B avatarlar tek sayfada durur (4×4, img/ui/avatar.webp): tools/3b/avatar.py bu listeden üretir
-const Face = ({ i = 0, s = 44 }) => { const k = AV[i] ? i : 0; return html`<s class="face" aria-hidden="true" style=${{ width: s + 'px', height: s + 'px', backgroundPosition: `${k % 4 / 3 * 100}% ${(k / 4 | 0) / 3 * 100}%` }}/>`; };
+// Kayıtta yalnızca sıra numarası durur; sıra değişmez, böylece oyuncunun seçimi korunur. Resimler: img/av/<no>.webp ve büyükleri <no>b.webp (tools/avatar-kes.py). Gerçek kişi değildirler.
+const AVN = ['Kadın kâşif', 'Pilot', 'Kaptan', 'Dağcı', 'Ressam', 'Kış gezgini', 'Başörtülü gezgin', 'Kampçı', 'Maceracı gezgin', 'Dalgıç', 'Bisikletçi', 'Erkek kâşif', 'Müziksever', 'Doğa gezgini', 'Fotoğrafçı', 'Yaz gezgini'];
+const AV = AVN;
+const AV8 = [0, 11, 6, 3, 4, 7, 14, 2];      // ilk giriş ve kayıttaki kısa liste; hepsi Profil'de
+const Face = ({ i = 0, s = 44 }) => { const k = AV[i] ? i : 0; return html`<s class="face" data-av=${k} aria-hidden="true" style=${{ width: s + 'px', height: s + 'px', backgroundImage: `url(img/av/${k}${s > 64 ? 'b' : ''}.webp)` }}/>`; };
 // Avatarı bilinmeyen rakip: uydurma yüz yerine adının ilk harfi
 const Initial = ({ n, s = 64 }) => html`<span class="initial" style=${{ width: s + 'px', height: s + 'px', fontSize: s * .5 + 'px' }} aria-hidden="true">${(n || '?').trim()[0]?.toLocaleUpperCase(LOC())}</span>`;
 

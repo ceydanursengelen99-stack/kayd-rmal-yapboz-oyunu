@@ -12,10 +12,10 @@ const YOL = (() => {
   // Manzara resminin yeri: üstten ve yükseklik. Resimler 8 birim taşar, geçiş dikişsiz olur.
   const land = r => { const a = Math.max(-10, cut[r] - PAD), b = Math.min(H + 10, cut[r + 1] + PAD); return { top: H - b, h: b - a }; };
   return { H, N, Z, nx, ny, path, chest, land, zone: i => Math.max(0, S5.findIndex(s => i <= s.to)) }; };
-  const TR = [['Tarih ve şehirler', ['kule', 'kubbe', 'sutun', 'balon', 'baca']], ['Doğa ve manzaralar', ['dag', 'traverten', 'cam', 'selale']], ['Kültür ve gelenekler', ['koy', 'kilim', 'lale', 'davul']], ['Mutfak ve el sanatları', ['cay', 'cini', 'baklava', 'cezve']], ['Türkiye’nin simgeleri', ['kizkulesi', 'kopru', 'kubbe', 'degirmen']]];
-  const GR = [['Beyaz adalar', ['beyaz', 'koy', 'degirmen', 'zeytin']], ['Antik kentler', ['sutun', 'amfora', 'zeytin']], ['Efsaneler ülkesi', ['sutun', 'dag', 'amfora']]];
+  const TR = [['Türkiye’nin simgeleri', ['kule', 'kubbe', 'sutun', 'balon', 'baca']], ['Mutfak ve el sanatları', ['dag', 'traverten', 'cam', 'selale']], ['Kültür ve gelenekler', ['koy', 'kilim', 'lale', 'davul']], ['Doğa ve manzaralar', ['cay', 'cini', 'baklava', 'cezve']], ['Tarih ve şehirler', ['kizkulesi', 'kopru', 'kubbe', 'degirmen']]];
+  const GR = [['Beyaz adalar', ['beyaz', 'koy', 'degirmen', 'zeytin']], ['Lezzet ve el sanatları', ['sutun', 'amfora', 'zeytin']], ['Efsaneler ülkesi', ['sutun', 'dag', 'amfora']]];
   // İtalya'nın simgeleri kendi şehirleridir: it<sıra>
-  const IT = [['Kanallar ve kıyılar', ['it0', 'it1', 'it2']], ['Toskana tepeleri', ['it3', 'it4', 'it5']], ['Güneşli güney', ['it6', 'it7', 'it8']], ['Taş ve zeytin', ['it9', 'it10', 'it11']], ['Alplere doğru', ['it12', 'it13', 'it14']]];
+  const IT = [['İtalya’nın simgeleri', ['it0', 'it1', 'it2']], ['Su kenarında İtalya', ['it3', 'it4', 'it5']], ['Lezzet ve el sanatları', ['it6', 'it7', 'it8']], ['Çarşılar ve taş kentler', ['it9', 'it10', 'it11']], ['Ortaçağ kentleri', ['it12', 'it13', 'it14']]];
   // Balon (0 ve 1) yalnızca Kapadokya’nın olduğu ilk Türkiye bölgesindedir.
   // Canlı süsler: [bölge, parça (LIVE sırası), x, bölgenin altından yükseklik (0–1), genişlik, hareket]
   const LTR = [[0, 0, 40, .27, 40, 'up'], [0, 1, 172, .20, 26, 'up2'], [0, 4, 30, .62, 60, 'dr'], [0, 5, 150, .8, 18, 'gu'], [1, 4, 160, .3, 64, 'dr'], [1, 4, 34, .86, 52, 'dr2'], [2, 2, 40, .56, 40, 'sh'], [2, 3, 164, .46, 26, 'sh2'], [2, 5, 60, .74, 18, 'gu'], [2, 4, 170, .9, 50, 'dr'], [3, 4, 40, .36, 66, 'dr'], [3, 4, 166, .74, 58, 'dr2'], [3, 5, 140, .2, 18, 'gu'], [4, 5, 36, .74, 20, 'gu'], [4, 5, 168, .62, 17, 'gu'], [4, 4, 160, .84, 58, 'dr']];

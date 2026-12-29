@@ -1,4 +1,4 @@
-const Top = ({ title, go, to = 'menu', children }) => html`<header class="top"><button class="round" id="back" onClick=${() => go(to)} aria-label="Geri dön"><${Icon} k="back"/></button><h1>${title}</h1><div class="topr">${children}</div></header>`;
+const Top = ({ title, ic, go, to = 'menu', children }) => html`<header class="top"><button class="round" id="back" onClick=${() => go(to)} aria-label="Geri dön"><${Icon} k="back"/></button><h1>${ic && html`<${I3} k=${ic} s=${32}/>`}<span>${title}</span></h1><div class="topr">${children}</div></header>`;
 const Gold = ({ open }) => html`<button class="gold" id="gold" onClick=${() => open({ k: 'gold' })} aria-label=${store.S.gold + ' altın'}><${I3} k="coin" s=${30}/><b><${Count} v=${store.S.gold}/></b><span class="gplus"><${Icon} k="plus"/></span></button>`;
 
 const Stamp = ({ cls = '', a, b }) => html`<svg class=${'stamp ' + cls} viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="54" stroke-width="3"/><circle cx="60" cy="60" r="46" stroke-width="1.4"/><path d="M12 46H108M12 74H108" stroke-width="1.6"/></g><g fill="currentColor" text-anchor="middle"><text x="60" y="66" font-size=${a.length > 7 ? 14 : 19} font-weight="800">${a}</text><text x="60" y="38" font-size="11">${b}</text><path d="M50 82h20l-10 14z"/></g></svg>`;
@@ -63,7 +63,7 @@ function World({ go, open }) {
   const bend = (a, b) => { const [x1, y1] = WORLD.pin[a.id], [x2, y2] = WORLD.pin[b.id], d = Math.hypot(x2 - x1, y2 - y1); return [x1, y1, (x1 + x2) / 2, (y1 + y2) / 2 - d * .28, x2, y2]; };
   const arc = (a, b) => { const p = bend(a, b); return `M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}`; };
   const legs = COUNTRIES.slice(1).map((c, i) => arc(COUNTRIES[i], c)), cur = store.current();
-  return html`<section class="page world"><${Top} title="Dünya Haritam" go=${go}><span class="chip">${COUNTRIES.filter(store.countryDone).length}/${COUNTRIES.length} ülke</span></${Top}>
+  return html`<section class="page world"><${Top} title="Dünya Haritam" ic="globe" go=${go}><span class="chip">${COUNTRIES.filter(store.countryDone).length}/${COUNTRIES.length} ülke</span></${Top}>
     <div class="wbox" ref=${box} onPointerDown=${down} onPointerMove=${move} onPointerUp=${upp} onPointerCancel=${upp} onPointerLeave=${upp}>
       <div class="mart" ref=${art} style=${{ width: WORLD.w + 'px', height: WORLD.h + 'px' }} aria-hidden="true"><img src="img/ui/dunya.webp" alt="" draggable="false"/><img class="eu" src="img/ui/avrupa.webp" alt="" draggable="false"/></div>
       <svg aria-label="Dünya haritası"><g ref=${g}>
@@ -78,7 +78,7 @@ function World({ go, open }) {
       <div class="zoom"><button class="round" id="whole" aria-label="Bütün rotayı göster" onClick=${whole}><${Icon} k="compass"/></button><button class="round" id="zin" aria-label="Yakınlaştır" onClick=${() => { stop(); zoom(1.5); }}><${Icon} k="plus"/></button><button class="round" id="zout" aria-label="Uzaklaştır" onClick=${() => { stop(); zoom(1 / 1.5); }}><${Icon} k="minus"/></button></div>
     </div>
     <div class="rail" ref=${rail}>${COUNTRIES.map((c, i) => { const on = store.countryOpen(c), n = store.cleared(c.code), has = LEVELS.some(l => l.country === c.code); return html`<div key=${c.id} data-c=${c.id} class=${'stop s-' + c.code + (c.id === sel ? ' cur' : '') + (on ? '' : ' lk')}><${Um} k=${c.code}/>
-      <button class="sinfo" onClick=${() => focus(c.id, false)}><${Flag} c=${c.code}/><span><b style=${{ '--n': Math.max(...T(c.name).split(' ').map(w => w.length)) }}>${c.name}</b><small>${!on ? `${i + 1}. durak` : has ? `${n}/${c.total} bölüm` : 'Hazırlanıyor'}</small></span></button>
+      <button class="sinfo" onClick=${() => focus(c.id, false)}><${Flag} c=${c.code}/><span><b style=${{ '--n': Math.max(...T(c.name).split(' ').map(w => w.length)) }}>${c.name}</b><small>${!on ? html`<${Icon} k="lock"/> ${COUNTRIES[i - 1].name} ${store.cleared(COUNTRIES[i - 1].code)}/${COUNTRIES[i - 1].total}` : has ? `${n}/${c.total} bölüm` : 'Hazırlanıyor'}</small></span></button>
       <div class="bar"><i style=${{ width: n / c.total * 100 + '%' }}/></div>
       ${c.id === sel && on && has && html`<div class="sx"><span><${I3} k="star" s=${20}/>${store.totalStars(c.code)}/${c.total * 3}</span>${LEVELS.filter(l => l.country === c.code && store.done(l.id)).slice(-2).map(l => html`<img key=${l.id} src=${BLANK} style=${mini(l)} alt=""/>`)}</div>`}
       <button class=${'sgo' + (on && has ? '' : ' off')} id=${'go-' + c.code} onClick=${() => enter(c)}>${on && has ? html`Bölümler <${Icon} k="next"/>` : html`<${Icon} k="lock"/> ${on ? 'Yakında' : 'Kilitli'}`}</button></div>`; })}</div></section>`;
@@ -87,36 +87,7 @@ function World({ go, open }) {
 const setName = s => s === 'm' ? 'Maraton' : s === 't' ? 'Turnuva' : s[0] === 'z' ? 'Zen: ' + ZEN[s.slice(2)] : EVENTS.find(e => e.id === s.slice(3)).name;
 const visaN = () => DAILY.filter(l => store.S.world[l.id]).length;
 const setOpen = s => s === 'm' ? store.acik('marathon') : s === 't' ? store.acik('tour') : s[0] === 'z' || store.acik('events');
-function Album({ go, open }) {
-  const [f, setF] = useState('all'), W = f === 'world', Q = f === 'ozel', got = l => W ? store.S.world[l.id] : Q ? store.S.pics[l.id] : store.done(l.id), list = W ? DAILY.filter(l => got(l) || store.acik('daily')) : Q ? PICS.filter(l => got(l) || setOpen(l.set)) : LEVELS.filter(l => f === 'all' ? l.country === 'tr' : l.country === f || l.cats.includes(f)), have = list.filter(got).length;
-  return html`<section class="page albm"><${Top} title="Koleksiyonlarım" go=${go}><span class="chip" id="have">${have}/${list.length}</span></${Top}>
-    <${GizemSection} open=${open}/>
-    <div class="chips" role="group" aria-label="Kategori">${[['all', 'Türkiye'], ['gr', 'Yunanistan'], ['it', 'İtalya'], ...(store.acik('daily') || visaN() ? [['world', 'Dünya']] : []), ['ozel', 'Özel'], ...Object.entries(CATS)].map(([k, n]) => html`<button key=${k} aria-pressed=${f === k} onClick=${() => setF(k)}>${n}</button>`)}</div>
-    <div class="album">${list.map(l => { const d = got(l), wait = W && !d && store.dailyIn(l); return html`<button key=${l.id} class=${d ? '' : 'hid'} data-l=${l.no || l.id} onClick=${() => d ? open({ k: 'photo', level: l }) : open({ k: 'toast', text: W ? wait ? `${l.land}, ${wait} gün sonra Günün Resmi olacak.` : `${l.land} bugün Günün Resmi!` : Q ? `${setName(l.set)} oynarken açılır.` : `${COUNTRIES.find(c => c.code === l.country).name}, ${l.no}. bölümü tamamlayınca açılır.` })}>
-      <span class="ph">${d ? html`<img src=${BLANK} style=${mini(l)} alt=""/>` : html`<${Icon} k="lock"/>`}</span><b>${d ? l.title : W ? l.land : 'Keşfedilmedi'}</b>${d ? W || Q ? html`<small>${l.land || setName(l.set)}</small>` : html`<${Stars} n=${store.S.levels[l.id].stars}/>` : html`<small>${W ? wait ? wait + ' gün sonra' : 'Bugün' : Q ? setName(l.set) : 'Bölüm ' + l.no}</small>`}</button>`; })}</div></section>`;
-}
-
 const gun = k => new Date(k + 'T12:00').toLocaleDateString(LOC(), { day: 'numeric', month: 'short', year: 'numeric' });
-function Ranks({ go, at }) {
-  const [tab, setTab] = useState(at === 'endless' && !store.S.endless.runs.length ? 'me' : at || 'me'), S = store.S, W = store.week(); useEffect(() => { Net.refresh(true); }, []);
-  const fr = Net.A && [{ name: Net.A.name + ' (sen)', total: store.totalScore() }, ...(Net.pairs || []).filter(p => p.ok).map(p => Net.who(p.o))].sort((a, b) => b.total - a.total).map(x => [x.name, x.total]);
-  const lv = LEVELS.filter(l => store.best(l.id, true)).map(l => [`${l.country === 'tr' ? 'B' : COUNTRIES.find(c => c.code === l.country).name + ', b'}ölüm ${l.no}, ${l.title}`, store.best(l.id, true)]).sort((a, b) => b[1] - a[1]);
-  const T = {
-    me: ['Rekorlarım', '', []],
-    all: ['Bölüm', 'Tek bölümdeki en yüksek yardımsız puanların', lv.slice(0, 10)],
-    ...(S.endless.runs.length && { endless: ['Rekor Yarışı', 'En iyi yarışların', S.endless.runs.map(r => [`${r.stage - 1} fotoğraf${r.assisted ? ', yardımlı' : ''}`, r.score])] }),
-    ...((store.acik('daily') || Object.keys(S.daily).length > 0) && { daily: ['Günlük', 'Günün Resmi puanların', Object.entries(S.daily).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 10).map(([d, s]) => [new Date(d + 'T12:00').toLocaleDateString(LOC(), { day: 'numeric', month: 'long' }) + (S.drace[d] ? '' : ' (eski puanlama)'), s])],
-    week: ['Haftalık', `Bu haftanın toplamı: ${num(W.reduce((s, d) => s + d.score, 0))}`, W.filter(d => d.score).map(d => [d.day, d.score])] }),
-    country: ['Ülke', 'Bölüm rekorlarının ülkelere göre toplamı (yardımsız)', COUNTRIES.map(c => [c.name, LEVELS.filter(l => l.country === c.code).reduce((s, l) => s + store.best(l.id, true), 0)]).filter(x => x[1])],
-    ...(store.acik('marathon') && { mar: ['Maraton', 'Aylık sezon puanların', Object.keys(S.mar).filter(Marathon.count).sort().reverse().map(k => [gunAy(k), Marathon.total(k)])] }),
-    ...(Net.on && { friends: ['Arkadaş', 'Bölümlerdeki toplam puan', fr || null] }),
-  }, [, sub, rows] = T[tab];
-  return html`<section class="page rnk"><${Top} title="Rekorlarım" go=${go}/>
-    <div class="chips" role="group" aria-label="Sıralama">${Object.entries(T).map(([k, v]) => html`<button key=${k} aria-pressed=${tab === k} onClick=${() => setTab(k)}>${v[0]}</button>`)}</div>
-    ${tab === 'me' ? html`<${MyRecords}/>` : rows === null ? html`<div class="empty"><${Icon} k="lock"/><h2>Önce kayıt ol</h2><p>Arkadaşlarınla sıralamayı görmek için hesap gerekiyor.</p><button class="cta" onClick=${() => go('friends')}>Kayıt ol ya da giriş yap</button></div>`
-      : html`<p class="lead">${sub}</p>${rows.length ? html`<ol class="ranks">${rows.map(([a, b], i) => html`<li key=${i}><i>${i + 1}</i><span>${a}</span><b>${num(b)}</b></li>`)}</ol>` : html`<div class="empty"><${I3} k="trophy" s=${84}/><h2>Henüz rekor yok</h2><p>İlk yardımsız rekorun burada görünecek.</p></div>`}${!['friends', 'me'].includes(tab) && html`<p class="foot">Yalnızca kendi rekorların listelenir.</p>`}`}</section>`;
-}
-
 // ---------- Pencereler ----------
 // Dil seçimi: Ayarlar'da ve ilk girişte
 const LangPick = () => html`<div class="langs" role="group" aria-label="Oyunun dili">${Object.entries(Lang.ALL).map(([k, n]) => html`<button type="button" key=${k} id=${'lang-' + k} lang=${k} translate="no" aria-pressed=${Lang.now === k} onClick=${() => { store.S.set.lang = k; Lang.set(k); Sound.play('tap'); store.save(); }}><${Flag} c=${Lang.FLAG[k]}/><b>${n}</b></button>`)}</div>`;
@@ -128,7 +99,7 @@ function Hos({ close }) {
   return html`<div class="veil"><form class="sheet small hos" id="hos" role="dialog" aria-label="Hoş geldin!" onSubmit=${e => { e.preventDefault(); end(1); }}>
     <h2>Hoş geldin!</h2><p>Dünya turuna çıkmadan önce seni tanıyalım.</p><${LangPick}/>
     <div class="hname"><label for="hname">Adın ya da takma adın</label><input id="hname" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Gezgin" value=${name} onChange=${e => setName(e.target.value)}/></div>
-    <div class="hav"><span>Avatarını seç</span><div class="avs" id="havs">${AV.slice(0, 8).map((_, i) => html`<button type="button" key=${i} aria-label=${AVN[i]} aria-pressed=${S.prof.av === i} onClick=${() => { S.prof.av = i; Sound.play('tap'); store.save(); }}><${Face} i=${i} s=${46}/></button>`)}</div></div>
+    <div class="hav"><span>Avatarını seç</span><div class="avs" id="havs">${AV8.map(i => html`<button type="button" key=${i} aria-label=${AVN[i]} aria-pressed=${S.prof.av === i} onClick=${() => { S.prof.av = i; Sound.play('tap'); store.save(); }}><${Face} i=${i} s=${46}/></button>`)}</div></div>
     <button class="cta" id="hosgo"><${Icon} k="play"/> Oyna, başlayalım!</button><button type="button" class="txt" id="hosskip" onClick=${() => end(0)}>Şimdilik geç</button></form></div>`;
 }
 function Modal({ m, close, open, go }) {

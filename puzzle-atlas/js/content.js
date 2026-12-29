@@ -31,7 +31,7 @@ LEVELS.push(
 );
 STOPS.push(
   { id: 'gr-d1', c: 'gr', from: 1, to: 10, name: 'Beyaz ve Mavi', gold: 160 },
-  { id: 'gr-d2', c: 'gr', from: 11, to: 20, name: 'Tapınaklar ve Kumsallar', gold: 190 },
+  { id: 'gr-d2', c: 'gr', from: 11, to: 20, name: 'Zeytin, Deniz ve Zanaat', gold: 190 },
   { id: 'gr-d3', c: 'gr', from: 21, to: 26, name: 'Dağlar ve Efsaneler', gold: 350 },
 );
 // İtalya'nın 50 bölümü. Görseller yapay zekâ üretimi temsili görsellerdir: img/it-1.jpg … it-50.jpg. Sıra, görsel paketindeki dosya numarasıdır.
@@ -89,11 +89,11 @@ LEVELS.push(
   I(50, "Ragusa Ibla", "Sicilya", ["mimari", "sehir"], "Kent 1693’teki büyük depremden sonra barok üslupta yeniden kuruldu. 2002’de Dünya Mirası oldu."),
 );
 STOPS.push(
-  { id: 'it-d1', c: 'it', from: 1, to: 10, name: 'Kanallar ve Kıyılar', gold: 170 },
-  { id: 'it-d2', c: 'it', from: 11, to: 20, name: 'Toskana Tepeleri', gold: 190 },
-  { id: 'it-d3', c: 'it', from: 21, to: 30, name: 'Güneşli Güney', gold: 210 },
-  { id: 'it-d4', c: 'it', from: 31, to: 40, name: 'Taş ve Zeytin', gold: 230 },
-  { id: 'it-d5', c: 'it', from: 41, to: 50, name: 'Alplere Doğru', gold: 400 },
+  { id: 'it-d1', c: 'it', from: 1, to: 10, name: 'İtalya Klasikleri', gold: 170 },
+  { id: 'it-d2', c: 'it', from: 11, to: 20, name: 'Göller ve Kıyılar', gold: 190 },
+  { id: 'it-d3', c: 'it', from: 21, to: 30, name: 'Ustalar ve Bağlar', gold: 210 },
+  { id: 'it-d4', c: 'it', from: 31, to: 40, name: 'Pazarlar ve Taş Kentler', gold: 230 },
+  { id: 'it-d5', c: 'it', from: 41, to: 50, name: 'Kuleler ve Limanlar', gold: 400 },
 );
 // Bölümlerde bulunmayan özel görseller. set: m = maraton, t = turnuva, ev:… = etkinlik, z:… = Zen
 const X = (set, id, country, land, title, city, tags, fact) => ({ ...pic(id), set, country, land, title, place: [city, land].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), tags, fact, no: 0, n: 4, cats: [] });

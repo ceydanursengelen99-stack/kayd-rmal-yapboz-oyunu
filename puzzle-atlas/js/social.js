@@ -14,7 +14,7 @@ function AuthForm({ done }) {
     ${Net.invite && html`<p class="inv"><b>${Net.invite}</b> seni yarışmaya davet etti. ${up ? 'Kayıt olunca' : 'Giriş yapınca'} isteğin otomatik gönderilir.</p>`}
     <label for="nick">Kullanıcı adı</label><input id="nick" name="username" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" value=${name} onChange=${e => setName(e.target.value)}/>
     <label for="pass">Şifre</label><div class="pw"><input id="pass" name="password" type=${show ? 'text' : 'password'} autocomplete=${up ? 'new-password' : 'current-password'} value=${pass} onChange=${e => setPass(e.target.value)}/><button type="button" aria-pressed=${show} aria-label="Şifreyi göster" onClick=${() => setShow(!show)}><${Icon} k="eye"/></button></div>
-    ${up && html`<fieldset><legend>Gezginin</legend><div class="avs">${AV.slice(0, 8).map((_, i) => html`<button type="button" key=${i} aria-label=${AVN[i]} aria-pressed=${av === i} onClick=${() => setAv(i)}><${Face} i=${i} s=${46}/></button>`)}</div></fieldset>
+    ${up && html`<fieldset><legend>Gezginin</legend><div class="avs">${AV8.map(i => html`<button type="button" key=${i} aria-label=${AVN[i]} aria-pressed=${av === i} onClick=${() => setAv(i)}><${Face} i=${i} s=${46}/></button>`)}</div></fieldset>
       <p class="muted">Gerçek adını yazman gerekmez. E-posta istemiyoruz, bu yüzden unutulan şifre geri alınamaz: bir yere not et.</p>`}
     <p class="err" role="alert">${err}</p>
     <button class="cta" id="authgo" disabled=${busy}>${busy ? 'Bekle…' : up ? 'Kayıt ol ve başla' : 'Giriş yap'}</button></form>`;

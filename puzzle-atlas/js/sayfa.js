@@ -1,7 +1,7 @@
 // Kaydırma yok: ekrana sığmayan içerik kendiliğinden sayfalara bölünür. Altta ‹ 2/5 › çubuğu çıkar; yana çekmek de sayfa çevirir.
 // React'in çizdiği öğelere dokunmaz, yalnızca o sayfada olmayanlara data-off koyar (CSS gizler). İçerik ya da ekran boyu değişince yeniden böler.
 const Sayfa = (() => {
-  const ROOT = '.page:not(.world),.sheet,.world .rail', PIN = '.top,.chips,#close,.pgb,h2.pin', HEAD = /^H[1-6]$/, WHOLE = /^(BUTTON|P|H[1-6]|FIGURE|IMG|LABEL|INPUT|TEXTAREA|A|CANVAS|SVG|TABLE)$/i, mem = new WeakMap(); let last = null;
+  const ROOT = '.page:not(.world),.sheet,.world .rail', PIN = '.top,.seks,.chips,#close,.pgb,h2.pin', HEAD = /^H[1-6]$/, WHOLE = /^(BUTTON|P|H[1-6]|FIGURE|IMG|LABEL|INPUT|TEXTAREA|A|CANVAS|SVG|TABLE)$/i, mem = new WeakMap(); let last = null;
   const flow = e => { const s = getComputedStyle(e); return s.display !== 'none' && !/absolute|fixed/.test(s.position); };
   const bare = e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim());
   const paint = e => { const s = getComputedStyle(e); return s.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor) || s.borderTopStyle !== 'none' && s.borderTopWidth !== '0px'; };
@@ -54,6 +54,8 @@ const Sayfa = (() => {
   }
   // Öğe başka bir sayfadaysa o sayfayı açar
   const show = el => { const root = el?.closest?.(ROOT), M = root && mem.get(root); if (!M?.cut || !root.hasAttribute('data-pg')) return; const i = M.pages.findIndex(p => p.some(x => x.e === el || x.e.contains(el) || el.contains(x.e))); if (i >= 0 && i !== M.at) { last = null; M.at = i; paintPage(root, M); } };
+  // Sekme değişince yeni içerik ilk sayfasından başlar
+  const home = () => { last = null; document.querySelectorAll('.page').forEach(r => { const M = mem.get(r); if (M) { M.at = 0; M.pages = null; } }); };
   const all = () => document.querySelectorAll(ROOT).forEach(layout);
   function watch() {
     const box = document.getElementById('root') || document.body, opt = { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'open'] };
@@ -67,5 +69,5 @@ const Sayfa = (() => {
     addEventListener('keydown', e => { if (e.key !== 'PageDown' && e.key !== 'PageUp') return; const r = [...document.querySelectorAll(ROOT)].at(-1); if (r) turn(r, e.key === 'PageDown' ? 1 : -1); });
     addEventListener('focusin', e => show(e.target));
   }
-  return { watch, show, turn };
+  return { watch, show, turn, home };
 })();

@@ -69,7 +69,7 @@ const LEVELS = [
 // Bölüm yolunun on bölümlük durakları. Bitince ödül bir kez alınır.
 const STOPS = [
   { id: 'tr-d1', c: 'tr', from: 1, to: 10, name: 'Büyük Klasikler', gold: 140 },
-  { id: 'tr-d2', c: 'tr', from: 11, to: 20, name: 'Taş ve Efsane', gold: 170 },
+  { id: 'tr-d2', c: 'tr', from: 11, to: 20, name: 'Sofralar ve Eski Evler', gold: 170 },
   { id: 'tr-d3', c: 'tr', from: 21, to: 30, name: 'Çarşıdan Yaylaya', gold: 230 },
   { id: 'tr-d4', c: 'tr', from: 31, to: 40, name: 'Renkli Duraklar', gold: 330 },
   { id: 'tr-d5', c: 'tr', from: 41, to: 50, name: 'Saklı Hazineler', gold: 360 },

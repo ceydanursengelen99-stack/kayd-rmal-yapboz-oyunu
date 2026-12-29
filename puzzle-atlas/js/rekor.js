@@ -76,9 +76,11 @@ function OverSheet({ r, out, rk, go, open, again }) {
 // Sonsuz sayfasının Rekor Yarışı bölümü
 function RekorTab({ go, open }) {
   const S = store.S, E = S.endless, run = S.runs.endless, on = run && (run.stage > 1 || run.game.used > 0), L = Object.entries(S.rk).sort((a, b) => b[1].t - a[1].t), start = fresh => { if (fresh) { S.runs.endless = null; store.quiet(); } go('game', { mode: 'endless' }); };
-  return html`<div class="rktab" id="rktab"><div class="rkhero"><${I3} k="trophy" s=${74}/><span><small>Rekor Yarışı rekorun</small><b id="rkbest">${E.best ? num(E.best) : 'İlkini kır!'}</b></span></div>
-    <${RkRules}/>
-    <div class="cwrap"><button class="cta" id="rkstart" onClick=${() => start(false)}><${Icon} k="play"/> ${on ? html`${run.stage}. fotoğraftan devam et` : 'Yarışa başla'}</button>${on && html`<button class="sec" id="rknew" onClick=${() => start(true)}><${Icon} k="retry"/> Yeni yarış</button>`}</div>
+  const step = [1, 4, 8, 13].map(CFG.endless.size), nerede = on ? CFG.endless.size(run.stage) : 0;
+  return html`<div class="rktab" id="rktab"><div class="rkana" data-whole=""><${Buyuk} k="sonsuz"/><div class="rksag"><p class="rkbas">${E.best ? html`<small>Rekor Yarışı rekorun</small>` : ''}<b id="rkbest">${E.best ? num(E.best) : 'İlk rekorunu kır!'}</b></p>
+      <ol class="rkyol" aria-label="Tahta her aşamada büyür">${step.map((n, i) => html`<li key=${n} class=${nerede === n ? 'now' : ''}><i style=${mini(PIC(['tr-1', 'gr-1', 'it-1', 'tr-4'][i]))}/><b>${n}×${n}</b></li>`)}</ol>
+      <ul class="rkbil"><li><${I3} k="target" s=${28}/>Aynı koşullar</li><li><${I3} k="bulb" s=${28}/>İpucu yok</li><li><${I3} k="fire" s=${28}/>Kombo puanı katlar</li></ul></div>
+    <div class="cwrap"><button class="cta" id="rkstart" onClick=${() => start(false)}><${Icon} k="play"/> ${on ? html`${run.stage}. fotoğraftan devam et` : 'Yarışa başla'}</button>${on && html`<button class="sec" id="rknew" onClick=${() => start(true)}><${Icon} k="retry"/> Yeni yarış</button>`}</div></div>
     <h2 class="sech">Arkadaşlarınla</h2>${L.length ? html`<ul class="fl" id="rklist">${L.slice(0, 12).map(([k, e]) => { const t = Rekor.top(e); return html`<li key=${k}><button class="chrow" onClick=${() => open({ k: 'rekor', key: k })}><${I3} k="swords" s=${44}/><span><b>${e.me ? rkHead(e) : `${t.n} seni bekliyor`}</b><small>${e.me ? `Sen ${num(e.me.s)}` : ''}${e.me && t ? ', ' : ''}${t ? `${t.n} ${num(t.s)}` : ''} puan</small></span><${Icon} k="next"/></button></li>`; })}</ul>` : html`<p class="lead">Yarış bitince “Meydan oku”ya dokun. Arkadaşın aynı fotoğraflar ve aynı dizilişle başlar.</p>`}
     ${E.runs.length > 0 && html`<h2 class="sech">En iyi yarışların</h2><ol class="ranks" id="rkruns">${E.runs.slice(0, 5).map((r, i) => html`<li key=${i}><i>${i + 1}</i><span>${r.stage - 1} fotoğraf${r.assisted ? ', yardımlı' : ''}</span><b>${num(r.score)}</b></li>`)}</ol>`}</div>`;
 }

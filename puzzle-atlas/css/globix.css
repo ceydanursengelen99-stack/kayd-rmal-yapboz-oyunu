@@ -64,7 +64,7 @@
 .night .tiles div,.night .prz li,.night .mech li,.night .ranks li{background:linear-gradient(#ffffff24,#ffffff14);color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff33}.night .tiles b,.night .prz b,.night .mech b{color:#ffe27a}.night .tiles span,.night .prz small,.night .mech small,.night .ranks span,.night .ranks small,.night .prz li>.ic{color:#dcd6ff}.night .prz .got,.night .prz .rdy{background:#ffffff33}
 .stages button{box-shadow:0 5px 0 #0b103873,0 8px 12px #0b103840}
 /* ---- zen ---- */
-.zenp{background:linear-gradient(#d9f4ea,#e3f8f5 40%,#fbfffc)!important}.zban{position:relative;height:190px;margin:14px auto 4px;width:calc(100% - 32px);border-radius:26px;overflow:hidden;box-shadow:0 0 0 5px #fff,0 12px 22px #2f8a6333}.zban .art{position:absolute;inset:0;width:100%;height:100%}.zban p{position:absolute;left:18px;top:16px;width:52%;max-width:300px;font-size:16px;line-height:1.35;font-weight:600;color:#0f4a3c;background:#ffffffa8;border-radius:14px;padding:8px 12px;left:12px!important;top:12px!important}
+.zban{position:relative;height:190px;margin:14px auto 4px;width:calc(100% - 32px);border-radius:26px;overflow:hidden;box-shadow:0 0 0 5px #fff,0 12px 22px #2f8a6333}.zban .art{position:absolute;inset:0;width:100%;height:100%}.zban p{position:absolute;left:18px;top:16px;width:52%;max-width:300px;font-size:16px;line-height:1.35;font-weight:600;color:#0f4a3c;background:#ffffffa8;border-radius:14px;padding:8px 12px;left:12px!important;top:12px!important}
 .zenp .zgrid img{box-shadow:0 5px 14px #2f8a6326}
 /* ---- lig ---- */
 .lig .ltop{padding-top:14px}.lig .ltop>.crest{margin:0 auto 2px;width:clamp(112px,34vw,150px)!important;animation:bob 5s ease-in-out infinite}.lig .ltop h2{margin:0}.lig .huge{line-height:1.05;margin:0}.crests{gap:clamp(4px,2.4vw,20px)!important;margin:12px 0 4px!important}.crests span{padding:5px 6px 4px;border-radius:14px}.crests .now{background:#ffffff33;box-shadow:inset 0 0 0 2px #ffe27a}.crests small{color:#fff!important}.crest.dim{filter:saturate(.35) brightness(.8)!important;opacity:.75!important}
@@ -114,7 +114,7 @@
 /* GLOBIX kimliği: renkler, ana menü, alt gezinme, kombo ve puan renkleri. En son yüklenir. */
 :root{--sky:#1744f5;--sky2:#4d7bff;--ocean:#420fde;--el:#00c2ff;--tq:#00e5f5;--coral:#ff477e;--or:#ff7845;--vio:#7a3df2;--grn:#49c83d;--gd:#ffd325;--ice:#f3faff;--navy:#14215d;--deep:#14215d;--ink:#14215d;--cream:#f3faff;--mute:#4a6485}
 .i3{background-size:800% 1000%;filter:drop-shadow(0 2px 2px #0a2c5438)}
-.face{display:inline-block;flex:none;text-decoration:none;border-radius:50%;background:url(../img/ui/avatar.webp) 0 0/400% 400% no-repeat}
+.face{display:inline-block;flex:none;text-decoration:none;border-radius:50%;background:center/100% 100% no-repeat}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* ---- Logo ---- */
