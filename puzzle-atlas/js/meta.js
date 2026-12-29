@@ -37,7 +37,7 @@ const QUESTS = {
   temiz: { t: 'Yardım almadan bir bölüm bitir', need: 1, gold: 35, xp: 50, on: e => e.mode === 'level' && !e.assisted, go: ['world'] },
   yildiz: { t: 'Bir bölümden üç yıldız kazan', need: 1, gold: 40, xp: 50, on: e => e.mode === 'level' && e.stars === 3, go: ['world'] },
   gunluk: { t: 'Günün Resmi’ni bitir', need: 1, gold: 45, xp: 60, on: e => e.mode === 'daily', go: ['daily'] },
-  zen: { t: 'Zen Modu’nda bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen'] },
+  zen: { t: 'Zen Modu’nda bir görsel tamamla', need: 1, gold: 30, xp: 50, on: e => e.mode === 'zen', go: ['zen', { m: 'zen' }] },
   etap: { t: 'Bir maraton etabı bitir', need: 1, gold: 40, xp: 60, on: e => e.mode === 'marathon', go: ['marathon'] },
   rekor: { t: 'Kişisel rekorunu geliştir', need: 1, gold: 45, xp: 60, on: e => e.record, go: ['ranks'] },
   kombo: { t: 'Bir bölümde 4’lü kombo yap', need: 1, gold: 35, xp: 50, on: e => ['level', 'endless'].includes(e.mode) && e.combo >= 4, go: ['world'] },

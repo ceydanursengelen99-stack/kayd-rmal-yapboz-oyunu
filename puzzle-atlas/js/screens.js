@@ -29,6 +29,7 @@ function RecordPill({ go }) {
 function Menu({ go, open }) {
   const S = store.S, run = S.runs.level && LEVELS.find(l => l.id === S.runs.level.level), cur = store.current(), l = run && S.runs.level.game.used > 0 ? run : cur, C = COUNTRIES.find(c => c.code === (l || LEVELS.at(-1)).country);
   const x = S.xp, lv = Meta.level(), a = Meta.need(lv), b = Meta.need(lv + 1), big = (id, k, t, sub, f) => html`<button class=${'gb gb-' + id} id=${id} onClick=${f}><${Mk} k=${k} s=${60}/><span><b>${t}</b><small>${sub}</small></span></button>`;
+  const yarim = S.runs.endless && (S.runs.endless.stage > 1 || S.runs.endless.game.used > 0);
   return html`<section class="gmenu">
     <div class="glogo"><${Logo}/></div>
     <header class="hbar"><button class="who" id="m-profile" onClick=${() => go('profile')} aria-label=${`Profil: ${S.name}, ${lv}. seviye, sonraki seviyeye ${num(b - x)} deneyim`}><${Avatar} av=${S.prof.av} frame=${S.prof.frame} s=${54}/><span class="wn"><b>Sv. ${lv}</b><span class="xp" id="xpbar"><i style=${{ width: (x - a) / (b - a) * 100 + '%' }}/><small>${num(x - a)} / ${num(b - a)}</small></span></span></button><${Gold} open=${open}/>
@@ -36,8 +37,8 @@ function Menu({ go, open }) {
     <div class="ghead">${(S.endless.best || store.record()) > 0 && html`<${RecordPill} go=${go}/>`}</div>
     <div class="gwrap"><${Globe} go=${go}/></div>
     <div class="gbtns"><div class="gmain">${big('play', 'plane', 'Oyna', l ? `${C.name}, bölüm ${l.no}` : 'Rekorlarını geliştir', () => l ? playLevel(l, open, go) : go('country', { code: C.code }))}
-      ${store.acik('zen') && html`<button class="gb gb-rekor" id="rekor" onClick=${() => go('zen', { m: 'rekor' })}><${I3} k="trophy" s=${54}/><span><b>Rekor Yarışı</b><small>${S.runs.endless && (S.runs.endless.stage > 1 || S.runs.endless.game.used > 0) ? `${S.runs.endless.stage}. fotoğraftan devam et` : S.endless.best ? 'Rekorunu geç' : 'İlk rekorunu kır!'}</small></span><${Icon} k="next"/></button>`}</div>
-      <div class="gsub">${[['daily', 'cal', 'Günün Resmi'], ['duel', 'swords', 'Düello'], ['zen', 'lotus', 'Zen'], ['marathon', 'trophy', 'Maraton']].filter(m => store.acik(m[0])).map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => id === 'zen' ? go('zen', { m: 'zen' }) : go(id)}>${id === 'duel' ? html`<${I3} k=${k} s=${40}/>` : html`<${Mk} k=${k} s=${38}/>`}<b>${t}</b>${id === 'daily' && (S.daily[store.today()] ? html`<em class="gok" aria-label="bugün tamam"><${Icon} k="check"/></em>` : html`<em class="gnew" aria-label="yeni"/>`)}</button>`)}</div>
+      ${store.acik('zen') && html`<button class="gb gb-rekor" id="zen" onClick=${() => go('zen', yarim ? { m: 'rekor' } : {})}><${I3} k="inf" s=${54}/><span><b>Sonsuz</b><small>${yarim ? `${S.runs.endless.stage}. fotoğraftan devam et` : 'Rekor Yarışı ve Zen'}</small></span><${Icon} k="next"/></button>`}</div>
+      <div class="gsub">${[['daily', 'cal', 'Günün Resmi'], ['duel', 'swords', 'Düello'], ['marathon', 'trophy', 'Maraton']].filter(m => store.acik(m[0])).map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => go(id)}>${id === 'duel' ? html`<${I3} k=${k} s=${40}/>` : html`<${Mk} k=${k} s=${38}/>`}<b>${t}</b>${id === 'daily' && (S.daily[store.today()] ? html`<em class="gok" aria-label="bugün tamam"><${Icon} k="check"/></em>` : html`<em class="gnew" aria-label="yeni"/>`)}</button>`)}</div>
       <${More} go=${go} pre="m-"/></div>
   </section>`;
 }
@@ -61,7 +62,7 @@ function MarathonPage({ go, open, ym = Cal.month() }) {
 // ---------- Zen ----------
 function ZenPage({ go, open, m }) {
   const Z = store.S.zen, [tab, setTab] = useState(m || Z.tab || 'rekor'), on = k => { Z.tab = k; store.quiet(); setTab(k); Sayfa.home(); Sound.play('tap'); };
-  return html`<section class=${'page zenp tab-' + (tab === 'rekor' ? tab : 'zen')}><${Top} title=${tab === 'rekor' ? 'Rekor Yarışı' : 'Zen Modu'} ic=${tab === 'rekor' ? 'inf' : 'lotus'} go=${go}>${tab !== 'rekor' && html`<button class="chip" id="zsong" onClick=${() => { Z.song = ((Z.song || 0) + 1) % SONGS.length; store.save(); Sound.theme(SONGS[Z.song][1]); }}><${Icon} k="music"/> ${SONGS[Z.song || 0][0]}</button>`}</${Top}>
+  return html`<section class=${'page zenp tab-' + (tab === 'rekor' ? tab : 'zen')}><${Top} title="Sonsuz" ic="inf" go=${go}>${tab !== 'rekor' && html`<button class="chip" id="zsong" onClick=${() => { Z.song = ((Z.song || 0) + 1) % SONGS.length; store.save(); Sound.theme(SONGS[Z.song][1]); }}><${Icon} k="music"/> ${SONGS[Z.song || 0][0]}</button>`}</${Top}>
     <${Sek} ad="Sonsuz türü" pre="zt-" at=${tab} on=${on} L=${[['rekor', 'trophy', 'Rekor Yarışı'], ['zen', 'lotus', 'Zen Modu'], ['resim', 'pic', 'Zen resimleri']]}/><${Dekor} um=${tab === 'rekor' ? ['es', 'it', 'fr'] : ['jp', 'gr', 'pt']}/>
     ${tab === 'rekor' ? html`<${RekorTab} go=${go} open=${open}/>` : html`<${ZenTab} go=${go} sec=${tab === 'resim'}/>`}</section>`;
 }

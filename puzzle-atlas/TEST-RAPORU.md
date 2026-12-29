@@ -525,3 +525,7 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Yeni kalıcı test: `tools/test-revizyon.js` (grup 37): avatar, gorev, takvim, sekme, rekor, duello, gizem, kilit.
 - Tam koşu: 223 komutun 222'si geçti; canlı oda akışı makine yükünde kaldı, tek başına geçti. Tam koşudan sonra küre kartı düzeltildi; menü ve avatar testleri yeniden koşuldu, ayrıca 16 yeni ekran boyu ve sekme denemesi eklendi. Hepsi geçti.
 - Denenmeyen: gerçek telefon ve tablet, Safari, sesin ve titreşimin hissi. Rekorlar ve sıralamalar bu cihazdadır, çevrimiçi doğrulanmaz.
+
+## V8.0.1: Rekor Yarışı ve Zen yeniden tek düğmede (30 Aralık 2026)
+- Menüde tek “Sonsuz” düğmesi var; Rekor Yarışı ve Zen aynı sayfanın sekmeleri. Yarım kalan yarış varsa onu, yoksa son kullanılan sekmeyi açar. Zen görevinin Git düğmesi doğrudan Zen sekmesine gider.
+- Yeniden koşulan: menü, Sonsuz, Zen, görevler, beş dil ve üç ekran boyunda sayfa denetimi (20 komut). Hepsi geçti. Denenmeyen: gerçek telefon.
