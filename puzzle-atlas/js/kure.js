@@ -79,5 +79,5 @@ function Globe({ go }) {
   return html`<button class=${'globe' + (hit ? ' hit' : '') + (bad ? ' bad' : '')} id="globe" ref=${box} aria-label="Dünya haritasını aç" onClick=${() => { if (hit) return; setHit(true); Sound.play('pick'); setTimeout(() => go('world'), store.S.set.anim ? 260 : 0); }}>
     ${bad ? html`<img class="gfix" src="img/ui/kure-sabit.webp" alt=""/>` : html`<canvas ref=${cv} aria-hidden="true"/>`}
     <svg class="garc" viewBox="0 0 100 100" aria-hidden="true"><marker id="gtip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M1.2 1 7 4 1.2 7 2.6 4Z" fill="#fff"/></marker><path class="arc" marker-end="url(#gtip)" ref=${a[0]}/><path class="arc" marker-end="url(#gtip)" ref=${a[1]}/></svg>
-    ${KURE.slots.map((s, i) => html`<i key=${i} class=${'gpart g' + i} ref=${p[i]} style=${i || !my ? tile(s.t) : { backgroundImage: `url("${my.img}")` }}/>`)}</button>`;
+    ${KURE.slots.map((s, i) => html`<i key=${i} class=${'gpart g' + i} ref=${p[i]} style=${i || !my ? tile(s.t) : { backgroundImage: `url("${my.img}")`, backgroundSize: 'cover', backgroundPosition: 'center' }}/>`)}</button>`;
 }

@@ -515,3 +515,13 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Tam koşu: 213 komut ve kesim denetimi. İlk koşuda bulunan üç kusur düzeltildi: geri alınan hamlede kombo süresi eski hâline dönmüyordu (yalnızca Zen'de geri alma var), kör etapta “Gizli görsel” yazısı kaybolmuştu, ×5'te ekran kıpırdamıyordu. Harita akıcılığı ve oda testi makine yükünde kalmıştı; yeniden koşunca ikisi de geçti. Düzeltmelerden sonra tam koşu yinelenmedi, etkilenen 21 komut yeniden koşuldu ve geçti.
 - Sonuç, rekor kaydı ve paylaşım kartı aynı mühürlü en uzun komboyu okur.
 - Denenmeyen: gerçek telefon; sesin ve titreşimin hissi.
+
+## V8.0: Görsel revizyon ve 16 yeni avatar (29 Aralık 2026)
+- Görevler, Profil, Pasaport, Koleksiyon, Günün Resmi, Rekorlar, Düello, Rekor Yarışı ve Zen adlı sekmelere ayrıldı. Şartname dikey kaydırma öneriyordu; oyunun “kaydırma yok” kuralı korundu, sığmayan sekme sayfalara bölünür.
+- 16 yeni avatar eski sıra ve numaralarla geldi; kayıttaki seçim değişmez, bilinmeyen numara ilk avatarı gösterir.
+- Yeni: Günün Resmi takvimi (gerçek ay, oynanan günün gerçek resmi), koleksiyonda büyük gizem kartı, menüde ayrı Rekor Yarışı düğmesi, sonuç ekranında ve paylaşım kartında avatar.
+- Bölge adları gerçek bölümlere uyduruldu. Bölümler, görseller, kurallar, fiyatlar ve kayıt biçimi değişmedi.
+- Testlerin bulduğu ve düzeltilen kusurlar: kısa telefonda küre küçülüyordu, 1366×650 ve 1280×720'de menü taşıyordu, bildirim rozetinin yazısı soluktu, 320 px'te unvanlar ve gizem penceresi sığmıyordu, kapalı etkinliğin adı sekmede geçiyordu, küredeki kart son fotoğrafın yalnızca bir köşesini gösteriyordu.
+- Yeni kalıcı test: `tools/test-revizyon.js` (grup 37): avatar, gorev, takvim, sekme, rekor, duello, gizem, kilit.
+- Tam koşu: 223 komutun 222'si geçti; canlı oda akışı makine yükünde kaldı, tek başına geçti. Tam koşudan sonra küre kartı düzeltildi; menü ve avatar testleri yeniden koşuldu, ayrıca 16 yeni ekran boyu ve sekme denemesi eklendi. Hepsi geçti.
+- Denenmeyen: gerçek telefon ve tablet, Safari, sesin ve titreşimin hissi. Rekorlar ve sıralamalar bu cihazdadır, çevrimiçi doğrulanmaz.

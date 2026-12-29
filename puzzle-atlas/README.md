@@ -19,7 +19,8 @@ Eski adı Puzzle Atlas. Klasör adı ve kayıt anahtarı (`puzzle-atlas-v1`) esk
 - `js/gizlilik.js` gizlilik metni ve iletişim adresi; değişince `node tools/gizlilik.js` ile `gizlilik.html` yenilenir
 - `js/tabs.js` aynı oyunun iki sekmede açılması ve ödüllerin bir kez verilmesi; kayıt birleştirme `js/store.js` içinde (`join`)
 - Dil: kodda bütün yazılar Türkçedir. `js/i18n.js` başka dil seçiliyse yazıyı ekrana çıkarken çevirir. Bu dosya üretilir: çeviriler `tools/dil/*.txt` (`Türkçe|İngilizce|Almanca|İspanyolca|Fransızca`; `$` değişen parça, `<>` araya giren öğe, `tekil~çoğul`), üreten `node tools/dil.js`. Yeni bir yazı ekleyince satırını da ekle; eksikleri `node tools/test-dil.js kural|ilk|ekran|oyun` bulur. Kayıt: `js/store.js`
-- `js/daily.js` Günün Resmi sayfası, ödüller, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
+- `js/sayfalar.js` sekmeli sayfalar (görevler, profil, pasaport, koleksiyon, Günün Resmi, rekorlar, düello), `css/revizyon.css` bunların görünümü; en son yüklenir. Avatarlar `img/av/<sıra>.webp` ve büyük boyu `<sıra>b.webp`, adları `js/cizim.js` `AVN` (sıra kayıtta durur, değiştirme)
+- `js/daily.js` Günün Resmi ödülleri, kişisel rekorlar; `js/share.js` paylaşım kartı ve başarı belgesi; `js/flags.js` bayraklar
 - Görseller: `img/<kimlik>.jpg` (tr-1…tr-50, yn-1…yn-26 (Yunanistan), it-1…it-50 (İtalya), g-gr-1, g-gr-2, g-it-1, g-it-2 ve daily-1…daily-30 yapay zekâ üretimi; x-… gerçek fotoğraf). Paketten hazırlama: `python3 tools/gorsel.py <açılmış zip>`. Hepsi 1440 px: `tools/buyut.py` Real-ESRGAN ile büyütür (ücretsiz, işlemcide). Listelerdeki küçük görseller 50’şerlik tabakalardadır (`img/t/`); görsel eklenince `python3 tools/kucuk.py` çalıştır
 - Aylık maraton: `js/modes.js` içinde `Marathon` (50 etap). Her ay `js/content.js` içindeki `TEAMS` listesinden sıradaki 50 yer gelir; yeni takım eklemek tekrarı geciktirir
 GLOBIX denetimleri: `node tools/test-globix.js`
