@@ -442,3 +442,7 @@ Bütün takım (32 grup) çalıştırıldı. Makine yoğunken süre aşımına d
 - Eski sürümde gönderilmiş meydan okuma bağlantıları (Yunanistan’ın 50 bölümü denendi) aynı tahtayla açılıyor. Boyu değişen bölümde eski rekor saklanıyor, yeni boy baştan sayılıyor.
 - Zorluk sayıları benzetimdir, gerçek oyuncu verisi değildir. Gerçek telefonda denenmedi.
 - Kararsız “günlük: yarım oyun” testi: kaydedilen ve açılışta okunan süre birebir aynı ölçüldü (3 tekrar). Test kendi bekleme süresini de sayıyordu; artık diske yazılan süreye bakıyor.
+
+## Devam fiyatı (29 Aralık 2026)
+
+Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yeniden başlayınca 90’a döner; yarım oyun sayfa yenilenince fiyat başa dönmez. Testler: `test-devam.js pencere`.

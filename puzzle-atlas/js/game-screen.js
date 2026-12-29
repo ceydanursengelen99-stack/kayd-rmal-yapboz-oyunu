@@ -212,12 +212,12 @@ function GameScreen(P) {
   }, []);
 
   // Elenince altınla devam: hangisi bittiyse yalnızca o eklenir
-  const goOn = () => { store.sync(); const g = R.g; if (!own() || mode === 'endless' || R.phase !== 'lost' || store.S.gold < CFG.goOn.price) return; store.S.gold -= CFG.goOn.price; Sound.play('coin'); if (g.timeUp) { g.addTime(CFG.goOn.time); R.full = Math.max(R.full || 0, g.time); } if (g.left <= 0) g.addMoves(CFG.goOn.moves); if (view.current) view.current.locked = false; persist(); setNote(null); set('play'); draw(); };
+  const goOn = () => { store.sync(); const g = R.g; if (!own() || mode === 'endless' || R.phase !== 'lost' || store.S.gold < g.goPrice) return; store.S.gold -= g.goPrice; g.cont++; Sound.play('coin'); if (g.timeUp) { g.addTime(CFG.goOn.time); R.full = Math.max(R.full || 0, g.time); } if (g.left <= 0) g.addMoves(CFG.goOn.moves); if (view.current) view.current.locked = false; persist(); setNote(null); set('play'); draw(); };
   // Resme bakmak her zaman ücretsizdir. Bölümde saat durur, maraton ve etkinlikte akar. Sonsuz'da yardım serbesttir.
   const look = () => { if (R.phase !== 'play') return; const on = !R.look; R.look = on; setPeek(on); if (view.current) view.current.locked = on; };
   const zen = { hint: () => { if (R.phase === 'play' && !R.look) showHint(); }, undo: () => { if (R.phase !== 'play' || R.look) return; if (!g.hist.length) return open({ k: 'toast', text: 'Geri alınacak hamle yok.' }); g.undo(); setTip(''); view.current.guide(null); view.current.select(null); view.current.update(g.cells); persist(); draw(); } };
   const back = () => mode === 'canli' && !R.fin ? open({ k: 'odaquit' }) : mode === 'level' ? go('country', { code: R.level.country }) : mode === 'daily' && !Object.keys(store.S.levels).length ? go('menu') : go(HOME[mode] || 'menu', mode === 'marathon' ? { ym: D.ym } : mode === 'zen' ? { m: 'zen' } : mode === 'endless' ? { m: 'rekor' } : {});
-  const g = R.g, l = R.level, secret = has('blind') && !g.won, pct = Modes.pct(g), can = store.S.gold >= CFG.goOn.price;
+  const g = R.g, l = R.level, secret = has('blind') && !g.won, pct = Modes.pct(g), can = store.S.gold >= g.goPrice;
   const clean = !g.assisted, best = mode === 'endless' ? store.S.endless[clean ? 'best' : 'assisted'] : D ? R.best ??= stageBest(D) : mode === 'duel' ? 0 : store.best(l.id, clean);
   const rival = mode === 'meydan' && (e => e && (Chal.top(e) || e.me && { ...e.me, n: 'Sen' }))(store.S.ch[D.ch]) || mode === 'daily' && (v => v && { n: 'Arkadaşın', mv: v.m })(Gun.vs(D.day));
   const T = R.T >= 0 && R.T !== null && !g.won && phase === 'play' ? TEACH[R.T] : null;
@@ -259,7 +259,7 @@ function GameScreen(P) {
     ${note?.k === 'lost' && html`<div class="veil"><div class="sheet small lose"><div class="ring" style=${{ '--p': pct }}><b>%${pct}</b></div>
       <h2>${g.timeUp ? 'Süre bitti' : 'Hamleler bitti'}</h2>${pct >= 60 ? html`<p class="near" id="near">%${pct} tamam, az kaldı!</p>` : html`<p>${g.timeUp ? 'Komşu renkleri önce gözünle eşleştirmek zaman kazandırır.' : 'Büyük bir grubu taşımak da tek hamle sayılır.'}</p>`}
       ${mode === 'level' && helpFor(fails()) > 0 && html`<p class="helpn" id="helpn"><${I3} k="bulb" s=${28}/> Yeni denemede ek hamle${g.time === null ? '' : ' ve ek süre'} bizden!</p>`}
-      ${can && html`<button class="cta gon" id="goon" onClick=${goOn}><${I3} k="coin" s=${30}/><span>${CFG.goOn.price} altınla devam et<small>${g.timeUp ? `+${CFG.goOn.time} saniye` : `+${CFG.goOn.moves} hamle`}</small></span></button>`}
+      ${can && html`<button class="cta gon" id="goon" onClick=${goOn}><${I3} k="coin" s=${30}/><span>${g.goPrice} altınla devam et<small>${g.timeUp ? `+${CFG.goOn.time} saniye` : `+${CFG.goOn.moves} hamle`}</small></span></button>`}
       <button class=${can ? 'sec' : 'cta'} id="again" onClick=${fresh}><${Icon} k="retry"/> Yeniden başla</button>
       ${can && html`<p class="muted" id="gonote">${num(store.S.gold)} altının var. Devam edersen puanın yardımlı rekorlara yazılır.</p>`}
       <button class="txt" onClick=${back}>Bölüm haritası</button>

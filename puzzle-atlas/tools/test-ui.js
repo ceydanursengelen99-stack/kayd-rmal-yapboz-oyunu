@@ -42,7 +42,7 @@ if(part==='time'){
   await p.click('#look');await p.waitForTimeout(150);const c=await T();await p.waitForTimeout(1200);ok(await T()===c,'resme bakarken süre duruyor');await p.click('#look');await p.waitForTimeout(900);ok(await T()<c,'resim kapanınca süre akıyor');
   const c2=await T();await p.click('#back');await p.waitForTimeout(300);await p.evaluate(()=>{store.S.runs.level.game.used=1;store.save()});await p.reload();await p.waitForSelector('#play');await p.click('#play');await ready(p);const d=await T();ok(Math.abs(d-c2)<1.5,'çıkıp dönünce süre kaldığı yerden '+d.toFixed(1)+' / '+c2.toFixed(1));
   await p.evaluate(()=>{PA_GAME.g.time=11.2});await p.waitForTimeout(400);await p.screenshot({path:'/tmp/pa-shots/t1.png'});await p.evaluate(()=>{PA_GAME.g.time=.3});await p.waitForSelector('.sheet.small');ok((await p.textContent('.sheet h2'))==='Süre bitti','süre bitince oyun durur');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/pa-shots/t2.png'});
-  const l0=(await st(p)).left;await p.click('#goon');await p.waitForTimeout(200);const e=await T(),g=await p.evaluate(()=>store.S.gold);ok(e>29&&e<=30&&g===190&&(await st(p)).left===l0,'60 altınla 30 saniye');
+  const l0=(await st(p)).left;await p.click('#goon');await p.waitForTimeout(200);const e=await T(),g=await p.evaluate(()=>store.S.gold);ok(e>29&&e<=30&&g===160&&(await st(p)).left===l0,'90 altınla 30 saniye');
   await solve(p);await p.waitForSelector('.win');const r=await p.evaluate(()=>PA_GAME.g.finish());ok(r.assisted&&r.timeBonus===0,'satın alınan süre puana çevrilmez, rekor yardımlı');
   const q=await mk();await q.evaluate(()=>App.go('game',{mode:'endless'}));await ready(q);const e0=await q.evaluate(()=>PA_GAME.g.time);await solve(q);await q.waitForFunction(()=>PA_GAME.stage===2);ok(await q.evaluate(()=>PA_GAME.g.time>95&&PA_GAME.g.time<=100.1),'sonsuz modda yeni görsel süre kazandırır, en çok 60 sn devreder');
   await q.waitForFunction(()=>PA_GAME.phase==='preview');await ready(q);await q.evaluate(()=>{PA_GAME.g.time=.1});await q.waitForSelector('#over');ok(!await q.locator('#goon').count(),'rekor yarışında süre bitince sonuç gelir, altınla devam yok');
@@ -84,10 +84,10 @@ if(part==='rules'){
   // yenilgi + altınla 5 hamle
   const lose=()=>p.evaluate(()=>{const g=PA_GAME.g;g.used=g.budget+g.extra+g.gift-1});
   const waste=async()=>{const m=await p.evaluate(()=>{const g=PA_GAME.g,n=g.n;for(const grp of Engine.groups(g.cells,n))for(let dr=-2;dr<3;dr++)for(let dc=-2;dc<3;dc++){const x=Engine.shift(g.cells,n,grp,dr,dc);if(x&&!Engine.solved(x))return[grp[0],dr,dc]}});await drag(p,...m)};
-  await p.evaluate(()=>{store.S.gold=100;store.save()});await lose();await waste();await p.waitForSelector('#goon');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/pa-shots/r3.png'});await p.click('#goon');await p.waitForTimeout(200);ok((await st(p)).left===5&&(await st(p)).phase==='play'&&await p.evaluate(()=>store.S.gold)===40,'hamle bitince 60 altınla +5');
+  await p.evaluate(()=>{store.S.gold=100;store.save()});await lose();await waste();await p.waitForSelector('#goon');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/pa-shots/r3.png'});await p.click('#goon');await p.waitForTimeout(200);ok((await st(p)).left===5&&(await st(p)).phase==='play'&&await p.evaluate(()=>store.S.gold)===10,'hamle bitince 90 altınla +5');
   await lose();await waste();await p.waitForSelector('#again');ok(await p.locator('#goon').count()===0,'altın yetmeyince teklif çıkmaz');await p.click('#again');await ready(p);ok((await st(p)).used===0,'yeniden başlat');
   // yardımlı rekor ayrı
-  await p.evaluate(()=>{store.S.gold=60;store.save()});await lose();await waste();await p.click('#goon');await solve(p);await p.waitForSelector('.win');ok(await p.evaluate(()=>store.S.levels['tr-1'].best===0&&store.S.levels['tr-1'].assisted>0&&store.record()===0),'altınla devam edilen puan yalnızca yardımlı rekora yazılır');
+  await p.evaluate(()=>{store.S.gold=90;store.save()});await lose();await waste();await p.click('#goon');await solve(p);await p.waitForSelector('.win');ok(await p.evaluate(()=>store.S.levels['tr-1'].best===0&&store.S.levels['tr-1'].assisted>0&&store.record()===0),'altınla devam edilen puan yalnızca yardımlı rekora yazılır');
 }
 if(part==='modes'){
   const p=await mk();await p.evaluate(()=>App.go('game',{mode:'endless'}));const seen=[];

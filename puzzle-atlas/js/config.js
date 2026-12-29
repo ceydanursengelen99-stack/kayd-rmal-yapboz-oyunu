@@ -34,7 +34,7 @@ const CFG = {
   // Süre (saniye). Yalnızca oynarken akar: pencere açıkken, resim gösterilirken ve sekme arkadayken durur.
   time: (no, n = CFG.size(no)) => Math.round({ 3: 180, 4: 240, 5: 360, 6: 540 }[n] * (1 - no / 500) / 5) * 5,
   timeLow: 15,                        // son bu kadar saniyede uyarı
-  goOn: { price: 60, moves: 5, time: 30 },   // elenince altınla devam: hamle bittiyse hamle, süre bittiyse saniye
+  goOn: { price: [90, 150, 240], moves: 5, time: 30 },   // price: aynı oyunda 1., 2., 3. ve sonraki devam; yeniden başlayınca başa döner. elenince altınla devam: hamle bittiyse hamle, süre bittiyse saniye
   star3: par => Math.ceil(par * 1.25) + 1,      // bu kadar hamle veya altı: 3 yıldız
   star2: (par, budget) => Math.ceil((CFG.star3(par) + budget) / 2),
   previewMs: 3000,

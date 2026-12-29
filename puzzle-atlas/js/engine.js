@@ -143,6 +143,7 @@ class Game {
       scored: [], assisted: false, hist: [], seen: [], endless: false,
       time: null, extraTime: 0, spent: 0, perSecond: CFG.score.perSecond,
       free: false,            // hamle sınırı yok (Zen, zaman yarışı)
+      cont: 0,                // bu oyunda altınla kaç kez devam edildi
       mech: null,             // özel bölümün kuralları (js/modes.js Special)
       rot: null,              // rot[parça] = 0-3 çeyrek dönüş; 0 = düz
       miss: null,             // { v: eksik parça, opts: [{ x, y }], ok: doğru seçenek, bad: [denenmiş yanlışlar] }
@@ -227,6 +228,7 @@ class Game {
   addTime(s) { this.time += s; this.extraTime += s; this.assisted = true; }
   // Üst üste kaybedene karşılıksız destek: yardımlı sayılmaz, artan kısmı puana da çevrilmez
   ease(k) { if (!k) return; this.eased = Math.max(CFG.help.least, Math.ceil(this.par * k)); this.extra += this.eased; if (this.time !== null) { const s = Math.round(this.time * k); this.time += s; this.extraTime += s; } }
+  get goPrice() { const P = CFG.goOn.price; return P[Math.min(this.cont, P.length - 1)]; }      // sıradaki devamın fiyatı
   addMoves(k) { this.extra += k; this.assisted = true; }
   // Bitiriş hesabı. Sonradan eklenen hamle ve süre bonus puana çevrilmez.
   finish() {
