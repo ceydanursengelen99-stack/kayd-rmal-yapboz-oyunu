@@ -3,7 +3,6 @@ $/$ ülke|$/$ countries|$/$ Länder|$/$ países|$/$ pays
 Dünya Haritam|My World Map|Meine Weltkarte|Mi mapa del mundo|Ma carte du monde
 Dünya haritası|World map|Weltkarte|Mapa del mundo|Carte du monde
 $/$ vize|$/$ visas|$/$ Visa|$/$ visados|$/$ visas
-Bütün rotayı göster|Show the whole route|Ganze Route zeigen|Ver toda la ruta|Voir tout le trajet
 Yakınlaştır|Zoom in|Vergrößern|Acercar|Agrandir
 Uzaklaştır|Zoom out|Verkleinern|Alejar|Réduire
 Koleksiyonlarım|My Collections|Meine Sammlungen|Mis colecciones|Mes collections

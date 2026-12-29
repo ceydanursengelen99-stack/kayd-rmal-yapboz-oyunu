@@ -27,7 +27,7 @@
 .kh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:800 19px/1.15 "Baloo 2",sans-serif;color:var(--laci);flex-wrap:wrap}.kh small{font:700 14.5px/1 Figtree,sans-serif;color:#51609b;margin-left:auto}.kh .flag{width:26px}
 .klead{margin:0 0 8px;font-size:14.5px;line-height:1.35;color:#46548c}
 .page>.sech,.gzsec>.sech,.zentab>.sech,.rktab>.sech{color:#fff;font-size:20px;padding:8px 18px 4px;max-width:712px;margin-inline:auto;width:100%;text-shadow:0 1px 2px #0b145880}.sech small{color:#dbe4ff!important}
-.page:not(.world) .lead,.page .foot{color:#e4eaff;font-size:15px;line-height:1.35;max-width:680px;margin-inline:auto;padding-block:2px 6px;text-align:center}
+.page .foot{color:#e4eaff;font-size:15px;line-height:1.35;max-width:680px;margin-inline:auto;padding-block:2px 6px;text-align:center}
 .page .krem .lead{color:#46548c}.page>.txt{color:#fff}
 .bosk{display:grid;justify-items:center;text-align:center;padding:22px 18px;gap:4px;margin-top:6px}.bosk .kh{justify-content:center;font-size:21px}
 .blg{display:flex;align-items:center;gap:7px;min-width:0;text-align:left}.blg .i3{flex:none}.blg span{min-width:0}.blg small,.blg b{display:block;line-height:1.15}.blg small{font-size:12.5px;font-weight:600;opacity:.82}.blg b{font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -146,9 +146,9 @@
 /* ---- ana menü: Oyna ve Rekor Yarışı büyük ---- */
 .gb-rekor{display:flex!important;align-items:center;text-align:left;gap:10px;min-height:60px;padding:6px 14px;border-radius:20px;color:#fff;background:linear-gradient(#ffffff33,#fff0 48%),linear-gradient(100deg,#2b5bff,#1c31b8)!important;box-shadow:inset 0 0 0 2px #ffd13ccc,0 4px 0 #0f1c74,0 10px 18px #0b145866!important}.gb-rekor>span{flex:1;min-width:0}.gb-rekor b{display:block;font:800 21px/1.1 "Baloo 2",sans-serif}.gb-rekor small{display:block;font-size:14px;color:#ffe48a}.gb-rekor .ic{width:24px;color:#ffd13c;flex:none}
 /* harita kartları: küçük, etkin ülke öne çıkar */
-.world .sinfo small{white-space:nowrap}.world .rail{padding-block:10px calc(12px + env(safe-area-inset-bottom))}
-@media(orientation:portrait){.world .rail .stop{width:190px;opacity:.94}.world .rail .stop.cur{width:212px;opacity:1;box-shadow:0 0 0 2px #ffd13c,0 8px 18px #0b145880}.world .stop .sinfo{padding-right:62px;min-height:54px}}
-.world .sinfo small .ic{width:13px;height:13px;vertical-align:-2px}
+
+
+
 
 .app .zentab .zban{position:static;height:auto;overflow:visible}.app .zban p{position:static;width:auto;background:none;padding:0;box-shadow:none;border-radius:0;font-weight:600}.app .zban .tiles.zt{margin:0}
 .kitap .stamps[id^=sstamps]{grid-template-columns:repeat(5,minmax(0,1fr))}.kitap .stamps[id^=sstamps]>*{padding:5px 1px;font-size:11.5px}.kitap .stamps[id^=sstamps] span{font-size:11.5px}

@@ -189,7 +189,7 @@ def bag(x,v,renk,sc=1): # bağ sıraları: araziye oturur, haritanın kenarında
         for j in range(8):
             C_2=[]
             for i in range(17):
-                a=x-17+i*2.1+.5*math.sin(i+j); b_=y0-15+j*4.4+1.4*math.sin(i*.28); q=(int((b_-Y0)/RES),int((a+108)/RES))
+                a=x-17+i*2.1+.5*math.sin(i+j); b_=y0-15+j*4.4+1.4*math.sin(i*.28); q=(int((b_-Y0)/RES),int((a+XW)/RES))
                 if not(0<=q[0]<edge.shape[0] and 0<=q[1]<edge.shape[1]) or edge[q]>-5 or TS.query((a,float(y2v(b_))))[0]<13: continue
                 C_2.append((a,b_,ground(a,b_)+1.1,1.35))
             if C_2: mesh(*clump(j,C_2,2,.35),m)

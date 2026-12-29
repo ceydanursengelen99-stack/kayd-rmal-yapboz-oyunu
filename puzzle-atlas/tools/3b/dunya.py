@@ -51,8 +51,8 @@ def draw(bx,by,bw,bh,S,TS,TQ):
     for lo,la,a,b in DS: des=np.maximum(des,np.exp(-(((LO-lo)/a)**2+((LA-la)/b)**2)*.62))
     dry=np.zeros_like(X)
     for lo,la,a,b,k in SA: dry=np.maximum(dry,k*np.exp(-(((LO-lo)/a)**2+((LA-la)/b)**2)*.6))
-    des=ss(.26,.74,des+.42*(n1-.5)+.16*(n2-.5)); dry=np.clip(dry+.3*(n1-.5)*(dry>.08),0,1)*(1-des)
-    dune=des*(.5+.5*np.sin((Y*1.5+X*.5)*2.1+n2*9))*.05
+    des=ss(.22,.78,des+.85*(n1-.5)+.3*(n2-.5)); dry=np.clip(dry+.3*(n1-.5)*(dry>.08),0,1)*(1-des)
+    dune=des*(.5+.5*np.sin((Y*1.5+X*.5)*2.1+n1*22))*.045
     H=land*(.42*ss(0,.5,ins)+.16*(n1-.4)+.13*(n2-.5)+dune)+land*ss(0,1.6,ins)*(MM*(.55+.75*np.clip(rid,-.2,1))+MM*.25*(n3-.5))
     H=nd.gaussian_filter(H,S*.05); gy,gx=np.gradient(H*S*.55); L=np.array([-.55,-.62,.56]); L/=np.linalg.norm(L); nz=1/np.sqrt(1+gx*gx+gy*gy); lam=(-gx*L[0]-gy*L[1]+L[2])*nz
     sh=np.zeros_like(H); Hs=H*S*.8
@@ -61,11 +61,11 @@ def draw(bx,by,bw,bh,S,TS,TQ):
     sh=nd.gaussian_filter(sh,S*.06)
     # renkler
     al=np.abs(LA); green=mix(np.broadcast_to(hx('#93b45c'),X.shape+(3,)),hx('#64984f'),ss(.42,.64,n1)); green=mix(green,hx('#4b8b4d'),ss(18,8,al)*.8); green=mix(green,hx('#aec66f'),ss(.6,.75,n2)*.5); green=mix(green,hx('#86a678'),ss(52,64,al)*.8)
-    c=mix(green,hx('#d2c07c'),dry*1.15); sand=mix(np.broadcast_to(hx('#e7cf9a'),X.shape+(3,)),hx('#d5af70'),ss(.3,.7,n2)); c=mix(c,sand,des); rock=mix(np.broadcast_to(hx('#b89a80'),X.shape+(3,)),hx('#8590a8'),ss(20,48,al)); c=mix(c,rock,ss(.62,1.5,H)*.6); 
+    c=mix(green,hx('#d2c07c'),dry*1.15); sand=mix(np.broadcast_to(hx('#e7cf9a'),X.shape+(3,)),hx("#d8b679"),ss(.25,.75,n1*.65+n2*.35)); c=mix(c,sand,des); rock=mix(np.broadcast_to(hx('#b89a80'),X.shape+(3,)),hx('#8590a8'),ss(20,48,al)); c=mix(c,rock,ss(.62,1.5,H)*.6); 
     ice=ss(63,73,LA+7*(n1-.5)+3*(n2-.5)); grl=((LO>-58)&(LO<-16)&(LA>62)).astype('f')*ss(.6,2.4,ins); ice=np.maximum(np.maximum(ice,grl),ss(-50,-54,LA)*.6); c=mix(c,hx('#f4faff'),ice); c=mix(c,np.array([255,255,255],'f'),ss(2.6,3.2,H+.35*(n3-.5)+.012*np.clip(al-35,0,30)))
     c=mix(c,hx('#efe0b8'),ss(.42,.1,ins)*(1-ice)*.95)
     lt=.62+.62*np.clip(lam,0,1.2); c=c*lt[...,None]*(1-.42*sh)[...,None]+np.array([0,8,26],'f')*(sh*.5)[...,None]
-    sea=mix(np.broadcast_to(hx('#a4dfd9'),X.shape+(3,)),hx('#5cbad3'),ss(.2,2.2,out+1.2*(n1-.5))); sea=mix(sea,hx('#3690c4'),ss(1.6,9,out+4*(n1-.5))); sea=mix(sea,hx('#2c6fae'),ss(9,46,out+16*(n1-.5))); wv=np.sin(Y*7+n2*16+X*.8); sea=sea+(ss(.93,1,wv)*ss(.5,.66,n1)*26)[...,None]; sea=mix(sea,hx('#eef8f5'),ss(.34,.1,out)*.85); sea=sea+((ss(.12,.0,np.abs(out-.62-.12*(n2-.5)))*46))[...,None]
+    sea=mix(np.broadcast_to(hx('#9fe0dc'),X.shape+(3,)),hx('#46b2cf'),ss(.2,2.2,out+1.2*(n1-.5))); sea=mix(sea,hx('#2783bd'),ss(1.2,7,out+4*(n1-.5))); sea=mix(sea,hx('#1a5d9f'),ss(6,34,out+16*(n1-.5))); sea=sea*(.90+.20*n1+.14*(n2-.5))[...,None]; rg=1-np.abs(noise(X*.55+31,Y*1.5+7,.5,4)*2-1); sea=sea+(ss(.90,1,rg)*ss(.42,.62,n1)*34)[...,None]; sea=mix(sea,hx('#eef8f5'),ss(.34,.1,out)*.85); sea=sea+((ss(.12,.0,np.abs(out-.62-.12*(n2-.5)))*46))[...,None]
     nav=nd.shift(land,(S*.42,S*.34),order=1); sea=sea*(1-.34*nd.gaussian_filter(nav,S*.12))[...,None]
     A=mix(sea,c,land); img=Image.fromarray(np.clip(A,0,255).astype('uint8')).convert('RGBA')
     # ağaçlar: yalnızca yeşil alanlarda, eğik bakışla
@@ -92,6 +92,7 @@ def draw(bx,by,bw,bh,S,TS,TQ):
         t=ca[k,hh]; img.alpha_composite(t,(max(0,min(w-t.width,round((x-bx)*S-t.width/2))),max(0,min(h-t.height,round((y-by)*S-t.height*.94)))))
     print(w,h,len(T)); return img
 img=draw(0,0,WW,HH,4,2.5,.05) if '1' in sys.argv[4:] or len(sys.argv)<5 else None
-if img: img.convert('RGB').save(sys.argv[2],quality=80,method=6)
+if img:      # dört kenar yumuşakça açık denize karışır: arkasında okyanus dokusu (deniz.webp) sürer
+    w,h=img.size; u=np.minimum(np.arange(w),np.arange(w)[::-1]).astype('f'); v=np.minimum(np.arange(h),np.arange(h)[::-1]).astype('f'); img.putalpha(Image.fromarray((ss(0,230,u)[None,:]*ss(0,190,v)[:,None]*255).astype('uint8'))); img.save(sys.argv[2],quality=78,alpha_quality=70,method=5)
 if '2' in sys.argv[4:] or len(sys.argv)<5:
     bx,by,bw,bh=462,128,178,144; e=draw(bx,by,bw,bh,15,1.9,.32); w,h=e.size; f=15*7; u=np.minimum(np.arange(w),np.arange(w)[::-1]);v=np.minimum(np.arange(h),np.arange(h)[::-1]); a=(ss(0,f,u.astype('f'))[None,:]*ss(0,f,v.astype('f'))[:,None]*255).astype('uint8'); e.putalpha(Image.fromarray(a)); e.save(sys.argv[3],quality=74,method=5)

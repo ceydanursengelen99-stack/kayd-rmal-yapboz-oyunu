@@ -9,11 +9,13 @@ from ortak import *
 C,REG,OUT=sys.argv[1],int(sys.argv[2]),sys.argv[3]; Q=float(sys.argv[4]) if len(sys.argv)>4 else 4.2; SM=int(sys.argv[5]) if len(sys.argv)>5 else 56
 # NB: bölüm sayısı, ZN: aşağıdan yukarıya bölgelerin manzara türü (SLO, renk ve bitki listelerinin sırası)
 NB=26 if C=='gr' else 50; ZN=[0,1,4] if C=='gr' else [0,1,2,3,4]; ZL=len(ZN)
+W=float(os.environ.get('EN','240')); XW=W+8                       # yarı genişlik: ±100 telefonda görünen orta şerit, ötesi geniş ekranın manzarası
 STEP,BOT,TOP=53,62,120; HT=BOT+(NB-1)*STEP+TOP; A=math.radians(39); SA,CA=math.sin(A),math.cos(A); PAD=8
 nx=lambda i:50*math.sin(i*.95)
 ny=lambda i:BOT+(i-1)*STEP
 CUT=[0]+[ny(10*k+.5)+STEP*.5 for k in range(1,ZL)]+[HT]          # bölge sınırları (alttan)
-V0,V1=max(-10,CUT[REG]-PAD),min(HT+10,CUT[REG+1]+PAD)
+UC=90                                                            # ilk bölge aşağıya, son bölge yukarıya bu kadar uzar: üst ve alt çubukların arkası da manzara
+V0,V1=CUT[REG]-PAD if REG else -UC,CUT[REG+1]+PAD if REG<ZL-1 else HT+UC
 RN=np.random.RandomState({'tr':5,'gr':9,'it':14}[C]); G=[RN.rand(64,64) for _ in range(12)]; R=random.Random(100*REG+{'tr':1,'gr':2,'it':3}[C])
 def fbm(x,y,f,o=4,k=0):
     if np.ndim(x)==0: return float(fbm(np.array([x],float),np.array([y],float),f,o,k)[0])
@@ -34,7 +36,7 @@ P=np.array(P); PW=np.c_[P[:,0],v2y(P[:,1])]; TW=cKDTree(PW); TS=cKDTree(P); NS=c
 rx=lambda v:np.interp(v,P[:,1],P[:,0])
 chest=[(26 if nx(10*k+1)<nx(10*k) else -26)*2 for k in range(1,ZL)]+[46]; CH=[(c,ny(min(NB,10*(k+1)))+27) for k,c in enumerate(chest)]; CHT=cKDTree(CH)
 # ---- arazi
-RES=.62; Y0,Y1=v2y(V0-70),v2y(V1+60); xs=np.arange(-108,108.1,RES); ys=np.arange(Y0,Y1,RES); X,Y=np.meshgrid(xs,ys); V=y2v(Y)
+RES=.62; Y0,Y1=v2y(V0-70),v2y(V1+60); xs=np.arange(-XW,XW+.1,RES); ys=np.arange(Y0,Y1,RES); X,Y=np.meshgrid(xs,ys); V=y2v(Y)
 sea=np.zeros_like(V); 
 SEA={'tr':[2],'gr':[0],'it':[0,2]}[C]
 for k in SEA: sea=np.maximum(sea,(lambda V:S(CUT[k]-(200 if k==0 else -26),CUT[k]+(-150 if k==0 else 40),V)*(1-S(CUT[k+1]-46,CUT[k+1]+4,V)))(V+20*fbm(X,Y,.02,3,1)))
@@ -44,7 +46,7 @@ L=74; w=V+16*nz+7*n2; fq=np.floor(w/L); fr=w/L-fq; zs=v2z((fq+S(.62,.97,fr)+.16)
 Zt=np.where(True,zr+(zs-zr)*S(9,22,d),0)+1.4*n2*S(8,16,d)+.5*n3*S(7,12,d)
 rivv=[ny(i) for i in ((15.1,) if C=='gr' else (14.15,34.6))]
 for v in rivv: k=1-S(20,52,np.abs(V-v)); Zt=Zt*(1-k)+(zr+1.2*n2*S(8,16,d))*k
-hill=np.maximum(0,fbm(X,Y,.028,3,5))*26*S(16,40,d)*(1-sea); Zt+=hill*np.prod([S(16,46,np.abs(V-v)) for v in rivv],0)
+AX=np.abs(X); hill=(np.maximum(0,fbm(X,Y,.028,3,5))*26*S(16,40,d)+S(96,190,AX)*(14+34*np.maximum(0,fbm(X,Y,.013,4,2)+.25)))*(1-sea); Zt+=hill*np.prod([S(16,46,np.abs(V-v)) for v in rivv],0)
 RX=rx(V); side=-np.sign(RX+1e-6)
 # deniz: yolun açık yanında kıyı
 SL=v2z((CUT[2]+CUT[3])/2)-3.2 if C=='tr' else None
@@ -60,21 +62,17 @@ RIV=[15.1] if C=='gr' else [14.15,34.6]; rivv=[ny(i) for i in RIV]
 rv=np.full_like(V,99.)
 for v in rivv:
     q=np.abs(V-v-9*np.sin(X*.045)-4*np.sin(X*.11)); h=v2z(v)-4.6; k=1-S(5.5,12,q); Zt=Zt*(1-k)+(h-3*(1-S(0,6,q)))*k; rv=np.minimum(rv,q)
-E=lambda sg:(lambda a:np.clip(a,sg*RX+27,95))(83+34*fbm(np.full_like(V,sg*31.),Y,.02,3,2)+10*fbm(X*0+sg*9,Y,.07,3,4))
-edge=np.maximum(X-E(1),-X-E(-1)); 
-edge=np.maximum(edge,np.maximum((16-V)+10*nz,V-(HT-46)+12*nz+.004*X*X))
+edge=np.full_like(X,-99.)                                       # arazi kesilmez: iki yana ve aşağıya sürer, üstte sis örter (css)
 CDV={3:4,6:8,9:12,12:16}                                        # şehirlerin altı hep kara: kıyı ve kenar şehri yutmasın
 NC=8 if C=='gr' else 15                                          # şehir sayısı
-for k_ in range(NC): a_,b_=pocket(k_); edge=np.minimum(edge,np.hypot(X-52*a_,Y-float(v2y(b_+CDV.get(k_,0))))-49)
 from scipy.ndimage import gaussian_filter as GF
-edge=GF(edge,1.6)+.5*fbm(X,Y,.35,3,11); seaE=edge+0
 Zt-=(S(-2.6,.2,edge)*11+S(.2,3.4,edge)*13)*(1-sea)+S(-2.4,.5,edge)*2.5*sea
 def setpads():
     global Zt
     for x,v,r,dz,f in PADS:
         y=v2y(v); q=np.hypot(X-x,(Y-y)*1.0); z=float(np.median(Zt[(q<r*.8)])) if (q<r*.8).any() else float(v2z(v)); z=max(z,float(sealevel(np.array([v]))[0])+2.2) if float(sea[(q<r).nonzero()].max(initial=0))>.4 else z; z+=min(dz,1.5); k=(1-S(r*.85,r*1.5,q))*S(9,17,d)*f; Zt=Zt*(1-k)+(z+.3*n3)*k
 def ground(x,y):
-    i=(y-Y0)/RES; j=(x+108)/RES; return float(map_coordinates(Zt,[[i],[j]],order=1,mode='nearest')[0])
+    i=(y-Y0)/RES; j=(x+XW)/RES; return float(map_coordinates(Zt,[[i],[j]],order=1,mode='nearest')[0])
 # ---- malzemeler
 def nm(c,var=.18,sc=.5,bump=.35,rough=.8,kind='n',c2=None,dist=.6,spec=.3):
     m=bpy.data.materials.new('n'); m.use_nodes=True; N=m.node_tree.nodes; K=m.node_tree.links.new; b=next(n for n in N if n.type=='BSDF_PRINCIPLED'); g=N.new('ShaderNodeTexCoord')
@@ -89,7 +87,7 @@ def nm(c,var=.18,sc=.5,bump=.35,rough=.8,kind='n',c2=None,dist=.6,spec=.3):
     r=N.new('ShaderNodeValToRGB'); a=lin(c); e=r.color_ramp.elements; e[0].position=.28; e[1].position=.72; e[0].color=[x*(1-var*1.6) for x in a[:3]]+[1]; e[1].color=lin(c2) if c2 else [min(1,x*(1+var)) for x in a[:3]]+[1]
     K(o,r.inputs[0]); K(r.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=spec
     u=N.new('ShaderNodeBump'); u.inputs['Strength'].default_value=bump; u.inputs['Distance'].default_value=dist; K(o,u.inputs['Height']); K(u.outputs[0],b.inputs['Normal']); return m
-s=reset(int(200*Q),int(round((V1-V0)*Q)),SM); s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2
+s=reset(int(2*W*Q),int(round((V1-V0)*Q)),SM); s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2
 STN=nm('#cdb48a',.24,.35,.5,.85,'brick'); STN2=nm('#a98f6a',.25,.4,.5,.85,'brick'); TUF=nm('#c9a279',.3,.22,1,.95,c2='#ecdcc0',dist=2.2); CAP=nm('#7d5a43',.35,.3,.7,.9,dist=1); WHT=nm('#f1eee6',.1,.6,.3,.85); MRB=nm('#d9ccb2',.2,.7,.5,.8); ROF=nm('#a9553a',.3,1.3,.9,.75,'tile',dist=.7); ROF2=nm('#94472f',.3,1.3,.9,.75,'tile',dist=.7); WOO=nm('#6b4a30',.3,.9,.5,.7); BLU=nm('#2c62a8',.18,.6,.2,.6); LEA=nm('#6d7f8d',.2,.4,.2,.55); GOL=mat('#ffc22e',.25,.8,.4); GLS=mat('#26343f',.14,.1,.5); RDC=mat('#c23b40',.75,0,0); WPL=nm('#ece4d3',.1,.6,.2,.85)
 BLD=[nm(c,.12,.4,.25,.8) for c in ('#dcc39a','#d0ab86','#e5d8bf','#c99d7a','#d9bcab','#bfb090')]
 TRV=nm('#ffffff',.06,.4,.35,.35,c2='#ffffff'); ROCK=nm('#6f6a64',.4,.16,1,.95,c2='#a9a196',dist=2.4); SNOW=nm('#ffffff',.04,.3,.3,.5)
@@ -259,8 +257,9 @@ def travertine(x,v,sc=1):
 def peak(x,v,w,h,snow=.5,sd=1,mt=None,rough=1,dz=0):
     def f():
         y=float(v2y(v)); z0=ground(x,y)-3+dz; n=150; u=np.linspace(-1,1,n+1); a,b=np.meshgrid(u,u); d=np.hypot(a,b)*(1+.3*fbm(a*30+sd*17,b*30,.05,3)); rg=1-np.abs(fbm(a*40+sd*31,b*40,.05,4,2))*2.1; H=np.clip(1-d,0,None)**1.12*(.6+.5*rg*rough)+.05*fbm(a*60,b*60+sd,.12,4)*np.clip(1-d,0,1); z=H*h
-        VV=np.c_[(x+a*w).ravel(),(y+b*w*.8).ravel(),(z0+z).ravel()]; idx=np.arange((n+1)**2).reshape(n+1,n+1); FF=np.c_[idx[:-1,:-1].ravel(),idx[:-1,1:].ravel(),idx[1:,1:].ravel(),idx[1:,:-1].ravel()]; mz=z.ravel()[FF].max(1); FF=FF[mz>.4]
-        o=mesh(VV.tolist(),FF.tolist(),mt or ROCK); o.data.materials.append(SNOW); o.data.materials.append(leafmat('#46672f','#88994c',sc=.3)); c=z.ravel()[FF].mean(1); nn=6*fbm(VV[FF[:,0],0],VV[FF[:,0],1],.12,3); mi=np.where((snow>0)&(c+nn*h/70>snow*h),1,np.where(c+nn*.5<h*.14,2,0)); o.data.polygons.foreach_set('material_index',mi.astype(int).tolist()); FOOT.append((x,y,w*.62))
+        xv,yv=x+a*w,y+b*w*.8; g_=map_coordinates(Zt,[(yv-Y0)/RES,(xv+XW)/RES],order=1,mode='nearest'); kz=S(.3,.85,d); zb=(g_-1.4)*kz+(z0+2)*(1-kz)      # etek araziye oturur
+        VV=np.c_[xv.ravel(),yv.ravel(),(zb+z).ravel()]; idx=np.arange((n+1)**2).reshape(n+1,n+1); FF=np.c_[idx[:-1,:-1].ravel(),idx[:-1,1:].ravel(),idx[1:,1:].ravel(),idx[1:,:-1].ravel()]; mz=z.ravel()[FF].max(1); FF=FF[mz>.25]
+        o=mesh(VV.tolist(),FF.tolist(),mt or ROCK); o.data.materials.append(SNOW); o.data.materials.append(leafmat('#46672f','#7c9649',sc=.3)); c=z.ravel()[FF].mean(1); nn=6*fbm(VV[FF[:,0],0],VV[FF[:,0],1],.12,3); mi=np.where((snow>0)&(c+nn*h/70>snow*h),1,np.where(c+nn*.5<h*.14,2,0)); o.data.polygons.foreach_set('material_index',mi.astype(int).tolist()); FOOT.append((x,y,w*.62))
     HER.append(f)
 def fall(x,v,w=7,h=26):
     def f():
@@ -310,7 +309,7 @@ def boat(x,v,sc=1,rz=0,z=None):
     def f():
         y=float(v2y(v)); lv=float(sealevel(np.array([v]))[0])
         if any(ground(x+a,y+b)>lv-.6 for a in(-7,0,7) for b in(-3,3)) or not V0+6<v<V1-20: return
-        i=int((y-Y0)/RES); j=int((x+108)/RES)
+        i=int((y-Y0)/RES); j=int((x+XW)/RES)
         if sea[i,j]<.5 or edge[i,j]>-6: return
         g=Grp(x,v,rz,sc); g.o.location.z=lv+.4
         n=14; VV=[];FF=[]
@@ -440,10 +439,48 @@ else:
     at(0,boat,76,60,1,20); near(20) and boat(80,12,.9,-20); at(1,windmill,72,64,.8); at(1,windmill,52,72,.7); at(1,boat,80,-52,.9,10); at(1,boat,56,-62,.8,-20); at(2,boat,76,58,1,10); at(2,boat,72,-58,.9,-15); at(2,white,44,74,.36,5,8)
     at(3,temple,70,-60,.55,-12); at(3,peak,56,78,28,34,0,3,grn('#66793a','#a5a860')); at(4,theatre,68,-62,.62,0); at(4,temple,70,66,.6,14); at(5,peak,56,78,32,50,.6,6); at(5,temple,70,-60,.55,-20)
     at(6,pillar,70,68,.6,1); at(7,pillar,74,-62,.5,4); at(7,peak,56,82,30,50,.5,5); near(HT-40) and temple(4,HT-64,.85,-48,0,6,5,24)
+# Yan manzara: her bölgenin kendine özgü yapıları, geniş ekranda yolun iki yanında. yan(bölge, x, bölge içindeki yükseklik 0–1, çizen, ...)
+def yan(r,x,f,fn,*a,**kw):
+    v=CUT[r]+(CUT[r+1]-CUT[r])*f
+    if abs(x)<W+20 and near(v): fn(x,v,*a,**kw)
+gr_=grn('#46672f','#88994c')
+if C=='tr':
+    for x,f,n,k,g in ((-150,.10,8,1.25,30),(150,.06,7,1.1,26),(196,.20,8,1.3,30),(-205,.27,7,1.1,26),(138,.33,6,.9,22),(-128,.40,6,.85,20),(208,.47,8,1.2,28),(-172,.55,7,1.05,26),(84,.46,3,.5,10),(-88,.17,3,.5,10)): yan(0,x,f,cappadocia,n,k,g)
+    for x,f,w_,h_,q in ((186,.78,64,84,11),(-190,.84,70,92,12),(-120,.93,44,60,13)): yan(0,x,f,peak,w_,h_,.55,q)
+    yan(0,140,.62,theatre,.8,-10); yan(0,-140,.70,temple,.8,14)
+    for x,f,w_,h_,q in ((-160,.12,66,92,21),(170,.2,72,100,22),(-205,.38,60,84,23),(150,.52,64,92,24),(-150,.68,70,98,25),(200,.76,66,90,26),(-120,.9,50,70,27)): yan(1,x,f,peak,w_,h_,.55,q)
+    yan(1,140,.36,wood,.9,4); yan(1,-140,.52,wood,.9,4); yan(1,206,.5,travertine,.8); yan(1,138,.88,wood,.8,3)
+    yan(2,-160,.22,white,.8,3,11); yan(2,170,.35,castle,.75); yan(2,-190,.5,lighthouse,.9); yan(2,150,.62,white,.75,5,10); yan(2,-140,.74,umbrellas,8); yan(2,205,.8,lighthouse,.8)
+    for x,f,w_,h_,q in ((-190,.14,60,80,31),(190,.32,66,90,32),(-150,.52,62,84,33),(200,.66,60,80,34),(-195,.84,66,92,35)): yan(3,x,f,peak,w_,h_,.4,q)
+    for x,f in ((140,.12),(-140,.30),(145,.48),(-205,.40),(140,.80),(-135,.70)): yan(3,x,f,tea,.95)
+    yan(3,-128,.9,wood,.8,4); yan(3,205,.18,wood,.8,3)
+    yan(4,-155,.14,stonecity,.9,3); yan(4,160,.24,temple,.95,-12); yan(4,-190,.36,castle,.85); yan(4,150,.46,theatre,.9,8); yan(4,-145,.56,temple,.8,16); yan(4,200,.60,stonecity,.9,5); yan(4,190,.84,peak,70,96,.55,41); yan(4,-190,.80,peak,74,104,.55,42); yan(4,-130,.9,peak,50,66,.4,43); yan(4,130,.74,mosque,.7)
+elif C=='gr':
+    for x,f,q in ((-160,.16,3),(165,.30,5),(-185,.46,6),(150,.62,7),(-150,.78,8)): yan(0,x,f,white,.9,q,13)
+    for x,f in ((205,.2),(-130,.32),(190,.5),(-205,.66),(140,.86)): yan(0,x,f,windmill,.9)
+    yan(0,205,.72,lighthouse,.9)
+    for x,f,k,q in ((-160,.14,1,-12),(160,.42,.95,14),(-190,.62,.9,-18)): yan(1,x,f,temple,k,q)
+    yan(1,160,.18,theatre,1); yan(1,-140,.4,windmill,.9); yan(1,190,.66,peak,64,84,.4,51); yan(1,-170,.84,peak,66,86,.4,52); yan(1,150,.86,white,.7,4,9)
+    for x,f,k,q in ((-150,.14,1.1,2),(160,.22,1.2,3),(-200,.34,1,5),(145,.46,.9,6),(-140,.56,1,7)): yan(2,x,f,pillar,k,q)
+    for x,f,w_,h_,q in ((200,.56,66,92,53),(-195,.74,72,104,54),(180,.86,72,108,55),(-120,.92,48,66,56)): yan(2,x,f,peak,w_,h_,.6,q)
+    yan(2,150,.68,temple,.9,12)
+else:
+    for x,f,k in ((-165,.18,1.1),(170,.4,1),(-200,.62,1),(150,.8,.9)): yan(0,x,f,faraglioni,k)
+    yan(0,160,.16,white,.8,3,11); yan(0,-150,.42,castle,.75); yan(0,200,.62,lighthouse,.9); yan(0,-140,.84,white,.8,6,11)
+    for x,f,q in ((-160,.12,1),(165,.26,2),(-190,.46,4),(150,.58,5),(-145,.74,6),(195,.84,7)): yan(1,x,f,ciftlik,1.05,q)
+    for x,f,c_ in ((150,.12,vg),(-150,.29,gz),(200,.42,vg),(-135,.6,vg),(150,.74,gz),(-200,.88,vg)): yan(1,x,f,bag,c_)
+    for x,f,k in ((165,.2,1.1),(-170,.4,1),(200,.6,1)): yan(2,x,f,faraglioni,k)
+    yan(2,-160,.18,white,.85,4,12); yan(2,150,.42,castle,.75); yan(2,-195,.62,lighthouse,.9); yan(2,150,.8,white,.8,7,11)
+    for x,f,k in ((-155,.14,1.1),(165,.32,1.1),(-195,.5,1),(150,.66,1),(-140,.8,1)): yan(3,x,f,trulli,k)
+    yan(3,170,.12,temple,.95,12); yan(3,-150,.32,theatre,.95,6); yan(3,195,.5,stonecity,.9,4); yan(3,200,.84,ciftlik,1,8)
+    for x,f,w_,h_,q in ((190,.3,66,92,61),(-190,.46,70,98,62),(160,.62,62,86,63),(-150,.74,72,102,64),(200,.84,74,108,65)): yan(4,x,f,peak,w_,h_,.55,q)
+    yan(4,-160,.14,castle,.9); yan(4,150,.14,ciftlik,1,9); yan(4,-140,.32,wood,.9,4); yan(4,140,.46,bag,vg); yan(4,-130,.58,ciftlik,.9,3)
+if REG==ZL-1:
+    for x_,f_,w_,h_,q_ in ((-72,40,56,76,81),(70,48,60,82,82),(-10,74,66,88,83),(-140,60,66,90,84),(150,64,70,94,85),(-215,40,60,80,86),(222,44,60,82,87)): peak(x_,HT+f_,w_,h_,.5,q_)
 for k_ in SEA:                                             # açık denizde rastgele yelkenliler
     if k_==REG:
-        for _ in range(26):
-            a_,b_=R.choice((-1,1))*R.uniform(34,88),R.uniform(V0+20,V1-30)
+        for _ in range(int(26*W/100)):
+            a_,b_=R.choice((-1,1))*R.uniform(34,W-14),R.uniform(V0+20,V1-30)
             if all(math.hypot(a_-c_,(b_-d_)*.9)>r_+16 for c_,d_,r_ in CTS) and all(math.hypot(a_-c_[0],b_-c_[1])>34 for c_ in CH): boat(a_,b_,R.uniform(.55,.8),R.uniform(-40,40))
 for v in rivv:
     if near(v): bridge(v)
@@ -496,11 +533,11 @@ def free(x,v,r,h):
     if NS.query((x,v+h*.5*CA))[0]<r+17 or CHT.query((x,v))[0]<r+13 or CHT.query((x,v+h*CA))[0]<r+11: return False
     return True
 FT=cKDTree([(a,b) for a,b,_ in FOOT] or [(9999,9999)]); FR=[r for _,_,r in FOOT] or [0]
-def put(kinds,n,sc,r,h,x0=-98,x1=98,ok=None,sink=.4):
+def put(kinds,n,sc,r,h,x0=-W-4,x1=W+4,ok=None,sink=.4):
     c=0
     for _ in range(n*6):
         if c>=n: break
-        x,v=R.uniform(x0,x1),R.uniform(V0-22,V1+6); y=float(v2y(v)); i=int((y-Y0)/RES); j=int((x+108)/RES)
+        x,v=R.uniform(x0,x1),R.uniform(V0-22,V1+6); y=float(v2y(v)); i=int((y-Y0)/RES); j=int((x+XW)/RES)
         if not(2<i<X.shape[0]-3 and 2<j<X.shape[1]-3) or edge[i,j]>-2.5 or slope[i,j]>.95: continue
         if sea[i,j]>.35 and Zt[i,j]<wl[i,j]+1.2 or rv[i,j]<8: continue
         k=sc*R.uniform(.75,1.25)
@@ -513,13 +550,14 @@ mixv=lambda x,v,i,j:fbm(x,float(y2v(ys[i])),.03,2,9)>-.15
 if C=='tr': SC=[[(TREE,70,.85,4,12),(FLOW,80,.8,3,3),(BUSH,110,.8,3,3),(CYP,34,.9,2,16)],[(PINE,190,.95,3.6,17),(TREE,60,.85,4,12),(BUSH,90,.8,3,3),(FLOW,30,.7,3,3)],[(PALM,46,.9,3,14),(OLV,60,.85,3,9),(FLOW,70,.8,3,3),(BUSH,70,.8,3,3),(CYP,30,.9,2,16)],[(PINE,230,1,3.6,17),(TREE,90,.9,4,12),(BUSH,110,.8,3,3),(FLOW,40,.7,3,3)],[(CYP,60,1,2,16),(OLV,80,.85,3,9),(TREE,50,.85,4,12),(FLOW,70,.8,3,3),(BUSH,90,.8,3,3)]][ZN[REG]]
 elif C=='it': SC=[[(FLOW,80,.8,3,3),(OLV,40,.85,3,9),(PALM,14,.8,3,14),(BUSH,90,.7,3,3),(CYP,26,.85,2,16),(PINE,40,.8,3.6,17)],[(CYP,130,1,2,16),(OLV,90,.9,3,9),(TREE,40,.85,4,12),(BUSH,90,.8,3,3),(FLOW,60,.75,3,3)],[(PALM,34,.9,3,14),(OLV,50,.85,3,9),(FLOW,90,.8,3,3),(BUSH,70,.8,3,3),(CYP,26,.9,2,16)],[(OLV,190,.9,3,9),(CYP,46,1,2,16),(BUSH,90,.8,3,3),(FLOW,60,.75,3,3)],[(PINE,220,1,3.6,17),(TREE,80,.9,4,12),(CYP,24,1,2,16),(BUSH,100,.8,3,3),(FLOW,50,.7,3,3)]][ZN[REG]]
 else: SC=[[(FLOW,100,.8,3,3),(OLV,46,.85,3,9),(PALM,16,.8,3,14),(BUSH,80,.7,3,3),(CYP,20,.8,2,16)],[(CYP,80,1,2,16),(OLV,110,.9,3,9),(BUSH,100,.8,3,3),(FLOW,46,.75,3,3)],[(PALM,40,.9,3,14),(OLV,60,.85,3,9),(FLOW,80,.8,3,3),(BUSH,70,.8,3,3),(CYP,20,.9,2,16)],[(OLV,170,.9,3,9),(CYP,50,1,2,16),(TREE,40,.85,4,12),(BUSH,80,.8,3,3),(FLOW,50,.75,3,3)],[(PINE,130,.95,3.6,17),(CYP,50,1,2,16),(OLV,60,.85,3,9),(BUSH,90,.8,3,3),(FLOW,50,.75,3,3)]][ZN[REG]]
-for k_,n_,*z_ in SC: put(k_,int(n_*1.75),*z_)
-put(GRASS,1500,1.25,.7,1,ok=lambda x,v,i,j:slope[i,j]<.7 and n2[i,j]>-.25)
-rk_=[mesh(*clump(70+i,[(0,0,.4,1.6),(1.4,.5,.1,1)],3,.5,.8),ROCK) for i in range(3)]; rm=[o.data for o in rk_]; [bpy.data.objects.remove(o) for o in rk_]; put(rm,70,.8,2,2)
+GN=W/100; 
+for k_,n_,*z_ in SC: put(k_,int(n_*1.75*GN),*z_)
+put(GRASS,int(1500*GN),1.25,.7,1,ok=lambda x,v,i,j:slope[i,j]<.7 and n2[i,j]>-.25)
+rk_=[mesh(*clump(70+i,[(0,0,.4,1.6),(1.4,.5,.1,1)],3,.5,.8),ROCK) for i in range(3)]; rm=[o.data for o in rk_]; [bpy.data.objects.remove(o) for o in rk_]; put(rm,int(70*GN),.8,2,2)
 # ---- ışık ve kamera
 w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; b=next(x for x in w.node_tree.nodes if x.type=='BACKGROUND'); b.inputs[0].default_value=lin('#c3d6ea'); b.inputs[1].default_value=.85
 sun((-.66,-.5,.66),5,1.4,(1,.89,.72)); s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.45
-c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.sensor_fit='HORIZONTAL'; c.ortho_scale=200; c.clip_end=20000; o=bpy.data.objects.new('c',c); s.collection.objects.link(o); vm=(V0+V1)/2; D=4000
+c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.sensor_fit='HORIZONTAL'; c.ortho_scale=2*W; c.clip_end=20000; o=bpy.data.objects.new('c',c); s.collection.objects.link(o); vm=(V0+V1)/2; D=4000
 # ekran v = y·sinA + z·cosA; kamera (0, y, z) bu düzlemde vm'ye bakar
 o.location=(0,vm*SA-D*CA,vm*CA+D*SA); o.rotation_euler=(math.pi/2-A,0,0); s.camera=o; c.clip_start=1
 print('nesne',len(s.objects),'v',V0,V1); render(OUT)

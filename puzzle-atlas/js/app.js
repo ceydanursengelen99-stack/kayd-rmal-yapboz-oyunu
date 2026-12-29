@@ -4,37 +4,46 @@ const Gold = ({ open }) => html`<button class="gold" id="gold" onClick=${() => o
 const Stamp = ({ cls = '', a, b }) => html`<svg class=${'stamp ' + cls} viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="54" stroke-width="3"/><circle cx="60" cy="60" r="46" stroke-width="1.4"/><path d="M12 46H108M12 74H108" stroke-width="1.6"/></g><g fill="currentColor" text-anchor="middle"><text x="60" y="66" font-size=${a.length > 7 ? 14 : 19} font-weight="800">${a}</text><text x="60" y="38" font-size="11">${b}</text><path d="M50 82h20l-10 14z"/></g></svg>`;
 
 const LAND_ALL = WORLD.countries.map(c => c.d).join('');
+// Biten ülkenin başkenti: şehir haritasındaki şenlikli hâli (img/sehir/<ülke><sıra>g.webp, son kare)
+const BAS = { tr: 9, gr: 3, it: 9 }, BASKENT = c => YOL.cities(c)[BAS[c]], Bas = ({ c }) => html`<s class="bas" aria-hidden="true" style=${{ backgroundImage: `url(img/sehir/${c + BAS[c]}g.webp)` }}/>`;
 function World({ go, open }) {
   const box = useRef(), art = useRef(), g = useRef(), pins = useRef(), visas = useRef(), plane = useRef(), ship = useRef(), rail = useRef(), V = useRef({ k: 1, x: 0, y: 0, pts: new Map(), moved: 0, raf: 0 }).current;
   const [sel, setSel] = useState(COUNTRIES.find(c => store.countryOpen(c) && !store.countryDone(c))?.id || '792');
+  const [yeni] = useState(() => COUNTRIES.filter(c => store.countryDone(c) && !(store.S.bas || []).includes(c.code)).map(c => c.code));      // başkenti ilk kez görünenler
+  // Harita bütün ekranı kaplar; üst çubuk, kartlar ve gezinme onun üstünde yüzer. V.W, V.T, V.H: açıkta kalan alan.
+  const olc = () => { const b = box.current, R = rail.current; if (!b || !R) return; const q = b.getBoundingClientRect(), a = R.getBoundingClientRect(), yan = a.left - q.left > 60, n = document.querySelector('.nav')?.getBoundingClientRect();
+    V.T = b.parentNode.querySelector('.top').getBoundingClientRect().bottom - q.top; V.W = yan ? a.left - q.left : b.clientWidth; V.H = (yan ? n ? n.top - q.top : b.clientHeight : a.top - q.top) - V.T; b.style.setProperty('--ib', b.clientHeight - V.T - V.H + 'px'); b.style.setProperty('--ir', b.clientWidth - V.W + 'px'); };
   const apply = () => {
-    const b = box.current; if (!b) return; const W = b.clientWidth, H = b.clientHeight, m = Math.min(W / WORLD.w, H / WORLD.h);
+    const b = box.current; if (!b) return; const W = V.W, H = V.H, m = Math.min(W / WORLD.w, H / WORLD.h);
     V.k = Math.max(m, Math.min(12, V.k)); const w = WORLD.w * V.k, h = WORLD.h * V.k;
-    V.x = w < W ? (W - w) / 2 : Math.max(W - w, Math.min(0, V.x)); V.y = h < H ? (H - h) / 2 : Math.max(H - h, Math.min(0, V.y));
+    V.x = w < W ? (W - w) / 2 : Math.max(W - w, Math.min(0, V.x)); V.y = V.T + (h < H ? (H - h) / 2 : Math.max(H - h, Math.min(0, V.y - V.T))); b.style.backgroundPosition = `${V.x.toFixed(1)}px ${V.y.toFixed(1)}px`;
     art.current.style.transform = `translate(${V.x.toFixed(2)}px,${V.y.toFixed(2)}px) scale(${V.k.toFixed(4)})`; art.current.classList.toggle('near', V.k > 1.6);
     g.current.setAttribute('transform', `translate(${V.x.toFixed(2)} ${V.y.toFixed(2)}) scale(${V.k.toFixed(4)})`);
+    // Uzaktan sade: yalnızca küçük bayrak ve kilitler. Yaklaştıkça ülkelerin minyatürleri belirir. Biten ülkenin başkenti her uzaklıkta görünür.
+    const D = V.k < 1.5 ? 0 : V.k < 4 ? 1 : 2, pw = [W < 600 ? 20 : 26, 36, Math.max(56, Math.min(132, V.k * 18))][D], cw = [Math.min(66, 44 + W * .016), Math.min(104, 78 + W * .02), pw * 1.3][D], P = pins.current, A = [];
+    P.className = 'pins d' + D; visas.current.className = 'visas d' + D; P.style.setProperty('--s', pw.toFixed(1) + 'px'); P.style.setProperty('--c', cw.toFixed(1) + 'px');
     // Simgeler birbirine binmesin: yakın düşenler küçük adımlarla ayrılır, seçili ülkenin adının altında kalan vize gizlenir
-    const far = V.k < 1.5, A = [], pz = Math.max(Math.min(62, H * .33, W * .142), Math.min(136, V.k * 19.2)); pins.current.style.setProperty('--s', pz.toFixed(1) + 'px'); for (const p of pins.current.children) { const [x, y] = WORLD.pin[p.dataset.id]; A.push({ p, x: V.x + x * V.k, y: V.y + y * V.k, r: far ? 8 : pz * .47, m: p.classList.contains('cur') ? 0 : 1 }); p.classList.toggle('far', far); }
-    const cur = A.find(a => !a.m); for (const p of visas.current.children) A.push({ p, x: V.x + p.dataset.x * V.k, y: V.y + p.dataset.y * V.k, r: far ? 6 : 14, m: 3 });
+    for (const p of P.children) { const [x, y] = WORLD.pin[p.dataset.id], fin = p.classList.contains('fin'); A.push({ p, x: V.x + x * V.k, y: V.y + y * V.k, r: fin ? cw * .42 : pw * (D === 2 ? .47 : .56), m: p.classList.contains('cur') ? 0 : fin ? .3 : 1 }); }
+    const cur = A.find(a => !a.m), vr = [W < 600 ? 7 : 11, 13, 15][D]; for (const p of visas.current.children) A.push({ p, x: V.x + p.dataset.x * V.k, y: V.y + p.dataset.y * V.k, r: vr, m: 3 });
     for (let q = 0; q < 5; q++) for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const a = A[i], b = A[j], dx = b.x - a.x, dy = b.y - a.y, w = a.r + b.r; if (dx > w || dx < -w || dy > w || dy < -w) continue; const d = Math.hypot(dx, dy) || 1, o = w - d; if (o <= 0 || !(a.m + b.m)) continue; const k = o / d / (a.m + b.m); a.x -= dx * k * a.m; a.y -= dy * k * a.m; b.x += dx * k * b.m; b.y += dy * k * b.m; }
-    for (const a of A) { a.p.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`; if (a.m === 3) a.p.classList.toggle('under', !!cur && Math.abs(a.x - cur.x) < 74 && a.y > cur.y + 10 && a.y < cur.y + pz * .3 + 46); } visas.current.classList.toggle('far', far);
+    for (const a of A) { a.p.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`; if (a.m === 3) a.p.classList.toggle('under', !!cur && Math.abs(a.x - cur.x) < 74 && a.y > cur.y + 4 && a.y < cur.y + cur.r + 46); }
   };
   const stop = () => { cancelAnimationFrame(V.raf); V.raf = 0; };
-  const zoom = (f, cx, cy) => { const b = box.current; cx ??= b.clientWidth / 2; cy ??= b.clientHeight / 2; const o = V.k; V.k = Math.max(.2, Math.min(12, V.k * f)); V.x = cx - (cx - V.x) * V.k / o; V.y = cy - (cy - V.y) * V.k / o; apply(); };
+  const zoom = (f, cx, cy) => { cx ??= V.W / 2; cy ??= V.T + V.H / 2; const o = V.k; V.k = Math.max(.2, Math.min(12, V.k * f)); V.x = cx - (cx - V.x) * V.k / o; V.y = cy - (cy - V.y) * V.k / o; apply(); };
   // Haritayı [x, y] noktasını ortalayacak biçimde k yakınlığına uçurur. Uzak yolculukta önce biraz uzaklaşır.
   const fly = (x, y, k, ms = 900) => {
-    stop(); const b = box.current, W = b.clientWidth, H = b.clientHeight, k0 = V.k, x0 = (W / 2 - V.x) / k0, y0 = (H / 2 - V.y) / k0;
-    const at = u => { const far = Math.hypot(x - x0, y - y0), dip = Math.min(1.1, far / 160) * Math.sin(Math.PI * u); V.k = Math.exp(Math.log(k0) + (Math.log(k) - Math.log(k0)) * u - dip); V.x = W / 2 - (x0 + (x - x0) * u) * V.k; V.y = H / 2 - (y0 + (y - y0) * u) * V.k; apply(); };
+    stop(); const W = V.W, H = V.H, k0 = V.k, x0 = (W / 2 - V.x) / k0, y0 = (V.T + H / 2 - V.y) / k0;
+    const at = u => { const far = Math.hypot(x - x0, y - y0), dip = Math.min(1.1, far / 160) * Math.sin(Math.PI * u); V.k = Math.exp(Math.log(k0) + (Math.log(k) - Math.log(k0)) * u - dip); V.x = W / 2 - (x0 + (x - x0) * u) * V.k; V.y = V.T + H / 2 - (y0 + (y - y0) * u) * V.k; apply(); };
     if (!ms || matchMedia('(prefers-reduced-motion:reduce)').matches) return at(1);
     const t0 = performance.now(), f = now => { if (!box.current) return; const t = Math.min(1, (now - t0) / ms); at(t * t * (3 - 2 * t)); V.raf = t < 1 ? requestAnimationFrame(f) : 0; }; V.raf = requestAnimationFrame(f);
   };
-  const route = ms => { const b = box.current, k = Math.min(b.clientWidth / 170, b.clientHeight / 88); fly(540, 220 + (b.clientWidth < 500 ? 30 : 4) / k, k, ms); };       // Portekiz'den Türkiye'ye bütün Avrupa rotası
-  const whole = () => { const b = box.current; fly(688, 232, Math.min(b.clientWidth / 500, b.clientHeight / 170), 800); };   // Portekiz'den Japonya'ya bütün rota
-  const focus = (id, scroll = true) => { setSel(id); const [x, y] = WORLD.pin[id]; fly(x, y, id === '792' ? Math.min(7, box.current.clientWidth / 66) : 6); if (scroll) (e => { Sayfa.show(e); return e; })(rail.current.querySelector(`[data-c="${id}"]`))?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); Sound.play('tap'); };
+  const route = ms => { const k = Math.min(V.W / (V.W < 350 ? 184 : 170), V.H / 88); fly(V.W < 600 ? 549 : 540, 220 + 14 / k, k, ms); };       // Portekiz'den Türkiye'ye bütün Avrupa rotası
+  const whole = (ms = 800) => fly(WORLD.w / 2, WORLD.h / 2, Math.min(V.W / WORLD.w, V.H / WORLD.h), ms);   // bütün dünya
+  const focus = (id, scroll = true) => { setSel(id); const [x, y] = WORLD.pin[id]; fly(x, y, id === '792' ? Math.min(7, V.W / 66) : 6); if (scroll) (e => { Sayfa.show(e); return e; })(rail.current.querySelector(`[data-c="${id}"]`))?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); Sound.play('tap'); };
   useEffect(() => {
-    const b = box.current; route(0);
+    const b = box.current; olc(); V.W >= 900 && V.H >= 380 ? whole(0) : route(0); if (yeni.length) { store.S.bas = COUNTRIES.filter(store.countryDone).map(c => c.code); store.quiet(); }
     const wh = e => { e.preventDefault(); stop(); const r = b.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .002), e.clientX - r.left, e.clientY - r.top); };
-    b.addEventListener('wheel', wh, { passive: false }); const ro = new ResizeObserver(apply); ro.observe(b);
+    b.addEventListener('wheel', wh, { passive: false }); const ro = new ResizeObserver(() => { olc(); apply(); }); ro.observe(b); ro.observe(rail.current);
     // Uçak, rotadaki bacakları sırayla uçar.
     let pr = 0, t0 = performance.now(); const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, Q = COUNTRIES.slice(1).map((c, i) => bend(COUNTRIES[i], c));
     const trip = now => { const T = 3200, u = Math.max(0, now - t0) / T, i = Math.floor(u) % Q.length, e = u % 1, t = e * e * (3 - 2 * e), [x1, y1, cx, cy, x2, y2] = Q[i], q = 1 - t, x = q * q * x1 + 2 * q * t * cx + t * t * x2, y = q * q * y1 + 2 * q * t * cy + t * t * y2, dx = q * (cx - x1) + t * (x2 - cx), dy = q * (cy - y1) + t * (y2 - cy);
@@ -63,24 +72,22 @@ function World({ go, open }) {
   const bend = (a, b) => { const [x1, y1] = WORLD.pin[a.id], [x2, y2] = WORLD.pin[b.id], d = Math.hypot(x2 - x1, y2 - y1); return [x1, y1, (x1 + x2) / 2, (y1 + y2) / 2 - d * .28, x2, y2]; };
   const arc = (a, b) => { const p = bend(a, b); return `M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}`; };
   const legs = COUNTRIES.slice(1).map((c, i) => arc(COUNTRIES[i], c)), cur = store.current();
-  return html`<section class="page world"><${Top} title="Dünya Haritam" ic="globe" go=${go}><span class="chip">${COUNTRIES.filter(store.countryDone).length}/${COUNTRIES.length} ülke</span></${Top}>
+  return html`<section class="page world"><${Top} title="Dünya Haritam" ic="globe" go=${go}><${Logo}/><span class="chip">${COUNTRIES.filter(store.countryDone).length}/${COUNTRIES.length} ülke</span></${Top}>
     <div class="wbox" ref=${box} onPointerDown=${down} onPointerMove=${move} onPointerUp=${upp} onPointerCancel=${upp} onPointerLeave=${upp}>
       <div class="mart" ref=${art} style=${{ width: WORLD.w + 'px', height: WORLD.h + 'px' }} aria-hidden="true"><img src="img/ui/dunya.webp" alt="" draggable="false"/><img class="eu" src="img/ui/avrupa.webp" alt="" draggable="false"/></div>
       <svg aria-label="Dünya haritası"><g ref=${g}>
         ${WORLD.sea.map(([n, x, y, s], i) => html`<text key=${i} x=${x} y=${y} font-size=${s}>${n}</text>`)}
         <g class="land">${WORLD.countries.map((c, i) => { const r = COUNTRIES.find(x => x.id === c.id), on = r && store.countryOpen(r); return html`<path key=${i} d=${c.d} class=${(on ? store.countryDone(r) ? 'full' : 'on' : r ? 'route' : '') + (c.id === sel ? ' cur' : '')} onClick=${() => tap(c.id)}/>`; })}</g>
         ${legs.map((d, i) => html`<path key=${i} class=${'leg' + (store.countryDone(COUNTRIES[i]) ? ' flown' : '')} d=${d}/>`)}</g></svg>
-      <div class="pins" ref=${pins}>${COUNTRIES.map((c, i) => { const on = store.countryOpen(c), fin = store.countryDone(c); return html`<button key=${c.id} data-id=${c.id} class=${(on ? 'on' : '') + (fin ? ' fin' : '') + (c.id === sel ? ' cur' : '')} aria-label=${`${i + 1}. durak, ${c.name}${on ? '' : ', kilitli'}`} onClick=${() => tap(c.id)}>
-        <span class="pb"><${Um} k=${c.code}/><em>${fin ? html`<${Icon} k="check"/>` : on ? i + 1 : html`<${Icon} k="lock"/>`}</em></span>${c.id === sel && html`<b><${Flag} c=${c.code}/>${c.name}</b>`}</button>`; })}</div>
+      <div class="pins" ref=${pins}>${COUNTRIES.map((c, i) => { const on = store.countryOpen(c), fin = store.countryDone(c), B = fin && BASKENT(c.code); return html`<button key=${c.id} data-id=${c.id} class=${(on ? 'on' : '') + (fin ? ' fin' + (store.countryDone(COUNTRIES[i + 1] || c) && i < COUNTRIES.length - 1 ? '' : ' son') : '') + (yeni.includes(c.code) ? ' yeni' : '') + (c.id === sel ? ' cur' : '')} aria-label=${`${i + 1}. durak, ${c.name}${B ? `, tamamlandı, başkent ${B.name}` : on ? '' : ', kilitli'}`} onClick=${() => tap(c.id)}>
+        <span class="pb">${B ? html`<${Bas} c=${c.code}/>` : html`<${Um} k=${c.code}/><i><${Flag} c=${c.code}/></i>${!on && html`<em><${Icon} k="lock"/></em>`}`}</span>${B ? html`<b><${Flag} c=${c.code}/>${B.name}</b>` : c.id === sel && html`<b><${Flag} c=${c.code}/>${c.name}</b>`}</button>`; })}</div>
       <div class="visas" ref=${visas}>${DAILY.filter(l => !COUNTRIES.some(c => c.code === l.country) && (store.S.world[l.id] || store.acik('daily'))).map(l => { const ok = store.S.world[l.id], w = store.dailyIn(l); return html`<button key=${l.id} data-x=${l.at[0]} data-y=${l.at[1]} class=${ok ? 'got' : w ? '' : 'now'} aria-label=${l.land + (ok ? ', vizen var' : w ? '' : ', bugünün resmi')} onClick=${() => { if (V.moved > 10) return; ok ? open({ k: 'photo', level: l }) : w ? open({ k: 'toast', text: `${l.land}, ${w} gün sonra Günün Resmi olacak.` }) : go('daily'); }}><i><${Flag} c=${l.country}/></i></button>`; })}</div>
-      <i class="cloud c1"/><i class="cloud c2"/><div class="ship" ref=${ship} aria-hidden="true"><${I3} k="ship" s=${34}/></div><div class="plane" ref=${plane} aria-hidden="true"><svg viewBox="-14 -14 28 28"><path d="M0-12C2.4-12 3.4-8 3.4-5L13 2.5V6L3.4 3.5 2.4 9 6 11.5V13.5L0 12-6 13.5V11.5L-2.4 9-3.4 3.5-13 6V2.5L-3.4-5C-3.4-8-2.4-12 0-12Z"/></svg></div>
+      <div class="blt" aria-hidden="true"><i/><i/><i/><i/></div><div class="ship" ref=${ship} aria-hidden="true"><${I3} k="ship" s=${34}/></div><div class="plane" ref=${plane} aria-hidden="true"><svg viewBox="-14 -14 28 28"><path d="M0-12C2.4-12 3.4-8 3.4-5L13 2.5V6L3.4 3.5 2.4 9 6 11.5V13.5L0 12-6 13.5V11.5L-2.4 9-3.4 3.5-13 6V2.5L-3.4-5C-3.4-8-2.4-12 0-12Z"/></svg></div>
       ${(store.acik('daily') || visaN() > 0) && html`<button class="vchip" id="visas" onClick=${() => go('passport')}><${I3} k="book" s=${24}/> ${store.acik('daily') ? `${visaN()}/${DAILY.length} vize` : `${visaN()} vize`}</button>`}
-      <div class="zoom"><button class="round" id="whole" aria-label="Bütün rotayı göster" onClick=${whole}><${Icon} k="compass"/></button><button class="round" id="zin" aria-label="Yakınlaştır" onClick=${() => { stop(); zoom(1.5); }}><${Icon} k="plus"/></button><button class="round" id="zout" aria-label="Uzaklaştır" onClick=${() => { stop(); zoom(1 / 1.5); }}><${Icon} k="minus"/></button></div>
+      <div class="zoom"><button class="round" id="whole" aria-label="Bütün dünyayı göster" onClick=${() => whole()}><${Icon} k="compass"/></button><button class="round" id="zin" aria-label="Yakınlaştır" onClick=${() => { stop(); zoom(1.5); }}><${Icon} k="plus"/></button><button class="round" id="zout" aria-label="Uzaklaştır" onClick=${() => { stop(); zoom(1 / 1.5); }}><${Icon} k="minus"/></button></div>
     </div>
-    <div class="rail" ref=${rail}>${COUNTRIES.map((c, i) => { const on = store.countryOpen(c), n = store.cleared(c.code), has = LEVELS.some(l => l.country === c.code); return html`<div key=${c.id} data-c=${c.id} class=${'stop s-' + c.code + (c.id === sel ? ' cur' : '') + (on ? '' : ' lk')}><${Um} k=${c.code}/>
-      <button class="sinfo" onClick=${() => focus(c.id, false)}><${Flag} c=${c.code}/><span><b style=${{ '--n': Math.max(...T(c.name).split(' ').map(w => w.length)) }}>${c.name}</b><small>${!on ? html`<${Icon} k="lock"/> ${COUNTRIES[i - 1].name} ${store.cleared(COUNTRIES[i - 1].code)}/${COUNTRIES[i - 1].total}` : has ? `${n}/${c.total} bölüm` : 'Hazırlanıyor'}</small></span></button>
-      <div class="bar"><i style=${{ width: n / c.total * 100 + '%' }}/></div>
-      ${c.id === sel && on && has && html`<div class="sx"><span><${I3} k="star" s=${20}/>${store.totalStars(c.code)}/${c.total * 3}</span>${LEVELS.filter(l => l.country === c.code && store.done(l.id)).slice(-2).map(l => html`<img key=${l.id} src=${BLANK} style=${mini(l)} alt=""/>`)}</div>`}
+    <div class="rail" ref=${rail}>${COUNTRIES.map((c, i) => { const on = store.countryOpen(c), n = store.cleared(c.code), has = LEVELS.some(l => l.country === c.code), P = COUNTRIES[i - 1]; return html`<div key=${c.id} data-c=${c.id} class=${'stop s-' + c.code + (c.id === sel ? ' cur' : '') + (on ? '' : ' lk')}>
+      <button class="sinfo" onClick=${() => focus(c.id, false)}><${Flag} c=${c.code}/><b style=${{ '--n': Math.max(...T(c.name).split(' ').map(w => w.length)) }}>${c.name}</b><small>${!on ? html`<${Icon} k="lock"/> ${P.name} ${store.cleared(P.code)}/${P.total}` : has ? `${n}/${c.total} bölüm` : 'Hazırlanıyor'}</small>${store.countryDone(c) ? html`<${Bas} c=${c.code}/>` : html`<${Um} k=${c.code}/>`}</button>
       <button class=${'sgo' + (on && has ? '' : ' off')} id=${'go-' + c.code} onClick=${() => enter(c)}>${on && has ? html`Bölümler <${Icon} k="next"/>` : html`<${Icon} k="lock"/> ${on ? 'Yakında' : 'Kilitli'}`}</button></div>`; })}</div></section>`;
 }
 

@@ -3,7 +3,7 @@ const store = {
   KEY: 'puzzle-atlas-v1', S: null, subs: new Set(), persistent: true,
   fresh: () => Meta.fill({ v: 1, sv: Kayit.SV, name: 'Gezgin', since: store.today(), gold: CFG.gold.start, jok: {},
     levels: {}, endless: { best: 0, assisted: 0, cb: 0, runs: [] }, daily: {}, login: { last: '', day: 0 }, guest: false, outbox: {}, runs: { level: null, daily: null, endless: null },
-    claims: {}, world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: globalThis.navigator?.deviceMemory <= 2 ? 0 : 1, timed: false, zor: 1, lang: Lang.guess() }, hos: 0 }),
+    claims: {}, bas: [], world: {}, dlog: {}, fail: { id: '', n: 0 }, set: { music: true, sfx: true, vm: .8, vs: .8, vib: true, anim: true, fx: globalThis.navigator?.deviceMemory <= 2 ? 0 : 1, timed: false, zor: 1, lang: Lang.guess() }, hos: 0 }),
   today: (d = Cal.now()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
   // Hasarlı kaydı onarır: beklenen türde olmayan alanın yerine yenisi konur, gerisi korunur
   mend(f, o) {
