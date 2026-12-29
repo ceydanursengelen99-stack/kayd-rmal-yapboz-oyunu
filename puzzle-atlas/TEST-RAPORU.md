@@ -494,3 +494,14 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Yeni test: `tools/test-tas.js` yuzey, tut, mek, kombo (grup 12).
 - Tam koşu: 165 komut ve kesim denetimi. 163'ü ilk seferde geçti. Harita kaydırma hızı makine yükünde kaldı, tek başına 3 kez geçti. Oyuncu 6, harita kapanırken nadir görülen eski bir çökmeyi buldu; düzeltildi (`js/yol.js` pan) ve yeniden geçti.
 - Denenmeyen: gerçek telefon, titreşimin ve sesin hissi.
+
+## V7.0: Kaydırma yok (29 Aralık 2026)
+- Hiçbir ekran ya da pencere aşağı yukarı kaymıyor. Sığmayan içerik kendiliğinden sayfalara bölünüyor (`js/sayfa.js`): ‹ 2/5 › düğmeleri, yana çekme, bilgisayarda tekerlek ve Page Up/Down.
+- Ülke haritası parmakla kaymıyor. Aşağı/yukarı okları (ya da bir çekme hareketi) tam bir ekran ilerletiyor, bölge numaraları o bölgeye götürüyor. Harita sıradaki bölümde açılıyor.
+- Albüm telefonda dört sütun, gizemler üç sütun, giriş ekranı tek sayfa. Yan tutulan telefonda sayfa düğmeleri başlıkta, ders penceresi iki sütun.
+- Bölüm sonunda bilgi metni açılınca yerini puan dökümü veriyor; metne yeniden dokununca döküm dönüyor.
+- Bulunan eski hata: geniş ekranda “Altınların” ve iki duyuru penceresi iki sütuna dağılıyordu. Düzeltildi.
+- Yeni kalıcı test: `tools/test-sayfa.js`, 9 ekran boyu (320×568 – 1440×900) ve beş dil. Kayan alan, kesilen yazı, basılamayan ya da hiçbir sayfada görünmeyen düğme arar; haritada her durağın okla bütün hâlde göründüğünü denetler.
+- Yana doğru kayan iki yer bilerek kaldı: dünya haritasındaki ülke kartları ve albümün ülke seçme şeridi.
+- `test-ui.js rules` paralel koşuda iki satırda kaldı, yalnız koşunca üç kez üst üste geçti.
+- Denenmeyen: gerçek telefon. Denemeler masaüstü Chromium’un telefon taklidiyle yapıldı.
