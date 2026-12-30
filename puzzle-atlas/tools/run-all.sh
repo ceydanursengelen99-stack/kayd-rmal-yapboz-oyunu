@@ -43,6 +43,6 @@ case "$2" in
 35) export ACIK=1; for s in 320\ 568\ de 360\ 640\ tr 375\ 667\ en 390\ 664\ tr 390\ 844\ fr 430\ 932\ es 768\ 1024\ tr 1024\ 768\ fr 844\ 390\ de 1440\ 900\ tr; do for k in a b c d; do r s-${s// /-}-$k node tools/test-sayfa.js $s $k; [ $k = b ] && wait; done; wait; done;;
 36) for k in kural hiz renk adil efekt akis\ 0,2 akis\ 2,4 ekran\ tr ekran\ en ekran\ de ekran\ es ekran\ fr; do r "ko-${k// /-}" node tools/test-kombo.js $k; done;;
 37) for k in avatar gorev takvim rekor duello gizem kilit; do r rv-$k node tools/test-revizyon.js $k; done; wait; for k in 320\ 568 390\ 664 844\ 390 1024\ 768; do r "rv-s-${k// /-}" node tools/test-revizyon.js sekme $k; done;;
-38) for k in dunya baskent bolum menu; do r mz-$k node tools/test-manzara.js $k; done; wait; for s in 320\ 568 768\ 1024 844\ 390 1024\ 768 1440\ 900; do r "mz-s-${s// /-}" node tools/test-manzara.js dunya,baskent,bolum,menu $s; done;;
+38) for k in dunya baskent bolum kaydir menu; do r mz-$k node tools/test-manzara.js $k; done; wait; for s in 320\ 568 768\ 1024 844\ 390 1024\ 768 1440\ 900; do r "mz-s-${s// /-}" node tools/test-manzara.js dunya,baskent,bolum,kaydir,menu $s; done;;
 esac
 wait; grep -IE 'KALDI|HATA|ÇÖKTÜ|SORUN|çıkış' "$L"/*; echo "geçen: $(cat $(grep -Il '' "$L"/*) | grep -c GEÇTİ)"

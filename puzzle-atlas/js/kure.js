@@ -47,7 +47,7 @@ class GlobeView {
     if (mine) try { const m = await get(mine), k = KURE.slots[0].t; x.drawImage(m, k % 6 * S, (k / 6 | 0) * S, S, S); } catch {}
     if (!this.on) return; const gl = this.gl; this.tex(0, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c); this.ready = true; this.fit(); this.draw(performance.now()); this.box.classList.add('in'); if (!this.still) this.vis();
   }
-  fit() { const w = this.cv.clientWidth, d = Math.min(this.low ? 1 : 2, devicePixelRatio || 1), k = Math.round(w * d); if (k && k !== this.cv.width) { this.cv.width = this.cv.height = k; this.gl.viewport(0, 0, k, k); } }
+  fit() { this.tam = getComputedStyle(this.parts[0]).display === 'none'; const w = this.cv.clientWidth, d = Math.min(this.low ? 1 : 2, devicePixelRatio || 1), k = Math.round(w * d); if (k && k !== this.cv.width) { this.cv.width = this.cv.height = k; this.gl.viewport(0, 0, k, k); } }
   frame(t) {
     if (!this.on || document.hidden) return; this.raf = requestAnimationFrame(x => this.frame(x)); if (App.paused || t - this.last < 30) return;
     const dt = t - this.last; this.last = t; if (dt > 70 && dt < 1000 && ++this.slow > 25) { this.slow = 0; if (!this.low) { this.low = true; this.fit(); } else { this.still = true; cancelAnimationFrame(this.raf); } }   // zayıf cihazda önce çözünürlük, sonra hareket düşer
@@ -61,9 +61,9 @@ class GlobeView {
       const q = Math.max(0, t - S.at); k = S.k === 'in' ? ez(q / 1100) : S.k === 'out' ? 1 - ez(q / 1100) : S.k === 'sit' ? 1 : 0; if (S.k === 'sit' && q < 600) fl = (1 - q / 600) * (i ? -1 : 1);
       const px = s.x + (gx - s.x) * k, py = s.y + bob * (1 - k) + (gy - s.y) * k, sc = 1 + (1.06 - 1) * k; el.style.transform = `translate(${(px * W).toFixed(1)}px,${(py * W).toFixed(1)}px) translate(-50%,-50%) rotate(${(s.a * (1 - k)).toFixed(2)}deg) scale(${sc.toFixed(3)})`; el.style.opacity = S.k === 'sit' ? 0 : 1;
       const o = S.k === 'float' ? e < 0 ? 1 : Math.min(1, q / 500) : 0; arc.setAttribute('d', `M${s.x * 100} ${s.y * 100}Q${s.q[0] * 100} ${s.q[1] * 100} ${(gx * 100).toFixed(2)} ${(gy * 100).toFixed(2)}`); arc.style.opacity = o;
-      gl.uniform1f(i ? U.fb : U.fa, S.f);
+      gl.uniform1f(i ? U.fb : U.fa, this.tam ? 1 : S.f);      // telefonda uçan parça yok, küre tam
     });
-    gl.uniform1f(U.rot, rot); gl.uniform1f(U.px, 2.24 / this.cv.width); gl.uniform1f(U.fl, fl); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform1f(U.rot, rot); gl.uniform1f(U.px, 2.24 / this.cv.width); gl.uniform1f(U.fl, this.tam ? 0 : fl); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   destroy() { this.on = false; cancelAnimationFrame(this.raf); this.ro.disconnect(); document.removeEventListener('visibilitychange', this.vis); this.cv.removeEventListener('webglcontextlost', this.lost); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
 }

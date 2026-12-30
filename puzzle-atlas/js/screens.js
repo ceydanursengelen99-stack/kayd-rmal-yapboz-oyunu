@@ -30,15 +30,17 @@ function Menu({ go, open }) {
   const S = store.S, run = S.runs.level && LEVELS.find(l => l.id === S.runs.level.level), cur = store.current(), l = run && S.runs.level.game.used > 0 ? run : cur, C = COUNTRIES.find(c => c.code === (l || LEVELS.at(-1)).country);
   const x = S.xp, lv = Meta.level(), a = Meta.need(lv), b = Meta.need(lv + 1), big = (id, k, t, sub, f) => html`<button class=${'gb gb-' + id} id=${id} onClick=${f}><${Mk} k=${k} s=${60}/><span><b>${t}</b><small>${sub}</small></span></button>`;
   const yarim = S.runs.endless && (S.runs.endless.stage > 1 || S.runs.endless.game.used > 0);
-  return html`<section class="gmenu">
+  // Telefonda sade menü: Oyna, Günün Resmi ve ötekileri açan tek düğme. Geniş ekranda hepsi yan yana.
+  const [dar, setDar] = useState(innerWidth < 600); useEffect(() => { const f = () => setDar(innerWidth < 600); addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
+  return html`<section class=${'gmenu' + (dar ? ' dar' : '')}>
     <div class="glogo"><${Logo}/></div>
     <header class="hbar"><button class="who" id="m-profile" onClick=${() => go('profile')} aria-label=${`Profil: ${S.name}, ${lv}. seviye, sonraki seviyeye ${num(b - x)} deneyim`}><${Avatar} av=${S.prof.av} frame=${S.prof.frame} s=${54}/><span class="wn"><b>Sv. ${lv}</b><span class="xp" id="xpbar"><i style=${{ width: (x - a) / (b - a) * 100 + '%' }}/><small>${num(x - a)} / ${num(b - a)}</small></span></span></button><${Gold} open=${open}/>
       <button class="round" id="settings" onClick=${() => open({ k: 'settings' })} aria-label="Ayarlar"><${I3} k="gear" s=${36}/></button></header>
     <div class="ghead">${(S.endless.best || store.record()) > 0 && html`<${RecordPill} go=${go}/>`}</div>
     <div class="gwrap"><${Globe} go=${go}/></div>
     <div class=${'gbtns k' + ['zen', 'daily', 'duel', 'marathon'].filter(store.acik).length}><div class="gmain">${big('play', 'plane', 'Oyna', l ? `${C.name}, bölüm ${l.no}` : 'Rekorlarını geliştir', () => l ? playLevel(l, open, go) : go('country', { code: C.code }))}
-      ${store.acik('zen') && html`<button class="gb gb-rekor" id="zen" onClick=${() => go('zen', yarim ? { m: 'rekor' } : {})}><${I3} k="inf" s=${54}/><span><b>Sonsuz</b><small>${yarim ? `${S.runs.endless.stage}. fotoğraftan devam et` : 'Rekor Yarışı ve Zen'}</small></span><${Icon} k="next"/></button>`}</div>
-      <div class="gsub">${[['daily', 'cal', 'Günün Resmi'], ['duel', 'swords', 'Düello'], ['marathon', 'trophy', 'Maraton']].filter(m => store.acik(m[0])).map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => go(id)}>${id === 'duel' ? html`<${I3} k=${k} s=${40}/>` : html`<${Mk} k=${k} s=${38}/>`}<b>${t}</b>${id === 'daily' && (S.daily[store.today()] ? html`<em class="gok" aria-label="bugün tamam"><${Icon} k="check"/></em>` : html`<em class="gnew" aria-label="yeni"/>`)}</button>`)}</div>
+      ${!dar && store.acik('zen') && html`<button class="gb gb-rekor" id="zen" onClick=${() => go('zen', yarim ? { m: 'rekor' } : {})}><${I3} k="inf" s=${54}/><span><b>Sonsuz</b><small>${yarim ? `${S.runs.endless.stage}. fotoğraftan devam et` : 'Rekor Yarışı ve Zen'}</small></span><${Icon} k="next"/></button>`}</div>
+      <div class="gsub">${[['daily', 'cal', 'Günün Resmi'], ['duel', 'swords', 'Düello'], ['marathon', 'trophy', 'Maraton']].filter(m => store.acik(m[0]) && (!dar || m[0] === 'daily')).map(([id, k, t]) => html`<button key=${id} class=${'gb gs gb-' + id} id=${id} onClick=${() => go(id)}>${id === 'duel' ? html`<${I3} k=${k} s=${40}/>` : html`<${Mk} k=${k} s=${38}/>`}<b>${t}</b>${id === 'daily' && (S.daily[store.today()] ? html`<em class="gok" aria-label="bugün tamam"><${Icon} k="check"/></em>` : html`<em class="gnew" aria-label="yeni"/>`)}</button>`)}${dar && ['zen', 'duel', 'marathon'].some(store.acik) && html`<button class="gb gs gb-oyunlar" id="oyunlar" onClick=${() => open({ k: "oyunlar" })}><${I3} k="puzzle" s=${40}/><b>Diğer oyunlar</b></button>`}</div>
       <${More} go=${go} pre="m-"/></div>
   </section>`;
 }
