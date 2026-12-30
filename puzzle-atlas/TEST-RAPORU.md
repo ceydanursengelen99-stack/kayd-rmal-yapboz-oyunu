@@ -547,3 +547,4 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - `tools/test-manzara.js` `kaydir`: gerçek dokunma hareketiyle iki yöne kaydırma, kaydırırken bölüm açılmaması, dönüş düğmesi.
 - Tam koşu: 251 komut ve kesim denetimi; 249'u geçti. Kalan ikisi eski menü düzenini bekleyen testlerdi, güncellendi ve geçti. Ardından altın sayısının logoya değmesi düzeltildi; menü testleri yeniden koşuldu.
 - Denenmeyen: gerçek telefon ve tablet, Safari.
+- Küçük site paketi (`tools/paket.py`, 175 MB): 22 deneme paketin üstünde koşuldu ve geçti.

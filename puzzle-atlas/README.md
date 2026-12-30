@@ -51,3 +51,6 @@ Menüyü sade tutmak için Hafta Sonu Turnuvası ve Etkinlikler gizlidir; Aylık
 - **Kayıt:** `js/kayit.js`. `S.sv` içerik sürümü, `Kayit.GOC` yükseltme adımları. Yükseltmeden önceki hâl `puzzle-atlas-v1-surum`, geri yüklemeden önceki hâl `-geri` anahtarında durur. Dosyaya alma ve geri yükleme Ayarlar’da. Kendiliğinden bulut kaydı için sunucu gerekir; GitHub Pages yalnızca dosya sunar.
 - **Görünüm:** `css/cila.css` en son yüklenir. Taşlar `js/board.js` içinde tuvale çizilir; fotoğraf eğilmez, birleşen kenarda çizgi ve gölge kalmaz. Arka plan `tools/3b/gok.py`, minyatürlerin mat malzemesi `tools/3b/ortak.py` `mat`.
 - Testler: `node tools/test-rekor.js <kural|akis|ekran>`, `node tools/test-gizem.js <kazan|gecmis|ekran|yedek>`.
+
+## Site paketi
+`python3 tools/paket.py <boş klasör>` siteye yüklenecek zip’i üretir (V8.2: 175 MB). Büyük fotoğraflar aynı pikselde WebP olur; oyunun kendi dosyaları değişmez.
