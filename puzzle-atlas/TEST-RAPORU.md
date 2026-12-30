@@ -540,3 +540,10 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Yeni kalıcı test: `tools/test-manzara.js` (grup 38): dunya, baskent, bolum, menu; sekiz ekran boyu.
 - Tam koşu: 250 ayrı komut ve kesim denetimi. Bir komut kaldı: uzak görünümde simgeler üst üste biniyordu. Düzeltildi (sığmayan simge gizlenir, yaklaşınca döner). Düzeltmeden sonra tam koşu yinelenmedi; haritaya, menüye ve dillere dokunan 56 komut yeniden koşuldu, hepsi geçti.
 - Denenmeyen: gerçek telefon ve tablet, Safari.
+
+## V8.2: Parmakla kayan bölüm haritası, daha sade telefon menüsü (30 Aralık 2026)
+- Bölüm haritası parmakla (bilgisayarda tekerlekle) serbestçe kayar; 1-2-3 ve ok düğmeleri kalktı. Uzağa kaydırınca sağ altta sıradaki bölüme dönüş düğmesi çıkar. V7.0'daki “harita kaymaz” kararının yerini alır; öteki sayfalar hâlâ kaymaz.
+- Telefon menüsü: Oyna, Günün Resmi, Diğer oyunlar (Sonsuz, Düello, Maraton bir pencerede). Avatar ve seviye yalnız Profil'de, küre çevresinde uçan resimler telefonda yok. Geniş ekran menüsü aynı.
+- `tools/test-manzara.js` `kaydir`: gerçek dokunma hareketiyle iki yöne kaydırma, kaydırırken bölüm açılmaması, dönüş düğmesi.
+- Tam koşu: 251 komut ve kesim denetimi; 249'u geçti. Kalan ikisi eski menü düzenini bekleyen testlerdi, güncellendi ve geçti. Ardından altın sayısının logoya değmesi düzeltildi; menü testleri yeniden koşuldu.
+- Denenmeyen: gerçek telefon ve tablet, Safari.
