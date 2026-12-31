@@ -81,10 +81,11 @@ function GameScreen(P) {
     const now = Date.now(), s = (now - (R.cAt || now)) / 1000, g = R.g; R.cAt = now; if (R.phase !== 'play' || !KSUR && (R.look || App.paused || document.hidden)) return;
     const n = g.tickCombo(KSUR ? s : Math.min(1, s)); if (!n) return; R.gone = { n, id: now }; if (!R.simple && !D?.zen) Sound.play('fade'); persist(); draw();
   };
-  const live = () => Live.say({ s: 1, i: P.i, k: Math.min(99, Modes.pct(R.g)), m: R.g.used });
-  const liveTick = () => { if (R.fin) return; const w = Live.r(P.i)?.win, rv = Live.rival(), me = { k: Modes.pct(R.g), m: R.g.used }; if (w && Live.seat) return endLive(w); if (!Live.ok || !Live.seat || !rv) return;
+  const yuzde = () => mode === 'canli' && Live.c ? Live.pct(P.i, R.g) : Modes.pct(R.g);
+  const live = () => Live.say({ s: 1, i: P.i, k: Math.min(99, yuzde()), m: R.g.used });
+  const liveTick = () => { if (R.fin) return; const w = Live.r(P.i)?.win, rv = Live.rival(), me = { k: yuzde(), m: R.g.used }; if (w && Live.seat) return endLive(w); if (!Live.ok || !Live.seat || !rv) return;
     if (R.phase === 'play' && rv.s === 4) Live.decide(P.i, 'q', me, R.g.spent); if (R.out && (rv.s === 3 && rv.i === P.i || Date.now() - R.out > 4000)) Live.decide(P.i, 's', me, R.g.spent); };
-  const doneLive = () => { const g = R.g, v = view.current; if (R.over2) return; R.over2 = 1; v.cancel(); v.select(null); set('won'); v.locked = true; persist(); if (g.won) { Live.say({ s: 2, i: P.i, k: 100, m: g.used }); Live.decide(P.i, 'f', { k: 100, m: g.used }, g.spent); v.whole(true); v.el.classList.add('glow'); } else { R.out = Date.now(); Live.say({ s: 3, i: P.i, k: Modes.pct(g), m: g.used }); setTip('Süre doldu, sonuç geliyor…'); } };
+  const doneLive = () => { const g = R.g, v = view.current; if (R.over2) return; R.over2 = 1; v.cancel(); v.select(null); set('won'); v.locked = true; persist(); if (g.won) { Live.say({ s: 2, i: P.i, k: 100, m: g.used }); Live.decide(P.i, 'f', { k: 100, m: g.used }, g.spent); v.whole(true); v.el.classList.add('glow'); } else { R.out = Date.now(); Live.say({ s: 3, i: P.i, k: yuzde(), m: g.used }); setTip('Süre doldu, sonuç geliyor…'); } };
   const endLive = w => { R.fin = 1; R.token = null; timers.forEach(clearTimeout); const v = view.current; v.cancel(); v.select(null); v.guide(null); v.el.classList.remove('deal', 'cut'); set('won'); v.locked = true; delete store.S.runs[RK]; Meta.hold = false; const r = Live.record(D, w); setTip(''); Live.say({ s: 2, i: P.i }); if (r === 'w') Sound.buzz([20, 40, 30]); later(() => { Sound.play(r === 'w' ? 'win' : 'fail'); setNote({ k: 'live', w, r }); }, R.g.won ? 900 : 400); };
   const tell = () => { const now = Date.now(); if (now - (R.told || 0) < 4000) return; R.told = now; Net.report(pairId, R.rid, { s: 'play', k: Engine.links(R.g.cells, R.g.n).size, t: R.g.score, m: R.g.used }); };
 
@@ -244,7 +245,7 @@ function GameScreen(P) {
   const look = () => { if (R.phase !== 'play') return; const on = !R.look; R.look = on; setPeek(on); if (view.current) view.current.locked = on; };
   const zen = { hint: () => { if (R.phase === 'play' && !R.look) showHint(); }, undo: () => { if (R.phase !== 'play' || R.look) return; if (!g.hist.length) return open({ k: 'toast', text: 'Geri alınacak hamle yok.' }); g.undo(); setTip(''); view.current.guide(null); view.current.select(null); view.current.update(g.cells); persist(); draw(); } };
   const back = () => mode === 'canli' && !R.fin ? open({ k: 'odaquit' }) : mode === 'level' ? go('country', { code: R.level.country }) : mode === 'daily' && !Object.keys(store.S.levels).length ? go('menu') : go(HOME[mode] || 'menu', mode === 'marathon' ? { ym: D.ym } : mode === 'zen' ? { m: 'zen' } : mode === 'endless' ? { m: 'rekor' } : {});
-  const g = R.g, l = R.level, secret = has('blind') && !g.won, pct = Modes.pct(g), can = store.S.gold >= g.goPrice;
+  const g = R.g, l = R.level, secret = has('blind') && !g.won, pct = yuzde(), can = store.S.gold >= g.goPrice;
   const clean = !g.assisted, best = mode === 'endless' ? store.S.endless[clean ? 'best' : 'assisted'] : D ? R.best ??= stageBest(D) : mode === 'duel' ? 0 : store.best(l.id, clean);
   const rival = mode === 'meydan' && (e => e && (Chal.top(e) || e.me && { ...e.me, n: 'Sen' }))(store.S.ch[D.ch]) || mode === 'daily' && (v => v && { n: 'Arkadaşın', mv: v.m })(Gun.vs(D.day));
   const T = R.T >= 0 && R.T !== null && !g.won && phase === 'play' ? TEACH[R.T] : null;

@@ -125,7 +125,7 @@ const Live = {
   sync() {
     const D = Live.d, u = Duel.me(); if (!Live.host && D.a?.u === u) Live.host = true;          // kendi kodunu yazan kurucudur
     const s = Live.host ? 'a' : 'b', x = D[s], mine = x?.u === u;
-    if (mine) { if (!Live.seat) { Live.seat = s; if (x.g) Live.me.g = x.g; Live.me.rd = Math.max(Live.me.rd, x.rd || 0); if (x.s === 4) Live.say({}); } if (x.t !== Live.t) { Live.t = x.t; if (Live.sent) Live.off = x.t - Live.sent; } }
+    if (mine) { if (!Live.seat) { Live.seat = s; if (x.g) Live.me.g = x.g; if (!Live.me.s && x.s !== 4 && x.i >= Live.me.i) Object.assign(Live.me, { s: x.s, k: x.k, m: x.m, i: x.i }); Live.me.rd = Math.max(Live.me.rd, x.rd || 0); if (x.s === 4) Live.say({}); } if (x.t !== Live.t) { Live.t = x.t; if (Live.sent) Live.off = x.t - Live.sent; } }
     else { if (Live.seat) Live.seat = ''; if (Live.spot()) Live.say({}); }
     const r = Live.rival(), n = Live.next(); if (Live.host && n > 0 && !Live.r(n)?.go && r && r.rd === n && Live.me.rd === n && r.s !== 4) Live.start(n);
   },
@@ -141,6 +141,8 @@ const Live = {
   tohum(s, n) { const T = Live.th ||= {}, w = CFG.duelEasy[n].warm; if (T[s + n / 10]) return T[s + n / 10]; let x = s; for (let k = 0; k < 40 && !Engine.roomy(Engine.warm(Engine.shuffle(n, Engine.rng(x)), n, w), n); k++) x += 104729; return T[s + n / 10] = x; },
   def(c, i) { const p = Room.parse(c || ''); if (!p) return null; const L = Room.pics(p.n), ez = p.n === 3; if (ez) p.n = Live.size(i); return Modes.make({ mode: 'canli', key: `canli:${c}:${i}`, c, no: i, level: L[(Room.hash('foto ' + c, L.length) + i * 7) % L.length], n: p.n, ez, mech: [], seed: ez ? Live.tohum(p.seed + i * 7919, p.n) : p.seed + i * 7919, factor: 2, warm: ez ? CFG.duelEasy[p.n].warm : 0, limit: ez ? CFG.duelEasy[p.n].time : CFG.duel[p.n].time }); },
   size: i => Live.bot === 0 ? Bot.size(i) : [3, 3, 5, 3, 5][i % 5],      // Kolay düellonun boyları
+  // Düello göstergesi: iki oyuncu da 0'dan başlar, son parça gelince 100 olur
+  pct(i, g) { const k = Live.c + i + g.n, B = Live.bas?.k === k ? Live.bas : Live.bas = { k, c: Modes.game(Live.def(Live.c, i)).cells }; return Engine.near(g.cells, B.c, g.n); },
   lim: i => Live.def(Live.c, i)?.limit || 0,
   endAt: i => { const go = Live.r(i)?.go; return go ? go - Live.off + Live.WAIT + Live.LOOK + Live.lim(i) * 1000 : 0; },
   body: o => JSON.stringify({ u: Duel.me(), n: String(store.S.name || 'Gezgin').slice(0, 20), av: store.S.prof.av || 0, lv: Meta.level(), ...Live.me, ...o, t: { '.sv': 'timestamp' } }),
@@ -176,13 +178,13 @@ const Bot = {
     if (d) { Live.me.g = d.a.g; Live.me.rd = d.a.rd || 0; } Bot.say({}); Live.beat = setInterval(Bot.think, 250); Live.draw();
   },
   say(o) { Object.assign(Live.me, o); const D = Live.d; if (!D) return; D.a = { u: Duel.me(), n: store.S.name, av: store.S.prof.av, lv: Meta.level(), ...Live.me }; if (Live.me.rd > D.b.rd) D.b.rd = Live.me.rd; Live.keep(); },
-  start(i) { if (!Live.r(i)) { Live.d.r['g' + i] = { go: Date.now(), n: Bot.size(i) }; const p = Modes.pct(Modes.game(Live.def(Live.c, i))); Live.r(i).p = p; Object.assign(Live.d.b, { s: 0, k: p, m: 0, i }); Live.keep(); Live.draw(); } return true; },
+  start(i) { if (!Live.r(i)) { Live.d.r['g' + i] = { go: Date.now(), n: Bot.size(i) }; Object.assign(Live.d.b, { s: 0, k: 0, m: 0, i }); Live.keep(); Live.draw(); } return true; },
   win(i, w) { const g = Live.r(i); if (!g || g.win) return; g.win = w; Live.keep(); Live.draw(); },
   // Oyunun planı: T bitiş saniyesi, at her hamlesinin anı. Kodla aynı çıkar, sayfa yenilense de değişmez.
   plan(c, i, v, n = Room.parse(c).n, lim = CFG.duel[n].time) { const r = Engine.rng(Engine.hash(`bot ${c} ${i}`)), T = lim * Bot.PACE[v] * (.86 + r() * .28), M = Math.round(n * n * (1.1 + r() * .4)), w = [...Array(M)].map((_, j) => (1.5 - j / M) * (.4 + r() * 1.2)), sum = w.reduce((a, b) => a + b, 0); let x = 0; return { T, at: w.map(y => (x += y) / sum * T) }; },
   think() {
     const i = Live.next(), g = Live.r(i), b = Live.d?.b; if (!g || g.win) return; const t = (Date.now() - g.go - Live.WAIT - Live.LOOK) / 1000; if (t < 0) return;
-    const lim = Live.lim(i), P = Bot.P?.k === Live.c + i ? Bot.P : Bot.P = { k: Live.c + i, ...Bot.plan(Live.c, i, Live.bot, Live.bot ? undefined : Bot.size(i), lim) }, m = P.at.filter(x => x <= Math.min(t, lim)).length, k = Math.min(99, Math.round((g.p || 0) + (m / P.at.length) ** 1.15 * (100 - (g.p || 0)))), s = t >= lim ? 3 : 1;
+    const lim = Live.lim(i), P = Bot.P?.k === Live.c + i ? Bot.P : Bot.P = { k: Live.c + i, ...Bot.plan(Live.c, i, Live.bot, Live.bot ? undefined : Bot.size(i), lim) }, m = P.at.filter(x => x <= Math.min(t, lim)).length, k = Math.min(99, Math.floor((m / P.at.length) ** 1.15 * 100)), s = t >= lim ? 3 : 1;
     if (t >= P.T && P.T < lim) { Object.assign(b, { s: 2, k: 100, m: P.at.length }); return Bot.win(i, { s: 'b', y: 'f', ka: Math.min(99, Live.me.k), kb: 100, ma: Live.me.m, mb: P.at.length, t: Math.round(P.T) }); }
     if (b.m !== m || b.s !== s) { Object.assign(b, { s, k, m, i }); Live.draw(); }
   },

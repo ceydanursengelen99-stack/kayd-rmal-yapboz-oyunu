@@ -362,7 +362,7 @@ $ alan kazanır|first to $ wins|wer $ holt, gewinnt|gana quien logre $|le premie
 Başlatılamadı. İnternetini kontrol et.|Couldn’t start. Check your internet.|Start nicht möglich. Prüfe dein Internet.|No se pudo empezar. Revisa tu internet.|Impossible de lancer. Vérifie ton internet.
 $ oyunluk maç, $ alan kazanır|Match of $, first to $ wins|$ Spiele, wer $ holt, gewinnt|A $ partidas, gana quien logre $|Match en $ parties, le premier à $ gagne
 ayrıldı|left|weg|se fue|parti
-bağlantısı koptu|disconnected|getrennt|desconectado|déconnecté
+bağlantı yok|offline|getrennt|sin red|déconnecté
 Maç berabere!|The match is a tie!|Das Match endet unentschieden!|¡Empate en el encuentro!|Match nul !
 Maçı kazandın!|You won the match!|Match gewonnen!|¡Ganaste el encuentro!|Tu gagnes le match !
 Maçı $ kazandı|$ won the match|$ hat das Match gewonnen|$ ganó el encuentro|$ gagne le match

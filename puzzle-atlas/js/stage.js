@@ -117,9 +117,9 @@ function OdaModal({ m, open, go, close, W }) {
 }
 // Oyun sırasında iki oyuncunun durumu
 function OdaBar({ i, pct }) {
-  const r = Live.rival(), s = Live.score(i), a = Live.seat || 'a', b = a === 'a' ? 'b' : 'a', on = r?.i === i, k = on ? r.k : 0, t = !Live.ok ? 'bağlanıyor…' : !r || r.s === 4 ? 'ayrıldı' : !Live.here() ? 'bağlantısı koptu' : on ? `%${k}` : '%0', Z = s.over ? { a: 0, b: 0 } : s;
-  const side = (p, id, k, t) => html`<div class="ob" id=${id}><${PFace} p=${p} s=${38}/><span><b>${p.n}</b><small>${isBot(p) ? Bot.NAME[p.bot] : `Sv. ${p.lv}`} · <em>${t}</em></small><i><u style=${{ width: k + '%' }}/></i></span></div>`;
-  return html`<div class="obar" id="obar">${side(odaMe(), 'ome', pct, `%${pct}`)}<strong id="oscore">${Z[a]}–${Z[b]}</strong>${side(r || { n: 'Arkadaşın', av: 0, lv: 1 }, 'rival', k, t)}</div>`;
+  const r = Live.rival(), s = Live.score(i), a = Live.seat || 'a', b = a === 'a' ? 'b' : 'a', w = Live.r(i)?.win, k = w ? w['k' + b] : r?.i === i ? r.k : 0, t = w ? '' : !Live.ok ? 'bağlanıyor…' : !r || r.s === 4 ? 'ayrıldı' : !Live.here() ? 'bağlantı yok' : '', Z = s.over ? { a: 0, b: 0 } : s;
+  const side = (p, id, k, on, t) => html`<div class=${'ob' + (on ? ' onde' : '')} id=${id}><${PFace} p=${p} s=${38}/><span><b>${p.n}</b><small>${t || (isBot(p) ? Bot.NAME[p.bot] : `Sv. ${p.lv}`)}</small></span><em>${`%${k}`}</em><i><u style=${{ width: k + '%' }}/></i></div>`;
+  return html`<div class="obar" id="obar">${side(odaMe(), 'ome', pct, pct > k)}<strong id="oscore">${Z[a]}–${Z[b]}</strong>${side(r || { n: 'Arkadaşın', av: 0, lv: 1 }, 'rival', k, k > pct, t)}</div>`;
 }
 function OdaEnd({ w, r, d, go }) {
   const i = d.no + 1, n = useStart(i, go, d.c), s = Live.score(i), a = Live.seat || 'a', b = a === 'a' ? 'b' : 'a', rv = Live.rival(), name = rv?.n || 'Arkadaşın', me = Live.me?.rd >= i, he = rv?.rd >= i, gone = !rv || rv.s === 4, G = Live.games(), big = s.over && G > 1, quit = () => { Live.leave(); go('duel'); };

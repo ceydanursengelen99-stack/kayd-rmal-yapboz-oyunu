@@ -35,6 +35,8 @@ const Engine = {
     for (let p = 0; p < n * n; p++) if (!seen.has(p)) { const g = Engine.group(cells, n, p, links); g.forEach(q => seen.add(q)); out.push(g); }
     return out;
   },
+  // Bitirmeye ne kadar yaklaşıldı (0-100): başlangıçtan beri birleşen parçaların payı. Hazır birleşik parçalar sayılmaz, tahta her zaman 0'dan başlar.
+  near(cells, start, n) { const g = Engine.groups(cells, n).length, g0 = Engine.groups(start, n).length; return Engine.solved(cells) ? 100 : g0 < 2 ? 0 : Math.max(0, Math.min(99, Math.floor((g0 - g) / (g0 - 1) * 100))); },
   fits: (n, grp, dr, dc) => grp.every(p => { const r = (p / n | 0) + dr, c = p % n + dc; return r >= 0 && c >= 0 && r < n && c < n; }),
 
   // Grubu (dr,dc) kadar taşır; hedefteki parçalar grubun boşalttığı hücrelere birebir geçer.
