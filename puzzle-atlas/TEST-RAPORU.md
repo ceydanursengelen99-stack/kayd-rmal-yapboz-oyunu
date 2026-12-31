@@ -548,3 +548,12 @@ Elenince altınla devam 60 yerine aynı oyunda sırayla 90, 150, 240 altın. Yen
 - Tam koşu: 251 komut ve kesim denetimi; 249'u geçti. Kalan ikisi eski menü düzenini bekleyen testlerdi, güncellendi ve geçti. Ardından altın sayısının logoya değmesi düzeltildi; menü testleri yeniden koşuldu.
 - Denenmeyen: gerçek telefon ve tablet, Safari.
 - Küçük site paketi (`tools/paket.py`, 175 MB): 22 deneme paketin üstünde koşuldu ve geçti.
+
+## V8.3: Düelloda yaklaşma göstergesi (31 Aralık 2026)
+- Bulunan hatalar: kolay düelloda hazır birleşik parçalar sayıldığı için iki oyuncu hamle yapmadan ortalama %17 ile başlıyordu; rakibinki önce %0 görünüp sıçrıyordu. Kenar bağlantısı sayıldığından son hamleye kala 3×3'te ancak %69'a geliyordu. Yüzde, 12,5 piksellik yazının içindeydi ve dar ekranda kırpılabiliyordu.
+- Yeni hesap (`Engine.near`, `Live.pct`): başlangıçtan beri birleşen parçaların payı. Her oyun %0'dan başlar, son parça gelince %100 olur. Yalnız canlı düello ve bilgisayara karşı düello kullanır. Süre dolunca kazananı da bu sayı belirler.
+- Yüzde büyük ve çubuğun yanında, çubuk daha kalın, önde olanın yüzdesi sarı. Oyun bitince kazananınki %100 olur. Sayfa yenilenince önceki durum sunucudan geri alınır.
+- Yeni test: `tools/test-canli.js yuzde` (iki sayfa, yerel Firebase): her hamlede iki ekran aynı sayıyı gösteriyor. `tools/test-bot.js kural` hesabı 3×3-6×6 için sınar.
+- `test-canli.js mac` düello geçmişini eski yerinde arıyordu, V8.2'de de kalıyordu; güncellendi.
+- Canlı düellonun altı parçası ve tam koşunun 251 komutu geçti.
+- Denenmeyen: iki gerçek telefon, Safari.
